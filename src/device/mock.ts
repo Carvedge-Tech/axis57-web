@@ -20,7 +20,18 @@ import {
   type CmdName,
   type StatusName,
 } from '@/protocol/constants'
-import { decodeRequest, encodeEvent, encodeInfo, encodeResponse, encodeStatus } from '@/protocol/device-codec'
+import {
+  decodeRequest,
+  encodeEvent,
+  encodeInfo,
+  encodeLocks,
+  encodeResponse,
+  encodeSetting,
+  encodeSettings,
+  encodeStatus,
+} from '@/protocol/device-codec'
+import { DEFAULT_SETTINGS, SETTINGS, settingValid, type SettingValues } from '@/protocol/settings'
+import { EXISTS_MASK, lockedMask } from '@/keys/rules'
 import type { Transport } from './transport'
 
 export interface MockHalf {
@@ -57,6 +68,9 @@ export class MockDongle {
   flags: number = StatusFlag.HOST_UP
   mac = 0
   bleMac: [number, number, number] = [0, 1, 0]
+  settings: SettingValues = { ...DEFAULT_SETTINGS }
+  /** Answer the next command matching @p cmd with this status (tests). */
+  failNext: { cmd: CmdName; status: StatusName } | null = null
   /** Calls seen, for tests. */
   readonly log: { cmd: CmdName; args: Record<string, unknown> }[] = []
   onIdentify?: (target: number) => void
@@ -115,6 +129,42 @@ export class MockDongle {
         this.onIdentify?.(t)
         return { status: 'OK' }
       },
+      GET_SETTINGS: () => ({
+        status: 'OK',
+        payload: encodeSettings(SETTINGS.map((m) => ({ id: m.id, value: this.settings[m.id] }))),
+      }),
+      SET_SETTING: ({ id, value }) => {
+        const i = id as number
+        const v = value as number
+        if (!settingValid(i, v)) return { status: 'BAD_ARG' }
+        this.settings[i] = v
+        this.configChanged()
+        return { status: 'OK', payload: encodeSetting({ id: i, value: v }) }
+      },
+      RESET_SETTINGS: () => {
+        this.settings = { ...DEFAULT_SETTINGS }
+        this.configChanged()
+        return { status: 'OK' }
+      },
+      SET_MAC: ({ target, state }) => {
+        const t = target as number
+        const st = state as number
+        if (st > 2 || t > 3) return { status: 'BAD_ARG' }
+        if (t === 0) this.mac = st
+        else if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
+        else if (!this.halves[0].info) return { status: 'NOT_SUPPORTED' }
+        else this.bleMac[t - 1] = st
+        this.maybeEmitStatus()
+        return { status: 'OK' }
+      },
+      GET_LOCKS: ({ layer }) => {
+        const l = layer as number
+        if (l > 3) return { status: 'BAD_ARG' }
+        return {
+          status: 'OK',
+          payload: encodeLocks({ layer: l, exists: EXISTS_MASK, locked: lockedMask(l) }),
+        }
+      },
       BOOTLOADER: ({ target }) => {
         const t = target as number
         if (t > Target.RIGHT) return { status: 'BAD_ARG' }
@@ -149,6 +199,15 @@ export class MockDongle {
     }
   }
 
+  /** New configuration CRC (a stand-in for the firmware's CRC-32) and its status event. */
+  configChanged() {
+    let h = 0x811c9dc5
+    for (const m of SETTINGS) h = Math.imul(h ^ this.settings[m.id], 0x01000193) >>> 0
+    this.info.cfg_crc = h
+    for (const half of this.halves) if (half.info && half.link === Link.UP) half.info.cfg_crc = h
+    this.maybeEmitStatus()
+  }
+
   /** Change a half and send EVT_STATUS like the dongle does. */
   setHalf(i: 0 | 1, patch: Partial<MockHalf>) {
     Object.assign(this.halves[i], patch)
@@ -166,7 +225,11 @@ export class MockDongle {
     } else {
       this.log.push({ cmd: req.cmd, args: req.args })
       const h = this.handlers[req.cmd]
-      const r = h ? h(req.args) : { status: 'UNKNOWN_CMD' as const }
+      let r: { status: StatusName; payload?: number[] }
+      if (this.failNext?.cmd === req.cmd) {
+        r = { status: this.failNext.status }
+        this.failNext = null
+      } else r = h ? h(req.args) : { status: 'UNKNOWN_CMD' }
       out = encodeResponse(req.seq, Cmd[req.cmd], r.status, r.payload ?? [])
     }
     setTimeout(() => this.deliver(out), this.latency)

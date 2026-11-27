@@ -122,5 +122,85 @@
   "require": {
     "title": "请先连接 dongle",
     "body": "本页会读取和修改键盘的配置。"
+  },
+  "settings": {
+    "title": "设置",
+    "description": "保存在键盘里，两只手会自动同步。",
+    "resetAll": "恢复默认",
+    "resetOne": "恢复默认",
+    "resetTitle": "恢复所有设置？",
+    "resetBody": "按住时间、麦克风快捷键、睡眠和灯光恢复为默认值。键位和 Mac 模式的选择保持不变。",
+    "resetDone": "已恢复默认设置。",
+    "seconds": "{{value}} 秒",
+    "millis": "{{value}} 毫秒",
+    "minutes_one": "{{count}} 分钟",
+    "minutes_other": "{{count}} 分钟",
+    "keys": {
+      "title": "按住生效的键",
+      "description": "第 2 层上要按住一会儿才生效的键，防止误触。",
+      "short": "蓝牙、2.4G 和 Mac 键",
+      "shortHint": "BT1–3、2.4G 和 Mac 模式切换键。",
+      "long": "蓝牙清除和 bootloader",
+      "longHint": "会忘记设备或让键盘停止工作的键，建议设长一些。"
+    },
+    "mic": {
+      "title": "麦克风键",
+      "description": "按住麦克风键时，会同时按住一个快捷键，让语音输入软件（Typeless、豆包等）开始录音。每层一个快捷键。",
+      "hotkey": {
+        "base": "快捷键",
+        "fn": "按住 #1 时",
+        "sys": "按住 #2 时"
+      },
+      "hotkeyHint": {
+        "base": "直接按麦克风键，比如语音输入。",
+        "fn": "按住 #1（绿色），比如翻译。",
+        "sys": "按住 #2（橙色），比如提问。"
+      },
+      "tail": "松开延迟",
+      "tailHint": "松开后快捷键和麦克风再保持这么久，最后一个字不会丢。"
+    },
+    "hotkey": {
+      "record": "录制",
+      "listening": "请按下组合键…",
+      "none": "无快捷键",
+      "clear": "不用快捷键",
+      "edit": "手动选择",
+      "key": "按键",
+      "manualHint": "F13–F24 键盘上都没有，不会和其他软件冲突。语音输入软件最多只认 3 个键的组合。"
+    },
+    "mac": {
+      "title": "Mac 模式",
+      "description": "互换 Ctrl 和 Cmd，Cmd+C 就在 PC 上 Ctrl+C 的位置。麦克风快捷键不互换。",
+      "dongle": "2.4G（dongle）",
+      "dongleHint": "dongle 无法判断插的是哪种电脑，接 Mac 时请打开。",
+      "profile": "蓝牙 {{n}}",
+      "profileHint": "“自动”在连接苹果设备时打开 Mac 模式。",
+      "profileOffline": "左手以 2.4G 模式连上后才能修改。",
+      "auto": "自动"
+    },
+    "power": {
+      "title": "电源和灯光",
+      "description": "续航和状态灯。",
+      "sleep": "睡眠时间",
+      "sleepHint": "这么久没按键，两只手进入睡眠，按任意键唤醒。插着 USB 时不睡。",
+      "never": "从不",
+      "led": "指示灯亮度",
+      "ledHint": "两只手和 dongle 上状态灯的亮度。"
+    },
+    "footer": "关着或在蓝牙模式下的手，下次连上 dongle 时会收到修改后的设置。"
+  },
+  "keys": {
+    "groups": {
+      "letters": "字母",
+      "digits": "数字",
+      "basic": "常用",
+      "symbols": "符号",
+      "function": "功能键",
+      "navigation": "导航",
+      "numpad": "小键盘",
+      "modifiers": "修饰键",
+      "international": "国际",
+      "system": "系统"
+    }
   }
 }

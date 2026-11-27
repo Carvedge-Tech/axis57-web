@@ -21,3 +21,14 @@ describe('languages', () => {
     expect(keys(zhCN).sort()).toEqual(keys(en).sort())
   })
 })
+
+describe('locale strings', () => {
+  it('has no empty strings (i18next shows the key instead)', () => {
+    const empty = (o: object, prefix = ''): string[] =>
+      Object.entries(o).flatMap(([k, v]) =>
+        typeof v === 'object' && v !== null ? empty(v, `${prefix}${k}.`) : v === '' ? [`${prefix}${k}`] : [],
+      )
+    expect(empty(en)).toEqual([])
+    expect(empty(zhCN)).toEqual([])
+  })
+})

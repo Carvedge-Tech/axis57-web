@@ -10,6 +10,7 @@ import { deviceStore, type DeviceStore } from '@/device/store'
 import { currentEnv, supportProblem, type SupportEnv } from '@/lib/support'
 import { OverviewPage } from '@/pages/overview'
 import { PlaceholderPage } from '@/pages/placeholder'
+import { SettingsPage } from '@/pages/settings'
 import { UnsupportedPage } from '@/pages/unsupported'
 
 // Hash routing: GitHub Pages has no SPA fallback for deep links.
@@ -53,7 +54,7 @@ export function App({ env = currentEnv(), store = deviceStore }: { env?: Support
                     path="/settings"
                     element={
                       <RequireDevice>
-                        <PlaceholderPage titleKey="nav.settings" />
+                        <SettingsPage />
                       </RequireDevice>
                     }
                   />

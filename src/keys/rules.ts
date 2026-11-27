@@ -1,0 +1,36 @@
+/**
+ * Which bindings may change: mirrors axis57-fw lib/user_cfg (the dongle
+ * enforces it; the page uses it to show locks before asking).
+ */
+import { MIC_POS } from '@/data/layout'
+
+const bit = (p: number) => 1n << BigInt(p)
+const all = (ps: number[]) => ps.reduce((m, p) => m | bit(p), 0n)
+
+export const NO_SWITCH = [24, 29, 54]
+export const EXISTS_MASK = all(Array.from({ length: 60 }, (_, p) => p).filter((p) => !NO_SWITCH.includes(p)))
+
+export const POS_MO_SYS = 26
+export const POS_MO_FN = 56
+export const POS_MAC = 35
+export const SYS_FIXED = [1, 2, 3, 4, 5, POS_MAC]
+
+export const LAYER = { BASE: 0, FN: 1, SYS: 2, ADJ: 3 } as const
+
+export function lockedMask(layer: number): bigint {
+  let m = all([POS_MO_SYS, POS_MO_FN, MIC_POS])
+  if (layer === LAYER.SYS) m |= all(SYS_FIXED)
+  if (layer >= LAYER.ADJ) m = (1n << 64n) - 1n
+  return m & EXISTS_MASK
+}
+
+export type LockReason = 'layer' | 'mic' | 'system' | 'adj' | 'none'
+
+/** Why @p pos on @p layer is fixed, or 'none'. */
+export function lockReason(layer: number, pos: number): LockReason {
+  if (!(lockedMask(layer) & bit(pos))) return 'none'
+  if (layer >= LAYER.ADJ) return 'adj'
+  if (pos === POS_MO_SYS || pos === POS_MO_FN) return 'layer'
+  if (pos === MIC_POS) return 'mic'
+  return 'system'
+}

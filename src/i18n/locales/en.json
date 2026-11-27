@@ -122,5 +122,85 @@
   "require": {
     "title": "Connect the dongle first",
     "body": "This page reads and changes the keyboard's configuration."
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Saved on the keyboard. Both halves get them automatically.",
+    "resetAll": "Reset to defaults",
+    "resetOne": "Reset to default",
+    "resetTitle": "Reset all settings?",
+    "resetBody": "Hold times, microphone hotkeys, sleep and LED go back to their defaults. Your keymap and the Mac mode choices stay as they are.",
+    "resetDone": "Settings reset.",
+    "seconds": "{{value}} s",
+    "millis": "{{value}} ms",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "keys": {
+      "title": "Hold keys",
+      "description": "Keys on layer #2 that act only after being held, so they don't fire by accident.",
+      "short": "Bluetooth, 2.4G and Mac keys",
+      "shortHint": "BT1–3, 2.4G and the Mac mode toggle.",
+      "long": "Bluetooth clear and bootloader",
+      "longHint": "Keys that forget a host or stop the keyboard; keep this longer."
+    },
+    "mic": {
+      "title": "Microphone key",
+      "description": "While you hold the mic key it also holds a hotkey, so a dictation app (Typeless, Doubao, …) records. One hotkey per layer.",
+      "hotkey": {
+        "base": "Hotkey",
+        "fn": "Hotkey with #1",
+        "sys": "Hotkey with #2"
+      },
+      "hotkeyHint": {
+        "base": "Mic key alone, e.g. dictate.",
+        "fn": "Holding #1 (green), e.g. translate.",
+        "sys": "Holding #2 (orange), e.g. ask."
+      },
+      "tail": "Release delay",
+      "tailHint": "The hotkey and the mic stay on this long after you let go, so your last word gets through."
+    },
+    "hotkey": {
+      "record": "Record",
+      "listening": "Press the keys…",
+      "none": "No hotkey",
+      "clear": "No hotkey",
+      "edit": "Choose keys",
+      "key": "Key",
+      "manualHint": "F13–F24 exist on no keyboard, so no other app uses them. Dictation apps accept at most 3 keys."
+    },
+    "mac": {
+      "title": "Mac mode",
+      "description": "Swaps Ctrl and Cmd so Cmd+C sits where Ctrl+C is on a PC. The mic hotkeys are not swapped.",
+      "dongle": "2.4G (dongle)",
+      "dongleHint": "The dongle can't tell which computer it is plugged into: turn this on for a Mac.",
+      "profile": "Bluetooth {{n}}",
+      "profileHint": "Auto turns Mac mode on for Apple devices.",
+      "profileOffline": "Connect the left half in 2.4G mode to change these.",
+      "auto": "Auto"
+    },
+    "power": {
+      "title": "Power and light",
+      "description": "Battery life and the status lights.",
+      "sleep": "Sleep after",
+      "sleepHint": "Halves sleep when no key is pressed for this long; any key wakes them. Never sleeps on USB power.",
+      "never": "Never",
+      "led": "LED brightness",
+      "ledHint": "Brightness of the status lights on the halves and the dongle."
+    },
+    "footer": "Halves that are off or in Bluetooth mode get changed settings the next time they connect to the dongle."
+  },
+  "keys": {
+    "groups": {
+      "letters": "Letters",
+      "digits": "Numbers",
+      "basic": "Basic",
+      "symbols": "Symbols",
+      "function": "Function keys",
+      "navigation": "Navigation",
+      "numpad": "Numpad",
+      "modifiers": "Modifiers",
+      "international": "International",
+      "system": "System"
+    }
   }
 }
