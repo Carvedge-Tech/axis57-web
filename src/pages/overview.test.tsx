@@ -58,6 +58,22 @@ describe('Overview', () => {
     )
   })
 
+  it('updates a half when it reports new firmware (EVT_INFO)', async () => {
+    const store = await connected({ oldHalves: true })
+    const info = {
+      target: 2,
+      present: 1,
+      proto: 1,
+      hw: 17,
+      caps: 1,
+      cfg_crc: 1,
+      version: 'v0.3.0',
+      device_id: '0000000000000000',
+    }
+    store.mock!.setHalf(1, { info })
+    await waitFor(() => expect(within(screen.getByTestId('half-1')).getByText('v0.3.0')).toBeInTheDocument())
+  })
+
   it('disconnect returns to the connect page', async () => {
     await connected()
     await userEvent.click(screen.getByTestId('disconnect'))

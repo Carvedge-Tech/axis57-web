@@ -152,6 +152,9 @@ export class MockDongle {
   /** Change a half and send EVT_STATUS like the dongle does. */
   setHalf(i: 0 | 1, patch: Partial<MockHalf>) {
     Object.assign(this.halves[i], patch)
+    const info = this.halves[i].info
+    if (patch.info && info)
+      setTimeout(() => this.deliver(encodeEvent('EVT_INFO', encodeInfo(info))), this.latency)
     this.maybeEmitStatus()
   }
 
