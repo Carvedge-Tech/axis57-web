@@ -30,7 +30,13 @@ export function LanguageMenu() {
           onValueChange={(v) => void i18n.changeLanguage(String(v))}
         >
           {LANGUAGES.map((l) => (
-            <DropdownMenuRadioItem closeOnClick key={l.code} value={l.code} lang={l.code} data-testid={`lang-${l.code}`}>
+            <DropdownMenuRadioItem
+              closeOnClick
+              key={l.code}
+              value={l.code}
+              lang={l.code}
+              data-testid={`lang-${l.code}`}
+            >
               {l.name}
             </DropdownMenuRadioItem>
           ))}

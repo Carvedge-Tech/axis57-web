@@ -4,3 +4,4 @@ src/components/ui
 package-lock.json
 playwright-report
 test-results
+src/protocol/__fixtures__
