@@ -1,38 +1,86 @@
+import { useEffect } from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
 import { AppShell } from '@/components/layout/app-shell'
+import { RequireDevice } from '@/components/require-device'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { DeviceStoreContext } from '@/device/context'
+import { deviceStore, type DeviceStore } from '@/device/store'
 import { currentEnv, supportProblem, type SupportEnv } from '@/lib/support'
-import { ConnectPage } from '@/pages/connect'
+import { OverviewPage } from '@/pages/overview'
 import { PlaceholderPage } from '@/pages/placeholder'
 import { UnsupportedPage } from '@/pages/unsupported'
 
 // Hash routing: GitHub Pages has no SPA fallback for deep links.
-export function App({ env = currentEnv() }: { env?: SupportEnv }) {
+export function App({ env = currentEnv(), store = deviceStore }: { env?: SupportEnv; store?: DeviceStore }) {
   const problem = supportProblem(env)
 
+  useEffect(() => {
+    if (problem) return
+    // ?demo: start with the simulated keyboard (e2e tests, screenshots)
+    if (new URLSearchParams(window.location.search).has('demo')) void store.connectDemo()
+    else void store.autoConnect()
+  }, [problem, store])
+
   return (
-    <ThemeProvider>
-      <TooltipProvider>
-        {problem ? (
-          <UnsupportedPage problem={problem} />
-        ) : (
-          <HashRouter>
-            <AppShell>
-              <Routes>
-                <Route path="/" element={<ConnectPage />} />
-                <Route path="/keymap" element={<PlaceholderPage titleKey="nav.keymap" />} />
-                <Route path="/settings" element={<PlaceholderPage titleKey="nav.settings" />} />
-                <Route path="/microphone" element={<PlaceholderPage titleKey="nav.microphone" />} />
-                <Route path="/firmware" element={<PlaceholderPage titleKey="nav.firmware" />} />
-                <Route path="/about" element={<PlaceholderPage titleKey="nav.about" />} />
-              </Routes>
-            </AppShell>
-          </HashRouter>
-        )}
-        <Toaster />
-      </TooltipProvider>
-    </ThemeProvider>
+    <DeviceStoreContext.Provider value={store}>
+      <ThemeProvider>
+        <TooltipProvider>
+          {problem ? (
+            <UnsupportedPage problem={problem} />
+          ) : (
+            <HashRouter>
+              <AppShell>
+                <Routes>
+                  <Route
+                    path="/"
+                    element={
+                      <RequireDevice>
+                        <OverviewPage />
+                      </RequireDevice>
+                    }
+                  />
+                  <Route
+                    path="/keymap"
+                    element={
+                      <RequireDevice>
+                        <PlaceholderPage titleKey="nav.keymap" />
+                      </RequireDevice>
+                    }
+                  />
+                  <Route
+                    path="/settings"
+                    element={
+                      <RequireDevice>
+                        <PlaceholderPage titleKey="nav.settings" />
+                      </RequireDevice>
+                    }
+                  />
+                  <Route
+                    path="/microphone"
+                    element={
+                      <RequireDevice>
+                        <PlaceholderPage titleKey="nav.microphone" />
+                      </RequireDevice>
+                    }
+                  />
+                  <Route
+                    path="/firmware"
+                    element={
+                      <RequireDevice>
+                        <PlaceholderPage titleKey="nav.firmware" />
+                      </RequireDevice>
+                    }
+                  />
+                  <Route path="/about" element={<PlaceholderPage titleKey="nav.about" />} />
+                </Routes>
+              </AppShell>
+            </HashRouter>
+          )}
+          <Toaster />
+        </TooltipProvider>
+      </ThemeProvider>
+    </DeviceStoreContext.Provider>
   )
 }

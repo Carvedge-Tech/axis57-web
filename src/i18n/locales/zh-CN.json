@@ -16,7 +16,9 @@
     "connecting": "正在连接…",
     "connected": "已连接",
     "connect": "连接 dongle",
-    "disconnect": "断开"
+    "disconnect": "断开",
+    "reconnecting": "正在重新连接…",
+    "demo": "演示"
   },
   "theme": {
     "label": "主题",
@@ -32,7 +34,12 @@
     "body": "把 axis57 的 dongle 插到这台电脑上，点下面的按钮，在弹出的列表里选“axis57 Keyboard”。",
     "hintMode": "要修改两只手的设置，它们需要处在 2.4G 模式。蓝牙模式下按住 #2 + 4 一秒即可切换。",
     "hintLinux": "Linux 上要先添加一条 udev 规则，浏览器才能打开这个设备。",
-    "linuxRule": "查看 udev 规则"
+    "linuxRule": "查看 udev 规则",
+    "demo": "体验演示",
+    "demoHint": "手边没有键盘？用一把模拟键盘浏览所有页面。",
+    "demoBadge": "演示",
+    "failed": "无法打开 dongle：{{message}}",
+    "reconnecting": "dongle 正在重启或已拔出，回来后会自动重新连接。"
   },
   "unsupported": {
     "title": "这个浏览器无法连接键盘",
@@ -43,5 +50,77 @@
   },
   "placeholder": {
     "soon": "连接 dongle 后即可使用本页。"
+  },
+  "common": {
+    "cancel": "取消",
+    "on": "开",
+    "off": "关",
+    "refresh": "刷新",
+    "retry": "重试"
+  },
+  "errors": {
+    "generic": "出错了，请重试。",
+    "OFFLINE": "这只手没有连上 dongle。",
+    "TIMEOUT": "dongle 没有响应。",
+    "CLOSED": "dongle 未连接。",
+    "BUSY": "dongle 正忙，请重试。",
+    "UNKNOWN_CMD": "dongle 的固件太旧，不支持这个功能。请在“固件”页更新。",
+    "NOT_SUPPORTED": "这块板的固件太旧，不支持这个功能。请在“固件”页更新。",
+    "BAD_ARG": "键盘不接受这个值。",
+    "LOCKED": "这个键不能修改。",
+    "STORAGE": "写入键盘 flash 失败。",
+    "BAD_LENGTH": "键盘无法识别这个请求。",
+    "BAD_VERSION": "本页面和 dongle 固件的协议版本不一致。"
+  },
+  "overview": {
+    "title": "概览",
+    "description": "dongle 和两只手的电量、连接和固件。",
+    "target": {
+      "0": "dongle",
+      "1": "左手",
+      "2": "右手"
+    },
+    "link": {
+      "up": "已连接",
+      "offline": "未连接",
+      "unpaired": "未配对"
+    },
+    "battery": "电量",
+    "power": {
+      "charging": "充电中",
+      "charged": "已充满，USB 供电",
+      "usb": "USB 供电",
+      "battery": "电池供电",
+      "unknown": "电量未知"
+    },
+    "signal": "信号",
+    "firmware": "固件",
+    "updateNeeded": "需要更新",
+    "sync": {
+      "label": "设置",
+      "ok": "已同步",
+      "sending": "同步中…",
+      "pending": "连上后同步",
+      "unknown": "–"
+    },
+    "identify": "闪灯识别",
+    "more": "更多操作",
+    "bootloader": "进入 bootloader…",
+    "bootloaderTitle": "让{{who}}重启进入 bootloader？",
+    "bootloaderDongle": "在你把固件文件（.uf2）拷到出现的 AXIS57 盘之前，或者复位 dongle 之前，键盘都不能用。“固件”页会一步步引导你。",
+    "bootloaderHalf": "在你用 USB 线连上这只手、把固件文件（.uf2）拷到出现的盘里之前，或者按它的复位键之前，这只手都不能用。",
+    "bootloaderConfirm": "重启",
+    "bootloaderSent": "正在重启进入 bootloader。",
+    "host": "电脑",
+    "hostUp": "已连接",
+    "hostDown": "未就绪",
+    "macMode": "Mac 模式（2.4G）",
+    "pairing": "配对",
+    "pairingOpen": "窗口已打开",
+    "offlineHint": "没连上的那只手可能在蓝牙模式、关着或者睡着了。按它上面的任意键唤醒；蓝牙模式下按住 #2 + 4 一秒切到 2.4G。"
+  },
+  "require": {
+    "title": "请先连接 dongle",
+    "body": "本页会读取和修改键盘的配置。"
   }
 }

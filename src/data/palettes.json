@@ -1,0 +1,93 @@
+{
+  "_doc": "Base palettes (cap, case, silk, default accents) and accent pairs for layer 1 / layer 2. HEX for preview only; confirm Pantone against the factory colour card. Dye-sub legends must be darker than the cap.",
+  "silver": {
+    "name": "Silver / 白银",
+    "alpha": "#F4F4F1",
+    "mod": "#D7D9DC",
+    "l0": "#1D1D1F",
+    "l1": "#1FA37A",
+    "l2": "#E9823A",
+    "case": "#C7CACF",
+    "case_edge": "#A9ADB3",
+    "silk": "#1D1D1F",
+    "process": "PBT dye-sub"
+  },
+  "graphite": {
+    "name": "Graphite / 石墨",
+    "alpha": "#D5D6D8",
+    "mod": "#8D9095",
+    "l0": "#141416",
+    "l1": "#17784C",
+    "l2": "#C45A12",
+    "case": "#2A2B2E",
+    "case_edge": "#18191B",
+    "silk": "#C7CACF",
+    "process": "PBT dye-sub"
+  },
+  "white": {
+    "name": "Pure White / 纯白",
+    "alpha": "#FAFAF8",
+    "mod": "#FAFAF8",
+    "l0": "#1D1D1F",
+    "l1": "#34C759",
+    "l2": "#FF9500",
+    "case": "#D3D5D9",
+    "case_edge": "#B7BABF",
+    "silk": "#A3A6AB",
+    "process": "PBT dye-sub"
+  },
+  "night": {
+    "name": "Night / 夜间",
+    "alpha": "#C4C6CA",
+    "mod": "#96989D",
+    "l0": "#111113",
+    "l1": "#0E7A46",
+    "l2": "#B4500C",
+    "case": "#17171A",
+    "case_edge": "#0B0B0D",
+    "silk": "#8A8C91",
+    "process": "PBT dye-sub (bright neon accents would need UV print)"
+  },
+  "_accents": {
+    "green_orange": {
+      "name": "Green / Orange",
+      "l1": "#1FA37A",
+      "l2": "#E0782F"
+    },
+    "blue_coral": {
+      "name": "Blue / Coral",
+      "l1": "#2D6BD6",
+      "l2": "#DE5A4E"
+    },
+    "indigo_amber": {
+      "name": "Indigo / Amber",
+      "l1": "#4C4FC4",
+      "l2": "#C08408"
+    },
+    "teal_rose": {
+      "name": "Teal / Rose",
+      "l1": "#0E8786",
+      "l2": "#D04478"
+    },
+    "purple_mint": {
+      "name": "Purple / Mint",
+      "l1": "#8150C4",
+      "l2": "#1C9C77"
+    },
+    "navy_red": {
+      "name": "Navy / Red",
+      "l1": "#26489A",
+      "l2": "#C8372D"
+    },
+    "sky_peach": {
+      "name": "Sky / Peach",
+      "l1": "#1E8CCB",
+      "l2": "#DD7A55"
+    },
+    "graphite_mono": {
+      "name": "Graphite mono",
+      "l1": "#5C5E64",
+      "l2": "#8E9196"
+    }
+  }
+}

@@ -1,0 +1,217 @@
+/**
+ * Connection to the dongle as app state: connect / reconnect / demo mode,
+ * the latest status and info of all three boards. Plain class + React hook
+ * (useSyncExternalStore), no state library.
+ */
+
+import type { DeviceEvent, Info, StatusMsg } from '@/protocol/codec'
+import { Link, Target } from '@/protocol/constants'
+import { DeviceClient, DeviceError } from './client'
+import { MockDongle, MockTransport, type MockOptions } from './mock'
+import { HID_FILTERS, WebHidTransport, isConfigDevice, type Transport } from './transport'
+
+export type ConnState = 'idle' | 'connecting' | 'connected' | 'reconnecting'
+
+export interface DeviceState {
+  conn: ConnState
+  demo: boolean
+  name: string | null
+  info: [Info | null, Info | null, Info | null] // dongle, left, right
+  status: StatusMsg | null
+  error: string | null
+}
+
+const INITIAL: DeviceState = {
+  conn: 'idle',
+  demo: false,
+  name: null,
+  info: [null, null, null],
+  status: null,
+  error: null,
+}
+
+const POLL_MS = 2000
+
+export class DeviceStore {
+  private state: DeviceState = INITIAL
+  private listeners = new Set<() => void>()
+  private client: DeviceClient | null = null
+  private hidDevice: HIDDevice | null = null
+  private poll: ReturnType<typeof setInterval> | null = null
+  private unsubEvents: (() => void) | null = null
+  private eventListeners = new Set<(e: DeviceEvent) => void>()
+  /** The mock in demo mode (tests and the demo UI poke it). */
+  mock: MockDongle | null = null
+  private readonly hid: HID | null
+
+  constructor(
+    hid: HID | null = typeof navigator !== 'undefined' && 'hid' in navigator ? navigator.hid : null,
+  ) {
+    this.hid = hid
+    if (hid) {
+      hid.addEventListener('connect', (e) => void this.onHidConnect(e.device))
+      hid.addEventListener('disconnect', (e) => this.onHidDisconnect(e.device))
+    }
+  }
+
+  // ---- React glue ------------------------------------------------------------------
+
+  subscribe = (cb: () => void) => {
+    this.listeners.add(cb)
+    return () => this.listeners.delete(cb)
+  }
+  getSnapshot = () => this.state
+
+  private set(patch: Partial<DeviceState>) {
+    this.state = { ...this.state, ...patch }
+    this.listeners.forEach((cb) => cb())
+  }
+
+  /** Events from the dongle (key tester etc.). */
+  onEvent(cb: (e: DeviceEvent) => void) {
+    this.eventListeners.add(cb)
+    return () => this.eventListeners.delete(cb)
+  }
+
+  /** The request client; throws when not connected. */
+  get device(): DeviceClient {
+    if (!this.client || this.state.conn !== 'connected') throw new DeviceError('GET_STATUS', 'CLOSED')
+    return this.client
+  }
+
+  // ---- connecting ------------------------------------------------------------------
+
+  /** Ask the user to pick the dongle (needs a user gesture). */
+  async connect() {
+    if (!this.hid) throw new Error('WebHID not available')
+    this.set({ error: null })
+    const picked = await this.hid.requestDevice({ filters: HID_FILTERS })
+    const dev = picked.find(isConfigDevice)
+    if (!dev) return // dialog cancelled
+    await this.open(dev)
+  }
+
+  /** Re-open a device the user granted before (page load, re-plug, after reboot). */
+  async autoConnect() {
+    if (!this.hid || this.state.conn === 'connected' || this.state.conn === 'connecting') return
+    const devs = (await this.hid.getDevices()).filter(isConfigDevice)
+    if (devs.length === 1) await this.open(devs[0]).catch(() => {})
+  }
+
+  async connectDemo(opts: MockOptions = { live: true }) {
+    await this.disconnect()
+    this.mock = new MockDongle(opts)
+    this.mock.onReboot = () => {
+      // the demo dongle "comes back" after a short while
+      void this.drop('reconnecting').then(() => setTimeout(() => void this.connectDemo(opts), 1500))
+    }
+    await this.attach(new MockTransport(this.mock), true)
+  }
+
+  async disconnect() {
+    this.hidDevice = null
+    await this.drop('idle')
+    this.mock = null
+  }
+
+  private async open(dev: HIDDevice) {
+    this.set({ conn: 'connecting', error: null })
+    const t = new WebHidTransport(dev)
+    try {
+      await t.open()
+      this.hidDevice = dev
+      await this.attach(t, false)
+    } catch (e) {
+      await t.close()
+      this.set({ conn: 'idle', error: e instanceof Error ? e.message : String(e) })
+      throw e
+    }
+  }
+
+  private async attach(t: Transport, demo: boolean) {
+    this.set({ conn: 'connecting', demo, name: t.name })
+    const c = new DeviceClient(t)
+    this.client = c
+    this.unsubEvents = c.onEvent((e) => this.onDeviceEvent(e))
+    try {
+      const dongle = await c.request('GET_INFO', { target: Target.DONGLE })
+      const status = await c.request('GET_STATUS', {})
+      this.set({ info: [dongle, null, null], status })
+      await Promise.all([this.refreshInfo(Target.LEFT), this.refreshInfo(Target.RIGHT)])
+    } catch (e) {
+      await this.drop('idle')
+      this.set({ error: e instanceof Error ? e.message : String(e) })
+      throw e
+    }
+    this.set({ conn: 'connected' })
+    this.poll = setInterval(() => void this.refreshStatus(), POLL_MS)
+  }
+
+  private async drop(conn: ConnState) {
+    if (this.poll) clearInterval(this.poll)
+    this.poll = null
+    this.unsubEvents?.()
+    this.unsubEvents = null
+    const c = this.client
+    this.client = null
+    this.set({ ...INITIAL, conn, demo: this.state.demo && conn !== 'idle' })
+    await c?.close()
+  }
+
+  private async onHidConnect(dev: HIDDevice) {
+    if (!isConfigDevice(dev)) return
+    if (this.state.conn === 'idle' || this.state.conn === 'reconnecting') {
+      // the browser needs a moment before the re-enumerated device opens
+      await new Promise((r) => setTimeout(r, 300))
+      await this.open(dev).catch(() => {})
+    }
+  }
+
+  private onHidDisconnect(dev: HIDDevice) {
+    if (dev === this.hidDevice) {
+      this.hidDevice = null
+      void this.drop('reconnecting')
+    }
+  }
+
+  // ---- data ---------------------------------------------------------------------
+
+  async refreshStatus() {
+    if (!this.client) return
+    try {
+      const status = await this.client.request('GET_STATUS', {}, { retries: 0 })
+      this.applyStatus(status)
+    } catch {
+      /* next poll */
+    }
+  }
+
+  async refreshInfo(target: number) {
+    if (!this.client) return
+    const info = await this.client.request('GET_INFO', { target }).catch(() => null)
+    const next = [...this.state.info] as DeviceState['info']
+    next[target] = info
+    this.set({ info: next })
+  }
+
+  private applyStatus(status: StatusMsg) {
+    const prev = this.state.status
+    this.set({ status })
+    // a half (re)connected: it may run other firmware now
+    status.half.forEach((h, i) => {
+      if (h.link === Link.UP && prev?.half[i].link !== Link.UP) void this.refreshInfo(i + 1)
+    })
+  }
+
+  private onDeviceEvent(e: DeviceEvent) {
+    if (e.event === 'EVT_STATUS') this.applyStatus(e.payload)
+    if (e.event === 'EVT_INFO') {
+      const next = [...this.state.info] as DeviceState['info']
+      next[e.payload.target] = e.payload
+      this.set({ info: next })
+    }
+    this.eventListeners.forEach((cb) => cb(e))
+  }
+}
+
+export const deviceStore = new DeviceStore()

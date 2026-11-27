@@ -16,7 +16,9 @@
     "connecting": "Connecting…",
     "connected": "Connected",
     "connect": "Connect dongle",
-    "disconnect": "Disconnect"
+    "disconnect": "Disconnect",
+    "reconnecting": "Reconnecting…",
+    "demo": "Demo"
   },
   "theme": {
     "label": "Theme",
@@ -32,7 +34,12 @@
     "body": "Plug the axis57 dongle into this computer, then click the button and choose “axis57 Keyboard”.",
     "hintMode": "Both halves must be in 2.4G mode to change their settings. In Bluetooth mode, hold #2 + 4 for 1 s to switch.",
     "hintLinux": "On Linux, add a udev rule first so the browser may open the device.",
-    "linuxRule": "Show udev rule"
+    "linuxRule": "Show udev rule",
+    "demo": "Try the demo",
+    "demoHint": "No keyboard at hand? Explore every page with a simulated one.",
+    "demoBadge": "Demo",
+    "failed": "Could not open the dongle: {{message}}",
+    "reconnecting": "The dongle is restarting or was unplugged. It reconnects by itself when it is back."
   },
   "unsupported": {
     "title": "This browser can’t talk to the keyboard",
@@ -43,5 +50,77 @@
   },
   "placeholder": {
     "soon": "Connect the dongle to use this page."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "on": "On",
+    "off": "Off",
+    "refresh": "Refresh",
+    "retry": "Try again"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "OFFLINE": "That half is not connected to the dongle.",
+    "TIMEOUT": "The dongle did not answer.",
+    "CLOSED": "The dongle is not connected.",
+    "BUSY": "The dongle is busy. Try again.",
+    "UNKNOWN_CMD": "The dongle firmware is too old for this. Update it on the Firmware page.",
+    "NOT_SUPPORTED": "That board's firmware is too old for this. Update it on the Firmware page.",
+    "BAD_ARG": "The keyboard rejected this value.",
+    "LOCKED": "This key can't be changed.",
+    "STORAGE": "Saving to the keyboard's flash failed.",
+    "BAD_LENGTH": "The keyboard did not understand the request.",
+    "BAD_VERSION": "This page and the dongle firmware speak different protocol versions."
+  },
+  "overview": {
+    "title": "Overview",
+    "description": "Batteries, links and firmware of the dongle and both halves.",
+    "target": {
+      "0": "Dongle",
+      "1": "Left half",
+      "2": "Right half"
+    },
+    "link": {
+      "up": "Connected",
+      "offline": "Not connected",
+      "unpaired": "Not paired"
+    },
+    "battery": "Battery",
+    "power": {
+      "charging": "Charging",
+      "charged": "Charged, on USB power",
+      "usb": "On USB power",
+      "battery": "On battery",
+      "unknown": "Battery level unknown"
+    },
+    "signal": "Signal",
+    "firmware": "Firmware",
+    "updateNeeded": "Update needed",
+    "sync": {
+      "label": "Settings",
+      "ok": "In sync",
+      "sending": "Syncing…",
+      "pending": "Syncs when connected",
+      "unknown": "–"
+    },
+    "identify": "Identify",
+    "more": "More actions",
+    "bootloader": "Enter bootloader…",
+    "bootloaderTitle": "Restart {{who}} into the bootloader?",
+    "bootloaderDongle": "The keyboard stops working until you copy a firmware file (.uf2) onto the AXIS57 drive that appears, or reset the dongle. The Firmware page walks you through it.",
+    "bootloaderHalf": "This half stops working until you connect it with a USB cable and copy a firmware file (.uf2) onto the drive that appears, or press its reset button.",
+    "bootloaderConfirm": "Restart",
+    "bootloaderSent": "Restarting into the bootloader.",
+    "host": "Computer",
+    "hostUp": "Connected",
+    "hostDown": "Not configured",
+    "macMode": "Mac mode (2.4G)",
+    "pairing": "Pairing",
+    "pairingOpen": "Window open",
+    "offlineHint": "A half that is not connected may be in Bluetooth mode, switched off or asleep. Press a key on it to wake it; in Bluetooth mode hold #2 + 4 for 1 s to switch to 2.4G."
+  },
+  "require": {
+    "title": "Connect the dongle first",
+    "body": "This page reads and changes the keyboard's configuration."
   }
 }

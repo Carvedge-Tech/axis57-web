@@ -1,0 +1,66 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import { App } from '@/App'
+import i18n from '@/i18n'
+import { DeviceStore } from '@/device/store'
+import { Link, Target } from '@/protocol/constants'
+
+const CHROME =
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36'
+const env = { hasHid: true, secure: true, userAgent: CHROME }
+
+async function connected(opts = {}) {
+  await i18n.changeLanguage('en')
+  const store = new DeviceStore(null)
+  render(<App env={env} store={store} />)
+  await store.connectDemo({ latency: 1, ...opts })
+  await screen.findByTestId('overview')
+  return store
+}
+
+describe('Overview', () => {
+  it('shows batteries, links and versions from the dongle', async () => {
+    await connected()
+    const left = screen.getByTestId('half-0')
+    expect(within(left).getByText('86')).toBeInTheDocument()
+    expect(within(left).getByText('Connected')).toBeInTheDocument()
+    expect(within(screen.getByTestId('half-1')).getByTestId('power-1')).toHaveTextContent('Charging')
+    expect(screen.getByTestId('dongle-version')).toHaveTextContent('v0.2.0')
+    expect(screen.getByTestId('connection-pill')).toHaveTextContent('Demo')
+  })
+
+  it('shows an offline half and disables its actions', async () => {
+    await connected({ rightOffline: true })
+    const right = screen.getByTestId('half-1')
+    expect(within(right).getByText('Not connected')).toBeInTheDocument()
+    expect(within(right).getByTestId('identify-2')).toBeDisabled()
+  })
+
+  it('flags halves without info support as needing an update', async () => {
+    await connected({ oldHalves: true })
+    expect(within(screen.getByTestId('half-0')).getByText('Update needed')).toBeInTheDocument()
+  })
+
+  it('identify asks the dongle to flash that board', async () => {
+    const store = await connected()
+    const seen: number[] = []
+    store.mock!.onIdentify = (t) => seen.push(t)
+    await userEvent.click(screen.getByTestId('identify-1'))
+    await waitFor(() => expect(seen).toEqual([Target.LEFT]))
+  })
+
+  it('follows status events', async () => {
+    const store = await connected()
+    store.mock!.setHalf(0, { link: Link.OFFLINE })
+    await waitFor(() =>
+      expect(within(screen.getByTestId('half-0')).getByText('Not connected')).toBeInTheDocument(),
+    )
+  })
+
+  it('disconnect returns to the connect page', async () => {
+    await connected()
+    await userEvent.click(screen.getByTestId('disconnect'))
+    expect(await screen.findByTestId('connect-page')).toBeInTheDocument()
+  })
+})

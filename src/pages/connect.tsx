@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
-import { Info, Plug, Terminal } from 'lucide-react'
+import { Info, Plug, RefreshCw, Sparkles, Terminal } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
+import { useDeviceState, useDeviceStore } from '@/device/context'
 
 export const UDEV_RULE =
   'KERNEL=="hidraw*", ATTRS{idVendor}=="2fe3", ATTRS{idProduct}=="570[01]", MODE="0660", TAG+="uaccess"'
@@ -11,9 +12,13 @@ function isLinux() {
   return /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)
 }
 
-export function ConnectPage({ onConnect, busy }: { onConnect?: () => void; busy?: boolean }) {
+export function ConnectPage() {
   const { t } = useTranslation()
+  const store = useDeviceStore()
+  const { conn, error } = useDeviceState()
   const [showRule, setShowRule] = useState(false)
+  const busy = conn === 'connecting'
+  const onConnect = () => void store.connect().catch(() => {})
 
   return (
     <div className="flex min-h-[70svh] items-center justify-center" data-testid="connect-page">
@@ -28,16 +33,43 @@ export function ConnectPage({ onConnect, busy }: { onConnect?: () => void; busy?
           {t('connect.title')}
         </h1>
         <p className="text-muted-foreground mx-auto mb-8 max-w-md leading-relaxed">{t('connect.body')}</p>
-        <Button
-          size="lg"
-          onClick={onConnect}
-          disabled={busy}
-          data-testid="connect-button"
-          className="h-11 px-6"
-        >
-          <Plug className="size-4" />
-          {busy ? t('connection.connecting') : t('connection.connect')}
-        </Button>
+        <div className="flex flex-col items-center gap-3">
+          <Button
+            size="lg"
+            onClick={onConnect}
+            disabled={busy}
+            data-testid="connect-button"
+            className="h-11 px-6"
+          >
+            <Plug className="size-4" />
+            {busy ? t('connection.connecting') : t('connection.connect')}
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+            onClick={() => void store.connectDemo()}
+            data-testid="demo-button"
+            title={t('connect.demoHint')}
+          >
+            <Sparkles className="size-3.5" />
+            {t('connect.demo')}
+          </Button>
+        </div>
+        {conn === 'reconnecting' && (
+          <p
+            className="text-muted-foreground mt-6 flex items-center justify-center gap-2 text-sm"
+            data-testid="reconnecting"
+          >
+            <RefreshCw className="size-4 animate-spin" />
+            {t('connect.reconnecting')}
+          </p>
+        )}
+        {error && (
+          <p className="text-destructive mt-6 text-sm" role="alert">
+            {t('connect.failed', { message: error })}
+          </p>
+        )}
 
         <div className="text-muted-foreground mx-auto mt-10 flex max-w-md flex-col gap-3 text-left text-sm">
           <p className="flex gap-2.5">

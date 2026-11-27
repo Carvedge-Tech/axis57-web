@@ -1,25 +1,34 @@
 import { useTranslation } from 'react-i18next'
+import { useDeviceState } from '@/device/context'
 import { cn } from '@/lib/utils'
 
-export type LinkState = 'disconnected' | 'connecting' | 'connected'
-
-/** Connection state of the dongle (wired to the device store in Task 2). */
-export function ConnectionPill({ state = 'disconnected' }: { state?: LinkState }) {
+/** Connection state of the dongle in the header. */
+export function ConnectionPill() {
   const { t } = useTranslation()
+  const { conn, demo } = useDeviceState()
+  const label =
+    conn === 'connected'
+      ? demo
+        ? t('connection.demo')
+        : t('connection.connected')
+      : conn === 'idle'
+        ? t('connection.disconnected')
+        : t(`connection.${conn}`)
   return (
     <div
       data-testid="connection-pill"
+      data-state={conn}
       className="text-muted-foreground flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
     >
       <span
         className={cn(
           'size-2 rounded-full',
-          state === 'connected' && 'bg-ok',
-          state === 'connecting' && 'bg-warn animate-pulse',
-          state === 'disconnected' && 'bg-muted-foreground/40',
+          conn === 'connected' && (demo ? 'bg-sys' : 'bg-ok'),
+          (conn === 'connecting' || conn === 'reconnecting') && 'bg-warn animate-pulse',
+          conn === 'idle' && 'bg-muted-foreground/40',
         )}
       />
-      {t(`connection.${state}`)}
+      {label}
     </div>
   )
 }

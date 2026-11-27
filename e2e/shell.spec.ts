@@ -33,5 +33,6 @@ test('navigates between pages', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('nav-settings').click()
   await expect(page).toHaveURL(/#\/settings$/)
-  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+  // not connected: every device page asks to connect first
+  await expect(page.getByTestId('connect-page')).toBeVisible()
 })

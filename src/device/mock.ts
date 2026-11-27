@@ -1,0 +1,248 @@
+/**
+ * A simulated dongle (and halves) speaking the real protocol, byte for byte.
+ * Used by the demo mode, during development without hardware, and by the
+ * component / e2e tests.
+ */
+import type { Info, StatusMsg } from '@/protocol/codec'
+import {
+  BATTERY_UNKNOWN,
+  Cap,
+  Cmd,
+  HalfCap,
+  Hw,
+  Link,
+  MAC_UNKNOWN,
+  PROTOCOL_VERSION,
+  PowerFlag,
+  StatusFlag,
+  Sync,
+  Target,
+  type CmdName,
+  type StatusName,
+} from '@/protocol/constants'
+import { decodeRequest, encodeEvent, encodeInfo, encodeResponse, encodeStatus } from '@/protocol/device-codec'
+import type { Transport } from './transport'
+
+export interface MockHalf {
+  link: number
+  battery: number
+  power: number
+  rssi: number
+  info: Info | null // null: firmware without AXP_INFO
+}
+
+export interface MockOptions {
+  /** Response delay in ms. */
+  latency?: number
+  rightOffline?: boolean
+  oldHalves?: boolean
+  /** Simulate battery drain and RSSI changes. */
+  live?: boolean
+}
+
+type Handler = (args: Record<string, unknown>) => { status: StatusName; payload?: number[] }
+
+export class MockDongle {
+  readonly info: Info = {
+    target: Target.DONGLE,
+    present: 1,
+    proto: PROTOCOL_VERSION,
+    hw: Hw.DONGLE,
+    caps: Cap.SETTINGS | Cap.KEYMAP | Cap.KEY_EVENTS | Cap.MIC_TEST | Cap.SYNC,
+    cfg_crc: 0x5a17c0de,
+    version: 'v0.2.0',
+    device_id: 'a57d0e1e00c0ffee',
+  }
+  readonly halves: [MockHalf, MockHalf]
+  flags: number = StatusFlag.HOST_UP
+  mac = 0
+  bleMac: [number, number, number] = [0, 1, 0]
+  /** Calls seen, for tests. */
+  readonly log: { cmd: CmdName; args: Record<string, unknown> }[] = []
+  onIdentify?: (target: number) => void
+  onReboot?: (target: number) => void
+
+  private listeners = new Set<(r: Uint8Array) => void>()
+  private timer: ReturnType<typeof setInterval> | null = null
+  private lastStatus = ''
+  private readonly latency: number
+  private readonly handlers: Partial<Record<CmdName, Handler>>
+
+  constructor(opts: MockOptions = {}) {
+    this.latency = opts.latency ?? 8
+    const halfInfo = (target: number, hw: number, caps: number, crc = 0x5a17c0de): Info => ({
+      target,
+      present: 1,
+      proto: 1,
+      hw,
+      caps,
+      cfg_crc: crc,
+      version: 'v0.2.0',
+      device_id: target === Target.LEFT ? '1ef7001122334455' : 'a19f0066778899aa',
+    })
+    this.halves = [
+      {
+        link: Link.UP,
+        battery: 86,
+        power: 0,
+        rssi: -46,
+        info: opts.oldHalves
+          ? null
+          : halfInfo(Target.LEFT, Hw.LEFT, HalfCap.SYNC | HalfCap.BLE_MAC | HalfCap.MIC),
+      },
+      {
+        link: opts.rightOffline ? Link.OFFLINE : Link.UP,
+        battery: 63,
+        power: PowerFlag.USB | PowerFlag.CHARGING,
+        rssi: -58,
+        info: opts.oldHalves ? null : halfInfo(Target.RIGHT, Hw.RIGHT, HalfCap.SYNC),
+      },
+    ]
+    this.handlers = {
+      GET_INFO: ({ target }) => {
+        const t = target as number
+        if (t === Target.DONGLE) return { status: 'OK', payload: encodeInfo(this.info) }
+        if (t !== Target.LEFT && t !== Target.RIGHT) return { status: 'BAD_ARG' }
+        // last known info, also while offline; present = 0 if the half never reported
+        const info = this.halves[t - 1].info ?? { ...EMPTY_INFO, target: t }
+        return { status: 'OK', payload: encodeInfo(info) }
+      },
+      GET_STATUS: () => ({ status: 'OK', payload: encodeStatus(this.status()) }),
+      IDENTIFY: ({ target }) => {
+        const t = target as number
+        if (t > Target.RIGHT) return { status: 'BAD_ARG' }
+        if (t !== Target.DONGLE && this.halves[t - 1].link !== Link.UP) return { status: 'OFFLINE' }
+        this.onIdentify?.(t)
+        return { status: 'OK' }
+      },
+      BOOTLOADER: ({ target }) => {
+        const t = target as number
+        if (t > Target.RIGHT) return { status: 'BAD_ARG' }
+        if (t !== Target.DONGLE && this.halves[t - 1].link !== Link.UP) return { status: 'OFFLINE' }
+        setTimeout(() => {
+          if (t === Target.DONGLE) this.onReboot?.(t)
+          else this.setHalf((t - 1) as 0 | 1, { link: Link.OFFLINE })
+        }, 200)
+        return { status: 'OK' }
+      },
+    }
+    if (opts.live) this.startLive()
+  }
+
+  status(): StatusMsg {
+    const half = (h: MockHalf) => {
+      const up = h.link === Link.UP
+      return {
+        link: h.link,
+        battery: up ? h.battery : BATTERY_UNKNOWN,
+        power: up ? h.power : 0,
+        sync: !h.info ? Sync.UNKNOWN : up ? Sync.OK : Sync.PENDING,
+        rssi: up ? h.rssi : 0,
+      }
+    }
+    return {
+      flags: this.flags,
+      mac: this.mac,
+      cfg_crc: this.info.cfg_crc,
+      half: [half(this.halves[0]), half(this.halves[1])],
+      ble_mac: this.halves[0].info ? this.bleMac : [MAC_UNKNOWN, MAC_UNKNOWN, MAC_UNKNOWN],
+    }
+  }
+
+  /** Change a half and send EVT_STATUS like the dongle does. */
+  setHalf(i: 0 | 1, patch: Partial<MockHalf>) {
+    Object.assign(this.halves[i], patch)
+    this.maybeEmitStatus()
+  }
+
+  receive(report: Uint8Array) {
+    const req = decodeRequest(report)
+    let out: Uint8Array
+    if (!req.ok) {
+      out = encodeResponse(req.seq, req.cmd, req.status)
+    } else {
+      this.log.push({ cmd: req.cmd, args: req.args })
+      const h = this.handlers[req.cmd]
+      const r = h ? h(req.args) : { status: 'UNKNOWN_CMD' as const }
+      out = encodeResponse(req.seq, Cmd[req.cmd], r.status, r.payload ?? [])
+    }
+    setTimeout(() => this.deliver(out), this.latency)
+  }
+
+  subscribe(cb: (r: Uint8Array) => void) {
+    this.listeners.add(cb)
+    return () => this.listeners.delete(cb)
+  }
+
+  stop() {
+    if (this.timer) clearInterval(this.timer)
+    this.timer = null
+  }
+
+  private deliver(r: Uint8Array) {
+    this.listeners.forEach((cb) => cb(r))
+  }
+
+  private maybeEmitStatus() {
+    const s = this.status()
+    const key = JSON.stringify({ ...s, half: s.half.map((h) => ({ ...h, rssi: 0 })) })
+    if (key === this.lastStatus) return
+    this.lastStatus = key
+    setTimeout(() => this.deliver(encodeEvent('EVT_STATUS', encodeStatus(s))), this.latency)
+  }
+
+  private startLive() {
+    let tick = 0
+    this.lastStatus = ''
+    this.timer = setInterval(() => {
+      tick++
+      for (const h of this.halves) {
+        if (h.link !== Link.UP) continue
+        h.rssi = Math.max(-80, Math.min(-38, h.rssi + Math.round((Math.random() - 0.5) * 4)))
+      }
+      // slow drain on the left, charge on the right
+      if (tick % 20 === 0) {
+        const [l, r] = this.halves
+        if (l.battery > 5) l.battery--
+        if (r.power & PowerFlag.CHARGING) {
+          r.battery = Math.min(100, r.battery + 1)
+          if (r.battery === 100) r.power = PowerFlag.USB | PowerFlag.CHARGED
+        }
+      }
+      this.maybeEmitStatus()
+    }, 500)
+  }
+}
+
+const EMPTY_INFO: Info = {
+  target: 0,
+  present: 0,
+  proto: 0,
+  hw: 0,
+  caps: 0,
+  cfg_crc: 0,
+  version: '',
+  device_id: '0000000000000000',
+}
+
+export class MockTransport implements Transport {
+  readonly name = 'axis57 (demo)'
+  readonly dongle: MockDongle
+  private unsubs: (() => void)[] = []
+  constructor(dongle: MockDongle) {
+    this.dongle = dongle
+  }
+  async send(report: Uint8Array) {
+    this.dongle.receive(report)
+  }
+  onReport(cb: (r: Uint8Array) => void) {
+    const u = this.dongle.subscribe(cb)
+    this.unsubs.push(u)
+    return u
+  }
+  async close() {
+    this.unsubs.forEach((u) => u())
+    this.unsubs = []
+    this.dongle.stop()
+  }
+}
