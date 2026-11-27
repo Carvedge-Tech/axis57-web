@@ -1,0 +1,47 @@
+{
+  "app": {
+    "name": "axis57",
+    "tagline": "Keyboard configurator"
+  },
+  "nav": {
+    "overview": "Overview",
+    "keymap": "Keymap",
+    "settings": "Settings",
+    "microphone": "Microphone",
+    "firmware": "Firmware",
+    "about": "About"
+  },
+  "connection": {
+    "disconnected": "Not connected",
+    "connecting": "Connecting…",
+    "connected": "Connected",
+    "connect": "Connect dongle",
+    "disconnect": "Disconnect"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "connect": {
+    "title": "Connect your axis57",
+    "body": "Plug the axis57 dongle into this computer, then click the button and choose “axis57 Keyboard”.",
+    "hintMode": "Both halves must be in 2.4G mode to change their settings. In Bluetooth mode, hold #2 + 4 for 1 s to switch.",
+    "hintLinux": "On Linux, add a udev rule first so the browser may open the device.",
+    "linuxRule": "Show udev rule"
+  },
+  "unsupported": {
+    "title": "This browser can’t talk to the keyboard",
+    "no-webhid": "The configurator uses WebHID, which only desktop Chrome, Edge and other Chromium-based browsers support. Safari and Firefox do not.",
+    "mobile": "Phones and tablets can’t configure the keyboard. Open this page on a Windows, macOS or Linux computer in Chrome or Edge.",
+    "insecure": "WebHID only works on secure pages. Open this page over https:// or on localhost.",
+    "action": "Get Google Chrome"
+  },
+  "placeholder": {
+    "soon": "Connect the dongle to use this page."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "app": {
+    "name": "axis57",
+    "tagline": "键盘配置"
+  },
+  "nav": {
+    "overview": "概览",
+    "keymap": "键位",
+    "settings": "设置",
+    "microphone": "麦克风",
+    "firmware": "固件",
+    "about": "关于"
+  },
+  "connection": {
+    "disconnected": "未连接",
+    "connecting": "正在连接…",
+    "connected": "已连接",
+    "connect": "连接 dongle",
+    "disconnect": "断开"
+  },
+  "theme": {
+    "label": "主题",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "connect": {
+    "title": "连接你的 axis57",
+    "body": "把 axis57 的 dongle 插到这台电脑上，点下面的按钮，在弹出的列表里选“axis57 Keyboard”。",
+    "hintMode": "要修改两只手的设置，它们需要处在 2.4G 模式。蓝牙模式下按住 #2 + 4 一秒即可切换。",
+    "hintLinux": "Linux 上要先添加一条 udev 规则，浏览器才能打开这个设备。",
+    "linuxRule": "查看 udev 规则"
+  },
+  "unsupported": {
+    "title": "这个浏览器无法连接键盘",
+    "no-webhid": "配置工具使用 WebHID，只有电脑版的 Chrome、Edge 等 Chromium 内核浏览器支持，Safari 和 Firefox 不支持。",
+    "mobile": "手机和平板无法配置键盘。请在 Windows、macOS 或 Linux 电脑上用 Chrome 或 Edge 打开本页。",
+    "insecure": "WebHID 只能在安全页面上使用，请通过 https:// 或 localhost 打开本页。",
+    "action": "下载 Google Chrome"
+  },
+  "placeholder": {
+    "soon": "连接 dongle 后即可使用本页。"
+  }
+}
