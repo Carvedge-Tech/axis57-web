@@ -74,6 +74,20 @@ describe('Overview', () => {
     await waitFor(() => expect(within(screen.getByTestId('half-1')).getByText('v0.3.0')).toBeInTheDocument())
   })
 
+  it('shows the sync of a changed configuration, also for an offline half', async () => {
+    const store = await connected({ rightOffline: true })
+    const m = store.mock!
+    m.syncDelay = 50
+    m.settings[7] = 10
+    m.configChanged()
+    await waitFor(() =>
+      expect(within(screen.getByTestId('half-1')).getByText('Syncs when connected')).toBeInTheDocument(),
+    )
+    await waitFor(() => expect(within(screen.getByTestId('half-0')).getByText('In sync')).toBeInTheDocument())
+    m.setHalf(1, { link: Link.UP })
+    await waitFor(() => expect(within(screen.getByTestId('half-1')).getByText('In sync')).toBeInTheDocument())
+  })
+
   it('disconnect returns to the connect page', async () => {
     await connected()
     await userEvent.click(screen.getByTestId('disconnect'))

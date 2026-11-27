@@ -186,7 +186,13 @@ export class MockDongle {
         link: h.link,
         battery: up ? h.battery : BATTERY_UNKNOWN,
         power: up ? h.power : 0,
-        sync: !h.info ? Sync.UNKNOWN : up ? Sync.OK : Sync.PENDING,
+        sync: !h.info
+          ? Sync.UNKNOWN
+          : h.info.cfg_crc === this.info.cfg_crc
+            ? Sync.OK
+            : up
+              ? Sync.SENDING
+              : Sync.PENDING,
         rssi: up ? h.rssi : 0,
       }
     }
@@ -204,8 +210,21 @@ export class MockDongle {
     let h = 0x811c9dc5
     for (const m of SETTINGS) h = Math.imul(h ^ this.settings[m.id], 0x01000193) >>> 0
     this.info.cfg_crc = h
-    for (const half of this.halves) if (half.info && half.link === Link.UP) half.info.cfg_crc = h
     this.maybeEmitStatus()
+    this.halves.forEach((_, i) => this.syncHalf(i as 0 | 1))
+  }
+
+  /** Like the firmware: a connected half fetches a new configuration shortly. */
+  syncDelay = 400
+  private syncHalf(i: 0 | 1) {
+    const half = this.halves[i]
+    if (!half.info || half.link !== Link.UP || half.info.cfg_crc === this.info.cfg_crc) return
+    setTimeout(() => {
+      if (!half.info || half.link !== Link.UP) return
+      half.info.cfg_crc = this.info.cfg_crc
+      this.deliver(encodeEvent('EVT_INFO', encodeInfo(half.info)))
+      this.maybeEmitStatus()
+    }, this.syncDelay)
   }
 
   /** Change a half and send EVT_STATUS like the dongle does. */
@@ -215,6 +234,7 @@ export class MockDongle {
     if (patch.info && info)
       setTimeout(() => this.deliver(encodeEvent('EVT_INFO', encodeInfo(info))), this.latency)
     this.maybeEmitStatus()
+    if (patch.link === Link.UP) this.syncHalf(i)
   }
 
   receive(report: Uint8Array) {
