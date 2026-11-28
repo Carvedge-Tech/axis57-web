@@ -56,74 +56,76 @@ export function KeyboardView({
     })
 
   return (
-    <div className="@container w-full" data-testid="keyboard">
-      <div
-        className="relative w-full select-none"
-        style={{ aspectRatio: `${W} / ${H}`, fontSize: `calc(100cqw * 3.6 / ${W})` }}
-      >
-        {HALVES.map(({ hand, b }) => (
-          <div
-            key={hand}
-            className="bg-muted/60 ring-foreground/5 absolute rounded-[1.6em] ring-1"
-            style={{
-              left: pct(b.x0 - B.x0, W),
-              top: pct(b.y0 - B.y0, H),
-              width: pct(b.x1 - b.x0, W),
-              height: pct(b.y1 - b.y0, H),
-            }}
-          />
-        ))}
-        {KEYS.map((k) => {
-          const b = map[layer][k.pos]
-          const l = capLabel(b)
-          const inh = b.type === BindingType.TRANS ? inheritedBinding(map, layer, k.pos) : null
-          const locked = !isEditable(layer, k.pos)
-          const sel = selected === k.pos
-          const down = pressed?.has(k.pos)
-          return (
-            <button
-              key={k.pos}
-              type="button"
-              data-pos={k.pos}
-              data-testid={`key-${k.pos}`}
-              data-down={down ? '' : undefined}
-              aria-label={label(k)}
-              aria-pressed={sel}
-              onClick={() => onSelect?.(k.pos)}
-              className={cn(
-                'absolute flex items-center justify-center overflow-hidden rounded-[0.55em] border text-center transition-[background-color,box-shadow,transform] duration-150 outline-none',
-                'focus-visible:ring-ring/60 focus-visible:ring-[0.18em]',
-                k.mod ? 'bg-secondary' : 'bg-card',
-                'border-foreground/10 shadow-[0_0.12em_0_0] shadow-foreground/10 hover:border-foreground/25',
-                locked && 'text-foreground/80',
-                sel && 'border-foreground ring-foreground/15 z-10 ring-[0.2em]',
-                rejected === k.pos && 'border-destructive ring-destructive/25 ring-[0.2em]',
-                down && 'bg-fn/25 border-fn translate-y-[0.08em] shadow-none',
-              )}
+    <div className="-mx-1 overflow-x-auto px-1 pb-1" data-testid="keyboard">
+      <div className="@container w-full min-w-[620px]">
+        <div
+          className="relative w-full select-none"
+          style={{ aspectRatio: `${W} / ${H}`, fontSize: `calc(100cqw * 3.6 / ${W})` }}
+        >
+          {HALVES.map(({ hand, b }) => (
+            <div
+              key={hand}
+              className="bg-muted/60 ring-foreground/5 absolute rounded-[1.6em] ring-1"
               style={{
-                left: pct(k.x - CAP / 2 + 0.6 - B.x0, W),
-                top: pct(k.y - CAP / 2 + 0.6 - B.y0, H),
-                width: pct(CAP - 1.2, W),
-                height: pct(CAP - 1.2, H),
+                left: pct(b.x0 - B.x0, W),
+                top: pct(b.y0 - B.y0, H),
+                width: pct(b.x1 - b.x0, W),
+                height: pct(b.y1 - b.y0, H),
               }}
-            >
-              <CapContent label={l} inherited={inh ? capLabel(inh) : null} />
-              {locked && <LockBadge />}
-              {tested?.has(k.pos) && !down && (
-                <span
-                  className="bg-fn/70 absolute inset-x-[22%] bottom-[9%] h-[0.12em] rounded-full"
-                  data-testid={`tested-${k.pos}`}
-                />
-              )}
-              {changed?.has(k.pos) && (
-                <span
-                  className="bg-fn absolute top-[7%] left-[8%] size-[0.38em] rounded-full"
-                  data-testid={`changed-${k.pos}`}
-                />
-              )}
-            </button>
-          )
-        })}
+            />
+          ))}
+          {KEYS.map((k) => {
+            const b = map[layer][k.pos]
+            const l = capLabel(b)
+            const inh = b.type === BindingType.TRANS ? inheritedBinding(map, layer, k.pos) : null
+            const locked = !isEditable(layer, k.pos)
+            const sel = selected === k.pos
+            const down = pressed?.has(k.pos)
+            return (
+              <button
+                key={k.pos}
+                type="button"
+                data-pos={k.pos}
+                data-testid={`key-${k.pos}`}
+                data-down={down ? '' : undefined}
+                aria-label={label(k)}
+                aria-pressed={sel}
+                onClick={() => onSelect?.(k.pos)}
+                className={cn(
+                  'absolute flex items-center justify-center overflow-hidden rounded-[0.55em] border text-center transition-[background-color,box-shadow,transform] duration-150 outline-none',
+                  'focus-visible:ring-ring/60 focus-visible:ring-[0.18em]',
+                  k.mod ? 'bg-secondary' : 'bg-card',
+                  'border-foreground/10 shadow-[0_0.12em_0_0] shadow-foreground/10 hover:border-foreground/25',
+                  locked && 'text-foreground/80',
+                  sel && 'border-foreground ring-foreground/15 z-10 ring-[0.2em]',
+                  rejected === k.pos && 'border-destructive ring-destructive/25 ring-[0.2em]',
+                  down && 'bg-fn/25 border-fn translate-y-[0.08em] shadow-none',
+                )}
+                style={{
+                  left: pct(k.x - CAP / 2 + 0.6 - B.x0, W),
+                  top: pct(k.y - CAP / 2 + 0.6 - B.y0, H),
+                  width: pct(CAP - 1.2, W),
+                  height: pct(CAP - 1.2, H),
+                }}
+              >
+                <CapContent label={l} inherited={inh ? capLabel(inh) : null} />
+                {locked && <LockBadge />}
+                {tested?.has(k.pos) && !down && (
+                  <span
+                    className="bg-fn/70 absolute inset-x-[22%] bottom-[9%] h-[0.12em] rounded-full"
+                    data-testid={`tested-${k.pos}`}
+                  />
+                )}
+                {changed?.has(k.pos) && (
+                  <span
+                    className="bg-fn absolute top-[7%] left-[8%] size-[0.38em] rounded-full"
+                    data-testid={`changed-${k.pos}`}
+                  />
+                )}
+              </button>
+            )
+          })}
+        </div>
       </div>
     </div>
   )

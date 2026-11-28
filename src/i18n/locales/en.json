@@ -32,12 +32,11 @@
   "connect": {
     "title": "Connect your axis57",
     "body": "Plug the axis57 dongle into this computer, then click the button and choose “axis57 Keyboard”.",
-    "hintMode": "Both halves must be in 2.4G mode to change their settings. In Bluetooth mode, hold #2 + 4 for 1 s to switch.",
+    "hintMode": "Both halves must be in 2.4G mode to change their settings. In Bluetooth mode, press #2 + 4 to switch.",
     "hintLinux": "On Linux, add a udev rule first so the browser may open the device.",
     "linuxRule": "Show udev rule",
     "demo": "Try the demo",
     "demoHint": "No keyboard at hand? Explore every page with a simulated one.",
-    "demoBadge": "Demo",
     "failed": "Could not open the dongle: {{message}}",
     "reconnecting": "The dongle is restarting or was unplugged. It reconnects by itself when it is back."
   },
@@ -47,9 +46,6 @@
     "mobile": "Phones and tablets can’t configure the keyboard. Open this page on a Windows, macOS or Linux computer in Chrome or Edge.",
     "insecure": "WebHID only works on secure pages. Open this page over https:// or on localhost.",
     "action": "Get Google Chrome"
-  },
-  "placeholder": {
-    "soon": "Connect the dongle to use this page."
   },
   "common": {
     "cancel": "Cancel",
@@ -107,7 +103,7 @@
     "more": "More actions",
     "bootloader": "Enter bootloader…",
     "bootloaderTitle": "Restart {{who}} into the bootloader?",
-    "bootloaderDongle": "The keyboard stops working until you copy a firmware file (.uf2) onto the AXIS57 drive that appears, or reset the dongle. The Firmware page walks you through it.",
+    "bootloaderDongle": "The keyboard stops working until you copy a firmware file (.uf2) onto the NICENANO drive that appears, or reset the dongle. The Firmware page walks you through it.",
     "bootloaderHalf": "This half stops working until you connect it with a USB cable and copy a firmware file (.uf2) onto the drive that appears, or press its reset button.",
     "bootloaderConfirm": "Restart",
     "bootloaderSent": "Restarting into the bootloader.",
@@ -117,11 +113,7 @@
     "macMode": "Mac mode (2.4G)",
     "pairing": "Pairing",
     "pairingOpen": "Window open",
-    "offlineHint": "A half that is not connected may be in Bluetooth mode, switched off or asleep. Press a key on it to wake it; in Bluetooth mode hold #2 + 4 for 1 s to switch to 2.4G."
-  },
-  "require": {
-    "title": "Connect the dongle first",
-    "body": "This page reads and changes the keyboard's configuration."
+    "offlineHint": "A half that is not connected may be in Bluetooth mode, switched off or asleep. Press a key on it to wake it; in Bluetooth mode press #2 + 4 to switch to 2.4G."
   },
   "settings": {
     "title": "Settings",
@@ -138,8 +130,8 @@
     "keys": {
       "title": "Hold keys",
       "description": "Keys on layer #2 that act only after being held, so they don't fire by accident.",
-      "short": "Bluetooth, 2.4G and Mac keys",
-      "shortHint": "BT1–3, 2.4G and the Mac mode toggle.",
+      "short": "Mac mode key",
+      "shortHint": "The Mac mode toggle. BT1–3 and 2.4G switch on press.",
       "long": "Bluetooth clear and bootloader",
       "longHint": "Keys that forget a host or stop the keyboard; keep this longer."
     },
@@ -400,6 +392,27 @@
       "pick": "The drive could not be opened. Copy the file by hand instead.",
       "readOnly": "The browser may not write to that drive. Copy the file by hand instead.",
       "write": "Copying failed. Check that the board is still in the bootloader and try again, or copy the file by hand."
+    }
+  },
+  "about": {
+    "title": "About",
+    "version": "Configurator {{version}}, protocol {{protocol}}",
+    "dongle": "dongle {{version}}",
+    "privacy": {
+      "title": "Runs in your browser",
+      "body": "The page talks to the dongle over WebHID and sends nothing anywhere else. Settings live on the keyboard; the page only keeps your language and theme."
+    },
+    "browsers": {
+      "title": "Browsers",
+      "body": "Chrome, Edge and other Chromium-based browsers on Windows, macOS and Linux. Safari, Firefox and mobile browsers lack WebHID."
+    },
+    "languages": {
+      "title": "Languages",
+      "body": "Translations other than English and Chinese may contain mistakes."
+    },
+    "licenses": {
+      "title": "Open source",
+      "body": "Built with React, Vite, Tailwind CSS, shadcn/ui, Base UI, Framer Motion, i18next and Lucide icons (MIT / ISC licences)."
     }
   }
 }

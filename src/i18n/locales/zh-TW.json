@@ -1,0 +1,418 @@
+{
+  "app": {
+    "name": "axis57",
+    "tagline": "鍵盤設定"
+  },
+  "nav": {
+    "overview": "概覽",
+    "keymap": "鍵位",
+    "settings": "設定",
+    "microphone": "麥克風",
+    "firmware": "韌體",
+    "about": "關於"
+  },
+  "connection": {
+    "disconnected": "未連線",
+    "connecting": "正在連線…",
+    "connected": "已連線",
+    "connect": "連線 dongle",
+    "disconnect": "斷開",
+    "reconnecting": "正在重新連線…",
+    "demo": "演示"
+  },
+  "theme": {
+    "label": "主題",
+    "system": "跟隨系統",
+    "light": "淺色",
+    "dark": "深色"
+  },
+  "language": {
+    "label": "語言"
+  },
+  "connect": {
+    "title": "連線你的 axis57",
+    "body": "把 axis57 的 dongle 插到這臺電腦上，點下面的按鈕，在彈出的列表裡選「axis57 Keyboard」。",
+    "hintMode": "要修改兩隻手的設定，它們需要處在 2.4G 模式。藍牙模式下按 #2 + 4 即可切換。",
+    "hintLinux": "Linux 上要先新增一條 udev 規則，瀏覽器才能開啟這個裝置。",
+    "linuxRule": "檢視 udev 規則",
+    "demo": "體驗演示",
+    "demoHint": "手邊沒有鍵盤？用一把模擬鍵盤瀏覽所有頁面。",
+    "failed": "無法開啟 dongle：{{message}}",
+    "reconnecting": "dongle 正在重啟或已拔出，回來後會自動重新連線。"
+  },
+  "unsupported": {
+    "title": "這個瀏覽器無法連線鍵盤",
+    "no-webhid": "設定工具使用 WebHID，只有電腦版的 Chrome、Edge 等 Chromium 核心瀏覽器支援，Safari 和 Firefox 不支援。",
+    "mobile": "手機和平板無法設定鍵盤。請在 Windows、macOS 或 Linux 電腦上用 Chrome 或 Edge 開啟本頁。",
+    "insecure": "WebHID 只能在安全頁面上使用，請通過 https:// 或 localhost 開啟本頁。",
+    "action": "下載 Google Chrome"
+  },
+  "common": {
+    "cancel": "取消",
+    "on": "開",
+    "off": "關",
+    "refresh": "重新整理",
+    "retry": "重試"
+  },
+  "errors": {
+    "generic": "出錯了，請重試。",
+    "OFFLINE": "這隻手沒有連上 dongle。",
+    "TIMEOUT": "dongle 沒有響應。",
+    "CLOSED": "dongle 未連線。",
+    "BUSY": "dongle 正忙，請重試。",
+    "UNKNOWN_CMD": "dongle 的韌體太舊，不支援這個功能。請在「韌體」頁更新。",
+    "NOT_SUPPORTED": "這塊板的韌體太舊，不支援這個功能。請在「韌體」頁更新。",
+    "BAD_ARG": "鍵盤不接受這個值。",
+    "LOCKED": "這個鍵不能修改。",
+    "STORAGE": "寫入鍵盤 flash 失敗。",
+    "BAD_LENGTH": "鍵盤無法識別這個請求。",
+    "BAD_VERSION": "本頁面和 dongle 韌體的協議版本不一致。"
+  },
+  "overview": {
+    "title": "概覽",
+    "description": "dongle 和兩隻手的電量、連線和韌體。",
+    "target": {
+      "0": "dongle",
+      "1": "左手",
+      "2": "右手"
+    },
+    "link": {
+      "up": "已連線",
+      "offline": "未連線",
+      "unpaired": "未配對"
+    },
+    "battery": "電量",
+    "power": {
+      "charging": "充電中",
+      "charged": "已充滿，USB 供電",
+      "usb": "USB 供電",
+      "battery": "電池供電",
+      "unknown": "電量未知"
+    },
+    "signal": "訊號",
+    "firmware": "韌體",
+    "updateNeeded": "需要更新",
+    "sync": {
+      "label": "設定",
+      "ok": "已同步",
+      "sending": "同步中…",
+      "pending": "連上後同步",
+      "unknown": "–"
+    },
+    "identify": "閃燈識別",
+    "more": "更多操作",
+    "bootloader": "進入 bootloader…",
+    "bootloaderTitle": "讓{{who}}重啟進入 bootloader？",
+    "bootloaderDongle": "在你把韌體檔案（.uf2）複製到出現的 NICENANO 磁碟之前，或者復位 dongle 之前，鍵盤都不能用。「韌體」頁會一步步引導你。",
+    "bootloaderHalf": "在你用 USB 線連上這隻手、把韌體檔案（.uf2）複製到出現的磁碟裡之前，或者按它的重置鍵之前，這隻手都不能用。",
+    "bootloaderConfirm": "重啟",
+    "bootloaderSent": "正在重啟進入 bootloader。",
+    "host": "電腦",
+    "hostUp": "已連線",
+    "hostDown": "未就緒",
+    "macMode": "Mac 模式（2.4G）",
+    "pairing": "配對",
+    "pairingOpen": "視窗已開啟",
+    "offlineHint": "沒連上的那隻手可能在藍牙模式、關著或者睡著了。按它上面的任意鍵喚醒；藍牙模式下按 #2 + 4 切到 2.4G。"
+  },
+  "settings": {
+    "title": "設定",
+    "description": "儲存在鍵盤裡，兩隻手會自動同步。",
+    "resetAll": "恢復預設",
+    "resetOne": "恢復預設",
+    "resetTitle": "恢復所有設定？",
+    "resetBody": "按住時間、麥克風快速鍵、睡眠和燈光恢復為預設值。鍵位和 Mac 模式的選擇保持不變。",
+    "resetDone": "已恢復預設值。",
+    "seconds": "{{value}} 秒",
+    "millis": "{{value}} 毫秒",
+    "minutes_one": "{{count}} 分鐘",
+    "minutes_other": "{{count}} 分鐘",
+    "keys": {
+      "title": "按住生效的鍵",
+      "description": "第 2 層上要按住一會兒才生效的鍵，防止誤觸。",
+      "short": "Mac 模式鍵",
+      "shortHint": "Mac 模式切換鍵。BT1–3 和 2.4G 按下就切換。",
+      "long": "藍牙清除和 bootloader",
+      "longHint": "會忘記裝置或讓鍵盤停止工作的鍵，建議設長一些。"
+    },
+    "mic": {
+      "title": "麥克風鍵",
+      "description": "按住麥克風鍵時，會同時按住一個快速鍵，讓語音輸入軟體（Typeless、豆包等）開始錄音。每層一個快速鍵。",
+      "hotkey": {
+        "base": "快速鍵",
+        "fn": "按住 #1 時",
+        "sys": "按住 #2 時"
+      },
+      "hotkeyHint": {
+        "base": "直接按麥克風鍵，比如語音輸入。",
+        "fn": "按住 #1（綠色），比如翻譯。",
+        "sys": "按住 #2（橙色），比如提問。"
+      },
+      "tail": "鬆開延遲",
+      "tailHint": "鬆開後快速鍵和麥克風再保持這麼久，最後一個字不會丟。"
+    },
+    "hotkey": {
+      "record": "錄製",
+      "listening": "請按下組合鍵…",
+      "none": "無快速鍵",
+      "clear": "不用快速鍵",
+      "edit": "手動選擇",
+      "key": "按鍵",
+      "manualHint": "F13–F24 鍵盤上都沒有，不會和其他軟體衝突。語音輸入軟體最多隻認 3 個鍵的組合。"
+    },
+    "mac": {
+      "title": "Mac 模式",
+      "description": "互換 Ctrl 和 Cmd，Cmd+C 就在 PC 上 Ctrl+C 的位置。麥克風快速鍵不互換。",
+      "dongle": "2.4G（dongle）",
+      "dongleHint": "dongle 無法判斷插的是哪種電腦，接 Mac 時請開啟。",
+      "profile": "藍牙 {{n}}",
+      "profileHint": "「自動」在連線蘋果裝置時開啟 Mac 模式。",
+      "profileOffline": "左手以 2.4G 模式連上後才能修改。",
+      "auto": "自動"
+    },
+    "power": {
+      "title": "電源和燈光",
+      "description": "續航和狀態燈。",
+      "sleep": "睡眠時間",
+      "sleepHint": "這麼久沒按鍵，兩隻手進入睡眠，按任意鍵喚醒。插著 USB 時不睡。",
+      "never": "從不",
+      "led": "指示燈亮度",
+      "ledHint": "兩隻手和 dongle 上狀態燈的亮度。"
+    },
+    "footer": "關著或在藍牙模式下的手，下次連上 dongle 時會收到修改後的設定。"
+  },
+  "keys": {
+    "groups": {
+      "letters": "字母",
+      "digits": "數字",
+      "basic": "常用",
+      "symbols": "符號",
+      "function": "功能鍵",
+      "navigation": "導航",
+      "numpad": "小鍵盤",
+      "modifiers": "修飾鍵",
+      "international": "國際",
+      "system": "系統"
+    }
+  },
+  "keymap": {
+    "title": "鍵位",
+    "description": "點一個鍵，再選它要傳送的按鍵。儲存後生效。",
+    "layers": "層",
+    "layer": {
+      "base": "基礎層",
+      "fn": "第 1 層",
+      "sys": "第 2 層",
+      "adj": "#1 + #2"
+    },
+    "layerHint": {
+      "base": "每個鍵平時打出的內容。",
+      "fn": "按住 #1（右拇指，綠色）時生效。透明的鍵打出基礎層的鍵。",
+      "sys": "按住 #2（左拇指，橙色）時生效。模式鍵和藍牙鍵固定在鍵帽印字的位置。",
+      "adj": "同時按住 #1 和 #2 時生效，是 bootloader 鍵，只讀。"
+    },
+    "keyName": "{{half}}，第 {{row}} 行第 {{col}} 個鍵",
+    "left": "左手",
+    "right": "右手",
+    "kind": {
+      "layer": "層切換鍵 #{{layer}}",
+      "mic": "麥克風鍵",
+      "action": "功能鍵",
+      "trans": "透明：打出下一層的鍵",
+      "none": "不做任何事"
+    },
+    "locked": {
+      "layer": "層切換鍵不能移動，保證 #1 和 #2 一直可用，不會把自己鎖在外面。",
+      "mic": "麥克風鍵固定在凸起的拇指鍵上。它的快速鍵在「設定」頁修改。",
+      "system": "藍牙、2.4G 和 Mac 模式鍵固定在鍵帽印字的位置。",
+      "adj": "隱藏層放的是 bootloader 鍵，不能修改。"
+    },
+    "revertKey": "撤銷修改",
+    "withMods": "組合",
+    "capture": "按鍵錄入",
+    "capturing": "請按一個鍵…",
+    "search": "搜尋按鍵，比如「home」或「音量」",
+    "tabs": {
+      "basic": "字母和數字",
+      "symbols": "符號",
+      "function": "F 鍵",
+      "navigation": "導航",
+      "numpad": "小鍵盤",
+      "modifiers": "修飾鍵",
+      "media": "媒體",
+      "international": "國際",
+      "special": "特殊"
+    },
+    "special": {
+      "trans": "透明",
+      "transHint": "打出下一層的鍵。",
+      "none": "無",
+      "noneHint": "這個鍵在本層不做任何事。"
+    },
+    "noResults": "沒有找到按鍵。",
+    "layoutHint": "標籤按美式鍵盤顯示。實際打出的字元還取決於電腦上設定的鍵盤佈局。",
+    "selectHint": "點選鍵盤上的一個鍵來修改它。",
+    "unsaved_one": "{{count}} 處未儲存的修改",
+    "unsaved_other": "{{count}} 處未儲存的修改",
+    "discard": "放棄",
+    "save": "儲存",
+    "saving": "正在儲存…",
+    "saved": "鍵位已儲存，兩隻手會自動同步。",
+    "rejected": "鍵盤不接受這個鍵，請換一個。",
+    "undo": "撤銷",
+    "redo": "重做",
+    "importAction": "從檔案匯入…",
+    "exportAction": "匯出到檔案",
+    "resetAction": "恢復預設鍵位",
+    "resetTitle": "恢復預設鍵位？",
+    "resetBody": "所有鍵恢復為鍵帽上印的內容。按住時間、麥克風快速鍵等設定保持不變。",
+    "resetDone": "已恢復預設鍵位。",
+    "import": {
+      "done_one": "已匯入 {{count}} 個鍵，儲存後生效。",
+      "done_other": "已匯入 {{count}} 個鍵，儲存後生效。",
+      "skipped_one": "有 {{count}} 個鍵沒有匯入：鍵盤在那個位置不接受它。",
+      "skipped_other": "有 {{count}} 個鍵沒有匯入：鍵盤在那個位置不接受它們。",
+      "json": "這個檔案不是有效的 JSON。",
+      "format": "這不是 axis57 鍵位檔案。",
+      "shape": "這個鍵位檔案已損壞，或者屬於別的鍵盤。"
+    },
+    "tester": {
+      "toggle": "按鍵測試",
+      "hint": "按鍵盤上的鍵，這裡會即時亮起，並顯示當前所在的層。",
+      "hintDemo": "演示：按這臺電腦鍵盤上的鍵來模擬 axis57。",
+      "count": "已測 {{seen}} / {{total}} 個鍵",
+      "reset": "重新開始"
+    }
+  },
+  "mic": {
+    "title": "麥克風",
+    "description": "檢查鍵盤的麥克風：說話時看音量，錄幾秒再回放聽聽。",
+    "start": "開始測試",
+    "starting": "正在開啟…",
+    "stop": "停止",
+    "left_one": "剩餘 {{count}} 秒",
+    "left_other": "剩餘 {{count}} 秒",
+    "leftOffline": "麥克風在左手上。請讓左手以 2.4G 模式連上 dongle 後再測試。",
+    "error": {
+      "denied": "瀏覽器沒有被允許使用麥克風。請在位址列的麥克風圖示裡允許，然後重試。",
+      "notFound": "沒有找到名為「axis57 Keyboard」的麥克風。請拔下 dongle 重新插上後重試。",
+      "unsupported": "這個瀏覽器無法錄音。",
+      "offline": "左手沒有連上 dongle。",
+      "device": "dongle 沒有開啟麥克風。",
+      "other": "無法開啟麥克風。"
+    },
+    "record": {
+      "title": "聽聽效果",
+      "description": "測試進行時錄 {{seconds}} 秒並回放。",
+      "start": "錄 {{seconds}} 秒",
+      "recording": "正在錄音…"
+    },
+    "hint": {
+      "mode": "鍵盤麥克風只在 2.4G 模式下可用。測試期間不用按麥克風鍵也會一直開著，最長一分鐘。",
+      "apps": "在語音輸入軟體裡把麥克風選成「axis57 Keyboard」。"
+    }
+  },
+  "firmware": {
+    "title": "韌體",
+    "description": "檢視各塊板子的韌體版本並升級。",
+    "yours": "你的鍵盤",
+    "latest": "最新版本：{{version}}（{{date}}）",
+    "noBundle": "本站點沒有附帶韌體",
+    "noBundleHint": "這份設定工具構建時沒有附帶韌體檔案，請到韌體釋出頁下載。",
+    "connectFirst": "連線 dongle 後可以看到每塊板的韌體版本。下面也可以直接安裝韌體。",
+    "notReported": "未上報",
+    "state": {
+      "current": "已是最新",
+      "update": "可升級到 {{version}}",
+      "newer": "比 {{version}} 新",
+      "unknown": "版本未知",
+      "old": "需要升級"
+    },
+    "update": "升級…",
+    "install": "安裝…",
+    "download": "下載",
+    "manualTitleSection": "所有韌體檔案",
+    "manualIntro": "用於暫時連不上這裡的板子（舊韌體、藍牙模式），或者留一份備份。「安裝」會把檔案複製到處於 bootloader 的板子上。",
+    "dialogTitle": "升級{{who}}",
+    "dialogFrom": "當前版本：{{version}}",
+    "dialogNoVersion": "當前版本未知。",
+    "steps": {
+      "choose": "選擇韌體",
+      "bootloader": "重啟",
+      "copy": "複製",
+      "verify": "確認"
+    },
+    "bundled": "韌體 {{version}}",
+    "localFile": "本機上的 .uf2 檔案",
+    "localFileHint": "比如測試版",
+    "loadingImage": "正在載入韌體…",
+    "imageError": {
+      "download": "韌體下載失敗或已損壞。請重新整理頁面後重試。",
+      "empty": "檔案是空的。",
+      "size": "這不是 UF2 檔案（大小不對）。",
+      "magic": "這不是 UF2 檔案。",
+      "family": "這個 UF2 檔案是給其他晶片的，不是 nRF52840。",
+      "sequence": "這個 UF2 檔案已損壞。",
+      "address": "這個檔案會覆蓋 bootloader。請使用應用韌體（axis57-…uf2）。"
+    },
+    "checkName": "請確認這個檔案對應你要升級的板子：dongle、左手、右手各有自己的檔案。",
+    "wrongName": "從檔名看，這個檔案不是給{{who}}的，請檢查。",
+    "next": "下一步",
+    "back": "上一步",
+    "close": "完成",
+    "cable": "用 USB 線把{{who}}連到這臺電腦並開啟電源。它和 dongle 的配對不受影響。",
+    "bootDongle": "dongle 會重啟成一個名為 NICENANO 的 隨身碟。升級完成前鍵盤無法打字。",
+    "bootHalf": "這隻手會重啟成一個名為 NICENANO 的 隨身碟，升級完成前無法打字。",
+    "restart": "重啟進入 bootloader",
+    "alreadyInBoot": "已經在 bootloader 了",
+    "manualTitle": "手動進入",
+    "manualDongle": "雙擊 dongle 上的重置鍵；或者在鍵盤上同時按住 #1 和 #2，再按住 0 鍵 2 秒。",
+    "manualHalf": "雙擊這隻手上的重置鍵；或者同時按住 #1 和 #2，再按住第 1 行最外側的鍵（左手 Esc，右手 `）2 秒。",
+    "copyIntro": "電腦上現在出現了名為 NICENANO 的磁碟，把韌體複製進去。",
+    "pickDrive": "選擇 NICENANO 磁碟",
+    "pickHint": "在資料夾對話方塊裡選中這個磁碟本身：裝置裡的「NICENANO」（Windows：此電腦；macOS：位置；Linux：通常是 /media/<你的使用者名稱>/NICENANO）。同一時間只能有一塊板子在 bootloader。",
+    "byHand": "或者自己複製",
+    "byHandHint": "下載檔案，在檔案管理器裡把它拖到 NICENANO 磁碟上。",
+    "copied": "我已經複製好了",
+    "writing": "正在複製韌體…",
+    "dontUnplug": "板子重啟之前請不要拔線。",
+    "waiting": "正在等待{{who}}用新韌體重啟…",
+    "done": {
+      "ok": "{{who}}已升級到 {{version}}。",
+      "copied": "韌體已複製到{{who}}。",
+      "mismatch": "{{who}}已經回來，但報告的版本是 {{version}}。",
+      "unconfirmed": "複製已完成，但{{who}}還沒有回來。",
+      "unconfirmedHint": "複製完成後板子會自動重啟。如果它一直是 隨身碟，請重新複製。回來後可以在這裡核對版本。"
+    },
+    "errors": {
+      "offline": "{{who}}沒有連上 dongle。請按下面的方法手動重啟，然後繼續。",
+      "bootloader": "鍵盤沒有重啟進 bootloader，請手動重啟。",
+      "stillThere": "{{who}}好像還在正常執行。如果沒有出現 NICENANO 磁碟，請手動重啟。",
+      "notUf2": "這個資料夾不是 bootloader 磁碟，請選擇名為 NICENANO 的磁碟。",
+      "pick": "無法開啟這個磁碟，請改為手動複製。",
+      "readOnly": "瀏覽器無法寫入這個磁碟，請改為手動複製。",
+      "write": "複製失敗。請確認板子還在 bootloader 中再試，或者手動複製。"
+    }
+  },
+  "about": {
+    "title": "關於",
+    "version": "設定工具 {{version}}，協定 {{protocol}}",
+    "dongle": "dongle {{version}}",
+    "privacy": {
+      "title": "完全在瀏覽器中執行",
+      "body": "頁面透過 WebHID 與 dongle 通訊，不會把資料傳到任何地方。設定儲存在鍵盤裡，頁面只記住你選的語言和主題。"
+    },
+    "browsers": {
+      "title": "瀏覽器",
+      "body": "Windows、macOS、Linux 上的 Chrome、Edge 等 Chromium 核心瀏覽器。Safari、Firefox 和手機瀏覽器不支援 WebHID。"
+    },
+    "languages": {
+      "title": "語言",
+      "body": "中英文以外的翻譯可能有錯誤。"
+    },
+    "licenses": {
+      "title": "開放原始碼",
+      "body": "使用 React、Vite、Tailwind CSS、shadcn/ui、Base UI、Framer Motion、i18next 和 Lucide 圖示建置（MIT / ISC 授權）。"
+    }
+  }
+}

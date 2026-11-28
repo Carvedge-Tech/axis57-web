@@ -5,8 +5,16 @@ export interface Language {
 }
 
 export const LANGUAGES: Language[] = [
-  { code: 'zh-CN', name: '简体中文' },
   { code: 'en', name: 'English' },
+  { code: 'zh-CN', name: '简体中文' },
+  { code: 'zh-TW', name: '繁體中文' },
+  { code: 'ja', name: '日本語' },
+  { code: 'ko', name: '한국어' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'fr', name: 'Français' },
+  { code: 'es', name: 'Español' },
+  { code: 'pt-BR', name: 'Português (Brasil)' },
+  { code: 'ru', name: 'Русский' },
 ]
 
 export const FALLBACK_LANGUAGE = 'en'

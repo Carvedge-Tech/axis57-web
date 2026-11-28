@@ -1,0 +1,423 @@
+{
+  "app": {
+    "name": "axis57",
+    "tagline": "Configurateur de clavier"
+  },
+  "nav": {
+    "overview": "Aperçu",
+    "keymap": "Disposition",
+    "settings": "Réglages",
+    "microphone": "Micro",
+    "firmware": "Firmware",
+    "about": "À propos"
+  },
+  "connection": {
+    "disconnected": "Non connecté",
+    "connecting": "Connexion…",
+    "connected": "Connecté",
+    "connect": "Connecter le dongle",
+    "disconnect": "Déconnecter",
+    "reconnecting": "Reconnexion…",
+    "demo": "Démo"
+  },
+  "theme": {
+    "label": "Thème",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "connect": {
+    "title": "Connectez votre axis57",
+    "body": "Branchez le dongle axis57 sur cet ordinateur, cliquez sur le bouton et choisissez « axis57 Keyboard ».",
+    "hintMode": "Pour modifier les réglages des deux moitiés, elles doivent être en mode 2.4G. En mode Bluetooth, appuyez sur #2 + 4 pour basculer.",
+    "hintLinux": "Sous Linux, ajoutez d’abord une règle udev pour que le navigateur puisse ouvrir l’appareil.",
+    "linuxRule": "Afficher la règle udev",
+    "demo": "Essayer la démo",
+    "demoHint": "Pas de clavier sous la main ? Parcourez toutes les pages avec un clavier simulé.",
+    "failed": "Impossible d’ouvrir le dongle : {{message}}",
+    "reconnecting": "Le dongle redémarre ou a été débranché. Il se reconnecte tout seul à son retour."
+  },
+  "unsupported": {
+    "title": "Ce navigateur ne peut pas communiquer avec le clavier",
+    "no-webhid": "Le configurateur utilise WebHID, pris en charge uniquement par Chrome, Edge et les autres navigateurs Chromium sur ordinateur. Safari et Firefox ne le prennent pas en charge.",
+    "mobile": "On ne peut pas configurer le clavier depuis un téléphone ou une tablette. Ouvrez cette page sur un ordinateur Windows, macOS ou Linux dans Chrome ou Edge.",
+    "insecure": "WebHID ne fonctionne que sur des pages sécurisées. Ouvrez cette page en https:// ou sur localhost.",
+    "action": "Télécharger Google Chrome"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "on": "Activé",
+    "off": "Désactivé",
+    "refresh": "Actualiser",
+    "retry": "Réessayer"
+  },
+  "errors": {
+    "generic": "Un problème est survenu. Réessayez.",
+    "OFFLINE": "Cette moitié n’est pas connectée au dongle.",
+    "TIMEOUT": "Le dongle n’a pas répondu.",
+    "CLOSED": "Le dongle n’est pas connecté.",
+    "BUSY": "Le dongle est occupé. Réessayez.",
+    "UNKNOWN_CMD": "Le firmware du dongle est trop ancien pour cela. Mettez-le à jour depuis la page Firmware.",
+    "NOT_SUPPORTED": "Le firmware de cette carte est trop ancien pour cela. Mettez-le à jour depuis la page Firmware.",
+    "BAD_ARG": "Le clavier a refusé cette valeur.",
+    "LOCKED": "Cette touche ne peut pas être modifiée.",
+    "STORAGE": "L’enregistrement dans la mémoire flash du clavier a échoué.",
+    "BAD_LENGTH": "Le clavier n’a pas compris la requête.",
+    "BAD_VERSION": "Cette page et le firmware du dongle n’utilisent pas la même version du protocole."
+  },
+  "overview": {
+    "title": "Aperçu",
+    "description": "Batteries, liaisons et firmware du dongle et des deux moitiés.",
+    "target": {
+      "0": "Dongle",
+      "1": "Moitié gauche",
+      "2": "Moitié droite"
+    },
+    "link": {
+      "up": "Connecté",
+      "offline": "Non connecté",
+      "unpaired": "Non appairé"
+    },
+    "battery": "Batterie",
+    "power": {
+      "charging": "En charge",
+      "charged": "Chargé, alimenté par USB",
+      "usb": "Alimenté par USB",
+      "battery": "Sur batterie",
+      "unknown": "Niveau de batterie inconnu"
+    },
+    "signal": "Signal",
+    "firmware": "Firmware",
+    "updateNeeded": "Mise à jour nécessaire",
+    "sync": {
+      "label": "Réglages",
+      "ok": "Synchronisé",
+      "sending": "Synchronisation…",
+      "pending": "Synchronisé à la connexion",
+      "unknown": "–"
+    },
+    "identify": "Identifier",
+    "more": "Autres actions",
+    "bootloader": "Passer en bootloader…",
+    "bootloaderTitle": "Redémarrer {{who}} en bootloader ?",
+    "bootloaderDongle": "Le clavier ne fonctionnera plus tant que vous n’aurez pas copié un fichier de firmware (.uf2) sur le lecteur NICENANO qui apparaît, ou réinitialisé le dongle. La page Firmware vous guide.",
+    "bootloaderHalf": "Cette moitié ne fonctionnera plus tant que vous ne l’aurez pas branchée en USB et copié un fichier de firmware (.uf2) sur le lecteur qui apparaît, ou appuyé sur son bouton reset.",
+    "bootloaderConfirm": "Redémarrer",
+    "bootloaderSent": "Redémarrage en bootloader.",
+    "host": "Ordinateur",
+    "hostUp": "Connecté",
+    "hostDown": "Non configuré",
+    "macMode": "Mode Mac (2.4G)",
+    "pairing": "Appairage",
+    "pairingOpen": "Fenêtre ouverte",
+    "offlineHint": "Une moitié non connectée est peut-être en mode Bluetooth, éteinte ou en veille. Appuyez sur une de ses touches pour la réveiller ; en mode Bluetooth, appuyez sur #2 + 4 pour passer en 2.4G."
+  },
+  "settings": {
+    "title": "Réglages",
+    "description": "Enregistrés sur le clavier. Les deux moitiés les reçoivent automatiquement.",
+    "resetAll": "Rétablir les valeurs par défaut",
+    "resetOne": "Valeur par défaut",
+    "resetTitle": "Réinitialiser tous les réglages ?",
+    "resetBody": "Les durées d’appui, les raccourcis du micro, la veille et la LED reviennent à leurs valeurs par défaut. Votre disposition et les choix du mode Mac restent inchangés.",
+    "resetDone": "Réglages réinitialisés.",
+    "seconds": "{{value}} s",
+    "millis": "{{value}} ms",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "minutes_many": "{{count}} minutes",
+    "keys": {
+      "title": "Touches à maintenir",
+      "description": "Touches de la couche #2 qui n’agissent qu’après un appui prolongé, pour éviter les déclenchements accidentels.",
+      "short": "Touche mode Mac",
+      "shortHint": "La bascule du mode Mac. BT1–3 et 2.4G basculent dès l’appui.",
+      "long": "Effacement Bluetooth et bootloader",
+      "longHint": "Touches qui oublient un appareil ou arrêtent le clavier : gardez une durée plus longue."
+    },
+    "mic": {
+      "title": "Touche micro",
+      "description": "Pendant que vous maintenez la touche micro, elle maintient aussi un raccourci pour qu’une appli de dictée (Typeless…) enregistre. Un raccourci par couche.",
+      "hotkey": {
+        "base": "Raccourci",
+        "fn": "Raccourci avec #1",
+        "sys": "Raccourci avec #2"
+      },
+      "hotkeyHint": {
+        "base": "Touche micro seule, p. ex. dicter.",
+        "fn": "En maintenant #1 (vert), p. ex. traduire.",
+        "sys": "En maintenant #2 (orange), p. ex. demander."
+      },
+      "tail": "Délai au relâchement",
+      "tailHint": "Le raccourci et le micro restent actifs ce temps après le relâchement, pour que votre dernier mot passe."
+    },
+    "hotkey": {
+      "record": "Enregistrer",
+      "listening": "Appuyez sur les touches…",
+      "none": "Aucun raccourci",
+      "clear": "Aucun raccourci",
+      "edit": "Choisir les touches",
+      "key": "Touche",
+      "manualHint": "F13–F24 n’existent sur aucun clavier, aucune autre appli ne les utilise. Les applis de dictée acceptent au plus 3 touches."
+    },
+    "mac": {
+      "title": "Mode Mac",
+      "description": "Échange Ctrl et Cmd pour que Cmd+C se trouve là où est Ctrl+C sur un PC. Les raccourcis du micro ne sont pas échangés.",
+      "dongle": "2.4G (dongle)",
+      "dongleHint": "Le dongle ne sait pas sur quel ordinateur il est branché : activez ceci pour un Mac.",
+      "profile": "Bluetooth {{n}}",
+      "profileHint": "« Auto » active le mode Mac pour les appareils Apple.",
+      "profileOffline": "Connectez la moitié gauche en mode 2.4G pour modifier ces réglages.",
+      "auto": "Auto"
+    },
+    "power": {
+      "title": "Alimentation et lumière",
+      "description": "Autonomie de la batterie et voyants d’état.",
+      "sleep": "Veille après",
+      "sleepHint": "Les moitiés se mettent en veille si aucune touche n’est pressée pendant ce temps ; n’importe quelle touche les réveille. Jamais sur alimentation USB.",
+      "never": "Jamais",
+      "led": "Luminosité des LED",
+      "ledHint": "Luminosité des voyants d’état des moitiés et du dongle."
+    },
+    "footer": "Les moitiés éteintes ou en mode Bluetooth reçoivent les réglages modifiés à leur prochaine connexion au dongle."
+  },
+  "keys": {
+    "groups": {
+      "letters": "Lettres",
+      "digits": "Chiffres",
+      "basic": "Base",
+      "symbols": "Symboles",
+      "function": "Touches de fonction",
+      "navigation": "Navigation",
+      "numpad": "Pavé numérique",
+      "modifiers": "Modificateurs",
+      "international": "International",
+      "system": "Système"
+    }
+  },
+  "keymap": {
+    "title": "Disposition",
+    "description": "Cliquez sur une touche, puis choisissez ce qu’elle envoie. Les changements prennent effet à l’enregistrement.",
+    "layers": "Couches",
+    "layer": {
+      "base": "Base",
+      "fn": "Couche #1",
+      "sys": "Couche #2",
+      "adj": "#1 + #2"
+    },
+    "layerHint": {
+      "base": "Ce que chaque touche tape normalement.",
+      "fn": "Active tant que vous maintenez #1 (pouce droit, vert). Les touches transparentes tapent la touche de base.",
+      "sys": "Active tant que vous maintenez #2 (pouce gauche, orange). Les touches de mode et Bluetooth restent à leur place imprimée.",
+      "adj": "Active tant que vous maintenez #1 et #2 : les touches bootloader. Lecture seule."
+    },
+    "keyName": "{{half}}, rangée {{row}}, touche {{col}}",
+    "left": "Gauche",
+    "right": "Droite",
+    "kind": {
+      "layer": "Touche de couche #{{layer}}",
+      "mic": "Touche micro",
+      "action": "Touche de fonction",
+      "trans": "Transparente : tape la touche de la couche du dessous",
+      "none": "Ne fait rien"
+    },
+    "locked": {
+      "layer": "Les touches de couche restent en place : #1 et #2 fonctionnent toujours et vous ne pouvez pas vous bloquer.",
+      "mic": "La touche micro reste sur la touche de pouce surélevée. Ses raccourcis se règlent dans la page Réglages.",
+      "system": "Les touches Bluetooth, 2.4G et mode Mac restent là où elles sont imprimées sur les capuchons.",
+      "adj": "La couche cachée contient les touches bootloader et ne peut pas être modifiée."
+    },
+    "revertKey": "Annuler la modification",
+    "withMods": "Avec",
+    "capture": "Appuyer sur une touche",
+    "capturing": "Appuyez sur une touche…",
+    "search": "Chercher une touche, p. ex. « home » ou « volume »",
+    "tabs": {
+      "basic": "Lettres et chiffres",
+      "symbols": "Symboles",
+      "function": "Touches F",
+      "navigation": "Navigation",
+      "numpad": "Pavé num.",
+      "modifiers": "Modificateurs",
+      "media": "Média",
+      "international": "International",
+      "special": "Spécial"
+    },
+    "special": {
+      "trans": "Transparente",
+      "transHint": "Tape la touche de la couche du dessous.",
+      "none": "Rien",
+      "noneHint": "La touche ne fait rien sur cette couche."
+    },
+    "noResults": "Aucune touche trouvée.",
+    "layoutHint": "Les libellés correspondent à un clavier US. Ce qu’une touche tape dépend aussi de la disposition du clavier réglée sur l’ordinateur.",
+    "selectHint": "Cliquez sur une touche du clavier pour la modifier.",
+    "unsaved_one": "{{count}} modification non enregistrée",
+    "unsaved_other": "{{count}} modifications non enregistrées",
+    "unsaved_many": "{{count}} modifications non enregistrées",
+    "discard": "Abandonner",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Disposition enregistrée. Les deux moitiés la reçoivent automatiquement.",
+    "rejected": "Le clavier a refusé cette touche. Choisissez-en une autre.",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "importAction": "Importer depuis un fichier…",
+    "exportAction": "Exporter vers un fichier",
+    "resetAction": "Rétablir la disposition par défaut",
+    "resetTitle": "Réinitialiser la disposition ?",
+    "resetBody": "Toutes les touches reviennent à ce qui est imprimé sur les capuchons. Les réglages comme les durées d’appui et les raccourcis du micro sont conservés.",
+    "resetDone": "Disposition par défaut rétablie.",
+    "import": {
+      "done_one": "{{count}} touche importée. Enregistrez pour l’utiliser.",
+      "done_other": "{{count}} touches importées. Enregistrez pour les utiliser.",
+      "done_many": "{{count}} touches importées. Enregistrez pour les utiliser.",
+      "skipped_one": "{{count}} touche a été ignorée : le clavier ne l’accepte pas à cet endroit.",
+      "skipped_other": "{{count}} touches ont été ignorées : le clavier ne les accepte pas à cet endroit.",
+      "skipped_many": "{{count}} touches ont été ignorées : le clavier ne les accepte pas à cet endroit.",
+      "json": "Ce fichier n’est pas un JSON valide.",
+      "format": "Ce n’est pas un fichier de disposition axis57.",
+      "shape": "Ce fichier de disposition est endommagé ou destiné à un autre clavier."
+    },
+    "tester": {
+      "toggle": "Test des touches",
+      "hint": "Appuyez sur les touches du clavier : elles s’allument ici et la couche active s’affiche.",
+      "hintDemo": "Démo : appuyez sur les touches du clavier de cet ordinateur pour jouer de l’axis57.",
+      "count": "{{seen}} touches testées sur {{total}}",
+      "reset": "Recommencer"
+    }
+  },
+  "mic": {
+    "title": "Micro",
+    "description": "Vérifiez le micro du clavier : parlez et regardez le niveau, enregistrez quelques secondes et écoutez.",
+    "start": "Lancer le test",
+    "starting": "Démarrage…",
+    "stop": "Arrêter",
+    "left_one": "{{count}} s restante",
+    "left_other": "{{count}} s restantes",
+    "left_many": "{{count}} s restantes",
+    "leftOffline": "Le micro se trouve dans la moitié gauche. Connectez-la en mode 2.4G pour le tester.",
+    "error": {
+      "denied": "Le navigateur n’est pas autorisé à utiliser le micro. Autorisez-le dans la barre d’adresse (icône du micro) et réessayez.",
+      "notFound": "Aucun micro nommé « axis57 Keyboard » trouvé. Débranchez puis rebranchez le dongle, et réessayez.",
+      "unsupported": "Ce navigateur ne peut pas enregistrer de son.",
+      "offline": "La moitié gauche n’est pas connectée au dongle.",
+      "device": "Le dongle n’a pas activé le micro.",
+      "other": "Impossible d’ouvrir le micro."
+    },
+    "record": {
+      "title": "Écoutez-vous",
+      "description": "Enregistrez {{seconds}} secondes pendant le test et réécoutez-les.",
+      "start": "Enregistrer {{seconds}} s",
+      "recording": "Enregistrement…"
+    },
+    "hint": {
+      "mode": "Le micro du clavier ne fonctionne qu’en mode 2.4G. Pendant le test, il reste actif sans maintenir la touche micro, une minute au plus.",
+      "apps": "Dans votre appli de dictée, choisissez « axis57 Keyboard » comme micro."
+    }
+  },
+  "firmware": {
+    "title": "Firmware",
+    "description": "Vérifiez les versions de vos cartes et mettez-les à jour.",
+    "yours": "Votre clavier",
+    "latest": "Dernière : {{version}} ({{date}})",
+    "noBundle": "Aucun firmware joint à ce site",
+    "noBundleHint": "Cette copie du configurateur a été construite sans fichiers de firmware. Récupérez-les dans les versions publiées du firmware.",
+    "connectFirst": "Connectez le dongle pour voir le firmware de vos cartes. Vous pouvez quand même installer un firmware ci-dessous.",
+    "notReported": "non communiquée",
+    "state": {
+      "current": "à jour",
+      "update": "{{version}} disponible",
+      "newer": "plus récent que {{version}}",
+      "unknown": "version inconnue",
+      "old": "mise à jour nécessaire"
+    },
+    "update": "Mettre à jour…",
+    "install": "Installer…",
+    "download": "Télécharger",
+    "manualTitleSection": "Tous les fichiers de firmware",
+    "manualIntro": "Pour les cartes qui ne peuvent pas encore se connecter ici (ancien firmware, mode Bluetooth) ou pour en garder une copie. « Installer » copie le fichier sur une carte en bootloader.",
+    "dialogTitle": "Mettre à jour : {{who}}",
+    "dialogFrom": "Version installée : {{version}}",
+    "dialogNoVersion": "La version installée est inconnue.",
+    "steps": {
+      "choose": "Firmware",
+      "bootloader": "Redémarrage",
+      "copy": "Copie",
+      "verify": "Vérification"
+    },
+    "bundled": "Firmware {{version}}",
+    "localFile": "Un fichier .uf2 de cet ordinateur",
+    "localFileHint": "Par exemple une version de test",
+    "loadingImage": "Chargement du firmware…",
+    "imageError": {
+      "download": "Le firmware n’a pas pu être téléchargé ou est endommagé. Rechargez la page et réessayez.",
+      "empty": "Le fichier est vide.",
+      "size": "Ce n’est pas un fichier UF2 (taille incorrecte).",
+      "magic": "Ce n’est pas un fichier UF2.",
+      "family": "Ce fichier UF2 est destiné à une autre puce que le nRF52840.",
+      "sequence": "Ce fichier UF2 est endommagé.",
+      "address": "Ce fichier écraserait le bootloader. Utilisez une image d’application (axis57-…uf2)."
+    },
+    "checkName": "Vérifiez que ce fichier correspond à la carte à mettre à jour : le dongle, la moitié gauche et la droite ont chacun leur fichier.",
+    "wrongName": "Le nom du fichier suggère une autre carte que : {{who}}. Vérifiez le fichier.",
+    "next": "Suivant",
+    "back": "Retour",
+    "close": "Fermer",
+    "cable": "Reliez « {{who}} » à cet ordinateur avec un câble USB et allumez-la. L’appairage avec le dongle est conservé.",
+    "bootDongle": "Le dongle redémarre comme un lecteur USB nommé NICENANO. Le clavier ne tape plus jusqu’à la fin de la mise à jour.",
+    "bootHalf": "La moitié redémarre comme un lecteur USB nommé NICENANO et ne tape plus jusqu’à la fin de la mise à jour.",
+    "restart": "Redémarrer en bootloader",
+    "alreadyInBoot": "Déjà en bootloader",
+    "manualTitle": "À la main",
+    "manualDongle": "Appuyez deux fois sur le bouton reset du dongle, ou maintenez #1 + #2 sur le clavier et maintenez la touche 0 pendant 2 secondes.",
+    "manualHalf": "Appuyez deux fois sur le bouton reset de la moitié, ou maintenez #1 + #2 et maintenez la touche la plus extérieure de la rangée 1 (Esc à gauche, ` à droite) pendant 2 secondes.",
+    "copyIntro": "Un lecteur nommé NICENANO est maintenant présent sur cet ordinateur. Copiez-y le firmware.",
+    "pickDrive": "Choisir le lecteur NICENANO",
+    "pickHint": "Dans la fenêtre de choix de dossier, sélectionnez le lecteur lui-même : « NICENANO » dans les périphériques (Windows : Ce PC ; macOS : Emplacements ; Linux : souvent /media/<vous>/NICENANO). Une seule carte à la fois peut être en bootloader.",
+    "byHand": "Ou copiez-le vous-même",
+    "byHandHint": "Téléchargez le fichier et faites-le glisser sur le lecteur NICENANO dans votre gestionnaire de fichiers.",
+    "copied": "Je l’ai copié",
+    "writing": "Copie du firmware…",
+    "dontUnplug": "Ne débranchez pas la carte avant son redémarrage.",
+    "waiting": "Attente du redémarrage avec le nouveau firmware : {{who}}…",
+    "done": {
+      "ok": "{{who}} utilise maintenant {{version}}.",
+      "copied": "Le firmware a été copié : {{who}}.",
+      "mismatch": "{{who}} est de retour, mais indique {{version}}.",
+      "unconfirmed": "La copie est terminée, mais « {{who}} » n’est pas encore revenu.",
+      "unconfirmedHint": "La carte redémarre seule quand la copie est complète. Si elle reste un lecteur, copiez à nouveau le fichier. Vérifiez les versions ici à son retour."
+    },
+    "errors": {
+      "offline": "« {{who}} » n’est pas connecté au dongle. Redémarrez-le à la main (voir ci-dessous) et continuez.",
+      "bootloader": "Le clavier n’a pas redémarré en bootloader. Redémarrez-le à la main.",
+      "stillThere": "« {{who}} » semble encore fonctionner. Si aucun lecteur NICENANO n’apparaît, redémarrez-le à la main.",
+      "notUf2": "Ce dossier n’est pas le lecteur du bootloader. Choisissez le lecteur nommé NICENANO.",
+      "pick": "Impossible d’ouvrir le lecteur. Copiez plutôt le fichier à la main.",
+      "readOnly": "Le navigateur ne peut pas écrire sur ce lecteur. Copiez plutôt le fichier à la main.",
+      "write": "La copie a échoué. Vérifiez que la carte est toujours en bootloader et réessayez, ou copiez le fichier à la main."
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "version": "Configurateur {{version}}, protocole {{protocol}}",
+    "dongle": "dongle {{version}}",
+    "privacy": {
+      "title": "Fonctionne dans votre navigateur",
+      "body": "La page communique avec le dongle via WebHID et n’envoie rien ailleurs. Les réglages sont stockés sur le clavier ; la page ne retient que votre langue et votre thème."
+    },
+    "browsers": {
+      "title": "Navigateurs",
+      "body": "Chrome, Edge et autres navigateurs Chromium sous Windows, macOS et Linux. Safari, Firefox et les navigateurs mobiles n’ont pas WebHID."
+    },
+    "languages": {
+      "title": "Langues",
+      "body": "Les traductions autres que l’anglais et le chinois peuvent contenir des erreurs."
+    },
+    "licenses": {
+      "title": "Logiciels libres",
+      "body": "Construit avec React, Vite, Tailwind CSS, shadcn/ui, Base UI, Framer Motion, i18next et les icônes Lucide (licences MIT / ISC)."
+    }
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "app": {
+    "name": "axis57",
+    "tagline": "Configurador del teclado"
+  },
+  "nav": {
+    "overview": "Resumen",
+    "keymap": "Distribución",
+    "settings": "Ajustes",
+    "microphone": "Micrófono",
+    "firmware": "Firmware",
+    "about": "Acerca de"
+  },
+  "connection": {
+    "disconnected": "Sin conexión",
+    "connecting": "Conectando…",
+    "connected": "Conectado",
+    "connect": "Conectar dongle",
+    "disconnect": "Desconectar",
+    "reconnecting": "Reconectando…",
+    "demo": "Demo"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "connect": {
+    "title": "Conecta tu axis57",
+    "body": "Enchufa el dongle del axis57 a este ordenador, pulsa el botón y elige «axis57 Keyboard».",
+    "hintMode": "Para cambiar los ajustes de las mitades, ambas deben estar en modo 2.4G. En modo Bluetooth, pulsa #2 + 4 para cambiar.",
+    "hintLinux": "En Linux, añade primero una regla udev para que el navegador pueda abrir el dispositivo.",
+    "linuxRule": "Mostrar regla udev",
+    "demo": "Probar la demo",
+    "demoHint": "¿No tienes el teclado a mano? Explora todas las páginas con uno simulado.",
+    "failed": "No se pudo abrir el dongle: {{message}}",
+    "reconnecting": "El dongle se está reiniciando o se ha desenchufado. Se reconecta solo cuando vuelve."
+  },
+  "unsupported": {
+    "title": "Este navegador no puede comunicarse con el teclado",
+    "no-webhid": "El configurador usa WebHID, que solo admiten Chrome, Edge y otros navegadores basados en Chromium para ordenador. Safari y Firefox no lo admiten.",
+    "mobile": "No se puede configurar el teclado desde un móvil o una tableta. Abre esta página en un ordenador con Windows, macOS o Linux en Chrome o Edge.",
+    "insecure": "WebHID solo funciona en páginas seguras. Abre esta página mediante https:// o en localhost.",
+    "action": "Descargar Google Chrome"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "on": "Activado",
+    "off": "Desactivado",
+    "refresh": "Actualizar",
+    "retry": "Reintentar"
+  },
+  "errors": {
+    "generic": "Algo ha fallado. Inténtalo de nuevo.",
+    "OFFLINE": "Esa mitad no está conectada al dongle.",
+    "TIMEOUT": "El dongle no ha respondido.",
+    "CLOSED": "El dongle no está conectado.",
+    "BUSY": "El dongle está ocupado. Inténtalo de nuevo.",
+    "UNKNOWN_CMD": "El firmware del dongle es demasiado antiguo para esto. Actualízalo en la página Firmware.",
+    "NOT_SUPPORTED": "El firmware de esa placa es demasiado antiguo para esto. Actualízalo en la página Firmware.",
+    "BAD_ARG": "El teclado ha rechazado este valor.",
+    "LOCKED": "Esta tecla no se puede cambiar.",
+    "STORAGE": "No se pudo guardar en la memoria flash del teclado.",
+    "BAD_LENGTH": "El teclado no ha entendido la solicitud.",
+    "BAD_VERSION": "Esta página y el firmware del dongle usan versiones distintas del protocolo."
+  },
+  "overview": {
+    "title": "Resumen",
+    "description": "Baterías, enlaces y firmware del dongle y de ambas mitades.",
+    "target": {
+      "0": "Dongle",
+      "1": "Mitad izquierda",
+      "2": "Mitad derecha"
+    },
+    "link": {
+      "up": "Conectado",
+      "offline": "Sin conexión",
+      "unpaired": "Sin emparejar"
+    },
+    "battery": "Batería",
+    "power": {
+      "charging": "Cargando",
+      "charged": "Cargado, con alimentación USB",
+      "usb": "Alimentación USB",
+      "battery": "Con batería",
+      "unknown": "Nivel de batería desconocido"
+    },
+    "signal": "Señal",
+    "firmware": "Firmware",
+    "updateNeeded": "Requiere actualización",
+    "sync": {
+      "label": "Ajustes",
+      "ok": "Sincronizado",
+      "sending": "Sincronizando…",
+      "pending": "Se sincroniza al conectar",
+      "unknown": "–"
+    },
+    "identify": "Identificar",
+    "more": "Más acciones",
+    "bootloader": "Entrar en el bootloader…",
+    "bootloaderTitle": "¿Reiniciar {{who}} en el bootloader?",
+    "bootloaderDongle": "El teclado deja de funcionar hasta que copies un archivo de firmware (.uf2) en la unidad NICENANO que aparece, o reinicies el dongle. La página Firmware te guía.",
+    "bootloaderHalf": "Esta mitad deja de funcionar hasta que la conectes con un cable USB y copies un archivo de firmware (.uf2) en la unidad que aparece, o pulses su botón de reset.",
+    "bootloaderConfirm": "Reiniciar",
+    "bootloaderSent": "Reiniciando en el bootloader.",
+    "host": "Ordenador",
+    "hostUp": "Conectado",
+    "hostDown": "Sin configurar",
+    "macMode": "Modo Mac (2.4G)",
+    "pairing": "Emparejamiento",
+    "pairingOpen": "Ventana abierta",
+    "offlineHint": "Una mitad sin conexión puede estar en modo Bluetooth, apagada o en reposo. Pulsa una de sus teclas para despertarla; en modo Bluetooth, pulsa #2 + 4 para pasar a 2.4G."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "description": "Se guardan en el teclado. Ambas mitades los reciben automáticamente.",
+    "resetAll": "Restablecer valores predeterminados",
+    "resetOne": "Valor predeterminado",
+    "resetTitle": "¿Restablecer todos los ajustes?",
+    "resetBody": "Los tiempos de pulsación, los atajos del micrófono, el reposo y el LED vuelven a sus valores predeterminados. Tu distribución y las opciones del modo Mac no cambian.",
+    "resetDone": "Ajustes restablecidos.",
+    "seconds": "{{value}} s",
+    "millis": "{{value}} ms",
+    "minutes_one": "{{count}} minuto",
+    "minutes_other": "{{count}} minutos",
+    "minutes_many": "{{count}} minutos",
+    "keys": {
+      "title": "Teclas de pulsación larga",
+      "description": "Teclas de la capa #2 que solo actúan al mantenerlas, para que no se activen por accidente.",
+      "short": "Tecla del modo Mac",
+      "shortHint": "El interruptor del modo Mac. BT1–3 y 2.4G cambian al pulsarlas.",
+      "long": "Borrar Bluetooth y bootloader",
+      "longHint": "Teclas que olvidan un dispositivo o detienen el teclado; déjalo más largo."
+    },
+    "mic": {
+      "title": "Tecla del micrófono",
+      "description": "Mientras mantienes la tecla del micrófono, también mantiene un atajo para que una app de dictado (Typeless…) grabe. Un atajo por capa.",
+      "hotkey": {
+        "base": "Atajo",
+        "fn": "Atajo con #1",
+        "sys": "Atajo con #2"
+      },
+      "hotkeyHint": {
+        "base": "Solo la tecla del micrófono, p. ej. dictar.",
+        "fn": "Manteniendo #1 (verde), p. ej. traducir.",
+        "sys": "Manteniendo #2 (naranja), p. ej. preguntar."
+      },
+      "tail": "Retardo al soltar",
+      "tailHint": "El atajo y el micrófono siguen activos este tiempo después de soltar, para que tu última palabra llegue."
+    },
+    "hotkey": {
+      "record": "Grabar",
+      "listening": "Pulsa las teclas…",
+      "none": "Sin atajo",
+      "clear": "Sin atajo",
+      "edit": "Elegir teclas",
+      "key": "Tecla",
+      "manualHint": "F13–F24 no existen en ningún teclado, así que ninguna otra app las usa. Las apps de dictado aceptan como mucho 3 teclas."
+    },
+    "mac": {
+      "title": "Modo Mac",
+      "description": "Intercambia Ctrl y Cmd para que Cmd+C quede donde está Ctrl+C en un PC. Los atajos del micrófono no se intercambian.",
+      "dongle": "2.4G (dongle)",
+      "dongleHint": "El dongle no sabe a qué ordenador está conectado: actívalo para un Mac.",
+      "profile": "Bluetooth {{n}}",
+      "profileHint": "«Auto» activa el modo Mac en dispositivos Apple.",
+      "profileOffline": "Conecta la mitad izquierda en modo 2.4G para cambiar esto.",
+      "auto": "Auto"
+    },
+    "power": {
+      "title": "Energía y luz",
+      "description": "Duración de la batería y luces de estado.",
+      "sleep": "Reposo tras",
+      "sleepHint": "Las mitades entran en reposo si no se pulsa ninguna tecla durante este tiempo; cualquier tecla las despierta. Nunca con alimentación USB.",
+      "never": "Nunca",
+      "led": "Brillo del LED",
+      "ledHint": "Brillo de las luces de estado de las mitades y del dongle."
+    },
+    "footer": "Las mitades apagadas o en modo Bluetooth reciben los ajustes cambiados la próxima vez que se conectan al dongle."
+  },
+  "keys": {
+    "groups": {
+      "letters": "Letras",
+      "digits": "Números",
+      "basic": "Básicas",
+      "symbols": "Símbolos",
+      "function": "Teclas de función",
+      "navigation": "Navegación",
+      "numpad": "Teclado numérico",
+      "modifiers": "Modificadores",
+      "international": "Internacional",
+      "system": "Sistema"
+    }
+  },
+  "keymap": {
+    "title": "Distribución",
+    "description": "Haz clic en una tecla y elige qué envía. Los cambios se aplican al guardar.",
+    "layers": "Capas",
+    "layer": {
+      "base": "Base",
+      "fn": "Capa #1",
+      "sys": "Capa #2",
+      "adj": "#1 + #2"
+    },
+    "layerHint": {
+      "base": "Lo que escribe cada tecla normalmente.",
+      "fn": "Activa mientras mantienes #1 (pulgar derecho, verde). Las teclas transparentes escriben la tecla base.",
+      "sys": "Activa mientras mantienes #2 (pulgar izquierdo, naranja). Las teclas de modo y Bluetooth se quedan donde están impresas.",
+      "adj": "Activa mientras mantienes #1 y #2: las teclas del bootloader. Solo lectura."
+    },
+    "keyName": "{{half}}, fila {{row}}, tecla {{col}}",
+    "left": "Izquierda",
+    "right": "Derecha",
+    "kind": {
+      "layer": "Tecla de capa #{{layer}}",
+      "mic": "Tecla del micrófono",
+      "action": "Tecla de función",
+      "trans": "Transparente: escribe la tecla de la capa inferior",
+      "none": "No hace nada"
+    },
+    "locked": {
+      "layer": "Las teclas de capa no se mueven: así #1 y #2 siempre funcionan y no puedes quedarte bloqueado.",
+      "mic": "La tecla del micrófono se queda en la tecla elevada del pulgar. Sus atajos están en la página Ajustes.",
+      "system": "Las teclas Bluetooth, 2.4G y modo Mac se quedan donde están impresas en las teclas.",
+      "adj": "La capa oculta contiene las teclas del bootloader y no se puede cambiar."
+    },
+    "revertKey": "Deshacer cambio",
+    "withMods": "Con",
+    "capture": "Pulsar una tecla",
+    "capturing": "Pulsa una tecla…",
+    "search": "Buscar teclas, p. ej. «home» o «volume»",
+    "tabs": {
+      "basic": "Letras y números",
+      "symbols": "Símbolos",
+      "function": "Teclas F",
+      "navigation": "Navegación",
+      "numpad": "Teclado num.",
+      "modifiers": "Modificadores",
+      "media": "Multimedia",
+      "international": "Internacional",
+      "special": "Especial"
+    },
+    "special": {
+      "trans": "Transparente",
+      "transHint": "Escribe la tecla de la capa inferior.",
+      "none": "Nada",
+      "noneHint": "La tecla no hace nada en esta capa."
+    },
+    "noResults": "No se encontraron teclas.",
+    "layoutHint": "Las etiquetas muestran un teclado de EE. UU. Lo que escribe una tecla también depende de la distribución de teclado configurada en el ordenador.",
+    "selectHint": "Haz clic en una tecla del teclado para cambiarla.",
+    "unsaved_one": "{{count}} cambio sin guardar",
+    "unsaved_other": "{{count}} cambios sin guardar",
+    "unsaved_many": "{{count}} cambios sin guardar",
+    "discard": "Descartar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Distribución guardada. Ambas mitades la reciben automáticamente.",
+    "rejected": "El teclado ha rechazado esta tecla. Elige otra.",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "importAction": "Importar desde archivo…",
+    "exportAction": "Exportar a archivo",
+    "resetAction": "Restablecer la distribución predeterminada",
+    "resetTitle": "¿Restablecer la distribución?",
+    "resetBody": "Todas las teclas vuelven a lo que está impreso en ellas. Los ajustes como los tiempos de pulsación y los atajos del micrófono se mantienen.",
+    "resetDone": "Distribución predeterminada restablecida.",
+    "import": {
+      "done_one": "{{count}} tecla importada. Guarda para usarla.",
+      "done_other": "{{count}} teclas importadas. Guarda para usarlas.",
+      "done_many": "{{count}} teclas importadas. Guarda para usarlas.",
+      "skipped_one": "Se omitió {{count}} tecla: el teclado no la acepta en esa posición.",
+      "skipped_other": "Se omitieron {{count}} teclas: el teclado no las acepta en esa posición.",
+      "skipped_many": "Se omitieron {{count}} teclas: el teclado no las acepta en esa posición.",
+      "json": "Este archivo no es un JSON válido.",
+      "format": "No es un archivo de distribución de axis57.",
+      "shape": "Este archivo de distribución está dañado o es para otro teclado."
+    },
+    "tester": {
+      "toggle": "Probador de teclas",
+      "hint": "Pulsa teclas en el teclado: se iluminan aquí y se muestra la capa activa.",
+      "hintDemo": "Demo: pulsa teclas del teclado de este ordenador para tocar el axis57.",
+      "count": "{{seen}} de {{total}} teclas probadas",
+      "reset": "Empezar de nuevo"
+    }
+  },
+  "mic": {
+    "title": "Micrófono",
+    "description": "Comprueba el micrófono del teclado: habla y mira el nivel, graba unos segundos y escúchalos.",
+    "start": "Iniciar prueba",
+    "starting": "Iniciando…",
+    "stop": "Detener",
+    "left_one": "Queda {{count}} s",
+    "left_other": "Quedan {{count}} s",
+    "left_many": "Quedan {{count}} s",
+    "leftOffline": "El micrófono está en la mitad izquierda. Conéctala en modo 2.4G para probarlo.",
+    "error": {
+      "denied": "El navegador no tiene permiso para usar el micrófono. Permítelo en la barra de direcciones (icono del micrófono) e inténtalo de nuevo.",
+      "notFound": "No se encontró ningún micrófono llamado «axis57 Keyboard». Desenchufa y vuelve a enchufar el dongle, e inténtalo de nuevo.",
+      "unsupported": "Este navegador no puede grabar audio.",
+      "offline": "La mitad izquierda no está conectada al dongle.",
+      "device": "El dongle no ha activado el micrófono.",
+      "other": "No se pudo abrir el micrófono."
+    },
+    "record": {
+      "title": "Escúchate",
+      "description": "Graba {{seconds}} segundos durante la prueba y reprodúcelos.",
+      "start": "Grabar {{seconds}} s",
+      "recording": "Grabando…"
+    },
+    "hint": {
+      "mode": "El micrófono del teclado solo funciona en modo 2.4G. Durante la prueba sigue activo sin mantener la tecla del micrófono, como mucho un minuto.",
+      "apps": "En tu app de dictado, elige «axis57 Keyboard» como micrófono."
+    }
+  },
+  "firmware": {
+    "title": "Firmware",
+    "description": "Comprueba las versiones de tus placas y actualízalas.",
+    "yours": "Tu teclado",
+    "latest": "Última: {{version}} ({{date}})",
+    "noBundle": "Este sitio no incluye firmware",
+    "noBundleHint": "Esta copia del configurador se creó sin archivos de firmware. Descárgalos de las versiones publicadas del firmware.",
+    "connectFirst": "Conecta el dongle para ver qué firmware tienen tus placas. Aun así puedes instalar firmware abajo.",
+    "notReported": "no informada",
+    "state": {
+      "current": "actualizado",
+      "update": "{{version}} disponible",
+      "newer": "más reciente que {{version}}",
+      "unknown": "versión desconocida",
+      "old": "requiere actualización"
+    },
+    "update": "Actualizar…",
+    "install": "Instalar…",
+    "download": "Descargar",
+    "manualTitleSection": "Todos los archivos de firmware",
+    "manualIntro": "Para placas que aún no pueden conectarse aquí (firmware antiguo, modo Bluetooth) o para guardar una copia. «Instalar» copia el archivo a una placa en su bootloader.",
+    "dialogTitle": "Actualizar: {{who}}",
+    "dialogFrom": "Instalada ahora: {{version}}",
+    "dialogNoVersion": "No se conoce la versión instalada.",
+    "steps": {
+      "choose": "Firmware",
+      "bootloader": "Reinicio",
+      "copy": "Copia",
+      "verify": "Comprobación"
+    },
+    "bundled": "Firmware {{version}}",
+    "localFile": "Un archivo .uf2 de este ordenador",
+    "localFileHint": "Por ejemplo, una compilación de prueba",
+    "loadingImage": "Cargando el firmware…",
+    "imageError": {
+      "download": "No se pudo descargar el firmware o está dañado. Recarga la página e inténtalo de nuevo.",
+      "empty": "El archivo está vacío.",
+      "size": "No es un archivo UF2 (el tamaño es incorrecto).",
+      "magic": "No es un archivo UF2.",
+      "family": "Este archivo UF2 es para otro chip, no para el nRF52840.",
+      "sequence": "Este archivo UF2 está dañado.",
+      "address": "Este archivo sobrescribiría el bootloader. Usa una imagen de aplicación (axis57-…uf2)."
+    },
+    "checkName": "Asegúrate de que el archivo es para la placa que actualizas: el dongle, la mitad izquierda y la derecha tienen cada uno su archivo.",
+    "wrongName": "El nombre del archivo sugiere otra placa distinta de: {{who}}. Revisa el archivo.",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "close": "Cerrar",
+    "cable": "Conecta «{{who}}» a este ordenador con un cable USB y enciéndela. Sigue emparejada con el dongle.",
+    "bootDongle": "El dongle se reinicia como una unidad USB llamada NICENANO. El teclado no escribe hasta que termina la actualización.",
+    "bootHalf": "La mitad se reinicia como una unidad USB llamada NICENANO y no escribe hasta que termina la actualización.",
+    "restart": "Reiniciar en el bootloader",
+    "alreadyInBoot": "Ya está en el bootloader",
+    "manualTitle": "A mano",
+    "manualDongle": "Pulsa dos veces el botón de reset del dongle, o mantén #1 + #2 en el teclado y mantén la tecla 0 durante 2 segundos.",
+    "manualHalf": "Pulsa dos veces el botón de reset de la mitad, o mantén #1 + #2 y mantén la tecla más exterior de la fila 1 (Esc a la izquierda, ` a la derecha) durante 2 segundos.",
+    "copyIntro": "Ahora hay una unidad llamada NICENANO en este ordenador. Copia el firmware en ella.",
+    "pickDrive": "Elegir la unidad NICENANO",
+    "pickHint": "En el selector de carpetas, elige la propia unidad: «NICENANO» en Dispositivos (Windows: Este equipo; macOS: Ubicaciones; Linux: normalmente /media/<tú>/NICENANO). Solo puede haber una placa en el bootloader a la vez.",
+    "byHand": "O cópialo tú",
+    "byHandHint": "Descarga el archivo y arrástralo a la unidad NICENANO en tu gestor de archivos.",
+    "copied": "Ya lo copié",
+    "writing": "Copiando el firmware…",
+    "dontUnplug": "No desconectes la placa hasta que se reinicie.",
+    "waiting": "Esperando a que se reinicie con el nuevo firmware: {{who}}…",
+    "done": {
+      "ok": "{{who}} ya usa {{version}}.",
+      "copied": "El firmware se copió: {{who}}.",
+      "mismatch": "{{who}} ha vuelto, pero indica {{version}}.",
+      "unconfirmed": "La copia ha terminado, pero «{{who}}» aún no ha vuelto.",
+      "unconfirmedHint": "Se reinicia sola cuando la copia está completa. Si sigue siendo una unidad, copia el archivo otra vez. Comprueba aquí las versiones cuando vuelva."
+    },
+    "errors": {
+      "offline": "«{{who}}» no está conectado al dongle. Reinícialo a mano (ver abajo) y continúa.",
+      "bootloader": "El teclado no se ha reiniciado en el bootloader. Reinícialo a mano.",
+      "stillThere": "«{{who}}» parece seguir funcionando. Si no ha aparecido la unidad NICENANO, reinícialo a mano.",
+      "notUf2": "Esa carpeta no es la unidad del bootloader. Elige la unidad llamada NICENANO.",
+      "pick": "No se pudo abrir la unidad. Copia el archivo a mano.",
+      "readOnly": "El navegador no puede escribir en esa unidad. Copia el archivo a mano.",
+      "write": "La copia ha fallado. Comprueba que la placa sigue en el bootloader e inténtalo de nuevo, o copia el archivo a mano."
+    }
+  },
+  "about": {
+    "title": "Acerca de",
+    "version": "Configurador {{version}}, protocolo {{protocol}}",
+    "dongle": "dongle {{version}}",
+    "privacy": {
+      "title": "Funciona en tu navegador",
+      "body": "La página se comunica con el dongle mediante WebHID y no envía nada a ningún otro sitio. Los ajustes se guardan en el teclado; la página solo recuerda tu idioma y tema."
+    },
+    "browsers": {
+      "title": "Navegadores",
+      "body": "Chrome, Edge y otros navegadores Chromium en Windows, macOS y Linux. Safari, Firefox y los navegadores móviles no tienen WebHID."
+    },
+    "languages": {
+      "title": "Idiomas",
+      "body": "Las traducciones distintas del inglés y el chino pueden contener errores."
+    },
+    "licenses": {
+      "title": "Código abierto",
+      "body": "Hecho con React, Vite, Tailwind CSS, shadcn/ui, Base UI, Framer Motion, i18next e iconos Lucide (licencias MIT / ISC)."
+    }
+  }
+}

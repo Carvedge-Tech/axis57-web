@@ -1,0 +1,60 @@
+# Build and test the configurator, then publish it on GitHub Pages.
+# Enable once: repository Settings -> Pages -> Source: GitHub Actions.
+# Firmware files: put a firmware release (axis57-fw scripts/release.sh output,
+# the dist/<version> directory) in firmware-release/ of this repository, or
+# leave it out and the site says it has no firmware attached.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Bundle firmware
+        run: |
+          rel=$(ls -d firmware-release/v* 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$rel" ]; then node scripts/firmware-manifest.mjs "$rel"; else echo "no firmware release"; fi
+      - name: Build
+        run: npm run build
+        env:
+          # project pages live under /<repository>/
+          BASE_URL: /${{ github.event.repository.name }}/
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: '1'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -32,12 +32,11 @@
   "connect": {
     "title": "连接你的 axis57",
     "body": "把 axis57 的 dongle 插到这台电脑上，点下面的按钮，在弹出的列表里选“axis57 Keyboard”。",
-    "hintMode": "要修改两只手的设置，它们需要处在 2.4G 模式。蓝牙模式下按住 #2 + 4 一秒即可切换。",
+    "hintMode": "要修改两只手的设置，它们需要处在 2.4G 模式。蓝牙模式下按 #2 + 4 即可切换。",
     "hintLinux": "Linux 上要先添加一条 udev 规则，浏览器才能打开这个设备。",
     "linuxRule": "查看 udev 规则",
     "demo": "体验演示",
     "demoHint": "手边没有键盘？用一把模拟键盘浏览所有页面。",
-    "demoBadge": "演示",
     "failed": "无法打开 dongle：{{message}}",
     "reconnecting": "dongle 正在重启或已拔出，回来后会自动重新连接。"
   },
@@ -47,9 +46,6 @@
     "mobile": "手机和平板无法配置键盘。请在 Windows、macOS 或 Linux 电脑上用 Chrome 或 Edge 打开本页。",
     "insecure": "WebHID 只能在安全页面上使用，请通过 https:// 或 localhost 打开本页。",
     "action": "下载 Google Chrome"
-  },
-  "placeholder": {
-    "soon": "连接 dongle 后即可使用本页。"
   },
   "common": {
     "cancel": "取消",
@@ -107,7 +103,7 @@
     "more": "更多操作",
     "bootloader": "进入 bootloader…",
     "bootloaderTitle": "让{{who}}重启进入 bootloader？",
-    "bootloaderDongle": "在你把固件文件（.uf2）拷到出现的 AXIS57 盘之前，或者复位 dongle 之前，键盘都不能用。“固件”页会一步步引导你。",
+    "bootloaderDongle": "在你把固件文件（.uf2）拷到出现的 NICENANO 盘之前，或者复位 dongle 之前，键盘都不能用。“固件”页会一步步引导你。",
     "bootloaderHalf": "在你用 USB 线连上这只手、把固件文件（.uf2）拷到出现的盘里之前，或者按它的复位键之前，这只手都不能用。",
     "bootloaderConfirm": "重启",
     "bootloaderSent": "正在重启进入 bootloader。",
@@ -117,11 +113,7 @@
     "macMode": "Mac 模式（2.4G）",
     "pairing": "配对",
     "pairingOpen": "窗口已打开",
-    "offlineHint": "没连上的那只手可能在蓝牙模式、关着或者睡着了。按它上面的任意键唤醒；蓝牙模式下按住 #2 + 4 一秒切到 2.4G。"
-  },
-  "require": {
-    "title": "请先连接 dongle",
-    "body": "本页会读取和修改键盘的配置。"
+    "offlineHint": "没连上的那只手可能在蓝牙模式、关着或者睡着了。按它上面的任意键唤醒；蓝牙模式下按 #2 + 4 切到 2.4G。"
   },
   "settings": {
     "title": "设置",
@@ -138,8 +130,8 @@
     "keys": {
       "title": "按住生效的键",
       "description": "第 2 层上要按住一会儿才生效的键，防止误触。",
-      "short": "蓝牙、2.4G 和 Mac 键",
-      "shortHint": "BT1–3、2.4G 和 Mac 模式切换键。",
+      "short": "Mac 模式键",
+      "shortHint": "Mac 模式切换键。BT1–3 和 2.4G 按下就切换。",
       "long": "蓝牙清除和 bootloader",
       "longHint": "会忘记设备或让键盘停止工作的键，建议设长一些。"
     },
@@ -400,6 +392,27 @@
       "pick": "无法打开这个盘，请改为手动拷贝。",
       "readOnly": "浏览器无法写入这个盘，请改为手动拷贝。",
       "write": "拷贝失败。请确认板子还在 bootloader 中再试，或者手动拷贝。"
+    }
+  },
+  "about": {
+    "title": "关于",
+    "version": "配置工具 {{version}}，协议 {{protocol}}",
+    "dongle": "dongle {{version}}",
+    "privacy": {
+      "title": "完全在浏览器里运行",
+      "body": "页面通过 WebHID 和 dongle 通信，不向任何地方发送数据。设置保存在键盘里，页面只记住你选的语言和主题。"
+    },
+    "browsers": {
+      "title": "浏览器",
+      "body": "Windows、macOS、Linux 上的 Chrome、Edge 等 Chromium 内核浏览器。Safari、Firefox 和手机浏览器不支持 WebHID。"
+    },
+    "languages": {
+      "title": "语言",
+      "body": "中英文以外的翻译可能有错误。"
+    },
+    "licenses": {
+      "title": "开源组件",
+      "body": "使用 React、Vite、Tailwind CSS、shadcn/ui、Base UI、Framer Motion、i18next 和 Lucide 图标构建（MIT / ISC 许可证）。"
     }
   }
 }

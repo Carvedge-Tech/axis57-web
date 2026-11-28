@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom/vitest'
-import '@/i18n'
+import { loadAllLanguages } from '@/i18n'
+
+await loadAllLanguages()
 
 // jsdom lacks matchMedia (next-themes, motion).
 if (!window.matchMedia) {

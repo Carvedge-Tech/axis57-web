@@ -12,7 +12,7 @@ import { FirmwarePage } from '@/pages/firmware'
 import { KeymapPage } from '@/pages/keymap'
 import { MicrophonePage } from '@/pages/microphone'
 import { OverviewPage } from '@/pages/overview'
-import { PlaceholderPage } from '@/pages/placeholder'
+import { AboutPage } from '@/pages/about'
 import { SettingsPage } from '@/pages/settings'
 import { UnsupportedPage } from '@/pages/unsupported'
 
@@ -70,7 +70,7 @@ export function App({ env = currentEnv(), store = deviceStore }: { env?: Support
                     }
                   />
                   <Route path="/firmware" element={<FirmwarePage />} />
-                  <Route path="/about" element={<PlaceholderPage titleKey="nav.about" />} />
+                  <Route path="/about" element={<AboutPage />} />
                 </Routes>
               </AppShell>
             </HashRouter>

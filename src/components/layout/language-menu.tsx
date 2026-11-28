@@ -8,6 +8,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { loadLanguage } from '@/i18n'
 import { LANGUAGES } from '@/i18n/languages'
 
 export function LanguageMenu() {
@@ -27,7 +28,7 @@ export function LanguageMenu() {
       <DropdownMenuContent align="end" className="min-w-40">
         <DropdownMenuRadioGroup
           value={current.code}
-          onValueChange={(v) => void i18n.changeLanguage(String(v))}
+          onValueChange={(v) => void loadLanguage(String(v)).then(() => i18n.changeLanguage(String(v)))}
         >
           {LANGUAGES.map((l) => (
             <DropdownMenuRadioItem

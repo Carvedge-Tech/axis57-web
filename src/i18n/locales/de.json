@@ -1,0 +1,418 @@
+{
+  "app": {
+    "name": "axis57",
+    "tagline": "Tastatur-Konfigurator"
+  },
+  "nav": {
+    "overview": "Übersicht",
+    "keymap": "Belegung",
+    "settings": "Einstellungen",
+    "microphone": "Mikrofon",
+    "firmware": "Firmware",
+    "about": "Info"
+  },
+  "connection": {
+    "disconnected": "Nicht verbunden",
+    "connecting": "Verbinde…",
+    "connected": "Verbunden",
+    "connect": "Dongle verbinden",
+    "disconnect": "Trennen",
+    "reconnecting": "Verbinde neu…",
+    "demo": "Demo"
+  },
+  "theme": {
+    "label": "Design",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "connect": {
+    "title": "Verbinde deine axis57",
+    "body": "Stecke den axis57-Dongle in diesen Computer, klicke dann auf die Schaltfläche und wähle „axis57 Keyboard“.",
+    "hintMode": "Um die Einstellungen der Hälften zu ändern, müssen beide im 2.4G-Modus sein. Im Bluetooth-Modus #2 + 4 drücken, um zu wechseln.",
+    "hintLinux": "Unter Linux zuerst eine udev-Regel anlegen, damit der Browser das Gerät öffnen darf.",
+    "linuxRule": "udev-Regel anzeigen",
+    "demo": "Demo ausprobieren",
+    "demoHint": "Keine Tastatur zur Hand? Erkunde alle Seiten mit einer simulierten.",
+    "failed": "Der Dongle konnte nicht geöffnet werden: {{message}}",
+    "reconnecting": "Der Dongle startet neu oder wurde abgezogen. Sobald er zurück ist, verbindet er sich von selbst."
+  },
+  "unsupported": {
+    "title": "Dieser Browser kann nicht mit der Tastatur sprechen",
+    "no-webhid": "Der Konfigurator nutzt WebHID. Das unterstützen nur Chrome, Edge und andere Chromium-Browser auf dem Desktop, nicht Safari und Firefox.",
+    "mobile": "Auf Smartphones und Tablets lässt sich die Tastatur nicht konfigurieren. Öffne diese Seite auf einem Windows-, macOS- oder Linux-Computer in Chrome oder Edge.",
+    "insecure": "WebHID funktioniert nur auf sicheren Seiten. Öffne diese Seite über https:// oder auf localhost.",
+    "action": "Google Chrome herunterladen"
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "on": "An",
+    "off": "Aus",
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgegangen. Bitte erneut versuchen.",
+    "OFFLINE": "Diese Hälfte ist nicht mit dem Dongle verbunden.",
+    "TIMEOUT": "Der Dongle hat nicht geantwortet.",
+    "CLOSED": "Der Dongle ist nicht verbunden.",
+    "BUSY": "Der Dongle ist beschäftigt. Bitte erneut versuchen.",
+    "UNKNOWN_CMD": "Die Dongle-Firmware ist dafür zu alt. Aktualisiere sie auf der Firmware-Seite.",
+    "NOT_SUPPORTED": "Die Firmware dieser Platine ist dafür zu alt. Aktualisiere sie auf der Firmware-Seite.",
+    "BAD_ARG": "Die Tastatur hat diesen Wert abgelehnt.",
+    "LOCKED": "Diese Taste lässt sich nicht ändern.",
+    "STORAGE": "Speichern im Flash der Tastatur ist fehlgeschlagen.",
+    "BAD_LENGTH": "Die Tastatur hat die Anfrage nicht verstanden.",
+    "BAD_VERSION": "Diese Seite und die Dongle-Firmware sprechen verschiedene Protokollversionen."
+  },
+  "overview": {
+    "title": "Übersicht",
+    "description": "Akkus, Verbindungen und Firmware von Dongle und beiden Hälften.",
+    "target": {
+      "0": "Dongle",
+      "1": "Linke Hälfte",
+      "2": "Rechte Hälfte"
+    },
+    "link": {
+      "up": "Verbunden",
+      "offline": "Nicht verbunden",
+      "unpaired": "Nicht gekoppelt"
+    },
+    "battery": "Akku",
+    "power": {
+      "charging": "Lädt",
+      "charged": "Geladen, USB-Strom",
+      "usb": "USB-Strom",
+      "battery": "Akkubetrieb",
+      "unknown": "Akkustand unbekannt"
+    },
+    "signal": "Signal",
+    "firmware": "Firmware",
+    "updateNeeded": "Update nötig",
+    "sync": {
+      "label": "Einstellungen",
+      "ok": "Synchron",
+      "sending": "Synchronisiere…",
+      "pending": "Sync bei Verbindung",
+      "unknown": "–"
+    },
+    "identify": "Identifizieren",
+    "more": "Weitere Aktionen",
+    "bootloader": "Bootloader starten…",
+    "bootloaderTitle": "{{who}} im Bootloader neu starten?",
+    "bootloaderDongle": "Die Tastatur funktioniert erst wieder, wenn du eine Firmware-Datei (.uf2) auf das erscheinende Laufwerk NICENANO kopierst oder den Dongle zurücksetzt. Die Firmware-Seite führt dich durch.",
+    "bootloaderHalf": "Diese Hälfte funktioniert erst wieder, wenn du sie per USB-Kabel verbindest und eine Firmware-Datei (.uf2) auf das erscheinende Laufwerk kopierst oder ihren Reset-Knopf drückst.",
+    "bootloaderConfirm": "Neu starten",
+    "bootloaderSent": "Startet im Bootloader neu.",
+    "host": "Computer",
+    "hostUp": "Verbunden",
+    "hostDown": "Nicht eingerichtet",
+    "macMode": "Mac-Modus (2.4G)",
+    "pairing": "Kopplung",
+    "pairingOpen": "Fenster offen",
+    "offlineHint": "Eine nicht verbundene Hälfte ist vielleicht im Bluetooth-Modus, ausgeschaltet oder im Ruhezustand. Eine Taste weckt sie; im Bluetooth-Modus #2 + 4 drücken, um auf 2.4G zu wechseln."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "description": "Auf der Tastatur gespeichert. Beide Hälften erhalten sie automatisch.",
+    "resetAll": "Auf Standard zurücksetzen",
+    "resetOne": "Standard",
+    "resetTitle": "Alle Einstellungen zurücksetzen?",
+    "resetBody": "Haltezeiten, Mikrofon-Tastenkürzel, Ruhezustand und LED gehen auf ihre Standardwerte zurück. Deine Belegung und die Mac-Modus-Auswahl bleiben, wie sie sind.",
+    "resetDone": "Einstellungen zurückgesetzt.",
+    "seconds": "{{value}} s",
+    "millis": "{{value}} ms",
+    "minutes_one": "{{count}} Minute",
+    "minutes_other": "{{count}} Minuten",
+    "keys": {
+      "title": "Haltetasten",
+      "description": "Tasten auf Ebene #2, die erst nach dem Halten wirken, damit sie nicht versehentlich auslösen.",
+      "short": "Mac-Modus-Taste",
+      "shortHint": "Der Mac-Modus-Schalter. BT1–3 und 2.4G schalten beim Drücken um.",
+      "long": "Bluetooth löschen und Bootloader",
+      "longHint": "Tasten, die einen Host vergessen oder die Tastatur anhalten; lieber länger lassen."
+    },
+    "mic": {
+      "title": "Mikrofontaste",
+      "description": "Solange du die Mikrofontaste hältst, hält sie auch ein Tastenkürzel, damit eine Diktier-App (Typeless …) aufnimmt. Ein Kürzel pro Ebene.",
+      "hotkey": {
+        "base": "Tastenkürzel",
+        "fn": "Kürzel mit #1",
+        "sys": "Kürzel mit #2"
+      },
+      "hotkeyHint": {
+        "base": "Nur die Mikrofontaste, z. B. Diktieren.",
+        "fn": "Mit gehaltener #1 (grün), z. B. Übersetzen.",
+        "sys": "Mit gehaltener #2 (orange), z. B. Fragen."
+      },
+      "tail": "Verzögerung beim Loslassen",
+      "tailHint": "Kürzel und Mikrofon bleiben nach dem Loslassen so lange an, damit das letzte Wort ankommt."
+    },
+    "hotkey": {
+      "record": "Aufnehmen",
+      "listening": "Tasten drücken…",
+      "none": "Kein Kürzel",
+      "clear": "Kein Kürzel",
+      "edit": "Tasten wählen",
+      "key": "Taste",
+      "manualHint": "F13–F24 gibt es auf keiner Tastatur, daher nutzt sie keine andere App. Diktier-Apps erlauben höchstens 3 Tasten."
+    },
+    "mac": {
+      "title": "Mac-Modus",
+      "description": "Tauscht Ctrl und Cmd, sodass Cmd+C dort liegt, wo am PC Ctrl+C ist. Die Mikrofon-Kürzel werden nicht getauscht.",
+      "dongle": "2.4G (Dongle)",
+      "dongleHint": "Der Dongle erkennt nicht, an welchem Computer er steckt: für einen Mac einschalten.",
+      "profile": "Bluetooth {{n}}",
+      "profileHint": "„Auto“ schaltet den Mac-Modus bei Apple-Geräten ein.",
+      "profileOffline": "Verbinde die linke Hälfte im 2.4G-Modus, um das zu ändern.",
+      "auto": "Auto"
+    },
+    "power": {
+      "title": "Strom und Licht",
+      "description": "Akkulaufzeit und Statusleuchten.",
+      "sleep": "Ruhezustand nach",
+      "sleepHint": "Die Hälften schlafen, wenn so lange keine Taste gedrückt wird; jede Taste weckt sie. An USB-Strom nie.",
+      "never": "Nie",
+      "led": "LED-Helligkeit",
+      "ledHint": "Helligkeit der Statusleuchten auf den Hälften und dem Dongle."
+    },
+    "footer": "Ausgeschaltete oder im Bluetooth-Modus befindliche Hälften erhalten geänderte Einstellungen bei der nächsten Verbindung mit dem Dongle."
+  },
+  "keys": {
+    "groups": {
+      "letters": "Buchstaben",
+      "digits": "Ziffern",
+      "basic": "Grundtasten",
+      "symbols": "Symbole",
+      "function": "Funktionstasten",
+      "navigation": "Navigation",
+      "numpad": "Ziffernblock",
+      "modifiers": "Modifikatoren",
+      "international": "International",
+      "system": "System"
+    }
+  },
+  "keymap": {
+    "title": "Belegung",
+    "description": "Klicke auf eine Taste und wähle, was sie sendet. Änderungen gelten nach dem Speichern.",
+    "layers": "Ebenen",
+    "layer": {
+      "base": "Basis",
+      "fn": "Ebene #1",
+      "sys": "Ebene #2",
+      "adj": "#1 + #2"
+    },
+    "layerHint": {
+      "base": "Was jede Taste normalerweise tippt.",
+      "fn": "Aktiv, solange du #1 hältst (rechter Daumen, grün). Transparente Tasten tippen die Basistaste.",
+      "sys": "Aktiv, solange du #2 hältst (linker Daumen, orange). Modus- und Bluetooth-Tasten bleiben, wo sie aufgedruckt sind.",
+      "adj": "Aktiv, solange du #1 und #2 hältst: die Bootloader-Tasten. Nur lesbar."
+    },
+    "keyName": "{{half}}, Reihe {{row}}, Taste {{col}}",
+    "left": "Links",
+    "right": "Rechts",
+    "kind": {
+      "layer": "Ebenentaste #{{layer}}",
+      "mic": "Mikrofontaste",
+      "action": "Funktionstaste",
+      "trans": "Transparent: tippt die Taste der Ebene darunter",
+      "none": "Macht nichts"
+    },
+    "locked": {
+      "layer": "Ebenentasten bleiben, wo sie sind: So funktionieren #1 und #2 immer und du sperrst dich nicht aus.",
+      "mic": "Die Mikrofontaste bleibt auf der erhöhten Daumentaste. Ihre Kürzel stellst du auf der Einstellungsseite ein.",
+      "system": "Bluetooth-, 2.4G- und Mac-Modus-Tasten bleiben, wo sie auf den Tastenkappen aufgedruckt sind.",
+      "adj": "Die versteckte Ebene enthält die Bootloader-Tasten und lässt sich nicht ändern."
+    },
+    "revertKey": "Änderung zurücknehmen",
+    "withMods": "Mit",
+    "capture": "Taste drücken",
+    "capturing": "Drücke eine Taste…",
+    "search": "Tasten suchen, z. B. „home“ oder „volume“",
+    "tabs": {
+      "basic": "Buchstaben & Ziffern",
+      "symbols": "Symbole",
+      "function": "F-Tasten",
+      "navigation": "Navigation",
+      "numpad": "Ziffernblock",
+      "modifiers": "Modifikatoren",
+      "media": "Medien",
+      "international": "International",
+      "special": "Spezial"
+    },
+    "special": {
+      "trans": "Transparent",
+      "transHint": "Tippt die Taste der Ebene darunter.",
+      "none": "Nichts",
+      "noneHint": "Die Taste macht auf dieser Ebene nichts."
+    },
+    "noResults": "Keine Tasten gefunden.",
+    "layoutHint": "Die Beschriftung zeigt eine US-Tastatur. Was eine Taste tippt, hängt auch vom Tastaturlayout des Computers ab.",
+    "selectHint": "Klicke auf eine Taste der Tastatur, um sie zu ändern.",
+    "unsaved_one": "{{count}} ungespeicherte Änderung",
+    "unsaved_other": "{{count}} ungespeicherte Änderungen",
+    "discard": "Verwerfen",
+    "save": "Speichern",
+    "saving": "Speichere…",
+    "saved": "Belegung gespeichert. Beide Hälften erhalten sie automatisch.",
+    "rejected": "Die Tastatur hat diese Taste abgelehnt. Wähle eine andere.",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "importAction": "Aus Datei importieren…",
+    "exportAction": "In Datei exportieren",
+    "resetAction": "Standardbelegung wiederherstellen",
+    "resetTitle": "Belegung zurücksetzen?",
+    "resetBody": "Alle Tasten erhalten wieder die Belegung, die auf den Tastenkappen steht. Einstellungen wie Haltezeiten und Mikrofon-Kürzel bleiben.",
+    "resetDone": "Standardbelegung wiederhergestellt.",
+    "import": {
+      "done_one": "{{count}} Taste importiert. Speichern, um sie zu nutzen.",
+      "done_other": "{{count}} Tasten importiert. Speichern, um sie zu nutzen.",
+      "skipped_one": "{{count}} Taste wurde ausgelassen: Die Tastatur akzeptiert sie dort nicht.",
+      "skipped_other": "{{count}} Tasten wurden ausgelassen: Die Tastatur akzeptiert sie dort nicht.",
+      "json": "Diese Datei ist kein gültiges JSON.",
+      "format": "Das ist keine axis57-Belegungsdatei.",
+      "shape": "Diese Belegungsdatei ist beschädigt oder für eine andere Tastatur."
+    },
+    "tester": {
+      "toggle": "Tastentest",
+      "hint": "Drücke Tasten auf der Tastatur: Sie leuchten hier auf, und die aktuelle Ebene wird angezeigt.",
+      "hintDemo": "Demo: Drücke Tasten auf der Tastatur dieses Computers, um die axis57 zu spielen.",
+      "count": "{{seen}} von {{total}} Tasten getestet",
+      "reset": "Neu beginnen"
+    }
+  },
+  "mic": {
+    "title": "Mikrofon",
+    "description": "Prüfe das Mikrofon der Tastatur: sprich und beobachte den Pegel, nimm ein paar Sekunden auf und hör sie dir an.",
+    "start": "Test starten",
+    "starting": "Starte…",
+    "stop": "Stopp",
+    "left_one": "noch {{count}} s",
+    "left_other": "noch {{count}} s",
+    "leftOffline": "Das Mikrofon sitzt in der linken Hälfte. Verbinde sie im 2.4G-Modus, um es zu testen.",
+    "error": {
+      "denied": "Der Browser darf das Mikrofon nicht nutzen. Erlaube es in der Adressleiste (Mikrofon-Symbol) und versuche es erneut.",
+      "notFound": "Kein Mikrofon namens „axis57 Keyboard“ gefunden. Ziehe den Dongle ab, stecke ihn wieder ein und versuche es erneut.",
+      "unsupported": "Dieser Browser kann keinen Ton aufnehmen.",
+      "offline": "Die linke Hälfte ist nicht mit dem Dongle verbunden.",
+      "device": "Der Dongle hat das Mikrofon nicht eingeschaltet.",
+      "other": "Das Mikrofon konnte nicht geöffnet werden."
+    },
+    "record": {
+      "title": "Hör dich selbst",
+      "description": "Nimm während des Tests {{seconds}} Sekunden auf und spiele sie ab.",
+      "start": "{{seconds}} s aufnehmen",
+      "recording": "Nehme auf…"
+    },
+    "hint": {
+      "mode": "Das Tastaturmikrofon funktioniert nur im 2.4G-Modus. Während des Tests bleibt es ohne gehaltene Mikrofontaste an, höchstens eine Minute.",
+      "apps": "Wähle in deiner Diktier-App „axis57 Keyboard“ als Mikrofon."
+    }
+  },
+  "firmware": {
+    "title": "Firmware",
+    "description": "Prüfe die Versionen deiner Platinen und aktualisiere sie.",
+    "yours": "Deine Tastatur",
+    "latest": "Aktuell: {{version}} ({{date}})",
+    "noBundle": "Dieser Seite liegt keine Firmware bei",
+    "noBundleHint": "Diese Kopie des Konfigurators wurde ohne Firmware-Dateien gebaut. Lade sie aus den Firmware-Releases.",
+    "connectFirst": "Verbinde den Dongle, um zu sehen, welche Firmware deine Platinen haben. Unten kannst du trotzdem Firmware installieren.",
+    "notReported": "nicht gemeldet",
+    "state": {
+      "current": "aktuell",
+      "update": "{{version}} verfügbar",
+      "newer": "neuer als {{version}}",
+      "unknown": "Version unbekannt",
+      "old": "Update nötig"
+    },
+    "update": "Aktualisieren…",
+    "install": "Installieren…",
+    "download": "Herunterladen",
+    "manualTitleSection": "Alle Firmware-Dateien",
+    "manualIntro": "Für Platinen, die sich hier noch nicht verbinden können (ältere Firmware, Bluetooth-Modus), oder zum Aufbewahren. „Installieren“ kopiert die Datei auf eine Platine im Bootloader.",
+    "dialogTitle": "{{who}} aktualisieren",
+    "dialogFrom": "Installiert: {{version}}",
+    "dialogNoVersion": "Die installierte Version ist unbekannt.",
+    "steps": {
+      "choose": "Firmware",
+      "bootloader": "Neustart",
+      "copy": "Kopieren",
+      "verify": "Prüfen"
+    },
+    "bundled": "Firmware {{version}}",
+    "localFile": "Eine .uf2-Datei von diesem Computer",
+    "localFileHint": "Zum Beispiel ein Test-Build",
+    "loadingImage": "Lade die Firmware…",
+    "imageError": {
+      "download": "Die Firmware konnte nicht geladen werden oder ist beschädigt. Lade die Seite neu und versuche es erneut.",
+      "empty": "Die Datei ist leer.",
+      "size": "Das ist keine UF2-Datei (falsche Größe).",
+      "magic": "Das ist keine UF2-Datei.",
+      "family": "Diese UF2-Datei ist für einen anderen Chip, nicht den nRF52840.",
+      "sequence": "Diese UF2-Datei ist beschädigt.",
+      "address": "Diese Datei würde den Bootloader überschreiben. Verwende ein Anwendungs-Image (axis57-…uf2)."
+    },
+    "checkName": "Prüfe, dass die Datei zur Platine passt: Dongle, linke und rechte Hälfte haben je eine eigene Datei.",
+    "wrongName": "Der Dateiname deutet auf eine andere Platine als {{who}} hin. Prüfe die Datei.",
+    "next": "Weiter",
+    "back": "Zurück",
+    "close": "Schließen",
+    "cable": "Verbinde {{who}} per USB-Kabel mit diesem Computer und schalte sie ein. Die Kopplung mit dem Dongle bleibt erhalten.",
+    "bootDongle": "Der Dongle startet als USB-Laufwerk namens NICENANO neu. Bis das Update fertig ist, tippt die Tastatur nicht.",
+    "bootHalf": "Die Hälfte startet als USB-Laufwerk namens NICENANO neu und tippt nicht, bis das Update fertig ist.",
+    "restart": "Im Bootloader neu starten",
+    "alreadyInBoot": "Ist schon im Bootloader",
+    "manualTitle": "Von Hand",
+    "manualDongle": "Drücke zweimal kurz den Reset-Knopf am Dongle, oder halte #1 + #2 und halte die Taste 0 zwei Sekunden.",
+    "manualHalf": "Drücke zweimal kurz den Reset-Knopf der Hälfte, oder halte #1 + #2 und halte die äußerste Taste der Reihe 1 (links Esc, rechts `) zwei Sekunden.",
+    "copyIntro": "Auf diesem Computer ist jetzt ein Laufwerk namens NICENANO. Kopiere die Firmware darauf.",
+    "pickDrive": "Laufwerk NICENANO wählen",
+    "pickHint": "Wähle im Ordnerdialog das Laufwerk selbst: „NICENANO“ unter Geräte (Windows: Dieser PC; macOS: Orte; Linux: meist /media/<du>/NICENANO). Es darf immer nur eine Platine im Bootloader sein.",
+    "byHand": "Oder selbst kopieren",
+    "byHandHint": "Lade die Datei herunter und ziehe sie im Dateimanager auf das Laufwerk NICENANO.",
+    "copied": "Habe ich kopiert",
+    "writing": "Kopiere die Firmware…",
+    "dontUnplug": "Die Platine nicht abziehen, bis sie neu startet.",
+    "waiting": "Warte, bis {{who}} mit der neuen Firmware neu startet…",
+    "done": {
+      "ok": "{{who}} läuft jetzt mit {{version}}.",
+      "copied": "Die Firmware wurde auf {{who}} kopiert.",
+      "mismatch": "{{who}} ist zurück, meldet aber {{version}}.",
+      "unconfirmed": "Das Kopieren ist fertig, aber {{who}} ist noch nicht zurück.",
+      "unconfirmedHint": "Sie startet von selbst neu, wenn die Kopie vollständig ist. Bleibt sie ein Laufwerk, kopiere die Datei erneut. Prüfe die Versionen hier, sobald sie zurück ist."
+    },
+    "errors": {
+      "offline": "{{who}} ist nicht mit dem Dongle verbunden. Starte sie von Hand neu (siehe unten) und mach weiter.",
+      "bootloader": "Die Tastatur ist nicht im Bootloader neu gestartet. Starte sie von Hand neu.",
+      "stillThere": "{{who}} scheint noch zu laufen. Wenn kein Laufwerk NICENANO erschienen ist, starte sie von Hand neu.",
+      "notUf2": "Dieser Ordner ist nicht das Bootloader-Laufwerk. Wähle das Laufwerk namens NICENANO.",
+      "pick": "Das Laufwerk ließ sich nicht öffnen. Kopiere die Datei stattdessen von Hand.",
+      "readOnly": "Der Browser darf auf dieses Laufwerk nicht schreiben. Kopiere die Datei stattdessen von Hand.",
+      "write": "Kopieren fehlgeschlagen. Prüfe, ob die Platine noch im Bootloader ist, und versuche es erneut, oder kopiere die Datei von Hand."
+    }
+  },
+  "about": {
+    "title": "Info",
+    "version": "Konfigurator {{version}}, Protokoll {{protocol}}",
+    "dongle": "Dongle {{version}}",
+    "privacy": {
+      "title": "Läuft in deinem Browser",
+      "body": "Die Seite spricht per WebHID mit dem Dongle und sendet nichts woandershin. Einstellungen liegen auf der Tastatur; die Seite merkt sich nur Sprache und Design."
+    },
+    "browsers": {
+      "title": "Browser",
+      "body": "Chrome, Edge und andere Chromium-Browser unter Windows, macOS und Linux. Safari, Firefox und mobilen Browsern fehlt WebHID."
+    },
+    "languages": {
+      "title": "Sprachen",
+      "body": "Übersetzungen außer Englisch und Chinesisch können Fehler enthalten."
+    },
+    "licenses": {
+      "title": "Open Source",
+      "body": "Gebaut mit React, Vite, Tailwind CSS, shadcn/ui, Base UI, Framer Motion, i18next und Lucide-Icons (MIT-/ISC-Lizenzen)."
+    }
+  }
+}
