@@ -1,0 +1,54 @@
+import { createHash } from 'node:crypto'
+import { expect, test } from '@playwright/test'
+
+test.use({ locale: 'en-US' })
+
+/** A tiny valid nRF52840 UF2 (same layout as src/firmware/uf2.ts makeUf2). */
+function uf2(n: number): Buffer {
+  const b = Buffer.alloc(n * 512)
+  for (let i = 0; i < n; i++) {
+    const o = i * 512
+    b.writeUInt32LE(0x0a324655, o)
+    b.writeUInt32LE(0x9e5d5157, o + 4)
+    b.writeUInt32LE(0x2000, o + 8)
+    b.writeUInt32LE(0x26000 + 256 * i, o + 12)
+    b.writeUInt32LE(256, o + 16)
+    b.writeUInt32LE(i, o + 20)
+    b.writeUInt32LE(n, o + 24)
+    b.writeUInt32LE(0xada52840, o + 28)
+    b.writeUInt32LE(0x0ab16f30, o + 508)
+  }
+  return b
+}
+
+test.beforeEach(async ({ page }) => {
+  const img = uf2(16)
+  const sha256 = createHash('sha256').update(img).digest('hex')
+  const files = ['dongle', 'left', 'right'].map((t, i) => ({
+    target: t,
+    hw: [1, 16, 17][i],
+    name: `axis57-${t}-v0.3.0.uf2`,
+    size: img.length,
+    sha256,
+  }))
+  await page.route('**/firmware/manifest.json', (r) =>
+    r.fulfill({ json: { version: 'v0.3.0', date: '2026-11-28', files } }),
+  )
+  await page.route('**/firmware/*.uf2', (r) =>
+    r.fulfill({ body: img, contentType: 'application/octet-stream' }),
+  )
+})
+
+test('firmware: update the right half in the demo', async ({ page }) => {
+  await page.goto('/?demo#/firmware')
+  await expect(page.getByTestId('fw-state-2')).toHaveText('v0.3.0 available')
+  await page.getByTestId('fw-update-2').click()
+  await expect(page.getByTestId('fw-use-bundled')).toContainText('v0.3.0')
+  await page.getByTestId('fw-next').click()
+  await expect(page.getByTestId('fw-dialog')).toContainText('USB cable')
+  await page.getByTestId('fw-boot').click()
+  await page.getByTestId('fw-pick-drive').click()
+  await expect(page.getByTestId('fw-done')).toHaveAttribute('data-result', 'ok', { timeout: 8000 })
+  await page.getByTestId('fw-close').click()
+  await expect(page.getByTestId('fw-state-2')).toHaveText('up to date')
+})

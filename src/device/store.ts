@@ -100,12 +100,26 @@ export class DeviceStore {
 
   async connectDemo(opts: MockOptions = { live: true }) {
     await this.disconnect()
-    this.mock = new MockDongle(opts)
-    this.mock.onReboot = () => {
-      // the demo dongle "comes back" after a short while
-      void this.drop('reconnecting').then(() => setTimeout(() => void this.connectDemo(opts), 1500))
+    const mock = new MockDongle(opts)
+    this.mock = mock
+    mock.onReboot = () => {
+      mock.inBootloader = true
+      // the demo dongle comes back after a short while, unless an update waits for a file
+      void this.drop('reconnecting').then(() => {
+        if (!mock.holdBootloader) setTimeout(() => void this.demoBoot(), 1500)
+      })
     }
-    await this.attach(new MockTransport(this.mock), true)
+    await this.attach(new MockTransport(mock), true)
+  }
+
+  /** Demo: the dongle leaves its bootloader and enumerates again. */
+  async demoBoot() {
+    const mock = this.mock
+    if (!mock || !mock.inBootloader) return
+    mock.inBootloader = false
+    mock.holdBootloader = false
+    if (mock.live) mock.startLive()
+    await this.attach(new MockTransport(mock), true)
   }
 
   async disconnect() {

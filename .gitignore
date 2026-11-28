@@ -26,3 +26,6 @@ dist-ssr
 # test output
 playwright-report
 test-results
+
+# bundled firmware (scripts/firmware-manifest.mjs)
+public/firmware

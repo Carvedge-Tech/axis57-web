@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest'
+import { compareVersions, parseVersion, updateState } from './version'
+
+describe('firmware versions', () => {
+  it('parses git describe output', () => {
+    expect(parseVersion('v0.2.0')).toMatchObject({ major: 0, minor: 2, patch: 0, commits: 0, dirty: false })
+    expect(parseVersion('v1.10.3-4-gabc1234-dirty')).toMatchObject({
+      minor: 10,
+      patch: 3,
+      commits: 4,
+      dirty: true,
+    })
+    expect(parseVersion('v0.2.0-rc1')).toMatchObject({ pre: 'rc1' })
+    expect(parseVersion('v0.2.0-rc1+dirty')).toMatchObject({ pre: 'rc1' })
+    expect(parseVersion('dev')).toBeNull()
+    expect(parseVersion('')).toBeNull()
+  })
+  it('orders versions', () => {
+    expect(compareVersions('v0.1.0', 'v0.2.0')).toBeLessThan(0)
+    expect(compareVersions('v0.10.0', 'v0.9.9')).toBeGreaterThan(0)
+    expect(compareVersions('v0.2.0', 'v0.2.0')).toBe(0)
+    expect(compareVersions('v0.2.0-rc1', 'v0.2.0')).toBeLessThan(0)
+    expect(compareVersions('v0.2.0-3-gabcdef0', 'v0.2.0')).toBeGreaterThan(0)
+    expect(compareVersions('dev', 'v0.2.0')).toBeNull()
+  })
+  it('says whether to update', () => {
+    expect(updateState('v0.1.0', 'v0.2.0')).toBe('update')
+    expect(updateState('v0.2.0', 'v0.2.0')).toBe('current')
+    expect(updateState('v0.3.0', 'v0.2.0')).toBe('newer')
+    expect(updateState('dev', 'v0.2.0')).toBe('unknown')
+    expect(updateState(null, 'v0.2.0')).toBe('unknown')
+  })
+})

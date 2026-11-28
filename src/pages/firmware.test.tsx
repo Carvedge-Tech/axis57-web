@@ -1,0 +1,98 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { App } from '@/App'
+import i18n from '@/i18n'
+import { DeviceStore } from '@/device/store'
+import { sha256Hex, type FwManifest } from '@/firmware/manifest'
+import { makeUf2 } from '@/firmware/uf2'
+import { firmwareUpdater } from '@/firmware/updater'
+
+const env = {
+  hasHid: true,
+  secure: true,
+  userAgent:
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36',
+}
+
+const IMG = makeUf2(8)
+
+async function serve(version = 'v0.3.0') {
+  const sha = await sha256Hex(IMG)
+  const files = [
+    { target: 'dongle', hw: 1, name: `axis57-dongle-${version}.uf2`, size: IMG.length, sha256: sha },
+    { target: 'left', hw: 16, name: `axis57-left-${version}.uf2`, size: IMG.length, sha256: sha },
+    { target: 'right', hw: 17, name: `axis57-right-${version}.uf2`, size: IMG.length, sha256: sha },
+  ]
+  const m: FwManifest = { version, date: '2026-11-28', files: files as FwManifest['files'] }
+  vi.stubGlobal('fetch', async (url: string) => {
+    if (url.endsWith('manifest.json')) return { ok: true, json: async () => m } as Response
+    if (url.endsWith('.uf2')) return { ok: true, arrayBuffer: async () => IMG.slice().buffer } as Response
+    return { ok: false, status: 404 } as Response
+  })
+}
+
+async function open(connect = true) {
+  await i18n.changeLanguage('en')
+  window.location.hash = '#/firmware'
+  const store = new DeviceStore(null)
+  render(<App env={env} store={store} />)
+  if (connect) await store.connectDemo({ latency: 0 })
+  await screen.findByTestId('firmware-page')
+  return { store, mock: store.mock }
+}
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('Firmware page', () => {
+  it('shows installed versions against the bundled release', async () => {
+    await serve()
+    await open()
+    expect(await screen.findByTestId('fw-latest')).toHaveTextContent('Latest: v0.3.0')
+    expect(screen.getByTestId('fw-version-0')).toHaveTextContent('v0.2.0')
+    expect(screen.getByTestId('fw-state-0')).toHaveTextContent('v0.3.0 available')
+  })
+
+  it('updates the dongle end to end (demo drive)', async () => {
+    await serve()
+    const { store } = await open()
+    await screen.findByText('Latest: v0.3.0 (2026-11-28)')
+    await userEvent.click(screen.getByTestId('fw-update-0'))
+    const dlg = await screen.findByTestId('fw-dialog')
+    await waitFor(() => expect(within(dlg).getByTestId('fw-next')).toBeEnabled())
+    await userEvent.click(within(dlg).getByTestId('fw-next'))
+    await userEvent.click(within(dlg).getByTestId('fw-boot'))
+    await within(dlg).findByTestId('fw-pick-drive')
+    // the page stays while the dongle is away
+    expect(store.getSnapshot().conn).toBe('reconnecting')
+    await userEvent.click(within(dlg).getByTestId('fw-pick-drive'))
+    const done = await within(dlg).findByTestId('fw-done', {}, { timeout: 4000 })
+    expect(done).toHaveAttribute('data-result', 'ok')
+    expect(done).toHaveTextContent('The Dongle now runs v0.3.0.')
+    await userEvent.click(within(dlg).getByTestId('fw-close'))
+    await waitFor(() => expect(screen.getByTestId('fw-state-0')).toHaveTextContent('up to date'))
+  })
+
+  it('rejects a wrong local file', async () => {
+    await serve()
+    await open()
+    await userEvent.click(screen.getByTestId('fw-update-1'))
+    const input = await screen.findByTestId('fw-file')
+    await userEvent.upload(input, new File([new Uint8Array(512)], 'notes.uf2'))
+    expect(await screen.findByText('This is not a UF2 file.')).toBeInTheDocument()
+  })
+
+  it('without a dongle lists the files for installing by hand', async () => {
+    await serve()
+    const { store } = await open(false)
+    expect(await screen.findByTestId('fw-file-axis57-left-v0.3.0.uf2')).toBeInTheDocument()
+    expect(screen.getByText(/Connect the dongle to see/)).toBeInTheDocument()
+    expect(firmwareUpdater(store).getSnapshot().open).toBe(false)
+  })
+
+  it('says when the site has no firmware', async () => {
+    vi.stubGlobal('fetch', async () => ({ ok: false, status: 404 }) as Response)
+    await open()
+    expect(await screen.findByTestId('fw-latest')).toHaveTextContent('No firmware attached')
+  })
+})

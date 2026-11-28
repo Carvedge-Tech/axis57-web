@@ -261,6 +261,7 @@ export class MockDongle {
         return { status: 'OK' }
       },
     }
+    this.live = !!opts.live
     if (opts.live) this.startLive()
   }
 
@@ -401,7 +402,29 @@ export class MockDongle {
     setTimeout(() => this.deliver(encodeEvent('EVT_STATUS', encodeStatus(s))), this.latency)
   }
 
-  private startLive() {
+  /** In its bootloader (demo): gone until a firmware file is written. */
+  inBootloader = false
+  /** Stay in the bootloader after BOOTLOADER (an update is running) instead of coming back. */
+  holdBootloader = false
+  readonly live: boolean
+
+  /** Demo update: @p target now runs @p version (null: unknown, keep). */
+  flash(target: number, version: string | null) {
+    if (target === Target.DONGLE) {
+      if (version) this.info.version = version
+      return
+    }
+    const h = this.halves[target - 1]
+    setTimeout(() => {
+      this.setHalf((target - 1) as 0 | 1, {
+        link: Link.UP,
+        info: h.info ? { ...h.info, version: version ?? h.info.version } : h.info,
+      })
+    }, 1200)
+  }
+
+  startLive() {
+    if (this.timer) return
     let tick = 0
     this.lastStatus = ''
     this.timer = setInterval(() => {

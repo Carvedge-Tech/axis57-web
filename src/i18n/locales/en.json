@@ -319,5 +319,87 @@
       "mode": "The keyboard microphone works only in 2.4G mode. During the test it stays on without holding the mic key, for one minute at most.",
       "apps": "In your dictation app, choose “axis57 Keyboard” as the microphone."
     }
+  },
+  "firmware": {
+    "title": "Firmware",
+    "description": "Check the versions on your boards and update them.",
+    "yours": "Your keyboard",
+    "latest": "Latest: {{version}} ({{date}})",
+    "noBundle": "No firmware attached to this site",
+    "noBundleHint": "This copy of the configurator was built without firmware files. Get them from the firmware releases.",
+    "connectFirst": "Connect the dongle to see which firmware your boards run. You can still install firmware below.",
+    "notReported": "not reported",
+    "state": {
+      "current": "up to date",
+      "update": "{{version}} available",
+      "newer": "newer than {{version}}",
+      "unknown": "version unknown",
+      "old": "update needed"
+    },
+    "update": "Update…",
+    "install": "Install…",
+    "download": "Download",
+    "manualTitleSection": "All firmware files",
+    "manualIntro": "For boards that can't connect here yet (older firmware, Bluetooth mode) or to keep a copy. Install copies the file onto a board in its bootloader.",
+    "dialogTitle": "Update {{who}}",
+    "dialogFrom": "Installed now: {{version}}",
+    "dialogNoVersion": "The installed version is not known.",
+    "steps": {
+      "choose": "Firmware",
+      "bootloader": "Restart",
+      "copy": "Copy",
+      "verify": "Check"
+    },
+    "bundled": "Firmware {{version}}",
+    "localFile": "A .uf2 file from this computer",
+    "localFileHint": "For example a test build",
+    "loadingImage": "Loading the firmware…",
+    "imageError": {
+      "download": "The firmware could not be downloaded or is damaged. Reload the page and try again.",
+      "empty": "The file is empty.",
+      "size": "This is not a UF2 file (its size is wrong).",
+      "magic": "This is not a UF2 file.",
+      "family": "This UF2 file is for another chip, not the nRF52840.",
+      "sequence": "This UF2 file is damaged.",
+      "address": "This file would overwrite the bootloader. Use an application image (axis57-…uf2)."
+    },
+    "checkName": "Make sure this file is for the board you are updating: dongle, left and right half each have their own file.",
+    "wrongName": "The file name suggests another board than the {{who}}. Check the file.",
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "cable": "Connect the {{who}} to this computer with a USB cable and switch it on. It stays paired with the dongle.",
+    "bootDongle": "The dongle restarts as a USB drive named NICENANO. The keyboard stops typing until the update is done.",
+    "bootHalf": "The half restarts as a USB drive named NICENANO and stops typing until the update is done.",
+    "restart": "Restart into bootloader",
+    "alreadyInBoot": "It's in the bootloader already",
+    "manualTitle": "By hand",
+    "manualDongle": "Double-press the reset button on the dongle, or hold #1 + #2 on the keyboard and hold the 0 key for 2 seconds.",
+    "manualHalf": "Double-press the reset button on the half, or hold #1 + #2 and hold the outermost key of row 1 (Esc on the left, ` on the right) for 2 seconds.",
+    "copyIntro": "A drive named NICENANO is now on this computer. Copy the firmware onto it.",
+    "pickDrive": "Choose the NICENANO drive",
+    "pickHint": "In the folder dialog, select the drive itself: “NICENANO” under Devices (Windows: This PC; macOS: Locations; Linux: usually /media/<you>/NICENANO). Only one board may be in the bootloader at a time.",
+    "byHand": "Or copy it yourself",
+    "byHandHint": "Download the file and drag it onto the NICENANO drive in your file manager.",
+    "copied": "I copied it",
+    "writing": "Copying the firmware…",
+    "dontUnplug": "Don't unplug the board until it restarts.",
+    "waiting": "Waiting for the {{who}} to restart with the new firmware…",
+    "done": {
+      "ok": "The {{who}} now runs {{version}}.",
+      "copied": "The firmware was copied to the {{who}}.",
+      "mismatch": "The {{who}} is back, but it reports {{version}}.",
+      "unconfirmed": "The copy finished, but the {{who}} did not come back yet.",
+      "unconfirmedHint": "It restarts on its own when the copy is complete. If it stays a drive, copy the file again. Check the versions here once it is back."
+    },
+    "errors": {
+      "offline": "The {{who}} is not connected to the dongle. Restart it by hand (see below) and continue.",
+      "bootloader": "The keyboard did not restart into the bootloader. Restart it by hand.",
+      "stillThere": "The {{who}} still seems to be running. If no NICENANO drive appeared, restart it by hand.",
+      "notUf2": "That folder is not the bootloader drive. Choose the drive named NICENANO.",
+      "pick": "The drive could not be opened. Copy the file by hand instead.",
+      "readOnly": "The browser may not write to that drive. Copy the file by hand instead.",
+      "write": "Copying failed. Check that the board is still in the bootloader and try again, or copy the file by hand."
+    }
   }
 }

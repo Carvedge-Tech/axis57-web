@@ -8,6 +8,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { DeviceStoreContext } from '@/device/context'
 import { deviceStore, type DeviceStore } from '@/device/store'
 import { currentEnv, supportProblem, type SupportEnv } from '@/lib/support'
+import { FirmwarePage } from '@/pages/firmware'
 import { KeymapPage } from '@/pages/keymap'
 import { MicrophonePage } from '@/pages/microphone'
 import { OverviewPage } from '@/pages/overview'
@@ -68,14 +69,7 @@ export function App({ env = currentEnv(), store = deviceStore }: { env?: Support
                       </RequireDevice>
                     }
                   />
-                  <Route
-                    path="/firmware"
-                    element={
-                      <RequireDevice>
-                        <PlaceholderPage titleKey="nav.firmware" />
-                      </RequireDevice>
-                    }
-                  />
+                  <Route path="/firmware" element={<FirmwarePage />} />
                   <Route path="/about" element={<PlaceholderPage titleKey="nav.about" />} />
                 </Routes>
               </AppShell>
