@@ -34,6 +34,7 @@ export function KeyboardView({
   onSelect,
   changed,
   pressed,
+  tested,
   rejected,
 }: {
   map: Binding[][]
@@ -42,6 +43,8 @@ export function KeyboardView({
   onSelect?: (pos: number) => void
   changed?: ReadonlySet<number>
   pressed?: ReadonlySet<number>
+  /** Key tester: keys pressed at least once. */
+  tested?: ReadonlySet<number>
   rejected?: number | null
 }) {
   const { t } = useTranslation()
@@ -83,6 +86,7 @@ export function KeyboardView({
               type="button"
               data-pos={k.pos}
               data-testid={`key-${k.pos}`}
+              data-down={down ? '' : undefined}
               aria-label={label(k)}
               aria-pressed={sel}
               onClick={() => onSelect?.(k.pos)}
@@ -105,6 +109,12 @@ export function KeyboardView({
             >
               <CapContent label={l} inherited={inh ? capLabel(inh) : null} />
               {locked && <LockBadge />}
+              {tested?.has(k.pos) && !down && (
+                <span
+                  className="bg-fn/70 absolute inset-x-[22%] bottom-[9%] h-[0.12em] rounded-full"
+                  data-testid={`tested-${k.pos}`}
+                />
+              )}
               {changed?.has(k.pos) && (
                 <span
                   className="bg-fn absolute top-[7%] left-[8%] size-[0.38em] rounded-full"

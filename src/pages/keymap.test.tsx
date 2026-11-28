@@ -104,4 +104,39 @@ describe('Keymap editor', () => {
     expect(await screen.findByTestId('unsaved-bar')).toBeInTheDocument()
     expect(within(screen.getByTestId('key-12')).getByText('Ctrl')).toBeInTheDocument()
   })
+
+  it('key tester: lights pressed keys, follows the layer, counts tested keys, stops on the dongle', async () => {
+    const { mock } = await open()
+    await userEvent.click(screen.getByTestId('key-tester'))
+    await waitFor(() => expect(mock.keyEvents).toBe(true))
+    expect(screen.getByTestId('tester-count')).toHaveTextContent('0 of 57')
+
+    mock.pressKey(12, true)
+    await waitFor(() => expect(screen.getByTestId('key-12')).toHaveAttribute('data-down'))
+    mock.pressKey(12, false)
+    await waitFor(() => expect(screen.getByTestId('key-12')).not.toHaveAttribute('data-down'))
+    expect(screen.getByTestId('tested-12')).toBeInTheDocument()
+
+    // holding #1 shows layer FN, #1 + #2 the hidden layer
+    mock.pressKey(56, true)
+    await waitFor(() => expect(screen.getByTestId('layer-fn')).toHaveAttribute('aria-selected', 'true'))
+    mock.pressKey(26, true)
+    await waitFor(() => expect(screen.getByTestId('layer-adj')).toHaveAttribute('aria-selected', 'true'))
+    mock.pressKey(26, false)
+    mock.pressKey(56, false)
+    await waitFor(() => expect(screen.getByTestId('layer-base')).toHaveAttribute('aria-selected', 'true'))
+    expect(screen.getByTestId('tester-count')).toHaveTextContent('3 of 57')
+
+    await userEvent.click(screen.getByTestId('key-tester'))
+    await waitFor(() => expect(mock.keyEvents).toBe(false))
+    expect(screen.queryByTestId('tester-bar')).not.toBeInTheDocument()
+  })
+
+  it('key tester is switched off on the dongle when leaving the page', async () => {
+    const { mock } = await open()
+    await userEvent.click(screen.getByTestId('key-tester'))
+    await waitFor(() => expect(mock.keyEvents).toBe(true))
+    await userEvent.click(screen.getByTestId('nav-overview'))
+    await waitFor(() => expect(mock.keyEvents).toBe(false))
+  })
 })

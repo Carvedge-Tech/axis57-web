@@ -28,6 +28,7 @@ import {
   encodeInfo,
   encodeCrc,
   encodeErrLoc,
+  encodeKeyEvent,
   encodeKeymap,
   encodeLocks,
   encodeResponse,
@@ -223,6 +224,13 @@ export class MockDongle {
         this.maybeEmitStatus()
         return { status: 'OK' }
       },
+      KEY_EVENTS: ({ on }) => {
+        this.keyEvents = !!on
+        if (on) this.flags |= StatusFlag.KEY_EVENTS
+        else this.flags &= ~StatusFlag.KEY_EVENTS
+        this.maybeEmitStatus()
+        return { status: 'OK' }
+      },
       KEYMAP_RESET: () => {
         this.staging = null
         this.flags &= ~StatusFlag.KM_DIRTY
@@ -301,6 +309,29 @@ export class MockDongle {
   }
 
   /** Change a half and send EVT_STATUS like the dongle does. */
+  keyEvents = false
+  private held = new Set<number>()
+
+  /**
+   * A key on a half went down / up: EVT_KEY like the dongle (layer mask
+   * from the layer keys held, ADJ when FN and SYS both are).
+   */
+  pressKey(pos: number, pressed: boolean) {
+    if (pressed) this.held.add(pos)
+    else this.held.delete(pos)
+    let layers = 1
+    for (const p of this.held) {
+      const b = this.keymap[0][p]
+      if (b.type === BindingType.MO) layers |= 1 << b.p1
+    }
+    if ((layers & 0b110) === 0b110) layers |= 0b1000
+    if (!this.keyEvents) return
+    setTimeout(
+      () => this.deliver(encodeEvent('EVT_KEY', encodeKeyEvent({ pos, pressed: pressed ? 1 : 0, layers }))),
+      this.latency,
+    )
+  }
+
   setHalf(i: 0 | 1, patch: Partial<MockHalf>) {
     Object.assign(this.halves[i], patch)
     const info = this.halves[i].info

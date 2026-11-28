@@ -40,3 +40,14 @@ test('keymap: reset to default after confirmation', async ({ page }) => {
   await expect(page.getByText('Default keymap restored.')).toBeVisible()
   await expect(page.getByTestId('key-12')).toContainText('Caps')
 })
+
+test('key tester in the demo: the computer keyboard plays the axis57', async ({ page }) => {
+  await page.goto('/?demo#/keymap')
+  await page.getByTestId('key-tester').click()
+  await expect(page.getByTestId('tester-bar')).toBeVisible()
+  await page.keyboard.down('KeyQ')
+  await expect(page.getByTestId('key-7')).toHaveAttribute('data-down', '')
+  await page.keyboard.up('KeyQ')
+  await expect(page.getByTestId('key-7')).not.toHaveAttribute('data-down', '')
+  await expect(page.getByTestId('tester-count')).toHaveText('1 of 57 keys tested')
+})

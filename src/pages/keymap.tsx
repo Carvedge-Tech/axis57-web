@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  Activity,
   Download,
   EllipsisVertical,
   Lock,
@@ -25,7 +26,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
-import { KEY_BY_POS } from '@/data/layout'
+import { Switch } from '@/components/ui/switch'
+import { useDeviceState, useDeviceStore } from '@/device/context'
+import { KEY_BY_USAGE } from '@/keys/hid'
+import { useKeyTester } from '@/keys/use-key-tester'
+import { BindingType } from '@/protocol/constants'
+import { KEYS, KEY_BY_POS } from '@/data/layout'
 import { DeviceError } from '@/device/client'
 import { dirtyCount, useKeymapEditor } from '@/keys/editor'
 import { changes, exportKeymap, importKeymap } from '@/keys/keymap-model'
@@ -47,6 +53,8 @@ export function KeymapPage() {
   const [selected, setSelected] = useState<number | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
+  const store = useDeviceStore()
+  const { demo } = useDeviceState()
 
   useEffect(() => {
     void editor.load()
@@ -72,6 +80,35 @@ export function KeymapPage() {
     },
     [t],
   )
+
+  const tester = useKeyTester(fail)
+  // while testing, show the layer the keyboard is on
+  const shownLayer = tester.on && tester.layers > 1 ? 31 - Math.clz32(tester.layers) : layer
+
+  // demo: the computer's keyboard plays the axis57 (base layer positions)
+  useEffect(() => {
+    if (!tester.on || !demo || !st.device) return
+    const base = st.device[0]
+    const posOf = (code: string) => {
+      const usage = [...KEY_BY_USAGE.values()].find((k) => k.code === code)?.usage
+      return usage === undefined
+        ? -1
+        : base.findIndex((b) => b.type === BindingType.KEY && b.p1 === 0 && b.p2 === usage)
+    }
+    const on = (down: boolean) => (e: KeyboardEvent) => {
+      if (e.repeat || (e.target as HTMLElement)?.tagName === 'INPUT') return
+      const p = posOf(e.code)
+      if (p >= 0) store.mock?.pressKey(p, down)
+    }
+    const d = on(true)
+    const u = on(false)
+    window.addEventListener('keydown', d)
+    window.addEventListener('keyup', u)
+    return () => {
+      window.removeEventListener('keydown', d)
+      window.removeEventListener('keyup', u)
+    }
+  }, [tester.on, demo, st.device, store])
 
   const save = useCallback(async () => {
     try {
@@ -162,6 +199,15 @@ export function KeymapPage() {
         description={t('keymap.description')}
         actions={
           <>
+            <label className="mr-2 flex cursor-pointer items-center gap-2 text-sm font-medium">
+              <Switch
+                checked={tester.on}
+                onCheckedChange={(on) => void tester.setOn(on)}
+                disabled={!ready}
+                data-testid="key-tester"
+              />
+              {t('keymap.tester.toggle')}
+            </label>
             <Button
               variant="ghost"
               size="icon-sm"
@@ -237,14 +283,15 @@ export function KeymapPage() {
           <button
             key={l.id}
             role="tab"
-            aria-selected={layer === l.id}
+            aria-selected={shownLayer === l.id}
             data-testid={`layer-${l.key}`}
             onClick={() => setLayer(l.id)}
             className={cn(
               'relative flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
-              layer === l.id
+              shownLayer === l.id
                 ? 'border-foreground bg-foreground text-background'
                 : 'hover:bg-muted text-muted-foreground',
+              tester.on && tester.layers & (1 << l.id) && shownLayer !== l.id && 'border-fn text-foreground',
             )}
           >
             <span className={cn('size-2 rounded-full', l.dot)} />
@@ -256,17 +303,36 @@ export function KeymapPage() {
           </button>
         ))}
       </div>
-      <p className="text-muted-foreground mb-5 text-sm">{t(`keymap.layerHint.${LAYERS[layer].key}`)}</p>
+      {tester.on ? (
+        <div
+          className="bg-fn/10 border-fn/30 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-2.5 text-sm"
+          data-testid="tester-bar"
+        >
+          <Activity className="text-fn size-4" />
+          <span className="font-medium">{t(demo ? 'keymap.tester.hintDemo' : 'keymap.tester.hint')}</span>
+          <span className="flex-1" />
+          <span className="text-muted-foreground tabular-nums" data-testid="tester-count">
+            {t('keymap.tester.count', { seen: tester.seen.size, total: KEYS.length })}
+          </span>
+          <Button variant="ghost" size="sm" onClick={tester.resetSeen} disabled={!tester.seen.size}>
+            {t('keymap.tester.reset')}
+          </Button>
+        </div>
+      ) : (
+        <p className="text-muted-foreground mb-5 text-sm">{t(`keymap.layerHint.${LAYERS[layer].key}`)}</p>
+      )}
 
       <div className="bg-card ring-foreground/10 mb-6 rounded-2xl p-4 ring-1 md:p-6">
         {ready ? (
           <KeyboardView
             map={st.draft!}
-            layer={layer}
+            layer={shownLayer}
             selected={selected}
+            pressed={tester.on ? tester.down : undefined}
+            tested={tester.on ? tester.seen : undefined}
             onSelect={(p) => setSelected((s) => (s === p ? null : p))}
             changed={changed}
-            rejected={st.rejected?.layer === layer ? st.rejected.pos : null}
+            rejected={st.rejected?.layer === shownLayer ? st.rejected.pos : null}
           />
         ) : (
           <Skeleton className="aspect-[2.6/1] w-full rounded-xl" />
@@ -276,10 +342,10 @@ export function KeymapPage() {
       {ready && geom ? (
         <KeyPicker
           geom={geom}
-          layer={layer}
-          binding={st.draft![layer][geom.pos]}
-          original={st.device![layer][geom.pos]}
-          onChange={(b: Binding) => editor.edit(layer, geom.pos, b)}
+          layer={shownLayer}
+          binding={st.draft![shownLayer][geom.pos]}
+          original={st.device![shownLayer][geom.pos]}
+          onChange={(b: Binding) => editor.edit(shownLayer, geom.pos, b)}
         />
       ) : (
         <div className="text-muted-foreground flex items-center justify-center gap-2 rounded-2xl border border-dashed py-10 text-sm">

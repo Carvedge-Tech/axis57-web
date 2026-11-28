@@ -283,6 +283,13 @@
       "json": "This file is not valid JSON.",
       "format": "This is not an axis57 keymap file.",
       "shape": "This keymap file is damaged or for another keyboard."
+    },
+    "tester": {
+      "toggle": "Key tester",
+      "hint": "Press keys on the keyboard: they light up here, and the layer you are on is shown.",
+      "hintDemo": "Demo: press keys on this computer's keyboard to play the axis57.",
+      "count": "{{seen}} of {{total}} keys tested",
+      "reset": "Start over"
     }
   }
 }
