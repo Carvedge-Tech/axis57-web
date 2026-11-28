@@ -202,5 +202,87 @@
       "international": "国际",
       "system": "系统"
     }
+  },
+  "keymap": {
+    "title": "键位",
+    "description": "点一个键，再选它要发送的按键。保存后生效。",
+    "layers": "层",
+    "layer": {
+      "base": "基础层",
+      "fn": "第 1 层",
+      "sys": "第 2 层",
+      "adj": "#1 + #2"
+    },
+    "layerHint": {
+      "base": "每个键平时打出的内容。",
+      "fn": "按住 #1（右拇指，绿色）时生效。透明的键打出基础层的键。",
+      "sys": "按住 #2（左拇指，橙色）时生效。模式键和蓝牙键固定在键帽印字的位置。",
+      "adj": "同时按住 #1 和 #2 时生效，是 bootloader 键，只读。"
+    },
+    "keyName": "{{half}}，第 {{row}} 行第 {{col}} 个键",
+    "left": "左手",
+    "right": "右手",
+    "kind": {
+      "layer": "层切换键 #{{layer}}",
+      "mic": "麦克风键",
+      "action": "功能键",
+      "trans": "透明：打出下一层的键",
+      "none": "不做任何事"
+    },
+    "locked": {
+      "layer": "层切换键不能移动，保证 #1 和 #2 一直可用，不会把自己锁在外面。",
+      "mic": "麦克风键固定在凸起的拇指键上。它的快捷键在“设置”页修改。",
+      "system": "蓝牙、2.4G 和 Mac 模式键固定在键帽印字的位置。",
+      "adj": "隐藏层放的是 bootloader 键，不能修改。"
+    },
+    "revertKey": "撤销修改",
+    "withMods": "组合",
+    "capture": "按键录入",
+    "capturing": "请按一个键…",
+    "search": "搜索按键，比如“home”或“音量”",
+    "tabs": {
+      "basic": "字母和数字",
+      "symbols": "符号",
+      "function": "F 键",
+      "navigation": "导航",
+      "numpad": "小键盘",
+      "modifiers": "修饰键",
+      "media": "媒体",
+      "international": "国际",
+      "special": "特殊"
+    },
+    "special": {
+      "trans": "透明",
+      "transHint": "打出下一层的键。",
+      "none": "无",
+      "noneHint": "这个键在本层不做任何事。"
+    },
+    "noResults": "没有找到按键。",
+    "layoutHint": "标签按美式键盘显示。实际打出的字符还取决于电脑上设置的键盘布局。",
+    "selectHint": "点击键盘上的一个键来修改它。",
+    "unsaved_one": "{{count}} 处未保存的修改",
+    "unsaved_other": "{{count}} 处未保存的修改",
+    "discard": "放弃",
+    "save": "保存",
+    "saving": "正在保存…",
+    "saved": "键位已保存，两只手会自动同步。",
+    "rejected": "键盘不接受这个键，请换一个。",
+    "undo": "撤销",
+    "redo": "重做",
+    "importAction": "从文件导入…",
+    "exportAction": "导出到文件",
+    "resetAction": "恢复默认键位",
+    "resetTitle": "恢复默认键位？",
+    "resetBody": "所有键恢复为键帽上印的内容。按住时间、麦克风快捷键等设置保持不变。",
+    "resetDone": "已恢复默认键位。",
+    "import": {
+      "done_one": "已导入 {{count}} 个键，保存后生效。",
+      "done_other": "已导入 {{count}} 个键，保存后生效。",
+      "skipped_one": "有 {{count}} 个键没有导入：键盘在那个位置不接受它。",
+      "skipped_other": "有 {{count}} 个键没有导入：键盘在那个位置不接受它们。",
+      "json": "这个文件不是有效的 JSON。",
+      "format": "这不是 axis57 键位文件。",
+      "shape": "这个键位文件已损坏，或者属于别的键盘。"
+    }
   }
 }

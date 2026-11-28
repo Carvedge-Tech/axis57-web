@@ -8,6 +8,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { DeviceStoreContext } from '@/device/context'
 import { deviceStore, type DeviceStore } from '@/device/store'
 import { currentEnv, supportProblem, type SupportEnv } from '@/lib/support'
+import { KeymapPage } from '@/pages/keymap'
 import { OverviewPage } from '@/pages/overview'
 import { PlaceholderPage } from '@/pages/placeholder'
 import { SettingsPage } from '@/pages/settings'
@@ -46,7 +47,7 @@ export function App({ env = currentEnv(), store = deviceStore }: { env?: Support
                     path="/keymap"
                     element={
                       <RequireDevice>
-                        <PlaceholderPage titleKey="nav.keymap" />
+                        <KeymapPage />
                       </RequireDevice>
                     }
                   />

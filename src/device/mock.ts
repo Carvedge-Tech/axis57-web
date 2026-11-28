@@ -3,7 +3,7 @@
  * Used by the demo mode, during development without hardware, and by the
  * component / e2e tests.
  */
-import type { Info, StatusMsg } from '@/protocol/codec'
+import type { Binding, Info, StatusMsg } from '@/protocol/codec'
 import {
   BATTERY_UNKNOWN,
   Cap,
@@ -15,6 +15,8 @@ import {
   PROTOCOL_VERSION,
   PowerFlag,
   StatusFlag,
+  BindingType,
+  Setting,
   Sync,
   Target,
   type CmdName,
@@ -24,6 +26,9 @@ import {
   decodeRequest,
   encodeEvent,
   encodeInfo,
+  encodeCrc,
+  encodeErrLoc,
+  encodeKeymap,
   encodeLocks,
   encodeResponse,
   encodeSetting,
@@ -31,7 +36,9 @@ import {
   encodeStatus,
 } from '@/protocol/device-codec'
 import { DEFAULT_SETTINGS, SETTINGS, settingValid, type SettingValues } from '@/protocol/settings'
-import { EXISTS_MASK, lockedMask } from '@/keys/rules'
+import { configCrc } from '@/keys/blob'
+import { DEFAULT_KEYMAP } from '@/keys/default-keymap'
+import { EXISTS_MASK, checkBinding, lockedMask } from '@/keys/rules'
 import type { Transport } from './transport'
 
 export interface MockHalf {
@@ -60,7 +67,7 @@ export class MockDongle {
     proto: PROTOCOL_VERSION,
     hw: Hw.DONGLE,
     caps: Cap.SETTINGS | Cap.KEYMAP | Cap.KEY_EVENTS | Cap.MIC_TEST | Cap.SYNC,
-    cfg_crc: 0x5a17c0de,
+    cfg_crc: DEFAULT_CRC,
     version: 'v0.2.0',
     device_id: 'a57d0e1e00c0ffee',
   }
@@ -69,6 +76,9 @@ export class MockDongle {
   mac = 0
   bleMac: [number, number, number] = [0, 1, 0]
   settings: SettingValues = { ...DEFAULT_SETTINGS }
+  keymap: Binding[][] = cloneMap(DEFAULT_KEYMAP)
+  /** KEYMAP_WRITE target until KEYMAP_COMMIT, like the firmware. */
+  staging: Binding[][] | null = null
   /** Answer the next command matching @p cmd with this status (tests). */
   failNext: { cmd: CmdName; status: StatusName } | null = null
   /** Calls seen, for tests. */
@@ -84,7 +94,7 @@ export class MockDongle {
 
   constructor(opts: MockOptions = {}) {
     this.latency = opts.latency ?? 8
-    const halfInfo = (target: number, hw: number, caps: number, crc = 0x5a17c0de): Info => ({
+    const halfInfo = (target: number, hw: number, caps: number, crc = DEFAULT_CRC): Info => ({
       target,
       present: 1,
       proto: 1,
@@ -138,11 +148,13 @@ export class MockDongle {
         const v = value as number
         if (!settingValid(i, v)) return { status: 'BAD_ARG' }
         this.settings[i] = v
+        this.syncMicBindings()
         this.configChanged()
         return { status: 'OK', payload: encodeSetting({ id: i, value: v }) }
       },
       RESET_SETTINGS: () => {
         this.settings = { ...DEFAULT_SETTINGS }
+        this.syncMicBindings()
         this.configChanged()
         return { status: 'OK' }
       },
@@ -164,6 +176,60 @@ export class MockDongle {
           status: 'OK',
           payload: encodeLocks({ layer: l, exists: EXISTS_MASK, locked: lockedMask(l) }),
         }
+      },
+      KEYMAP_READ: ({ layer, start, count }) => {
+        const l = layer as number
+        const st = start as number
+        const n = count as number
+        if (l > 3 || st + n > 60) return { status: 'BAD_ARG' }
+        return {
+          status: 'OK',
+          payload: encodeKeymap({
+            layer: l,
+            start: st,
+            count: n,
+            bindings: this.keymap[l].slice(st, st + n),
+          }),
+        }
+      },
+      KEYMAP_WRITE: ({ layer, start, bindings }) => {
+        const l = layer as number
+        const st = start as number
+        const bs = bindings as Binding[]
+        if (l > 3 || st + bs.length > 60) return { status: 'BAD_ARG' }
+        this.staging ??= cloneMap(this.keymap)
+        for (let i = 0; i < bs.length; i++) {
+          const r = checkBinding(l, st + i, bs[i], this.staging[l][st + i])
+          if (r !== 'ok')
+            return { status: r === 'locked' ? 'LOCKED' : 'BAD_ARG', payload: encodeErrLoc(l, st + i) }
+        }
+        bs.forEach((b, i) => (this.staging![l][st + i] = { ...b }))
+        this.flags |= StatusFlag.KM_DIRTY
+        return { status: 'OK' }
+      },
+      KEYMAP_COMMIT: () => {
+        if (this.staging) {
+          for (let l = 0; l <= 2; l++) this.staging[l][MIC_POS] = { ...this.keymap[l][MIC_POS] }
+          this.keymap = this.staging
+          this.staging = null
+          this.flags &= ~StatusFlag.KM_DIRTY
+          this.configChanged()
+        }
+        return { status: 'OK', payload: encodeCrc(this.info.cfg_crc) }
+      },
+      KEYMAP_DISCARD: () => {
+        this.staging = null
+        this.flags &= ~StatusFlag.KM_DIRTY
+        this.maybeEmitStatus()
+        return { status: 'OK' }
+      },
+      KEYMAP_RESET: () => {
+        this.staging = null
+        this.flags &= ~StatusFlag.KM_DIRTY
+        this.keymap = cloneMap(DEFAULT_KEYMAP)
+        this.syncMicBindings()
+        this.configChanged()
+        return { status: 'OK', payload: encodeCrc(this.info.cfg_crc) }
       },
       BOOTLOADER: ({ target }) => {
         const t = target as number
@@ -207,11 +273,18 @@ export class MockDongle {
 
   /** New configuration CRC (a stand-in for the firmware's CRC-32) and its status event. */
   configChanged() {
-    let h = 0x811c9dc5
-    for (const m of SETTINGS) h = Math.imul(h ^ this.settings[m.id], 0x01000193) >>> 0
-    this.info.cfg_crc = h
+    this.info.cfg_crc = configCrc(this.settings, this.keymap)
     this.maybeEmitStatus()
     this.halves.forEach((_, i) => this.syncHalf(i as 0 | 1))
+  }
+
+  /** Mic key bindings follow the hotkey settings (as ucfg_set). */
+  private syncMicBindings() {
+    const ids = [Setting.MIC_HOTKEY_BASE, Setting.MIC_HOTKEY_FN, Setting.MIC_HOTKEY_SYS]
+    ids.forEach((id, l) => {
+      const v = this.settings[id]
+      this.keymap[l][MIC_POS] = { type: BindingType.MIC, p1: (v >> 8) & 0xff, p2: v & 0xff }
+    })
   }
 
   /** Like the firmware: a connected half fetches a new configuration shortly. */
@@ -299,6 +372,10 @@ export class MockDongle {
     }, 500)
   }
 }
+
+const DEFAULT_CRC = configCrc(DEFAULT_SETTINGS, DEFAULT_KEYMAP)
+const MIC_POS = 59
+const cloneMap = (m: Binding[][]) => m.map((l) => l.map((b) => ({ ...b })))
 
 const EMPTY_INFO: Info = {
   target: 0,

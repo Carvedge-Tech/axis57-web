@@ -3,6 +3,8 @@
  * enforces it; the page uses it to show locks before asking).
  */
 import { MIC_POS } from '@/data/layout'
+import type { Binding } from '@/protocol/codec'
+import { BindingType as T } from '@/protocol/constants'
 
 const bit = (p: number) => 1n << BigInt(p)
 const all = (ps: number[]) => ps.reduce((m, p) => m | bit(p), 0n)
@@ -34,3 +36,35 @@ export function lockReason(layer: number, pos: number): LockReason {
   if (pos === MIC_POS) return 'mic'
   return 'system'
 }
+
+// ---- binding check (lib/user_cfg ucfg_binding_check) ---------------------------------
+
+export type CheckResult = 'ok' | 'locked' | 'invalid'
+
+const sameBinding = (a: Binding, b: Binding) => a.type === b.type && a.p1 === b.p1 && a.p2 === b.p2
+
+/**
+ * May @p b go to @p layer / @p pos? @p fixed is what a fixed position holds
+ * now (it may only be written back unchanged).
+ */
+export function checkBinding(layer: number, pos: number, b: Binding, fixed: Binding): CheckResult {
+  if (layer < 0 || layer > 3 || pos < 0 || pos >= 60) return 'invalid'
+  if (!(EXISTS_MASK & bit(pos)) || lockedMask(layer) & bit(pos))
+    return sameBinding(b, fixed) ? 'ok' : 'locked'
+  switch (b.type) {
+    case T.NONE:
+      return b.p1 === 0 && b.p2 === 0 ? 'ok' : 'invalid'
+    case T.TRANS:
+      return layer !== LAYER.BASE && b.p1 === 0 && b.p2 === 0 ? 'ok' : 'invalid'
+    case T.KEY:
+      if (b.p2 === 0) return b.p1 !== 0 ? 'ok' : 'invalid'
+      return b.p2 >= 0x04 && b.p2 <= 0xe7 && b.p1 <= 0xff ? 'ok' : 'invalid'
+    case T.CONSUMER:
+      return b.p1 === 0 && b.p2 >= 1 && b.p2 <= 0x3ff ? 'ok' : 'invalid'
+    default:
+      return 'invalid'
+  }
+}
+
+export const isEditable = (layer: number, pos: number) =>
+  (EXISTS_MASK & bit(pos)) !== 0n && (lockedMask(layer) & bit(pos)) === 0n

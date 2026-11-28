@@ -1,0 +1,50 @@
+/**
+ * The configuration blob of axis57-fw lib/user_cfg (format 1): same bytes,
+ * same CRC-32, so the page can compute the CRC a configuration will have.
+ */
+import type { Binding } from '@/protocol/codec'
+import { SETTINGS, type SettingValues } from '@/protocol/settings'
+
+export const BLOB_LEN = 988
+const MAGIC = 0x43373541 // "A57C"
+
+const TABLE = (() => {
+  const t = new Uint32Array(256)
+  for (let i = 0; i < 256; i++) {
+    let c = i
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+    t[i] = c >>> 0
+  }
+  return t
+})()
+
+/** CRC-32 (IEEE 802.3), as Zephyr's crc32_ieee(). */
+export function crc32(d: Uint8Array): number {
+  let c = 0xffffffff
+  for (const b of d) c = TABLE[(c ^ b) & 0xff] ^ (c >>> 8)
+  return (c ^ 0xffffffff) >>> 0
+}
+
+export function serialize(settings: SettingValues, map: Binding[][]): Uint8Array {
+  const out = new Uint8Array(BLOB_LEN)
+  const v = new DataView(out.buffer)
+  v.setUint32(0, MAGIC, true)
+  out.set([1, map.length, 60, SETTINGS.length], 4)
+  SETTINGS.forEach((s, i) => v.setUint16(8 + 2 * i, settings[s.id], true))
+  let o = 8 + 2 * SETTINGS.length
+  for (const layer of map) {
+    for (const b of layer) {
+      out[o] = b.type
+      out[o + 1] = b.p1
+      v.setUint16(o + 2, b.p2, true)
+      o += 4
+    }
+  }
+  v.setUint32(o, crc32(out.subarray(0, o)), true)
+  return out
+}
+
+export function configCrc(settings: SettingValues, map: Binding[][]): number {
+  const b = serialize(settings, map)
+  return new DataView(b.buffer).getUint32(BLOB_LEN - 4, true)
+}

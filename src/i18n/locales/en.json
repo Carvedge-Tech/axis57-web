@@ -202,5 +202,87 @@
       "international": "International",
       "system": "System"
     }
+  },
+  "keymap": {
+    "title": "Keymap",
+    "description": "Click a key, then choose what it sends. Changes take effect when you save.",
+    "layers": "Layers",
+    "layer": {
+      "base": "Base",
+      "fn": "Layer #1",
+      "sys": "Layer #2",
+      "adj": "#1 + #2"
+    },
+    "layerHint": {
+      "base": "What every key types normally.",
+      "fn": "Active while you hold #1 (right thumb, green). Transparent keys type the base key.",
+      "sys": "Active while you hold #2 (left thumb, orange). Mode and Bluetooth keys stay where they are printed.",
+      "adj": "Active while you hold #1 and #2: the bootloader keys. Read only."
+    },
+    "keyName": "{{half}}, row {{row}}, key {{col}}",
+    "left": "Left",
+    "right": "Right",
+    "kind": {
+      "layer": "Layer key #{{layer}}",
+      "mic": "Microphone key",
+      "action": "Function key",
+      "trans": "Transparent: types the key of the layer below",
+      "none": "Does nothing"
+    },
+    "locked": {
+      "layer": "Layer keys stay where they are, so #1 and #2 always work and you can't lock yourself out.",
+      "mic": "The microphone key stays on the raised thumb key. Its hotkeys are on the Settings page.",
+      "system": "Bluetooth, 2.4G and Mac mode keys stay where they are printed on the key caps.",
+      "adj": "The hidden layer holds the bootloader keys and can't be changed."
+    },
+    "revertKey": "Undo change",
+    "withMods": "With",
+    "capture": "Press a key",
+    "capturing": "Press a key…",
+    "search": "Search keys, e.g. “home” or “volume”",
+    "tabs": {
+      "basic": "Letters & numbers",
+      "symbols": "Symbols",
+      "function": "F keys",
+      "navigation": "Navigation",
+      "numpad": "Numpad",
+      "modifiers": "Modifiers",
+      "media": "Media",
+      "international": "International",
+      "special": "Special"
+    },
+    "special": {
+      "trans": "Transparent",
+      "transHint": "Types the key of the layer below.",
+      "none": "Nothing",
+      "noneHint": "The key does nothing on this layer."
+    },
+    "noResults": "No keys found.",
+    "layoutHint": "Labels show a US keyboard. What a key types also depends on the keyboard layout set on the computer.",
+    "selectHint": "Click a key on the keyboard to change it.",
+    "unsaved_one": "{{count}} unsaved change",
+    "unsaved_other": "{{count}} unsaved changes",
+    "discard": "Discard",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Keymap saved. Both halves get it automatically.",
+    "rejected": "The keyboard refused this key. Choose another one.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "importAction": "Import from file…",
+    "exportAction": "Export to file",
+    "resetAction": "Reset to default keymap",
+    "resetTitle": "Reset the keymap?",
+    "resetBody": "All keys go back to what is printed on the key caps. Settings like hold times and microphone hotkeys stay.",
+    "resetDone": "Default keymap restored.",
+    "import": {
+      "done_one": "{{count}} key imported. Save to use it.",
+      "done_other": "{{count}} keys imported. Save to use them.",
+      "skipped_one": "{{count}} key was left out: the keyboard does not accept it there.",
+      "skipped_other": "{{count}} keys were left out: the keyboard does not accept them there.",
+      "json": "This file is not valid JSON.",
+      "format": "This is not an axis57 keymap file.",
+      "shape": "This keymap file is damaged or for another keyboard."
+    }
   }
 }
