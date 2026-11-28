@@ -291,5 +291,33 @@
       "count": "已测 {{seen}} / {{total}} 个键",
       "reset": "重新开始"
     }
+  },
+  "mic": {
+    "title": "麦克风",
+    "description": "检查键盘的麦克风：说话时看音量，录几秒再回放听听。",
+    "start": "开始测试",
+    "starting": "正在开启…",
+    "stop": "停止",
+    "left_one": "剩余 {{count}} 秒",
+    "left_other": "剩余 {{count}} 秒",
+    "leftOffline": "麦克风在左手上。请让左手以 2.4G 模式连上 dongle 后再测试。",
+    "error": {
+      "denied": "浏览器没有被允许使用麦克风。请在地址栏的麦克风图标里允许，然后重试。",
+      "notFound": "没有找到名为“axis57 Keyboard”的麦克风。请拔下 dongle 重新插上后重试。",
+      "unsupported": "这个浏览器无法录音。",
+      "offline": "左手没有连上 dongle。",
+      "device": "dongle 没有打开麦克风。",
+      "other": "无法打开麦克风。"
+    },
+    "record": {
+      "title": "听听效果",
+      "description": "测试进行时录 {{seconds}} 秒并回放。",
+      "start": "录 {{seconds}} 秒",
+      "recording": "正在录音…"
+    },
+    "hint": {
+      "mode": "键盘麦克风只在 2.4G 模式下可用。测试期间不用按麦克风键也会一直开着，最长一分钟。",
+      "apps": "在语音输入软件里把麦克风选成“axis57 Keyboard”。"
+    }
   }
 }

@@ -231,6 +231,17 @@ export class MockDongle {
         this.maybeEmitStatus()
         return { status: 'OK' }
       },
+      MIC_TEST: ({ on, seconds }) => {
+        const secs = seconds as number
+        if (!on) {
+          this.micTest(false)
+          return { status: 'OK' }
+        }
+        if (secs > 120) return { status: 'BAD_ARG' }
+        if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
+        this.micTest(true, (secs || 60) * 1000)
+        return { status: 'OK' }
+      },
       KEYMAP_RESET: () => {
         this.staging = null
         this.flags &= ~StatusFlag.KM_DIRTY
@@ -309,6 +320,15 @@ export class MockDongle {
   }
 
   /** Change a half and send EVT_STATUS like the dongle does. */
+  private micTimer: ReturnType<typeof setTimeout> | null = null
+  private micTest(on: boolean, ms = 0) {
+    if (this.micTimer) clearTimeout(this.micTimer)
+    this.micTimer = on ? setTimeout(() => this.micTest(false), ms) : null
+    const bits = StatusFlag.MIC_TEST | StatusFlag.MIC_LIVE
+    this.flags = on ? this.flags | bits : this.flags & ~bits
+    this.maybeEmitStatus()
+  }
+
   keyEvents = false
   private held = new Set<number>()
 

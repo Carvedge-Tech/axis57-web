@@ -291,5 +291,33 @@
       "count": "{{seen}} of {{total}} keys tested",
       "reset": "Start over"
     }
+  },
+  "mic": {
+    "title": "Microphone",
+    "description": "Check the keyboard's microphone: speak and watch the level, record a few seconds and listen.",
+    "start": "Start test",
+    "starting": "Starting…",
+    "stop": "Stop",
+    "left_one": "{{count}} s left",
+    "left_other": "{{count}} s left",
+    "leftOffline": "The microphone is on the left half. Connect it in 2.4G mode to test it.",
+    "error": {
+      "denied": "The browser was not allowed to use the microphone. Allow it in the address bar (microphone icon) and try again.",
+      "notFound": "No microphone named “axis57 Keyboard” was found. Unplug and re-plug the dongle, then try again.",
+      "unsupported": "This browser can't record audio.",
+      "offline": "The left half is not connected to the dongle.",
+      "device": "The dongle did not turn the microphone on.",
+      "other": "The microphone could not be opened."
+    },
+    "record": {
+      "title": "Listen to yourself",
+      "description": "Record {{seconds}} seconds while the test runs and play them back.",
+      "start": "Record {{seconds}} s",
+      "recording": "Recording…"
+    },
+    "hint": {
+      "mode": "The keyboard microphone works only in 2.4G mode. During the test it stays on without holding the mic key, for one minute at most.",
+      "apps": "In your dictation app, choose “axis57 Keyboard” as the microphone."
+    }
   }
 }

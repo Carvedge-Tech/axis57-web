@@ -9,6 +9,7 @@ import { DeviceStoreContext } from '@/device/context'
 import { deviceStore, type DeviceStore } from '@/device/store'
 import { currentEnv, supportProblem, type SupportEnv } from '@/lib/support'
 import { KeymapPage } from '@/pages/keymap'
+import { MicrophonePage } from '@/pages/microphone'
 import { OverviewPage } from '@/pages/overview'
 import { PlaceholderPage } from '@/pages/placeholder'
 import { SettingsPage } from '@/pages/settings'
@@ -63,7 +64,7 @@ export function App({ env = currentEnv(), store = deviceStore }: { env?: Support
                     path="/microphone"
                     element={
                       <RequireDevice>
-                        <PlaceholderPage titleKey="nav.microphone" />
+                        <MicrophonePage />
                       </RequireDevice>
                     }
                   />
