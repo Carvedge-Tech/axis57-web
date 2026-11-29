@@ -21,7 +21,7 @@ export class MicOpenError extends Error {
   }
 }
 
-export async function openTestMic(demo: boolean): Promise<OpenedMic> {
+export async function openTestMic(demo: boolean, prefer?: RegExp): Promise<OpenedMic> {
   if (typeof AudioContext === 'undefined' || !navigator.mediaDevices?.getUserMedia)
     throw new MicOpenError('unsupported')
   const ctx = new AudioContext()
@@ -33,7 +33,7 @@ export async function openTestMic(demo: boolean): Promise<OpenedMic> {
     } else {
       // labels are only visible once the page may use a microphone
       const probe = await openMic(undefined)
-      const dev = findAxisMic(await navigator.mediaDevices.enumerateDevices())
+      const dev = findAxisMic(await navigator.mediaDevices.enumerateDevices(), prefer)
       if (!dev) {
         probe.close()
         throw new MicOpenError('notFound')

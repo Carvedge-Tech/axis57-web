@@ -65,10 +65,9 @@ describe('Settings', () => {
     expect(mock.settings[Setting.MIC_TAIL_MS]).toBe(150)
   })
 
-  it('switches the dongle Mac mode', async () => {
-    const { mock } = await open()
-    await userEvent.click(screen.getByTestId('mac-dongle'))
-    await waitFor(() => expect(mock.mac).toBe(MacState.MAC))
+  it('has no dongle Mac switch with the BLE topology (2.4G follows the profile)', async () => {
+    await open()
+    expect(screen.queryByTestId('mac-dongle')).toBeNull()
   })
 
   it('sets a BLE profile Mac mode, disabled while the left half is offline', async () => {

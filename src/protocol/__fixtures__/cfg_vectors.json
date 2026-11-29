@@ -353,9 +353,12 @@
     "r_rssi": 0,
     "ble_mac0": 0,
     "ble_mac1": 1,
-    "ble_mac2": 255
+    "ble_mac2": 255,
+    "channel": 3,
+    "dongle": 2,
+    "via": 1
    },
-   "hex": "01038200131301efbeadde02570501d001ff0003000001ff"
+   "hex": "01038200161301efbeadde02570501d001ff0003000001ff030201"
   },
   {
    "name": "identify_offline",
@@ -443,9 +446,9 @@
    "payload": {
     "layer": 2,
     "exists": "0fbfffffdeffffff",
-    "locked": "090000080400003e"
+    "locked": "090000080400003f"
    },
-   "hex": "010ba0001102ffffffdeffffbf0f3e00000408000009"
+   "hex": "010ba0001102ffffffdeffffbf0f3f00000408000009"
   },
   {
    "name": "keymap_read",
@@ -555,9 +558,12 @@
     "r_rssi": 0,
     "ble_mac0": 0,
     "ble_mac1": 1,
-    "ble_mac2": 255
+    "ble_mac2": 255,
+    "channel": 3,
+    "dongle": 2,
+    "via": 1
    },
-   "hex": "01004000131301efbeadde02570501d001ff0003000001ff"
+   "hex": "01004000161301efbeadde02570501d001ff0003000001ff030201"
   },
   {
    "name": "evt_key",

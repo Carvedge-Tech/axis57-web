@@ -15,7 +15,7 @@
     "disconnected": "未連線",
     "connecting": "正在連線…",
     "connected": "已連線",
-    "connect": "連線 dongle",
+    "connect": "連接鍵盤",
     "disconnect": "斷開",
     "reconnecting": "正在重新連線…",
     "demo": "演示"
@@ -31,14 +31,14 @@
   },
   "connect": {
     "title": "連線你的 axis57",
-    "body": "把 axis57 的 dongle 插到這臺電腦上，點下面的按鈕，在彈出的列表裡選「axis57 Keyboard」。",
-    "hintMode": "要修改兩隻手的設定，它們需要處在 2.4G 模式。藍牙模式下按 #2 + 4 即可切換。",
+    "body": "用傳輸線把鍵盤的任一半插到這台電腦上，或插上 2.4G dongle，然後點下面的按鈕，在清單裡選「axis57 Wired」或「axis57 2.4G」。",
+    "hintMode": "透過藍牙網頁連不上鍵盤：請用傳輸線或 2.4G dongle。兩種方式都能改到兩半的設定。",
     "hintLinux": "Linux 上要先新增一條 udev 規則，瀏覽器才能開啟這個裝置。",
     "linuxRule": "檢視 udev 規則",
     "demo": "體驗演示",
     "demoHint": "手邊沒有鍵盤？用一把模擬鍵盤瀏覽所有頁面。",
-    "failed": "無法開啟 dongle：{{message}}",
-    "reconnecting": "dongle 正在重啟或已拔出，回來後會自動重新連線。"
+    "failed": "無法開啟鍵盤：{{message}}",
+    "reconnecting": "鍵盤正在重新啟動或已拔除，回來後會自動重新連線。"
   },
   "unsupported": {
     "title": "這個瀏覽器無法連線鍵盤",
@@ -56,23 +56,23 @@
   },
   "errors": {
     "generic": "出錯了，請重試。",
-    "OFFLINE": "這隻手沒有連上 dongle。",
-    "TIMEOUT": "dongle 沒有響應。",
-    "CLOSED": "dongle 未連線。",
-    "BUSY": "dongle 正忙，請重試。",
-    "UNKNOWN_CMD": "dongle 的韌體太舊，不支援這個功能。請在「韌體」頁更新。",
+    "OFFLINE": "鍵盤的這一部分沒有連上。",
+    "TIMEOUT": "鍵盤沒有回應。",
+    "CLOSED": "鍵盤未連接。",
+    "BUSY": "鍵盤忙碌中，請重試。",
+    "UNKNOWN_CMD": "鍵盤韌體太舊，不支援這個功能。請在「韌體」頁更新。",
     "NOT_SUPPORTED": "這塊板的韌體太舊，不支援這個功能。請在「韌體」頁更新。",
     "BAD_ARG": "鍵盤不接受這個值。",
     "LOCKED": "這個鍵不能修改。",
     "STORAGE": "寫入鍵盤 flash 失敗。",
     "BAD_LENGTH": "鍵盤無法識別這個請求。",
-    "BAD_VERSION": "本頁面和 dongle 韌體的協議版本不一致。"
+    "BAD_VERSION": "本頁面與鍵盤韌體的通訊協定版本不一致。"
   },
   "overview": {
     "title": "概覽",
-    "description": "dongle 和兩隻手的電量、連線和韌體。",
+    "description": "兩半與 2.4G dongle 的電量、連線和韌體。",
     "target": {
-      "0": "dongle",
+      "0": "2.4G dongle",
       "1": "左手",
       "2": "右手"
     },
@@ -110,10 +110,22 @@
     "host": "電腦",
     "hostUp": "已連線",
     "hostDown": "未就緒",
-    "macMode": "Mac 模式（2.4G）",
+    "macMode": "Mac 模式（目前通道）",
     "pairing": "配對",
     "pairingOpen": "視窗已開啟",
-    "offlineHint": "沒連上的那隻手可能在藍牙模式、關著或者睡著了。按它上面的任意鍵喚醒；藍牙模式下按 #2 + 4 切到 2.4G。"
+    "offlineHint": "沒連上的那一半可能關著或睡著了，按它上面的任意鍵喚醒。",
+    "channel": "正在輸入到",
+    "channelName": {
+      "bt": "藍牙 {{n}}",
+      "dongle": "2.4G dongle",
+      "wired": "傳輸線（有線）"
+    },
+    "via": "本頁面經由",
+    "viaName": {
+      "0": "左半（USB）",
+      "1": "右半（USB）",
+      "2": "2.4G dongle"
+    }
   },
   "settings": {
     "title": "設定",
@@ -167,7 +179,7 @@
       "dongleHint": "dongle 無法判斷插的是哪種電腦，接 Mac 時請開啟。",
       "profile": "藍牙 {{n}}",
       "profileHint": "「自動」在連線蘋果裝置時開啟 Mac 模式。",
-      "profileOffline": "左手以 2.4G 模式連上後才能修改。",
+      "profileOffline": "左半連上後才能修改。",
       "auto": "自動"
     },
     "power": {
@@ -179,7 +191,7 @@
       "led": "指示燈亮度",
       "ledHint": "兩隻手和 dongle 上狀態燈的亮度。"
     },
-    "footer": "關著或在藍牙模式下的手，下次連上 dongle 時會收到修改後的設定。"
+    "footer": "關著的右半，下次連上左半時會收到修改後的設定。"
   },
   "keys": {
     "groups": {
@@ -224,7 +236,7 @@
     "locked": {
       "layer": "層切換鍵不能移動，保證 #1 和 #2 一直可用，不會把自己鎖在外面。",
       "mic": "麥克風鍵固定在凸起的拇指鍵上。它的快速鍵在「設定」頁修改。",
-      "system": "藍牙、2.4G 和 Mac 模式鍵固定在鍵帽印字的位置。",
+      "system": "USB、藍牙、2.4G 和 Mac 模式鍵固定在鍵帽印字的位置。",
       "adj": "隱藏層放的是 bootloader 鍵，不能修改。"
     },
     "revertKey": "撤銷修改",
@@ -292,13 +304,13 @@
     "stop": "停止",
     "left_one": "剩餘 {{count}} 秒",
     "left_other": "剩餘 {{count}} 秒",
-    "leftOffline": "麥克風在左手上。請讓左手以 2.4G 模式連上 dongle 後再測試。",
+    "leftOffline": "麥克風在左半上，左半連上後才能測試。",
     "error": {
       "denied": "瀏覽器沒有被允許使用麥克風。請在位址列的麥克風圖示裡允許，然後重試。",
-      "notFound": "沒有找到名為「axis57 Keyboard」的麥克風。請拔下 dongle 重新插上後重試。",
+      "notFound": "沒有找到 axis57 的麥克風（「axis57 Wired」或「axis57 2.4G」）。請重新插一下傳輸線或 dongle 後重試。",
       "unsupported": "這個瀏覽器無法錄音。",
-      "offline": "左手沒有連上 dongle。",
-      "device": "dongle 沒有開啟麥克風。",
+      "offline": "左半沒有連上。",
+      "device": "鍵盤沒有開啟麥克風。",
       "other": "無法開啟麥克風。"
     },
     "record": {
@@ -308,8 +320,8 @@
       "recording": "正在錄音…"
     },
     "hint": {
-      "mode": "鍵盤麥克風只在 2.4G 模式下可用。測試期間不用按麥克風鍵也會一直開著，最長一分鐘。",
-      "apps": "在語音輸入軟體裡把麥克風選成「axis57 Keyboard」。"
+      "mode": "測試期間不用按麥克風鍵也會一直開著，最長一分鐘。聲音送到鍵盤目前輸入的通道。",
+      "apps": "在語音輸入軟體裡選目前通道對應的麥克風：「axis57 Wired」、「axis57 2.4G」或「axis57 Bluetooth」（需要 axis57-mic）。"
     }
   },
   "firmware": {
@@ -319,7 +331,7 @@
     "latest": "最新版本：{{version}}（{{date}}）",
     "noBundle": "本站點沒有附帶韌體",
     "noBundleHint": "這份設定工具構建時沒有附帶韌體檔案，請到韌體釋出頁下載。",
-    "connectFirst": "連線 dongle 後可以看到每塊板的韌體版本。下面也可以直接安裝韌體。",
+    "connectFirst": "連接鍵盤後可以看到每塊板的韌體版本。下面也可以直接安裝韌體。",
     "notReported": "未上報",
     "state": {
       "current": "已是最新",
@@ -360,7 +372,7 @@
     "next": "下一步",
     "back": "上一步",
     "close": "完成",
-    "cable": "用 USB 線把{{who}}連到這臺電腦並開啟電源。它和 dongle 的配對不受影響。",
+    "cable": "用 USB 線把{{who}}連到這台電腦並開啟電源。配對不受影響。",
     "bootDongle": "dongle 會重啟成一個名為 NICENANO 的 隨身碟。升級完成前鍵盤無法打字。",
     "bootHalf": "這隻手會重啟成一個名為 NICENANO 的 隨身碟，升級完成前無法打字。",
     "restart": "重啟進入 bootloader",
@@ -385,7 +397,7 @@
       "unconfirmedHint": "複製完成後板子會自動重啟。如果它一直是 隨身碟，請重新複製。回來後可以在這裡核對版本。"
     },
     "errors": {
-      "offline": "{{who}}沒有連上 dongle。請按下面的方法手動重啟，然後繼續。",
+      "offline": "{{who}}沒有連上。請按下面的方法手動重新啟動，然後繼續。",
       "bootloader": "鍵盤沒有重啟進 bootloader，請手動重啟。",
       "stillThere": "{{who}}好像還在正常執行。如果沒有出現 NICENANO 磁碟，請手動重啟。",
       "notUf2": "這個資料夾不是 bootloader 磁碟，請選擇名為 NICENANO 的磁碟。",
@@ -400,7 +412,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "完全在瀏覽器中執行",
-      "body": "頁面透過 WebHID 與 dongle 通訊，不會把資料傳到任何地方。設定儲存在鍵盤裡，頁面只記住你選的語言和主題。"
+      "body": "頁面透過 WebHID 與鍵盤通訊，不向任何其他地方傳送資料。設定存在鍵盤上，頁面只記住你的語言和主題。"
     },
     "browsers": {
       "title": "瀏覽器",

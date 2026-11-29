@@ -2,15 +2,17 @@
 
 Configure the axis57 split keyboard in the browser: battery and link status,
 settings, keymap, key tester, microphone test and firmware updates. The page
-talks to the **dongle** over WebHID; the dongle relays to both halves over its
-2.4G link. No install and no server: the site is static files and everything
-runs in the browser.
+talks over WebHID to a keyboard half on a USB cable ("axis57 Wired") or to the
+2.4G dongle ("axis57 2.4G"). The left half owns the configuration and the
+keymap; the right half and the dongle relay to it over BLE. Over Bluetooth
+alone the page cannot reach the keyboard. No install and no server: the site
+is static files and everything runs in the browser.
 
 | Page       | What it does                                                                                                                                                                                        |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Overview   | battery, charging, signal, firmware and settings sync of the dongle and both halves; flash a board's LED to identify it; restart a board into its bootloader                                        |
 | Keymap     | edit the four layers on a drawing of the real keyboard; fixed keys (layer keys, mic key, Bluetooth / 2.4G / Mac keys, bootloader layer) are locked; undo / redo, import / export, reset; key tester |
-| Settings   | hold times, microphone hotkeys and release delay, Mac mode (2.4G and per Bluetooth profile), sleep time, LED brightness                                                                             |
+| Settings   | hold times, microphone hotkeys and release delay, Mac mode per Bluetooth profile (2.4G and USB follow the profile), sleep time, LED brightness                                                      |
 | Microphone | live level and waveform of the keyboard microphone, 5 s recording and playback                                                                                                                      |
 | Firmware   | installed vs. bundled versions; update wizard (restart into the UF2 bootloader, write the file to the drive, check the new version)                                                                 |
 
@@ -25,14 +27,14 @@ lack WebHID; the page detects this and says so. WebHID needs a secure origin:
 
 ### Linux
 
-The browser needs access to the dongle's hidraw node:
+The browser needs access to the keyboard's hidraw node (both halves and the dongle):
 
 ```
 # /etc/udev/rules.d/70-axis57.rules
-KERNEL=="hidraw*", ATTRS{idVendor}=="2fe3", ATTRS{idProduct}=="570[01]", MODE="0660", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="2fe3", ATTRS{idProduct}=="570[0-4]", MODE="0660", TAG+="uaccess"
 ```
 
-Then `sudo udevadm control --reload && sudo udevadm trigger` and re-plug the dongle.
+Then `sudo udevadm control --reload && sudo udevadm trigger` and re-plug the cable or the dongle.
 
 ## Development
 

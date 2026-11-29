@@ -15,7 +15,8 @@ export const DEVID_LEN = 8
 export const BOOT_MAGIC = 0x544f4f42
 
 export const USB_VID = 0x2fe3
-export const USB_PIDS = [0x5700, 0x5701] as const
+/** 0x5702: a half on USB ("axis57 Wired", either half), 0x5704: the 2.4G dongle; 0x5700/1: old ESB dongles. */
+export const USB_PIDS = [0x5702, 0x5704, 0x5700, 0x5701] as const
 export const HID_USAGE_PAGE = 0xff57
 export const HID_USAGE = 0x01
 
@@ -104,6 +105,10 @@ export const StatusFlag = {
 export const PowerFlag = { CHARGING: 1, CHARGED: 2, USB: 4, MIC: 8 } as const
 
 export const Link = { UNPAIRED: 0, OFFLINE: 1, UP: 2 } as const
+/** Where the keyboard types (BT1-3 = 0..2). */
+export const Channel = { BT1: 0, BT2: 1, BT3: 2, DONGLE: 3, WIRED: 4, UNKNOWN: 0xff } as const
+/** The USB device this page talks to. */
+export const Via = { LEFT: 0, RIGHT: 1, DONGLE: 2 } as const
 export const Sync = { UNKNOWN: 0, OK: 1, SENDING: 2, PENDING: 3 } as const
 
 /** enum kb_type in the firmware. */

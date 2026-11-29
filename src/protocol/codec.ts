@@ -55,6 +55,12 @@ export interface StatusMsg {
   cfg_crc: number
   half: [HalfStatus, HalfStatus]
   ble_mac: [number, number, number]
+  /** Channel.*; null from firmware before the BLE topology. */
+  channel: number | null
+  /** Link.*: the left half's link to the 2.4G dongle; null: unknown. */
+  dongle: number | null
+  /** Via.*; null: an old ESB dongle. */
+  via: number | null
 }
 
 export interface SettingValue {
@@ -196,6 +202,9 @@ class Reader {
     this.d = d
     this.end = end
   }
+  remaining() {
+    return this.end - this.off
+  }
   private need(n: number) {
     if (this.off + n > this.end) throw new ProtocolError('payload too short')
   }
@@ -315,7 +324,19 @@ function status(r: Reader): StatusMsg {
   const mac = r.u8()
   const cfg_crc = r.u32()
   const h: [HalfStatus, HalfStatus] = [half(r), half(r)]
-  return { flags, mac, cfg_crc, half: h, ble_mac: [r.u8(), r.u8(), r.u8()] }
+  const ble_mac: [number, number, number] = [r.u8(), r.u8(), r.u8()]
+  // appended by the BLE topology firmware
+  const more = r.remaining() >= 3
+  return {
+    flags,
+    mac,
+    cfg_crc,
+    half: h,
+    ble_mac,
+    channel: more ? r.u8() : null,
+    dongle: more ? r.u8() : null,
+    via: more ? r.u8() : null,
+  }
 }
 
 function chunk(r: Reader): KeymapChunk {

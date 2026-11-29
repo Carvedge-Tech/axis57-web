@@ -15,7 +15,7 @@
     "disconnected": "Not connected",
     "connecting": "Connecting…",
     "connected": "Connected",
-    "connect": "Connect dongle",
+    "connect": "Connect keyboard",
     "disconnect": "Disconnect",
     "reconnecting": "Reconnecting…",
     "demo": "Demo"
@@ -31,14 +31,14 @@
   },
   "connect": {
     "title": "Connect your axis57",
-    "body": "Plug the axis57 dongle into this computer, then click the button and choose “axis57 Keyboard”.",
-    "hintMode": "Both halves must be in 2.4G mode to change their settings. In Bluetooth mode, press #2 + 4 to switch.",
+    "body": "Plug a keyboard half (USB cable) or the 2.4G dongle into this computer, then click the button and choose “axis57 Wired” or “axis57 2.4G”.",
+    "hintMode": "Over Bluetooth the page can’t reach the keyboard: use a USB cable or the 2.4G dongle. Settings reach both halves either way.",
     "hintLinux": "On Linux, add a udev rule first so the browser may open the device.",
     "linuxRule": "Show udev rule",
     "demo": "Try the demo",
     "demoHint": "No keyboard at hand? Explore every page with a simulated one.",
-    "failed": "Could not open the dongle: {{message}}",
-    "reconnecting": "The dongle is restarting or was unplugged. It reconnects by itself when it is back."
+    "failed": "Could not open the keyboard: {{message}}",
+    "reconnecting": "The keyboard is restarting or was unplugged. It reconnects by itself when it is back."
   },
   "unsupported": {
     "title": "This browser can’t talk to the keyboard",
@@ -56,23 +56,23 @@
   },
   "errors": {
     "generic": "Something went wrong. Try again.",
-    "OFFLINE": "That half is not connected to the dongle.",
-    "TIMEOUT": "The dongle did not answer.",
-    "CLOSED": "The dongle is not connected.",
-    "BUSY": "The dongle is busy. Try again.",
-    "UNKNOWN_CMD": "The dongle firmware is too old for this. Update it on the Firmware page.",
+    "OFFLINE": "That part of the keyboard is not connected.",
+    "TIMEOUT": "The keyboard did not answer.",
+    "CLOSED": "The keyboard is not connected.",
+    "BUSY": "The keyboard is busy. Try again.",
+    "UNKNOWN_CMD": "The keyboard firmware is too old for this. Update it on the Firmware page.",
     "NOT_SUPPORTED": "That board's firmware is too old for this. Update it on the Firmware page.",
     "BAD_ARG": "The keyboard rejected this value.",
     "LOCKED": "This key can't be changed.",
     "STORAGE": "Saving to the keyboard's flash failed.",
     "BAD_LENGTH": "The keyboard did not understand the request.",
-    "BAD_VERSION": "This page and the dongle firmware speak different protocol versions."
+    "BAD_VERSION": "This page and the keyboard firmware speak different protocol versions."
   },
   "overview": {
     "title": "Overview",
-    "description": "Batteries, links and firmware of the dongle and both halves.",
+    "description": "Batteries, links and firmware of both halves and the 2.4G dongle.",
     "target": {
-      "0": "Dongle",
+      "0": "2.4G dongle",
       "1": "Left half",
       "2": "Right half"
     },
@@ -110,10 +110,22 @@
     "host": "Computer",
     "hostUp": "Connected",
     "hostDown": "Not configured",
-    "macMode": "Mac mode (2.4G)",
+    "macMode": "Mac mode (current channel)",
     "pairing": "Pairing",
     "pairingOpen": "Window open",
-    "offlineHint": "A half that is not connected may be in Bluetooth mode, switched off or asleep. Press a key on it to wake it; in Bluetooth mode press #2 + 4 to switch to 2.4G."
+    "offlineHint": "A half that is not connected may be switched off or asleep: press a key on it to wake it.",
+    "channel": "Typing to",
+    "channelName": {
+      "bt": "Bluetooth {{n}}",
+      "dongle": "2.4G dongle",
+      "wired": "USB cable"
+    },
+    "via": "This page through",
+    "viaName": {
+      "0": "left half (USB)",
+      "1": "right half (USB)",
+      "2": "2.4G dongle"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -167,7 +179,7 @@
       "dongleHint": "The dongle can't tell which computer it is plugged into: turn this on for a Mac.",
       "profile": "Bluetooth {{n}}",
       "profileHint": "Auto turns Mac mode on for Apple devices.",
-      "profileOffline": "Connect the left half in 2.4G mode to change these.",
+      "profileOffline": "Connect the left half to change these.",
       "auto": "Auto"
     },
     "power": {
@@ -179,7 +191,7 @@
       "led": "LED brightness",
       "ledHint": "Brightness of the status lights on the halves and the dongle."
     },
-    "footer": "Halves that are off or in Bluetooth mode get changed settings the next time they connect to the dongle."
+    "footer": "A right half that is off gets changed settings the next time it connects to the left half."
   },
   "keys": {
     "groups": {
@@ -224,7 +236,7 @@
     "locked": {
       "layer": "Layer keys stay where they are, so #1 and #2 always work and you can't lock yourself out.",
       "mic": "The microphone key stays on the raised thumb key. Its hotkeys are on the Settings page.",
-      "system": "Bluetooth, 2.4G and Mac mode keys stay where they are printed on the key caps.",
+      "system": "USB, Bluetooth, 2.4G and Mac mode keys stay where they are printed on the key caps.",
       "adj": "The hidden layer holds the bootloader keys and can't be changed."
     },
     "revertKey": "Undo change",
@@ -292,13 +304,13 @@
     "stop": "Stop",
     "left_one": "{{count}} s left",
     "left_other": "{{count}} s left",
-    "leftOffline": "The microphone is on the left half. Connect it in 2.4G mode to test it.",
+    "leftOffline": "The microphone is on the left half. Connect it to test the microphone.",
     "error": {
       "denied": "The browser was not allowed to use the microphone. Allow it in the address bar (microphone icon) and try again.",
-      "notFound": "No microphone named “axis57 Keyboard” was found. Unplug and re-plug the dongle, then try again.",
+      "notFound": "No axis57 microphone (“axis57 Wired” or “axis57 2.4G”) was found. Re-plug the cable or the dongle, then try again.",
       "unsupported": "This browser can't record audio.",
-      "offline": "The left half is not connected to the dongle.",
-      "device": "The dongle did not turn the microphone on.",
+      "offline": "The left half is not connected.",
+      "device": "The keyboard did not turn the microphone on.",
       "other": "The microphone could not be opened."
     },
     "record": {
@@ -308,8 +320,8 @@
       "recording": "Recording…"
     },
     "hint": {
-      "mode": "The keyboard microphone works only in 2.4G mode. During the test it stays on without holding the mic key, for one minute at most.",
-      "apps": "In your dictation app, choose “axis57 Keyboard” as the microphone."
+      "mode": "During the test the microphone stays on without holding the mic key, for one minute at most. The sound goes to the channel the keyboard types to.",
+      "apps": "In your dictation app, choose the microphone of the channel you use: “axis57 Wired”, “axis57 2.4G” or “axis57 Bluetooth” (axis57-mic app)."
     }
   },
   "firmware": {
@@ -319,7 +331,7 @@
     "latest": "Latest: {{version}} ({{date}})",
     "noBundle": "No firmware attached to this site",
     "noBundleHint": "This copy of the configurator was built without firmware files. Get them from the firmware releases.",
-    "connectFirst": "Connect the dongle to see which firmware your boards run. You can still install firmware below.",
+    "connectFirst": "Connect the keyboard to see which firmware your boards run. You can still install firmware below.",
     "notReported": "not reported",
     "state": {
       "current": "up to date",
@@ -360,7 +372,7 @@
     "next": "Next",
     "back": "Back",
     "close": "Close",
-    "cable": "Connect the {{who}} to this computer with a USB cable and switch it on. It stays paired with the dongle.",
+    "cable": "Connect the {{who}} to this computer with a USB cable and switch it on. It stays paired.",
     "bootDongle": "The dongle restarts as a USB drive named NICENANO. The keyboard stops typing until the update is done.",
     "bootHalf": "The half restarts as a USB drive named NICENANO and stops typing until the update is done.",
     "restart": "Restart into bootloader",
@@ -385,7 +397,7 @@
       "unconfirmedHint": "It restarts on its own when the copy is complete. If it stays a drive, copy the file again. Check the versions here once it is back."
     },
     "errors": {
-      "offline": "The {{who}} is not connected to the dongle. Restart it by hand (see below) and continue.",
+      "offline": "The {{who}} is not connected. Restart it by hand (see below) and continue.",
       "bootloader": "The keyboard did not restart into the bootloader. Restart it by hand.",
       "stillThere": "The {{who}} still seems to be running. If no NICENANO drive appeared, restart it by hand.",
       "notUf2": "That folder is not the bootloader drive. Choose the drive named NICENANO.",
@@ -400,7 +412,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "Runs in your browser",
-      "body": "The page talks to the dongle over WebHID and sends nothing anywhere else. Settings live on the keyboard; the page only keeps your language and theme."
+      "body": "The page talks to the keyboard over WebHID and sends nothing anywhere else. Settings live on the keyboard; the page only keeps your language and theme."
     },
     "browsers": {
       "title": "Browsers",

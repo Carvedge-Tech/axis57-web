@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { useDeviceState, useDeviceStore } from '@/device/context'
 
 export const UDEV_RULE =
-  'KERNEL=="hidraw*", ATTRS{idVendor}=="2fe3", ATTRS{idProduct}=="570[01]", MODE="0660", TAG+="uaccess"'
+  'KERNEL=="hidraw*", ATTRS{idVendor}=="2fe3", ATTRS{idProduct}=="570[0-4]", MODE="0660", TAG+="uaccess"'
 
 function isLinux() {
   return /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)

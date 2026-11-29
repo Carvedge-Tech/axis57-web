@@ -134,6 +134,10 @@ export function encodeStatus(s: StatusMsg): number[] {
   const w = new W().u8(s.flags).u8(s.mac).u32(s.cfg_crc)
   for (const h of s.half) w.u8(h.link).u8(h.battery).u8(h.power).u8(h.sync).u8(h.rssi)
   s.ble_mac.forEach((m) => w.u8(m))
+  if (s.channel !== null)
+    w.u8(s.channel)
+      .u8(s.dongle ?? 1)
+      .u8(s.via ?? 0)
   return w.b
 }
 

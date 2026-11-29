@@ -68,7 +68,7 @@ describe('Firmware page', () => {
     await userEvent.click(within(dlg).getByTestId('fw-pick-drive'))
     const done = await within(dlg).findByTestId('fw-done', {}, { timeout: 4000 })
     expect(done).toHaveAttribute('data-result', 'ok')
-    expect(done).toHaveTextContent('The Dongle now runs v0.3.0.')
+    expect(done).toHaveTextContent('The 2.4G dongle now runs v0.3.0.')
     await userEvent.click(within(dlg).getByTestId('fw-close'))
     await waitFor(() => expect(screen.getByTestId('fw-state-0')).toHaveTextContent('up to date'))
   })
@@ -86,7 +86,7 @@ describe('Firmware page', () => {
     await serve()
     const { store } = await open(false)
     expect(await screen.findByTestId('fw-file-axis57-left-v0.3.0.uf2')).toBeInTheDocument()
-    expect(screen.getByText(/Connect the dongle to see/)).toBeInTheDocument()
+    expect(screen.getByText(/Connect the keyboard to see/)).toBeInTheDocument()
     expect(firmwareUpdater(store).getSnapshot().open).toBe(false)
   })
 

@@ -42,6 +42,8 @@ export function capLabel(b: Binding): CapLabel {
           return { kind: 'action', id: 'bt', text: `BT${b.p2 + 1}` }
         case Action.MODE_DONGLE:
           return { kind: 'action', id: 'dongle', text: '2.4G' }
+        case Action.MODE_WIRED:
+          return { kind: 'action', id: 'usb', text: 'USB' }
         case Action.BT_CLEAR:
           return { kind: 'action', id: 'btClear', text: 'BT ✕' }
         case Action.MAC_TOGGLE:

@@ -19,7 +19,17 @@ import {
 import { DeviceError } from '@/device/client'
 import { useDeviceState, useDeviceStore } from '@/device/context'
 import type { HalfStatus, Info } from '@/protocol/codec'
-import { BATTERY_UNKNOWN, Link, MacState, PowerFlag, StatusFlag, Sync, Target } from '@/protocol/constants'
+import {
+  BATTERY_UNKNOWN,
+  Channel,
+  Link,
+  MacState,
+  PowerFlag,
+  StatusFlag,
+  Sync,
+  Target,
+  Via,
+} from '@/protocol/constants'
 import { hardwareName } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -176,7 +186,7 @@ function HalfCard({ index, h, info }: { index: 0 | 1; h: HalfStatus; info: Info 
 
       <div className="divide-border/70 divide-y border-t">
         <Row label={t('overview.signal')}>
-          {up ? (
+          {up && h.rssi !== 0 ? (
             <>
               <span className="text-muted-foreground text-xs tabular-nums">{h.rssi} dBm</span>
               <SignalBars rssi={h.rssi} />
@@ -222,6 +232,9 @@ function DongleCard({ info }: { info: Info | null }) {
   const { identify } = useActions()
   const flags = status?.flags ?? 0
   const mac = status?.mac === MacState.MAC
+  // BLE topology: the left half answers; only the dongle itself can identify / restart it
+  const topo = status?.via != null
+  const here = !topo || status?.via === Via.DONGLE
   return (
     <motion.section
       initial={{ opacity: 0, y: 10 }}
@@ -233,9 +246,14 @@ function DongleCard({ info }: { info: Info | null }) {
       <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="font-heading text-base font-semibold">{t('overview.target.0')}</h2>
-          <p className="text-muted-foreground mt-1 text-xs">{info ? hardwareName(info.hw) : ''}</p>
+          <p className="text-muted-foreground mt-1 text-xs">{info?.present ? hardwareName(info.hw) : ''}</p>
+          {topo && status?.dongle != null && (
+            <div className="mt-1.5">
+              <LinkBadge link={status.dongle} />
+            </div>
+          )}
         </div>
-        <BoardMenu target={Target.DONGLE} />
+        <BoardMenu target={Target.DONGLE} disabled={!here} />
       </div>
       <div className="my-6 flex justify-center">
         <div className="bg-foreground relative flex h-16 w-12 items-center justify-center rounded-xl shadow-sm">
@@ -247,12 +265,14 @@ function DongleCard({ info }: { info: Info | null }) {
       <div className="divide-border/70 divide-y border-t">
         <Row label={t('overview.firmware')}>
           <span className="tabular-nums" data-testid="dongle-version">
-            {info?.version || '–'}
+            {(info?.present && info.version) || '–'}
           </span>
         </Row>
-        <Row label={t('overview.host')}>
-          {flags & StatusFlag.HOST_UP ? t('overview.hostUp') : t('overview.hostDown')}
-        </Row>
+        {!topo && (
+          <Row label={t('overview.host')}>
+            {flags & StatusFlag.HOST_UP ? t('overview.hostUp') : t('overview.hostDown')}
+          </Row>
+        )}
         <Row label={t('overview.macMode')}>{mac ? t('common.on') : t('common.off')}</Row>
         {flags & StatusFlag.PAIRING ? (
           <Row label={t('overview.pairing')}>
@@ -264,6 +284,7 @@ function DongleCard({ info }: { info: Info | null }) {
         <Button
           variant="outline"
           className="w-full"
+          disabled={!here}
           data-testid="identify-0"
           onClick={() => void identify(Target.DONGLE)}
         >
@@ -272,6 +293,46 @@ function DongleCard({ info }: { info: Info | null }) {
         </Button>
       </div>
     </motion.section>
+  )
+}
+
+/** BLE topology: where the keyboard types and how this page reaches it. */
+function ChannelBar() {
+  const { t } = useTranslation()
+  const { status } = useDeviceState()
+  if (!status || status.via === null) return null
+  const ch = status.channel
+  const chName =
+    ch === Channel.WIRED
+      ? t('overview.channelName.wired')
+      : ch === Channel.DONGLE
+        ? t('overview.channelName.dongle')
+        : ch !== null && ch <= Channel.BT3
+          ? t('overview.channelName.bt', { n: ch + 1 })
+          : '–'
+  const up = (status.flags & StatusFlag.HOST_UP) !== 0
+  return (
+    <div
+      className="bg-card ring-foreground/10 mb-4 flex flex-wrap items-center gap-x-8 gap-y-2 rounded-2xl px-5 py-3 text-sm ring-1"
+      data-testid="channel-bar"
+    >
+      <span className="flex items-center gap-2">
+        <span className="text-muted-foreground">{t('overview.channel')}</span>
+        <span className="font-medium" data-testid="channel">
+          {chName}
+        </span>
+        <span className={cn('size-1.5 rounded-full', up ? 'bg-ok' : 'bg-warn')} />
+        <span className="text-muted-foreground text-xs">
+          {up ? t('overview.hostUp') : t('overview.hostDown')}
+        </span>
+      </span>
+      <span className="flex items-center gap-2">
+        <span className="text-muted-foreground">{t('overview.via')}</span>
+        <span className="font-medium" data-testid="via">
+          {t(`overview.viaName.${status.via}`)}
+        </span>
+      </span>
+    </div>
   )
 }
 
@@ -309,6 +370,7 @@ export function OverviewPage() {
         }
       />
 
+      <ChannelBar />
       <div className="grid gap-4 md:grid-cols-[1fr_minmax(220px,0.8fr)_1fr]">
         <HalfCard index={0} h={status.half[0]} info={info[Target.LEFT]} />
         <DongleCard info={info[Target.DONGLE]} />

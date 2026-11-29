@@ -20,6 +20,7 @@ export const Action = {
   MODE_BLE: 10,
   HOLD_ARMED: 11,
   MAC_TOGGLE: 12,
+  MODE_WIRED: 13,
 } as const
 
 const ___: Binding = { type: T.TRANS, p1: 0, p2: 0 }
@@ -189,7 +190,7 @@ export const DEFAULT_KEYMAP: Binding[][] = [
   ),
   // SYS
   layout(
-    ___,
+    HOLD(Action.MODE_WIRED),
     HOLD(Action.MODE_BLE, 0),
     HOLD(Action.MODE_BLE, 1),
     HOLD(Action.MODE_BLE, 2),

@@ -218,14 +218,17 @@ export function SettingsPage() {
             title={t('settings.mac.title')}
             description={t('settings.mac.description')}
           >
-            <SettingRow title={t('settings.mac.dongle')} description={t('settings.mac.dongleHint')}>
-              <Switch
-                checked={status?.mac === MacState.MAC}
-                onCheckedChange={(on) => void setMac(0, on ? MacState.MAC : MacState.AUTO)}
-                aria-label={t('settings.mac.dongle')}
-                data-testid="mac-dongle"
-              />
-            </SettingRow>
+            {/* old ESB dongle only: now 2.4G and USB follow the Bluetooth profile */}
+            {status?.via === null && (
+              <SettingRow title={t('settings.mac.dongle')} description={t('settings.mac.dongleHint')}>
+                <Switch
+                  checked={status?.mac === MacState.MAC}
+                  onCheckedChange={(on) => void setMac(0, on ? MacState.MAC : MacState.AUTO)}
+                  aria-label={t('settings.mac.dongle')}
+                  data-testid="mac-dongle"
+                />
+              </SettingRow>
+            )}
             {[0, 1, 2].map((p) => (
               <SettingRow
                 key={p}

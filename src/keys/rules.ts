@@ -15,7 +15,7 @@ export const EXISTS_MASK = all(Array.from({ length: 60 }, (_, p) => p).filter((p
 export const POS_MO_SYS = 26
 export const POS_MO_FN = 56
 export const POS_MAC = 35
-export const SYS_FIXED = [1, 2, 3, 4, 5, POS_MAC]
+export const SYS_FIXED = [0, 1, 2, 3, 4, 5, POS_MAC] // USB, BT1-3, 2.4G, BT clear, Mac
 
 export const LAYER = { BASE: 0, FN: 1, SYS: 2, ADJ: 3 } as const
 

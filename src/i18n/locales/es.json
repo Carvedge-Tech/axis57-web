@@ -15,7 +15,7 @@
     "disconnected": "Sin conexión",
     "connecting": "Conectando…",
     "connected": "Conectado",
-    "connect": "Conectar dongle",
+    "connect": "Conectar teclado",
     "disconnect": "Desconectar",
     "reconnecting": "Reconectando…",
     "demo": "Demo"
@@ -31,14 +31,14 @@
   },
   "connect": {
     "title": "Conecta tu axis57",
-    "body": "Enchufa el dongle del axis57 a este ordenador, pulsa el botón y elige «axis57 Keyboard».",
-    "hintMode": "Para cambiar los ajustes de las mitades, ambas deben estar en modo 2.4G. En modo Bluetooth, pulsa #2 + 4 para cambiar.",
+    "body": "Conecta una mitad del teclado (cable USB) o el dongle 2.4G a este ordenador, pulsa el botón y elige «axis57 Wired» o «axis57 2.4G».",
+    "hintMode": "Por Bluetooth la página no llega al teclado: usa un cable USB o el dongle 2.4G. Los ajustes llegan igualmente a ambas mitades.",
     "hintLinux": "En Linux, añade primero una regla udev para que el navegador pueda abrir el dispositivo.",
     "linuxRule": "Mostrar regla udev",
     "demo": "Probar la demo",
     "demoHint": "¿No tienes el teclado a mano? Explora todas las páginas con uno simulado.",
-    "failed": "No se pudo abrir el dongle: {{message}}",
-    "reconnecting": "El dongle se está reiniciando o se ha desenchufado. Se reconecta solo cuando vuelve."
+    "failed": "No se pudo abrir el teclado: {{message}}",
+    "reconnecting": "El teclado se está reiniciando o se desconectó. Se vuelve a conectar solo cuando regresa."
   },
   "unsupported": {
     "title": "Este navegador no puede comunicarse con el teclado",
@@ -56,23 +56,23 @@
   },
   "errors": {
     "generic": "Algo ha fallado. Inténtalo de nuevo.",
-    "OFFLINE": "Esa mitad no está conectada al dongle.",
-    "TIMEOUT": "El dongle no ha respondido.",
-    "CLOSED": "El dongle no está conectado.",
-    "BUSY": "El dongle está ocupado. Inténtalo de nuevo.",
-    "UNKNOWN_CMD": "El firmware del dongle es demasiado antiguo para esto. Actualízalo en la página Firmware.",
+    "OFFLINE": "Esa parte del teclado no está conectada.",
+    "TIMEOUT": "El teclado no respondió.",
+    "CLOSED": "El teclado no está conectado.",
+    "BUSY": "El teclado está ocupado. Inténtalo de nuevo.",
+    "UNKNOWN_CMD": "El firmware del teclado es demasiado antiguo para esto. Actualízalo en la página Firmware.",
     "NOT_SUPPORTED": "El firmware de esa placa es demasiado antiguo para esto. Actualízalo en la página Firmware.",
     "BAD_ARG": "El teclado ha rechazado este valor.",
     "LOCKED": "Esta tecla no se puede cambiar.",
     "STORAGE": "No se pudo guardar en la memoria flash del teclado.",
     "BAD_LENGTH": "El teclado no ha entendido la solicitud.",
-    "BAD_VERSION": "Esta página y el firmware del dongle usan versiones distintas del protocolo."
+    "BAD_VERSION": "Esta página y el firmware del teclado usan versiones de protocolo distintas."
   },
   "overview": {
     "title": "Resumen",
-    "description": "Baterías, enlaces y firmware del dongle y de ambas mitades.",
+    "description": "Baterías, enlaces y firmware de ambas mitades y del dongle 2.4G.",
     "target": {
-      "0": "Dongle",
+      "0": "Dongle 2.4G",
       "1": "Mitad izquierda",
       "2": "Mitad derecha"
     },
@@ -110,10 +110,22 @@
     "host": "Ordenador",
     "hostUp": "Conectado",
     "hostDown": "Sin configurar",
-    "macMode": "Modo Mac (2.4G)",
+    "macMode": "Modo Mac (canal actual)",
     "pairing": "Emparejamiento",
     "pairingOpen": "Ventana abierta",
-    "offlineHint": "Una mitad sin conexión puede estar en modo Bluetooth, apagada o en reposo. Pulsa una de sus teclas para despertarla; en modo Bluetooth, pulsa #2 + 4 para pasar a 2.4G."
+    "offlineHint": "Una mitad no conectada puede estar apagada o dormida: pulsa una tecla en ella para despertarla.",
+    "channel": "Escribe en",
+    "channelName": {
+      "bt": "Bluetooth {{n}}",
+      "dongle": "Dongle 2.4G",
+      "wired": "Cable USB"
+    },
+    "via": "Esta página mediante",
+    "viaName": {
+      "0": "mitad izquierda (USB)",
+      "1": "mitad derecha (USB)",
+      "2": "dongle 2.4G"
+    }
   },
   "settings": {
     "title": "Ajustes",
@@ -168,7 +180,7 @@
       "dongleHint": "El dongle no sabe a qué ordenador está conectado: actívalo para un Mac.",
       "profile": "Bluetooth {{n}}",
       "profileHint": "«Auto» activa el modo Mac en dispositivos Apple.",
-      "profileOffline": "Conecta la mitad izquierda en modo 2.4G para cambiar esto.",
+      "profileOffline": "Conecta la mitad izquierda para cambiar esto.",
       "auto": "Auto"
     },
     "power": {
@@ -180,7 +192,7 @@
       "led": "Brillo del LED",
       "ledHint": "Brillo de las luces de estado de las mitades y del dongle."
     },
-    "footer": "Las mitades apagadas o en modo Bluetooth reciben los ajustes cambiados la próxima vez que se conectan al dongle."
+    "footer": "Una mitad derecha apagada recibe los ajustes cambiados la próxima vez que se conecte a la izquierda."
   },
   "keys": {
     "groups": {
@@ -225,7 +237,7 @@
     "locked": {
       "layer": "Las teclas de capa no se mueven: así #1 y #2 siempre funcionan y no puedes quedarte bloqueado.",
       "mic": "La tecla del micrófono se queda en la tecla elevada del pulgar. Sus atajos están en la página Ajustes.",
-      "system": "Las teclas Bluetooth, 2.4G y modo Mac se quedan donde están impresas en las teclas.",
+      "system": "Las teclas de USB, Bluetooth, 2.4G y modo Mac se quedan donde están impresas en las teclas.",
       "adj": "La capa oculta contiene las teclas del bootloader y no se puede cambiar."
     },
     "revertKey": "Deshacer cambio",
@@ -297,13 +309,13 @@
     "left_one": "Queda {{count}} s",
     "left_other": "Quedan {{count}} s",
     "left_many": "Quedan {{count}} s",
-    "leftOffline": "El micrófono está en la mitad izquierda. Conéctala en modo 2.4G para probarlo.",
+    "leftOffline": "El micrófono está en la mitad izquierda. Conéctala para probarlo.",
     "error": {
       "denied": "El navegador no tiene permiso para usar el micrófono. Permítelo en la barra de direcciones (icono del micrófono) e inténtalo de nuevo.",
-      "notFound": "No se encontró ningún micrófono llamado «axis57 Keyboard». Desenchufa y vuelve a enchufar el dongle, e inténtalo de nuevo.",
+      "notFound": "No se encontró ningún micrófono axis57 («axis57 Wired» o «axis57 2.4G»). Vuelve a conectar el cable o el dongle e inténtalo de nuevo.",
       "unsupported": "Este navegador no puede grabar audio.",
-      "offline": "La mitad izquierda no está conectada al dongle.",
-      "device": "El dongle no ha activado el micrófono.",
+      "offline": "La mitad izquierda no está conectada.",
+      "device": "El teclado no encendió el micrófono.",
       "other": "No se pudo abrir el micrófono."
     },
     "record": {
@@ -313,8 +325,8 @@
       "recording": "Grabando…"
     },
     "hint": {
-      "mode": "El micrófono del teclado solo funciona en modo 2.4G. Durante la prueba sigue activo sin mantener la tecla del micrófono, como mucho un minuto.",
-      "apps": "En tu app de dictado, elige «axis57 Keyboard» como micrófono."
+      "mode": "Durante la prueba el micrófono sigue encendido sin mantener la tecla, como máximo un minuto. El sonido va al canal en el que escribe el teclado.",
+      "apps": "En tu app de dictado, elige el micrófono del canal que usas: «axis57 Wired», «axis57 2.4G» o «axis57 Bluetooth» (app axis57-mic)."
     }
   },
   "firmware": {
@@ -324,7 +336,7 @@
     "latest": "Última: {{version}} ({{date}})",
     "noBundle": "Este sitio no incluye firmware",
     "noBundleHint": "Esta copia del configurador se creó sin archivos de firmware. Descárgalos de las versiones publicadas del firmware.",
-    "connectFirst": "Conecta el dongle para ver qué firmware tienen tus placas. Aun así puedes instalar firmware abajo.",
+    "connectFirst": "Conecta el teclado para ver qué firmware llevan tus placas. Aun así puedes instalar firmware abajo.",
     "notReported": "no informada",
     "state": {
       "current": "actualizado",
@@ -365,7 +377,7 @@
     "next": "Siguiente",
     "back": "Atrás",
     "close": "Cerrar",
-    "cable": "Conecta «{{who}}» a este ordenador con un cable USB y enciéndela. Sigue emparejada con el dongle.",
+    "cable": "Conecta {{who}} a este ordenador con un cable USB y enciéndela. Sigue emparejada.",
     "bootDongle": "El dongle se reinicia como una unidad USB llamada NICENANO. El teclado no escribe hasta que termina la actualización.",
     "bootHalf": "La mitad se reinicia como una unidad USB llamada NICENANO y no escribe hasta que termina la actualización.",
     "restart": "Reiniciar en el bootloader",
@@ -390,7 +402,7 @@
       "unconfirmedHint": "Se reinicia sola cuando la copia está completa. Si sigue siendo una unidad, copia el archivo otra vez. Comprueba aquí las versiones cuando vuelva."
     },
     "errors": {
-      "offline": "«{{who}}» no está conectado al dongle. Reinícialo a mano (ver abajo) y continúa.",
+      "offline": "{{who}} no está conectada. Reiníciala a mano (ver abajo) y continúa.",
       "bootloader": "El teclado no se ha reiniciado en el bootloader. Reinícialo a mano.",
       "stillThere": "«{{who}}» parece seguir funcionando. Si no ha aparecido la unidad NICENANO, reinícialo a mano.",
       "notUf2": "Esa carpeta no es la unidad del bootloader. Elige la unidad llamada NICENANO.",
@@ -405,7 +417,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "Funciona en tu navegador",
-      "body": "La página se comunica con el dongle mediante WebHID y no envía nada a ningún otro sitio. Los ajustes se guardan en el teclado; la página solo recuerda tu idioma y tema."
+      "body": "La página habla con el teclado por WebHID y no envía nada a ningún otro sitio. Los ajustes viven en el teclado; la página solo guarda tu idioma y tema."
     },
     "browsers": {
       "title": "Navegadores",

@@ -15,7 +15,7 @@
     "disconnected": "Nicht verbunden",
     "connecting": "Verbinde…",
     "connected": "Verbunden",
-    "connect": "Dongle verbinden",
+    "connect": "Tastatur verbinden",
     "disconnect": "Trennen",
     "reconnecting": "Verbinde neu…",
     "demo": "Demo"
@@ -31,14 +31,14 @@
   },
   "connect": {
     "title": "Verbinde deine axis57",
-    "body": "Stecke den axis57-Dongle in diesen Computer, klicke dann auf die Schaltfläche und wähle „axis57 Keyboard“.",
-    "hintMode": "Um die Einstellungen der Hälften zu ändern, müssen beide im 2.4G-Modus sein. Im Bluetooth-Modus #2 + 4 drücken, um zu wechseln.",
+    "body": "Verbinde eine Tastaturhälfte per USB-Kabel oder den 2.4G-Dongle mit diesem Computer, klicke dann auf die Schaltfläche und wähle „axis57 Wired“ oder „axis57 2.4G“.",
+    "hintMode": "Über Bluetooth erreicht die Seite die Tastatur nicht: nutze ein USB-Kabel oder den 2.4G-Dongle. Die Einstellungen erreichen so beide Hälften.",
     "hintLinux": "Unter Linux zuerst eine udev-Regel anlegen, damit der Browser das Gerät öffnen darf.",
     "linuxRule": "udev-Regel anzeigen",
     "demo": "Demo ausprobieren",
     "demoHint": "Keine Tastatur zur Hand? Erkunde alle Seiten mit einer simulierten.",
-    "failed": "Der Dongle konnte nicht geöffnet werden: {{message}}",
-    "reconnecting": "Der Dongle startet neu oder wurde abgezogen. Sobald er zurück ist, verbindet er sich von selbst."
+    "failed": "Die Tastatur ließ sich nicht öffnen: {{message}}",
+    "reconnecting": "Die Tastatur startet neu oder wurde getrennt. Sie verbindet sich von selbst wieder, sobald sie zurück ist."
   },
   "unsupported": {
     "title": "Dieser Browser kann nicht mit der Tastatur sprechen",
@@ -56,23 +56,23 @@
   },
   "errors": {
     "generic": "Etwas ist schiefgegangen. Bitte erneut versuchen.",
-    "OFFLINE": "Diese Hälfte ist nicht mit dem Dongle verbunden.",
-    "TIMEOUT": "Der Dongle hat nicht geantwortet.",
-    "CLOSED": "Der Dongle ist nicht verbunden.",
-    "BUSY": "Der Dongle ist beschäftigt. Bitte erneut versuchen.",
-    "UNKNOWN_CMD": "Die Dongle-Firmware ist dafür zu alt. Aktualisiere sie auf der Firmware-Seite.",
+    "OFFLINE": "Dieser Teil der Tastatur ist nicht verbunden.",
+    "TIMEOUT": "Die Tastatur hat nicht geantwortet.",
+    "CLOSED": "Die Tastatur ist nicht verbunden.",
+    "BUSY": "Die Tastatur ist beschäftigt. Versuche es erneut.",
+    "UNKNOWN_CMD": "Die Tastatur-Firmware ist dafür zu alt. Aktualisiere sie auf der Seite Firmware.",
     "NOT_SUPPORTED": "Die Firmware dieser Platine ist dafür zu alt. Aktualisiere sie auf der Firmware-Seite.",
     "BAD_ARG": "Die Tastatur hat diesen Wert abgelehnt.",
     "LOCKED": "Diese Taste lässt sich nicht ändern.",
     "STORAGE": "Speichern im Flash der Tastatur ist fehlgeschlagen.",
     "BAD_LENGTH": "Die Tastatur hat die Anfrage nicht verstanden.",
-    "BAD_VERSION": "Diese Seite und die Dongle-Firmware sprechen verschiedene Protokollversionen."
+    "BAD_VERSION": "Diese Seite und die Tastatur-Firmware sprechen verschiedene Protokollversionen."
   },
   "overview": {
     "title": "Übersicht",
-    "description": "Akkus, Verbindungen und Firmware von Dongle und beiden Hälften.",
+    "description": "Akkus, Verbindungen und Firmware beider Hälften und des 2.4G-Dongles.",
     "target": {
-      "0": "Dongle",
+      "0": "2.4G-Dongle",
       "1": "Linke Hälfte",
       "2": "Rechte Hälfte"
     },
@@ -110,10 +110,22 @@
     "host": "Computer",
     "hostUp": "Verbunden",
     "hostDown": "Nicht eingerichtet",
-    "macMode": "Mac-Modus (2.4G)",
+    "macMode": "Mac-Modus (aktueller Kanal)",
     "pairing": "Kopplung",
     "pairingOpen": "Fenster offen",
-    "offlineHint": "Eine nicht verbundene Hälfte ist vielleicht im Bluetooth-Modus, ausgeschaltet oder im Ruhezustand. Eine Taste weckt sie; im Bluetooth-Modus #2 + 4 drücken, um auf 2.4G zu wechseln."
+    "offlineHint": "Eine nicht verbundene Hälfte ist vielleicht aus oder schläft: drücke eine Taste darauf, um sie zu wecken.",
+    "channel": "Tippt auf",
+    "channelName": {
+      "bt": "Bluetooth {{n}}",
+      "dongle": "2.4G-Dongle",
+      "wired": "USB-Kabel"
+    },
+    "via": "Diese Seite über",
+    "viaName": {
+      "0": "linke Hälfte (USB)",
+      "1": "rechte Hälfte (USB)",
+      "2": "2.4G-Dongle"
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -167,7 +179,7 @@
       "dongleHint": "Der Dongle erkennt nicht, an welchem Computer er steckt: für einen Mac einschalten.",
       "profile": "Bluetooth {{n}}",
       "profileHint": "„Auto“ schaltet den Mac-Modus bei Apple-Geräten ein.",
-      "profileOffline": "Verbinde die linke Hälfte im 2.4G-Modus, um das zu ändern.",
+      "profileOffline": "Verbinde die linke Hälfte, um das zu ändern.",
       "auto": "Auto"
     },
     "power": {
@@ -179,7 +191,7 @@
       "led": "LED-Helligkeit",
       "ledHint": "Helligkeit der Statusleuchten auf den Hälften und dem Dongle."
     },
-    "footer": "Ausgeschaltete oder im Bluetooth-Modus befindliche Hälften erhalten geänderte Einstellungen bei der nächsten Verbindung mit dem Dongle."
+    "footer": "Eine ausgeschaltete rechte Hälfte bekommt geänderte Einstellungen, sobald sie sich wieder mit der linken verbindet."
   },
   "keys": {
     "groups": {
@@ -224,7 +236,7 @@
     "locked": {
       "layer": "Ebenentasten bleiben, wo sie sind: So funktionieren #1 und #2 immer und du sperrst dich nicht aus.",
       "mic": "Die Mikrofontaste bleibt auf der erhöhten Daumentaste. Ihre Kürzel stellst du auf der Einstellungsseite ein.",
-      "system": "Bluetooth-, 2.4G- und Mac-Modus-Tasten bleiben, wo sie auf den Tastenkappen aufgedruckt sind.",
+      "system": "USB-, Bluetooth-, 2.4G- und Mac-Modus-Tasten bleiben dort, wo sie auf den Tastenkappen stehen.",
       "adj": "Die versteckte Ebene enthält die Bootloader-Tasten und lässt sich nicht ändern."
     },
     "revertKey": "Änderung zurücknehmen",
@@ -292,13 +304,13 @@
     "stop": "Stopp",
     "left_one": "noch {{count}} s",
     "left_other": "noch {{count}} s",
-    "leftOffline": "Das Mikrofon sitzt in der linken Hälfte. Verbinde sie im 2.4G-Modus, um es zu testen.",
+    "leftOffline": "Das Mikrofon sitzt in der linken Hälfte. Verbinde sie, um es zu testen.",
     "error": {
       "denied": "Der Browser darf das Mikrofon nicht nutzen. Erlaube es in der Adressleiste (Mikrofon-Symbol) und versuche es erneut.",
-      "notFound": "Kein Mikrofon namens „axis57 Keyboard“ gefunden. Ziehe den Dongle ab, stecke ihn wieder ein und versuche es erneut.",
+      "notFound": "Kein axis57-Mikrofon („axis57 Wired“ oder „axis57 2.4G“) gefunden. Stecke Kabel oder Dongle neu ein und versuche es erneut.",
       "unsupported": "Dieser Browser kann keinen Ton aufnehmen.",
-      "offline": "Die linke Hälfte ist nicht mit dem Dongle verbunden.",
-      "device": "Der Dongle hat das Mikrofon nicht eingeschaltet.",
+      "offline": "Die linke Hälfte ist nicht verbunden.",
+      "device": "Die Tastatur hat das Mikrofon nicht eingeschaltet.",
       "other": "Das Mikrofon konnte nicht geöffnet werden."
     },
     "record": {
@@ -308,8 +320,8 @@
       "recording": "Nehme auf…"
     },
     "hint": {
-      "mode": "Das Tastaturmikrofon funktioniert nur im 2.4G-Modus. Während des Tests bleibt es ohne gehaltene Mikrofontaste an, höchstens eine Minute.",
-      "apps": "Wähle in deiner Diktier-App „axis57 Keyboard“ als Mikrofon."
+      "mode": "Während des Tests bleibt das Mikrofon ohne gedrückte Mikrofontaste an, höchstens eine Minute. Der Ton geht an den Kanal, auf dem die Tastatur tippt.",
+      "apps": "Wähle in deiner Diktier-App das Mikrofon des Kanals, den du nutzt: „axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“ (App axis57-mic)."
     }
   },
   "firmware": {
@@ -319,7 +331,7 @@
     "latest": "Aktuell: {{version}} ({{date}})",
     "noBundle": "Dieser Seite liegt keine Firmware bei",
     "noBundleHint": "Diese Kopie des Konfigurators wurde ohne Firmware-Dateien gebaut. Lade sie aus den Firmware-Releases.",
-    "connectFirst": "Verbinde den Dongle, um zu sehen, welche Firmware deine Platinen haben. Unten kannst du trotzdem Firmware installieren.",
+    "connectFirst": "Verbinde die Tastatur, um die Firmware deiner Boards zu sehen. Unten kannst du trotzdem Firmware installieren.",
     "notReported": "nicht gemeldet",
     "state": {
       "current": "aktuell",
@@ -360,7 +372,7 @@
     "next": "Weiter",
     "back": "Zurück",
     "close": "Schließen",
-    "cable": "Verbinde {{who}} per USB-Kabel mit diesem Computer und schalte sie ein. Die Kopplung mit dem Dongle bleibt erhalten.",
+    "cable": "Verbinde {{who}} per USB-Kabel mit diesem Computer und schalte sie ein. Die Kopplung bleibt erhalten.",
     "bootDongle": "Der Dongle startet als USB-Laufwerk namens NICENANO neu. Bis das Update fertig ist, tippt die Tastatur nicht.",
     "bootHalf": "Die Hälfte startet als USB-Laufwerk namens NICENANO neu und tippt nicht, bis das Update fertig ist.",
     "restart": "Im Bootloader neu starten",
@@ -385,7 +397,7 @@
       "unconfirmedHint": "Sie startet von selbst neu, wenn die Kopie vollständig ist. Bleibt sie ein Laufwerk, kopiere die Datei erneut. Prüfe die Versionen hier, sobald sie zurück ist."
     },
     "errors": {
-      "offline": "{{who}} ist nicht mit dem Dongle verbunden. Starte sie von Hand neu (siehe unten) und mach weiter.",
+      "offline": "{{who}} ist nicht verbunden. Starte sie von Hand neu (siehe unten) und fahre fort.",
       "bootloader": "Die Tastatur ist nicht im Bootloader neu gestartet. Starte sie von Hand neu.",
       "stillThere": "{{who}} scheint noch zu laufen. Wenn kein Laufwerk NICENANO erschienen ist, starte sie von Hand neu.",
       "notUf2": "Dieser Ordner ist nicht das Bootloader-Laufwerk. Wähle das Laufwerk namens NICENANO.",
@@ -400,7 +412,7 @@
     "dongle": "Dongle {{version}}",
     "privacy": {
       "title": "Läuft in deinem Browser",
-      "body": "Die Seite spricht per WebHID mit dem Dongle und sendet nichts woandershin. Einstellungen liegen auf der Tastatur; die Seite merkt sich nur Sprache und Design."
+      "body": "Die Seite spricht per WebHID mit der Tastatur und sendet nichts woandershin. Die Einstellungen liegen auf der Tastatur; die Seite merkt sich nur Sprache und Design."
     },
     "browsers": {
       "title": "Browser",

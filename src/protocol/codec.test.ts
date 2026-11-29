@@ -33,6 +33,9 @@ function fromVector(cmdOrEvt: string, p: Flat | null): unknown {
       cfg_crc: p.cfg_crc,
       half: [half('l'), half('r')],
       ble_mac: [p.ble_mac0, p.ble_mac1, p.ble_mac2],
+      channel: p.channel ?? null,
+      dongle: p.dongle ?? null,
+      via: p.via ?? null,
     }
   }
   if (cmdOrEvt === 'GET_LOCKS') {
@@ -107,5 +110,20 @@ describe.skipIf(!existsSync(fwCopy))('vector fixture', () => {
   it('matches the firmware repo (run scripts/sync-vectors.mjs)', () => {
     const here = readFileSync(path.resolve(import.meta.dirname, '__fixtures__/cfg_vectors.json'), 'utf8')
     expect(here).toBe(readFileSync(fwCopy, 'utf8'))
+  })
+})
+
+describe('status from older firmware', () => {
+  it('has no channel / dongle / via without the appended bytes', () => {
+    // GET_STATUS response, 19-byte payload (ESB dongle firmware)
+    const r = new Uint8Array(64)
+    r.set([1, 9, 0x82, 0, 19, 0x01, 0, 0x78, 0x56, 0x34, 0x12, 2, 50, 0, 1, 0, 1, 255, 0, 0, 0, 0, 0, 0])
+    const d = decodeReport(r)
+    expect(d.kind).toBe('response')
+    if (d.kind !== 'response' || d.status !== 'OK') throw new Error('not ok')
+    const s = d.payload as { channel: number | null; via: number | null; cfg_crc: number }
+    expect(s.cfg_crc).toBe(0x12345678)
+    expect(s.channel).toBeNull()
+    expect(s.via).toBeNull()
   })
 })

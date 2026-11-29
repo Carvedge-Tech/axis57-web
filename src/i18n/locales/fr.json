@@ -15,7 +15,7 @@
     "disconnected": "Non connecté",
     "connecting": "Connexion…",
     "connected": "Connecté",
-    "connect": "Connecter le dongle",
+    "connect": "Connecter le clavier",
     "disconnect": "Déconnecter",
     "reconnecting": "Reconnexion…",
     "demo": "Démo"
@@ -31,14 +31,14 @@
   },
   "connect": {
     "title": "Connectez votre axis57",
-    "body": "Branchez le dongle axis57 sur cet ordinateur, cliquez sur le bouton et choisissez « axis57 Keyboard ».",
-    "hintMode": "Pour modifier les réglages des deux moitiés, elles doivent être en mode 2.4G. En mode Bluetooth, appuyez sur #2 + 4 pour basculer.",
+    "body": "Branchez une moitié du clavier (câble USB) ou le dongle 2.4G sur cet ordinateur, cliquez sur le bouton et choisissez « axis57 Wired » ou « axis57 2.4G ».",
+    "hintMode": "En Bluetooth, la page ne peut pas joindre le clavier : utilisez un câble USB ou le dongle 2.4G. Les réglages atteignent les deux moitiés dans les deux cas.",
     "hintLinux": "Sous Linux, ajoutez d’abord une règle udev pour que le navigateur puisse ouvrir l’appareil.",
     "linuxRule": "Afficher la règle udev",
     "demo": "Essayer la démo",
     "demoHint": "Pas de clavier sous la main ? Parcourez toutes les pages avec un clavier simulé.",
-    "failed": "Impossible d’ouvrir le dongle : {{message}}",
-    "reconnecting": "Le dongle redémarre ou a été débranché. Il se reconnecte tout seul à son retour."
+    "failed": "Impossible d’ouvrir le clavier : {{message}}",
+    "reconnecting": "Le clavier redémarre ou a été débranché. Il se reconnecte tout seul à son retour."
   },
   "unsupported": {
     "title": "Ce navigateur ne peut pas communiquer avec le clavier",
@@ -56,23 +56,23 @@
   },
   "errors": {
     "generic": "Un problème est survenu. Réessayez.",
-    "OFFLINE": "Cette moitié n’est pas connectée au dongle.",
-    "TIMEOUT": "Le dongle n’a pas répondu.",
-    "CLOSED": "Le dongle n’est pas connecté.",
-    "BUSY": "Le dongle est occupé. Réessayez.",
-    "UNKNOWN_CMD": "Le firmware du dongle est trop ancien pour cela. Mettez-le à jour depuis la page Firmware.",
+    "OFFLINE": "Cette partie du clavier n’est pas connectée.",
+    "TIMEOUT": "Le clavier n’a pas répondu.",
+    "CLOSED": "Le clavier n’est pas connecté.",
+    "BUSY": "Le clavier est occupé. Réessayez.",
+    "UNKNOWN_CMD": "Le firmware du clavier est trop ancien pour cela. Mettez-le à jour sur la page Firmware.",
     "NOT_SUPPORTED": "Le firmware de cette carte est trop ancien pour cela. Mettez-le à jour depuis la page Firmware.",
     "BAD_ARG": "Le clavier a refusé cette valeur.",
     "LOCKED": "Cette touche ne peut pas être modifiée.",
     "STORAGE": "L’enregistrement dans la mémoire flash du clavier a échoué.",
     "BAD_LENGTH": "Le clavier n’a pas compris la requête.",
-    "BAD_VERSION": "Cette page et le firmware du dongle n’utilisent pas la même version du protocole."
+    "BAD_VERSION": "Cette page et le firmware du clavier utilisent des versions de protocole différentes."
   },
   "overview": {
     "title": "Aperçu",
-    "description": "Batteries, liaisons et firmware du dongle et des deux moitiés.",
+    "description": "Batteries, liaisons et firmware des deux moitiés et du dongle 2.4G.",
     "target": {
-      "0": "Dongle",
+      "0": "Dongle 2.4G",
       "1": "Moitié gauche",
       "2": "Moitié droite"
     },
@@ -110,10 +110,22 @@
     "host": "Ordinateur",
     "hostUp": "Connecté",
     "hostDown": "Non configuré",
-    "macMode": "Mode Mac (2.4G)",
+    "macMode": "Mode Mac (canal actuel)",
     "pairing": "Appairage",
     "pairingOpen": "Fenêtre ouverte",
-    "offlineHint": "Une moitié non connectée est peut-être en mode Bluetooth, éteinte ou en veille. Appuyez sur une de ses touches pour la réveiller ; en mode Bluetooth, appuyez sur #2 + 4 pour passer en 2.4G."
+    "offlineHint": "Une moitié non connectée est peut-être éteinte ou en veille : appuyez sur une de ses touches pour la réveiller.",
+    "channel": "Tape vers",
+    "channelName": {
+      "bt": "Bluetooth {{n}}",
+      "dongle": "Dongle 2.4G",
+      "wired": "Câble USB"
+    },
+    "via": "Cette page via",
+    "viaName": {
+      "0": "moitié gauche (USB)",
+      "1": "moitié droite (USB)",
+      "2": "dongle 2.4G"
+    }
   },
   "settings": {
     "title": "Réglages",
@@ -168,7 +180,7 @@
       "dongleHint": "Le dongle ne sait pas sur quel ordinateur il est branché : activez ceci pour un Mac.",
       "profile": "Bluetooth {{n}}",
       "profileHint": "« Auto » active le mode Mac pour les appareils Apple.",
-      "profileOffline": "Connectez la moitié gauche en mode 2.4G pour modifier ces réglages.",
+      "profileOffline": "Connectez la moitié gauche pour modifier ceci.",
       "auto": "Auto"
     },
     "power": {
@@ -180,7 +192,7 @@
       "led": "Luminosité des LED",
       "ledHint": "Luminosité des voyants d’état des moitiés et du dongle."
     },
-    "footer": "Les moitiés éteintes ou en mode Bluetooth reçoivent les réglages modifiés à leur prochaine connexion au dongle."
+    "footer": "Une moitié droite éteinte reçoit les réglages modifiés à sa prochaine connexion à la moitié gauche."
   },
   "keys": {
     "groups": {
@@ -225,7 +237,7 @@
     "locked": {
       "layer": "Les touches de couche restent en place : #1 et #2 fonctionnent toujours et vous ne pouvez pas vous bloquer.",
       "mic": "La touche micro reste sur la touche de pouce surélevée. Ses raccourcis se règlent dans la page Réglages.",
-      "system": "Les touches Bluetooth, 2.4G et mode Mac restent là où elles sont imprimées sur les capuchons.",
+      "system": "Les touches USB, Bluetooth, 2.4G et mode Mac restent là où elles sont imprimées sur les touches.",
       "adj": "La couche cachée contient les touches bootloader et ne peut pas être modifiée."
     },
     "revertKey": "Annuler la modification",
@@ -297,13 +309,13 @@
     "left_one": "{{count}} s restante",
     "left_other": "{{count}} s restantes",
     "left_many": "{{count}} s restantes",
-    "leftOffline": "Le micro se trouve dans la moitié gauche. Connectez-la en mode 2.4G pour le tester.",
+    "leftOffline": "Le micro est dans la moitié gauche. Connectez-la pour le tester.",
     "error": {
       "denied": "Le navigateur n’est pas autorisé à utiliser le micro. Autorisez-le dans la barre d’adresse (icône du micro) et réessayez.",
-      "notFound": "Aucun micro nommé « axis57 Keyboard » trouvé. Débranchez puis rebranchez le dongle, et réessayez.",
+      "notFound": "Aucun micro axis57 (« axis57 Wired » ou « axis57 2.4G ») trouvé. Rebranchez le câble ou le dongle, puis réessayez.",
       "unsupported": "Ce navigateur ne peut pas enregistrer de son.",
-      "offline": "La moitié gauche n’est pas connectée au dongle.",
-      "device": "Le dongle n’a pas activé le micro.",
+      "offline": "La moitié gauche n’est pas connectée.",
+      "device": "Le clavier n’a pas allumé le micro.",
       "other": "Impossible d’ouvrir le micro."
     },
     "record": {
@@ -313,8 +325,8 @@
       "recording": "Enregistrement…"
     },
     "hint": {
-      "mode": "Le micro du clavier ne fonctionne qu’en mode 2.4G. Pendant le test, il reste actif sans maintenir la touche micro, une minute au plus.",
-      "apps": "Dans votre appli de dictée, choisissez « axis57 Keyboard » comme micro."
+      "mode": "Pendant le test, le micro reste allumé sans tenir la touche, une minute au plus. Le son part vers le canal où tape le clavier.",
+      "apps": "Dans votre app de dictée, choisissez le micro du canal utilisé : « axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth » (app axis57-mic)."
     }
   },
   "firmware": {
@@ -324,7 +336,7 @@
     "latest": "Dernière : {{version}} ({{date}})",
     "noBundle": "Aucun firmware joint à ce site",
     "noBundleHint": "Cette copie du configurateur a été construite sans fichiers de firmware. Récupérez-les dans les versions publiées du firmware.",
-    "connectFirst": "Connectez le dongle pour voir le firmware de vos cartes. Vous pouvez quand même installer un firmware ci-dessous.",
+    "connectFirst": "Connectez le clavier pour voir le firmware de vos cartes. Vous pouvez quand même installer un firmware ci-dessous.",
     "notReported": "non communiquée",
     "state": {
       "current": "à jour",
@@ -365,7 +377,7 @@
     "next": "Suivant",
     "back": "Retour",
     "close": "Fermer",
-    "cable": "Reliez « {{who}} » à cet ordinateur avec un câble USB et allumez-la. L’appairage avec le dongle est conservé.",
+    "cable": "Branchez {{who}} sur cet ordinateur avec un câble USB et allumez-la. L’appairage est conservé.",
     "bootDongle": "Le dongle redémarre comme un lecteur USB nommé NICENANO. Le clavier ne tape plus jusqu’à la fin de la mise à jour.",
     "bootHalf": "La moitié redémarre comme un lecteur USB nommé NICENANO et ne tape plus jusqu’à la fin de la mise à jour.",
     "restart": "Redémarrer en bootloader",
@@ -390,7 +402,7 @@
       "unconfirmedHint": "La carte redémarre seule quand la copie est complète. Si elle reste un lecteur, copiez à nouveau le fichier. Vérifiez les versions ici à son retour."
     },
     "errors": {
-      "offline": "« {{who}} » n’est pas connecté au dongle. Redémarrez-le à la main (voir ci-dessous) et continuez.",
+      "offline": "{{who}} n’est pas connectée. Redémarrez-la à la main (voir ci-dessous) et continuez.",
       "bootloader": "Le clavier n’a pas redémarré en bootloader. Redémarrez-le à la main.",
       "stillThere": "« {{who}} » semble encore fonctionner. Si aucun lecteur NICENANO n’apparaît, redémarrez-le à la main.",
       "notUf2": "Ce dossier n’est pas le lecteur du bootloader. Choisissez le lecteur nommé NICENANO.",
@@ -405,7 +417,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "Fonctionne dans votre navigateur",
-      "body": "La page communique avec le dongle via WebHID et n’envoie rien ailleurs. Les réglages sont stockés sur le clavier ; la page ne retient que votre langue et votre thème."
+      "body": "La page parle au clavier via WebHID et n’envoie rien ailleurs. Les réglages restent sur le clavier ; la page ne garde que votre langue et votre thème."
     },
     "browsers": {
       "title": "Navigateurs",

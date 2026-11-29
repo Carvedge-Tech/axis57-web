@@ -19,6 +19,8 @@ import {
   Setting,
   Sync,
   Target,
+  Channel,
+  Via,
   type CmdName,
   type StatusName,
 } from '@/protocol/constants'
@@ -75,6 +77,10 @@ export class MockDongle {
   readonly halves: [MockHalf, MockHalf]
   flags: number = StatusFlag.HOST_UP
   mac = 0
+  /** Where the keyboard types, the left half's 2.4G link, how the page is connected. */
+  channel: number = Channel.DONGLE
+  dongleLink: number = Link.UP
+  via: number = Via.DONGLE
   bleMac: [number, number, number] = [0, 1, 0]
   settings: SettingValues = { ...DEFAULT_SETTINGS }
   keymap: Binding[][] = cloneMap(DEFAULT_KEYMAP)
@@ -288,6 +294,9 @@ export class MockDongle {
       cfg_crc: this.info.cfg_crc,
       half: [half(this.halves[0]), half(this.halves[1])],
       ble_mac: this.halves[0].info ? this.bleMac : [MAC_UNKNOWN, MAC_UNKNOWN, MAC_UNKNOWN],
+      channel: this.channel,
+      dongle: this.dongleLink,
+      via: this.via,
     }
   }
 

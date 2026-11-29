@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.use({ locale: 'en-US' })
 
-test('settings: change sleep, record a hotkey, toggle Mac mode', async ({ page }) => {
+test('settings: change sleep, record a hotkey, set a profile Mac mode', async ({ page }) => {
   await page.goto('/?demo#/settings')
   await expect(page.getByTestId('hold-short-value')).toHaveText('1.0 s')
 
@@ -18,10 +18,11 @@ test('settings: change sleep, record a hotkey, toggle Mac mode', async ({ page }
   await page.keyboard.up('Control')
   await expect(page.getByTestId('hotkey-base-value')).toHaveText('CtrlShiftK')
 
-  await page.getByTestId('mac-dongle').click()
-  await expect(page.getByTestId('mac-dongle')).toHaveAttribute('aria-checked', 'true')
-
-  // values survive a page reload only on a real dongle; the demo restarts
-  await page.getByTestId('nav-overview').click()
-  await expect(page.getByTestId('overview')).toContainText('On')
+  // 2.4G and USB follow the Bluetooth profile's Mac mode: no separate switch
+  await expect(page.getByTestId('mac-dongle')).toHaveCount(0)
+  await page.getByTestId('mac-ble-1').getByRole('radio', { name: 'Mac' }).click()
+  await expect(page.getByTestId('mac-ble-1').getByRole('radio', { name: 'Mac' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
 })

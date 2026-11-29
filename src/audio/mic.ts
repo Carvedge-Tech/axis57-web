@@ -5,9 +5,14 @@
 
 export const AXIS57_MIC = /axis57/i
 
-/** The keyboard's input among @p devices (labels need microphone permission). */
-export function findAxisMic(devices: MediaDeviceInfo[]): MediaDeviceInfo | undefined {
-  return devices.find((d) => d.kind === 'audioinput' && AXIS57_MIC.test(d.label))
+/**
+ * The keyboard's input among @p devices (labels need microphone permission).
+ * There is one per channel ("axis57 Wired", "axis57 2.4G", "axis57
+ * Bluetooth"); @p prefer picks the one of the way the page is connected.
+ */
+export function findAxisMic(devices: MediaDeviceInfo[], prefer?: RegExp): MediaDeviceInfo | undefined {
+  const mics = devices.filter((d) => d.kind === 'audioinput' && AXIS57_MIC.test(d.label))
+  return (prefer && mics.find((d) => prefer.test(d.label))) || mics[0]
 }
 
 /** RMS of float samples in -1..1. */
