@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { KEYS, KEY_BY_POS, MIC_POS, bounds } from './layout'
+import { KEYS, KEY_BY_POS, MIC_POS, bounds, halfOutline } from './layout'
 
 describe('layout', () => {
   it('has the 57 keys at the firmware positions', () => {
@@ -17,5 +17,24 @@ describe('layout', () => {
     const l = bounds(KEYS.filter((k) => k.hand === 'L'))
     const r = bounds(KEYS.filter((k) => k.hand === 'R'))
     expect(r.x0 - l.x1).toBeCloseTo(34)
+  })
+  it('draws both halves the same size, outer edges at the outermost keys', () => {
+    const l = halfOutline('L', 3)
+    const r = halfOutline('R', 3)
+    expect(l.x1 - l.x0).toBeCloseTo(r.x1 - r.x0)
+    expect(l.y1 - l.y0).toBeCloseTo(r.y1 - r.y0)
+    expect(l.x0).toBeCloseTo(
+      bounds(
+        KEYS.filter((k) => k.hand === 'L'),
+        3,
+      ).x0,
+    )
+    expect(r.x1).toBeCloseTo(
+      bounds(
+        KEYS.filter((k) => k.hand === 'R'),
+        3,
+      ).x1,
+    )
+    expect(r.x0).toBeGreaterThan(l.x1) // no overlap
   })
 })

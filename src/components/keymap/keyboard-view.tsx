@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { CAP, KEYS, bounds, type KeyGeom } from '@/data/layout'
+import { CAP, KEYS, halfOutline, type KeyGeom } from '@/data/layout'
 import type { Binding } from '@/protocol/codec'
 import { BindingType } from '@/protocol/constants'
 import { capLabel } from '@/keys/labels'
@@ -8,16 +8,15 @@ import { cn } from '@/lib/utils'
 import { CapContent, LockBadge } from './keycap'
 
 const MARGIN = 5
-const B = bounds(KEYS, MARGIN)
+const HALVES = (['L', 'R'] as const).map((hand) => ({ hand, b: halfOutline(hand, 3.5) }))
+const B = {
+  x0: HALVES[0].b.x0 - MARGIN + 3.5,
+  y0: HALVES[0].b.y0 - MARGIN + 3.5,
+  x1: HALVES[1].b.x1 + MARGIN - 3.5,
+  y1: HALVES[1].b.y1 + MARGIN - 3.5,
+}
 const W = B.x1 - B.x0
 const H = B.y1 - B.y0
-const HALVES = (['L', 'R'] as const).map((hand) => ({
-  hand,
-  b: bounds(
-    KEYS.filter((k) => k.hand === hand),
-    3.5,
-  ),
-}))
 const pct = (v: number, total: number) => `${(v / total) * 100}%`
 
 /** Lower layers a transparent key falls through to (ADJ: SYS, then BASE). */

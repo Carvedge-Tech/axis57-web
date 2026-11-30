@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { CAP, KEYS, bounds } from '@/data/layout'
+import { CAP, KEYS, halfOutline } from '@/data/layout'
 import { cn } from '@/lib/utils'
 
 /** Miniature of one half from the real switch positions. */
@@ -15,7 +15,7 @@ export function HalfArt({
   className?: string
 }) {
   const ks = KEYS.filter((k) => k.hand === hand)
-  const b = bounds(ks, 4)
+  const b = halfOutline(hand, 4) // both halves the same size
   const w = b.x1 - b.x0
   const h = b.y1 - b.y0
   return (

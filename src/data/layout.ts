@@ -57,6 +57,22 @@ export function bounds(ks: KeyGeom[] = KEYS, margin = 0) {
   }
 }
 
+/**
+ * Case outline of one half. Both halves are the same size (mirrored PCBs):
+ * the larger key extent of the two, aligned on the outer edge, like
+ * tools/keycaps/render.py draws them. The right half's mic key reaches
+ * further in than the left thumb row, so the left outline has room inside.
+ */
+export function halfOutline(hand: 'L' | 'R', margin = 0) {
+  const per = (['L', 'R'] as const).map((h) => bounds(KEYS.filter((k) => k.hand === h)))
+  const w = Math.max(...per.map((b) => b.x1 - b.x0)) + 2 * margin
+  const y0 = Math.min(...per.map((b) => b.y0)) - margin
+  const y1 = Math.max(...per.map((b) => b.y1)) + margin
+  const own = per[hand === 'L' ? 0 : 1]
+  const x0 = hand === 'L' ? own.x0 - margin : own.x1 + margin - w
+  return { x0, y0, x1: x0 + w, y1 }
+}
+
 export type LegendSpec = string | string[] | null | undefined
 export interface KeyLegends {
   l0?: LegendSpec

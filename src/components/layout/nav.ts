@@ -1,4 +1,13 @@
-import { Cpu, Info, Keyboard, LayoutDashboard, Mic, SlidersHorizontal, type LucideIcon } from 'lucide-react'
+import {
+  BookOpen,
+  Cpu,
+  Info,
+  Keyboard,
+  LayoutDashboard,
+  Mic,
+  SlidersHorizontal,
+  type LucideIcon,
+} from 'lucide-react'
 
 export interface NavItem {
   path: string
@@ -12,5 +21,6 @@ export const NAV: NavItem[] = [
   { path: '/settings', key: 'settings', icon: SlidersHorizontal },
   { path: '/microphone', key: 'microphone', icon: Mic },
   { path: '/firmware', key: 'firmware', icon: Cpu },
+  { path: '/guide', key: 'guide', icon: BookOpen },
   { path: '/about', key: 'about', icon: Info },
 ]
