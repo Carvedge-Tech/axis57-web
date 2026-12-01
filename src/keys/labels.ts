@@ -38,10 +38,9 @@ export function capLabel(b: Binding): CapLabel {
     case T.ACTION:
       switch (b.p1) {
         case Action.SLOT:
-          // slots 1-3 = BT1-3, slot 4 = the 2.4G dongle; 5-10 not used yet
-          if (b.p2 < 3) return { kind: 'action', id: 'bt', text: `BT${b.p2 + 1}` }
+          // slot 4 = the 2.4G dongle, the others Bluetooth (BT1-3, BT5-10)
           if (b.p2 === 3) return { kind: 'action', id: 'dongle', text: '2.4G' }
-          return { kind: 'action', id: 'slot', text: `S${b.p2 + 1}` }
+          return { kind: 'action', id: 'bt', text: `BT${b.p2 + 1}` }
         case Action.BT_SELECT:
           return { kind: 'action', id: 'bt', text: `BT${b.p2 + 1}` }
         case Action.MODE_DONGLE:
