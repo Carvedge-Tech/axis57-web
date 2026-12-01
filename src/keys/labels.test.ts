@@ -22,7 +22,9 @@ describe('checkBinding (mirror of ucfg_binding_check)', () => {
     expect(checkBinding(0, 12, key, DEFAULT_KEYMAP[0][12])).toBe('ok')
     expect(checkBinding(0, 26, key, DEFAULT_KEYMAP[0][26])).toBe('locked')
     expect(checkBinding(0, 26, DEFAULT_KEYMAP[0][26], DEFAULT_KEYMAP[0][26])).toBe('ok')
-    expect(checkBinding(2, 35, key, DEFAULT_KEYMAP[2][35])).toBe('locked')
+    expect(checkBinding(2, 41, key, DEFAULT_KEYMAP[2][41])).toBe('locked') // Mac (SYS + Y)
+    expect(checkBinding(2, 4, key, DEFAULT_KEYMAP[2][4])).toBe('locked') // slot 4 (2.4G)
+    expect(checkBinding(2, 35, key, DEFAULT_KEYMAP[2][35])).toBe('ok') // slot 5 (SYS + 6)
     expect(checkBinding(3, 12, key, DEFAULT_KEYMAP[3][12])).toBe('locked')
   })
   it('refuses bindings the page may not create', () => {
@@ -31,6 +33,9 @@ describe('checkBinding (mirror of ucfg_binding_check)', () => {
     expect(checkBinding(0, 12, { type: 2, p1: 0, p2: 0x02 }, DEFAULT_KEYMAP[0][12])).toBe('invalid')
     expect(checkBinding(0, 12, { type: 4, p1: 1, p2: 0 }, DEFAULT_KEYMAP[0][12])).toBe('invalid')
     expect(checkBinding(0, 12, { type: 3, p1: 0, p2: 0x400 }, DEFAULT_KEYMAP[0][12])).toBe('invalid')
+    expect(checkBinding(1, 12, { type: 10, p1: 10, p2: 7 }, DEFAULT_KEYMAP[1][12])).toBe('ok') // slot 8
+    expect(checkBinding(1, 12, { type: 10, p1: 10, p2: 10 }, DEFAULT_KEYMAP[1][12])).toBe('invalid')
+    expect(checkBinding(1, 12, { type: 10, p1: 9, p2: 0 }, DEFAULT_KEYMAP[1][12])).toBe('invalid')
   })
   it('editable positions', () => {
     expect(isEditable(0, 12)).toBe(true)

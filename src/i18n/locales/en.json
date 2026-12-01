@@ -522,7 +522,7 @@
       "dongleA": "The dongle",
       "clearK": "5, held 2 s",
       "clearA": "Forget the computer of the current Bluetooth channel",
-      "macK": "6 (right half, innermost top key), held 1 s",
+      "macK": "Y (right half, innermost key of the second row), held 1 s",
       "macA": "Mac mode on / off for the current channel: Ctrl and Cmd swap places",
       "bootK": "#1 + #2 + Esc / `, held 2 s",
       "bootA": "Restart the left / right half into the bootloader (for firmware updates)"
@@ -546,7 +546,7 @@
       "q5": "The computer lists the keyboard but can't connect over Bluetooth",
       "a5": "The channel belongs to another computer. On the keyboard hold #2 + 5 for 2 s, remove “axis57” on the computer, then pair again.",
       "q6": "Ctrl and Cmd are the wrong way round on a Mac",
-      "a6": "Turn Mac mode on or off: hold #2 and the innermost top key of the right half for 1 s. 2.4G and wired use the Mac mode of the current Bluetooth channel.",
+      "a6": "Turn Mac mode on or off: hold #2 and Y (the innermost key of the right half's second row) for 1 s. 2.4G and wired use the Mac mode of the current Bluetooth channel.",
       "q7": "This page doesn't find the keyboard",
       "a7": "Use Chrome or Edge on a computer, and connect a USB cable or the dongle (Bluetooth alone is not enough). On Linux add the udev rule shown on the connect screen.",
       "q8": "How do I update the firmware?",

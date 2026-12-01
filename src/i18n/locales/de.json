@@ -522,7 +522,7 @@
       "dongleA": "Der Dongle",
       "clearK": "5, 2 s halten",
       "clearA": "Den Computer des aktuellen Bluetooth-Kanals vergessen",
-      "macK": "6 (rechte Hälfte, innerste obere Taste), 1 s halten",
+      "macK": "Y (rechte Hälfte, innerste Taste der zweiten Reihe), 1 s halten",
       "macA": "Mac-Modus für den aktuellen Kanal an/aus: Ctrl und Cmd tauschen",
       "bootK": "#1 + #2 + Esc / `, 2 s halten",
       "bootA": "Linke / rechte Hälfte in den Bootloader starten (für Firmware-Updates)"
@@ -546,7 +546,7 @@
       "q5": "Der Computer zeigt die Tastatur, verbindet sich aber nicht per Bluetooth",
       "a5": "Der Kanal gehört einem anderen Computer. Halte an der Tastatur #2 + 5 für 2 s, entferne „axis57“ am Computer und koppele neu.",
       "q6": "Auf dem Mac sind Ctrl und Cmd vertauscht",
-      "a6": "Schalte den Mac-Modus um: Halte #2 und die innerste obere Taste der rechten Hälfte 1 s. 2.4G und Kabel nutzen den Mac-Modus des aktuellen Bluetooth-Kanals.",
+      "a6": "Schalte den Mac-Modus um: Halte #2 und Y (die innerste Taste der zweiten Reihe rechts) 1 s. 2.4G und Kabel nutzen den Mac-Modus des aktuellen Bluetooth-Kanals.",
       "q7": "Diese Seite findet die Tastatur nicht",
       "a7": "Nutze Chrome oder Edge auf einem Computer und verbinde ein USB-Kabel oder den Dongle (Bluetooth allein reicht nicht). Unter Linux füge die udev-Regel vom Verbindungsbildschirm hinzu.",
       "q8": "Wie aktualisiere ich die Firmware?",

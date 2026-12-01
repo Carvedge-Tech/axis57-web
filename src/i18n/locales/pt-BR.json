@@ -527,7 +527,7 @@
       "dongleA": "O dongle",
       "clearK": "5, segurar 2 s",
       "clearA": "Esquecer o computador do canal Bluetooth atual",
-      "macK": "6 (metade direita, tecla de cima mais interna), segurar 1 s",
+      "macK": "Y (metade direita, tecla mais interna da segunda fileira), segurar 1 s",
       "macA": "Modo Mac do canal atual liga/desliga: Ctrl e Cmd trocam de lugar",
       "bootK": "#1 + #2 + Esc / `, segurar 2 s",
       "bootA": "Reiniciar a metade esquerda / direita no bootloader (para atualizar o firmware)"
@@ -551,7 +551,7 @@
       "q5": "O computador mostra o teclado mas não conecta pelo Bluetooth",
       "a5": "O canal pertence a outro computador. No teclado, segure #2 + 5 por 2 s, remova “axis57” no computador e pareie de novo.",
       "q6": "No Mac, Ctrl e Cmd estão trocados",
-      "a6": "Troque o modo Mac: segure #2 e a tecla de cima mais interna da metade direita por 1 s. 2.4G e cabo seguem o modo Mac do canal Bluetooth atual.",
+      "a6": "Troque o modo Mac: segure #2 e Y (a tecla mais interna da segunda fileira da metade direita) por 1 s. 2.4G e cabo seguem o modo Mac do canal Bluetooth atual.",
       "q7": "Esta página não encontra o teclado",
       "a7": "Use Chrome ou Edge em um computador e conecte um cabo USB ou o dongle (só Bluetooth não basta). No Linux, adicione a regra udev mostrada na tela de conexão.",
       "q8": "Como atualizo o firmware?",

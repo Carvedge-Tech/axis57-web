@@ -446,9 +446,9 @@
    "payload": {
     "layer": 2,
     "exists": "0fbfffffdeffffff",
-    "locked": "090000080400003f"
+    "locked": "090002000400003f"
    },
-   "hex": "010ba0001102ffffffdeffffbf0f3f00000408000009"
+   "hex": "010ba0001102ffffffdeffffbf0f3f00000400020009"
   },
   {
    "name": "keymap_read",

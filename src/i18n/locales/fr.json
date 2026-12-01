@@ -527,7 +527,7 @@
       "dongleA": "Le dongle",
       "clearK": "5, maintenir 2 s",
       "clearA": "Oublier l’ordinateur du canal Bluetooth actuel",
-      "macK": "6 (moitié droite, touche du haut la plus intérieure), maintenir 1 s",
+      "macK": "Y (moitié droite, touche la plus intérieure de la deuxième rangée), maintenir 1 s",
       "macA": "Mode Mac du canal actuel oui/non : Ctrl et Cmd s’échangent",
       "bootK": "#1 + #2 + Esc / `, maintenir 2 s",
       "bootA": "Redémarrer la moitié gauche / droite dans le bootloader (mise à jour du firmware)"
@@ -551,7 +551,7 @@
       "q5": "L’ordinateur voit le clavier mais ne se connecte pas en Bluetooth",
       "a5": "Le canal appartient à un autre ordinateur. Sur le clavier, maintenez #2 + 5 pendant 2 s, supprimez « axis57 » sur l’ordinateur, puis appairez à nouveau.",
       "q6": "Sur Mac, Ctrl et Cmd sont inversés",
-      "a6": "Basculez le mode Mac : maintenez #2 et la touche du haut la plus intérieure de la moitié droite pendant 1 s. Le 2.4G et le filaire suivent le mode Mac du canal Bluetooth actuel.",
+      "a6": "Basculez le mode Mac : maintenez #2 et Y (la touche la plus intérieure de la deuxième rangée de la moitié droite) pendant 1 s. Le 2.4G et le filaire suivent le mode Mac du canal Bluetooth actuel.",
       "q7": "Cette page ne trouve pas le clavier",
       "a7": "Utilisez Chrome ou Edge sur un ordinateur et branchez un câble USB ou le dongle (le Bluetooth seul ne suffit pas). Sous Linux, ajoutez la règle udev affichée sur l’écran de connexion.",
       "q8": "Comment mettre à jour le firmware ?",

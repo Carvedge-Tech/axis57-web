@@ -5,7 +5,7 @@ import { configCrc, crc32, serialize, BLOB_LEN } from './blob'
 import { DEFAULT_KEYMAP } from './default-keymap'
 
 // axis57-fw tests/user_cfg: DEFAULT_CFG_CRC. Same blob, same bytes.
-const FIRMWARE_DEFAULT_CRC = 0x0a344942
+const FIRMWARE_DEFAULT_CRC = 0xe4d60c52
 
 describe('default configuration', () => {
   it('CRC-32 is the IEEE one', () => {
