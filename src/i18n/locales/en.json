@@ -10,7 +10,8 @@
     "microphone": "Microphone",
     "firmware": "Firmware",
     "about": "About",
-    "guide": "Guide"
+    "guide": "Guide",
+    "slots": "Wireless"
   },
   "connection": {
     "disconnected": "Not connected",
@@ -67,7 +68,8 @@
     "LOCKED": "This key can't be changed.",
     "STORAGE": "Saving to the keyboard's flash failed.",
     "BAD_LENGTH": "The keyboard did not understand the request.",
-    "BAD_VERSION": "This page and the keyboard firmware speak different protocol versions."
+    "BAD_VERSION": "This page and the keyboard firmware speak different protocol versions.",
+    "FULL": "No room: all dongle connections are in use."
   },
   "overview": {
     "title": "Overview",
@@ -119,7 +121,8 @@
     "channelName": {
       "bt": "Bluetooth {{n}}",
       "dongle": "2.4G dongle",
-      "wired": "USB cable"
+      "wired": "USB cable",
+      "dongleSlot": "2.4G dongle (slot {{n}})"
     },
     "via": "This page through",
     "viaName": {
@@ -181,7 +184,8 @@
       "profile": "Bluetooth {{n}}",
       "profileHint": "Auto turns Mac mode on for Apple devices.",
       "profileOffline": "Connect the left half to change these.",
-      "auto": "Auto"
+      "auto": "Auto",
+      "slotsHint": "With wireless slots, set the Mac mode of every Bluetooth slot on the Wireless page."
     },
     "power": {
       "title": "Power and light",
@@ -260,7 +264,10 @@
       "trans": "Transparent",
       "transHint": "Types the key of the layer below.",
       "none": "Nothing",
-      "noneHint": "The key does nothing on this layer."
+      "noneHint": "The key does nothing on this layer.",
+      "slots": "Wireless slots",
+      "slotsHint": "Switches to this slot when pressed. What each slot is: the Wireless page.",
+      "slot": "Wireless slot {{n}}"
     },
     "noResults": "No keys found.",
     "layoutHint": "Labels show a US keyboard. What a key types also depends on the keyboard layout set on the computer.",
@@ -552,5 +559,31 @@
       "q8": "How do I update the firmware?",
       "a8": "On the Firmware page. For a half, connect it with a USB cable."
     }
+  },
+  "slots": {
+    "title": "Wireless",
+    "description": "Ten slots on #2 + 1 2 3 4 6 7 8 9 0 `. Each one is a Bluetooth computer, a 2.4G dongle or empty. All of them stay connected, so switching is instant.",
+    "slot": "Slot {{n}}",
+    "current": "In use",
+    "typeOf": "Type of slot {{n}}",
+    "mac": "Mac mode of slot {{n}}",
+    "type": {
+      "empty": "Empty",
+      "bt": "Bluetooth",
+      "dongle": "2.4G dongle"
+    },
+    "link": {
+      "0": "Not paired",
+      "1": "Not connected",
+      "2": "Connected"
+    },
+    "bound": "Paired dongle",
+    "factory": "Dongle of this set",
+    "changeTitle": "Change slot {{n}}?",
+    "changeBody": "The computer or dongle on this slot is forgotten. To use it on this slot again, pair it again.",
+    "change": "Change",
+    "unsupported": "The left half's firmware has no wireless slots yet. Update it on the Firmware page.",
+    "wired": "The keyboard types over the USB cable now. The selected slot takes over when you unplug it.",
+    "hint": "Up to {{max}} slot(s) can be a dongle at the same time. Slot keys can go on any other key too: Keymap, tab Special."
   }
 }

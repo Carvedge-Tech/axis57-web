@@ -10,7 +10,8 @@
     "microphone": "Micrófono",
     "firmware": "Firmware",
     "about": "Acerca de",
-    "guide": "Guía"
+    "guide": "Guía",
+    "slots": "Inalámbrico"
   },
   "connection": {
     "disconnected": "Sin conexión",
@@ -67,7 +68,8 @@
     "LOCKED": "Esta tecla no se puede cambiar.",
     "STORAGE": "No se pudo guardar en la memoria flash del teclado.",
     "BAD_LENGTH": "El teclado no ha entendido la solicitud.",
-    "BAD_VERSION": "Esta página y el firmware del teclado usan versiones de protocolo distintas."
+    "BAD_VERSION": "Esta página y el firmware del teclado usan versiones de protocolo distintas.",
+    "FULL": "No hay sitio: todas las conexiones de dongle están en uso."
   },
   "overview": {
     "title": "Resumen",
@@ -119,7 +121,8 @@
     "channelName": {
       "bt": "Bluetooth {{n}}",
       "dongle": "Dongle 2.4G",
-      "wired": "Cable USB"
+      "wired": "Cable USB",
+      "dongleSlot": "Dongle 2.4G (ranura {{n}})"
     },
     "via": "Esta página mediante",
     "viaName": {
@@ -182,7 +185,8 @@
       "profile": "Bluetooth {{n}}",
       "profileHint": "«Auto» activa el modo Mac en dispositivos Apple.",
       "profileOffline": "Conecta la mitad izquierda para cambiar esto.",
-      "auto": "Auto"
+      "auto": "Auto",
+      "slotsHint": "Con ranuras inalámbricas, el modo Mac de cada ranura Bluetooth se elige en la página Inalámbrico."
     },
     "power": {
       "title": "Energía y luz",
@@ -261,7 +265,10 @@
       "trans": "Transparente",
       "transHint": "Escribe la tecla de la capa inferior.",
       "none": "Nada",
-      "noneHint": "La tecla no hace nada en esta capa."
+      "noneHint": "La tecla no hace nada en esta capa.",
+      "slots": "Ranuras inalámbricas",
+      "slotsHint": "Al pulsarla cambia a esta ranura. Qué es cada ranura se elige en la página Inalámbrico.",
+      "slot": "Ranura inalámbrica {{n}}"
     },
     "noResults": "No se encontraron teclas.",
     "layoutHint": "Las etiquetas muestran un teclado de EE. UU. Lo que escribe una tecla también depende de la distribución de teclado configurada en el ordenador.",
@@ -557,5 +564,31 @@
       "q8": "¿Cómo actualizo el firmware?",
       "a8": "En la página Firmware. Para una mitad, conéctala con un cable USB."
     }
+  },
+  "slots": {
+    "title": "Inalámbrico",
+    "description": "Diez ranuras en #2 + 1 2 3 4 6 7 8 9 0 `. Cada una es un ordenador Bluetooth, un dongle 2.4G o queda vacía. Todas siguen conectadas, así que el cambio es inmediato.",
+    "slot": "Ranura {{n}}",
+    "current": "En uso",
+    "typeOf": "Tipo de la ranura {{n}}",
+    "mac": "Modo Mac de la ranura {{n}}",
+    "type": {
+      "empty": "Vacía",
+      "bt": "Bluetooth",
+      "dongle": "Dongle 2.4G"
+    },
+    "link": {
+      "0": "Sin emparejar",
+      "1": "Sin conexión",
+      "2": "Conectado"
+    },
+    "bound": "Dongle emparejado",
+    "factory": "Dongle de este set",
+    "changeTitle": "¿Cambiar la ranura {{n}}?",
+    "changeBody": "Se olvida el ordenador o dongle de esta ranura. Para volver a usarlo aquí, emparéjalo de nuevo.",
+    "change": "Cambiar",
+    "unsupported": "El firmware de la mitad izquierda aún no tiene ranuras inalámbricas. Actualízalo en la página Firmware.",
+    "wired": "Ahora el teclado escribe por el cable USB. Al desconectarlo vuelve a la ranura elegida.",
+    "hint": "Hasta {{max}} ranura(s) pueden ser un dongle a la vez. Las teclas de ranura también van en cualquier otra tecla: Mapa de teclas, pestaña Especial."
   }
 }

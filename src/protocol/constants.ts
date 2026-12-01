@@ -29,6 +29,8 @@ export const Cmd = {
   SET_SETTING: 0x11,
   RESET_SETTINGS: 0x12,
   SET_MAC: 0x13,
+  GET_SLOTS: 0x14,
+  SET_SLOT_TYPE: 0x15,
   GET_LOCKS: 0x20,
   KEYMAP_READ: 0x21,
   KEYMAP_WRITE: 0x22,
@@ -58,6 +60,7 @@ export const Status = {
   STORAGE: 7,
   BAD_VERSION: 8,
   NOT_SUPPORTED: 9,
+  FULL: 10,
 } as const
 export type StatusName = keyof typeof Status
 
@@ -92,7 +95,12 @@ export const Hw = {
 } as const
 
 export const Cap = { SETTINGS: 1, KEYMAP: 2, KEY_EVENTS: 4, MIC_TEST: 8, SYNC: 16 } as const
-export const HalfCap = { SYNC: 1, BLE_MAC: 2, MIC: 4 } as const
+export const HalfCap = { SYNC: 1, BLE_MAC: 2, MIC: 4, SLOTS: 8 } as const
+
+/** Wireless slots of the left half (GET_SLOTS). */
+export const SLOTS_MAX = 10
+export const SlotType = { EMPTY: 0, BT: 1, DONGLE: 2 } as const
+export const SlotFlag = { BOUND: 1 } as const
 
 export const StatusFlag = {
   HOST_UP: 1,

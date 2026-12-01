@@ -229,6 +229,11 @@ export function SettingsPage() {
                 />
               </SettingRow>
             )}
+            {!!status?.nslots && (
+              <p className="text-muted-foreground px-5 py-3 text-sm" data-testid="mac-slots-hint">
+                {t('settings.mac.slotsHint')}
+              </p>
+            )}
             {[0, 1, 2].map((p) => (
               <SettingRow
                 key={p}

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
-import { Channel, Link, Target, Via } from '@/protocol/constants'
+import { Link, Target, Via } from '@/protocol/constants'
 
 const CHROME =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36'
@@ -100,11 +100,14 @@ describe('Overview', () => {
     expect(within(bar).getByTestId('channel')).toHaveTextContent('2.4G dongle')
     expect(within(bar).getByTestId('via')).toHaveTextContent('2.4G dongle')
     const mock = store.mock!
-    mock.channel = Channel.BT2
+    mock.selectSlot(1) // slot 2 = BT2
     mock.via = Via.RIGHT
     await store.refreshStatus()
     await waitFor(() => expect(within(bar).getByTestId('channel')).toHaveTextContent('Bluetooth 2'))
     expect(within(bar).getByTestId('via')).toHaveTextContent('right half')
+    mock.selectSlot(7) // slot 8: no channel value, the slot number
+    await store.refreshStatus()
+    await waitFor(() => expect(within(bar).getByTestId('channel')).toHaveTextContent('Bluetooth 8'))
     // the left half cannot restart / identify the dongle
     expect(screen.getByTestId('identify-0')).toBeDisabled()
   })

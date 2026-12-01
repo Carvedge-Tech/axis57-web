@@ -1,4 +1,4 @@
-import { Ban, Circle, Keyboard, Layers, Lock, Search } from 'lucide-react'
+import { Ban, Circle, Keyboard, Layers, Lock, Radio, Search } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -6,9 +6,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { KeyGeom } from '@/data/layout'
 import type { Binding } from '@/protocol/codec'
-import { BindingType as T } from '@/protocol/constants'
+import { BindingType as T, SLOTS_MAX } from '@/protocol/constants'
 import { CONSUMER_USAGES, KEY_BY_CODE, KEY_USAGES, Mod, type KeyGroup } from '@/keys/hid'
 import { capLabel, sameBinding } from '@/keys/labels'
+import { Action } from '@/keys/default-keymap'
 import { LAYER, lockReason } from '@/keys/rules'
 import { cn } from '@/lib/utils'
 import { CapContent } from './keycap'
@@ -256,6 +257,38 @@ export function KeyPicker({
                 onClick={() => onChange({ type: T.NONE, p1: 0, p2: 0 })}
                 testId="special-none"
               />
+              <div className="sm:col-span-2" data-testid="special-slots">
+                <div className="mb-1 flex items-center gap-2 text-sm font-medium">
+                  <Radio className="text-muted-foreground size-4" />
+                  {t('keymap.special.slots')}
+                </div>
+                <p className="text-muted-foreground mb-2 text-xs leading-relaxed">
+                  {t('keymap.special.slotsHint')}
+                </p>
+                <div className="grid grid-cols-5 gap-1.5">
+                  {Array.from({ length: SLOTS_MAX }, (_, n) => {
+                    const b = { type: T.HOLD_ACT, p1: Action.SLOT, p2: n }
+                    const on = sameBinding(b, binding)
+                    return (
+                      <button
+                        key={n}
+                        type="button"
+                        aria-pressed={on}
+                        aria-label={t('keymap.special.slot', { n: n + 1 })}
+                        title={t('keymap.special.slot', { n: n + 1 })}
+                        data-testid={`special-slot-${n + 1}`}
+                        onClick={() => onChange(b)}
+                        className={cn(
+                          'bg-background hover:border-foreground/30 flex h-9 items-center justify-center rounded-lg border text-xs font-medium transition-colors',
+                          on && 'border-foreground bg-foreground text-background',
+                        )}
+                      >
+                        {n + 1}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
           ) : (
             <div className="grid max-h-64 grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-1.5 overflow-y-auto pr-1">

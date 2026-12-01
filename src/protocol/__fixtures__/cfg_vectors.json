@@ -10,6 +10,8 @@
   "SET_SETTING": 17,
   "RESET_SETTINGS": 18,
   "SET_MAC": 19,
+  "GET_SLOTS": 20,
+  "SET_SLOT_TYPE": 21,
   "GET_LOCKS": 32,
   "KEYMAP_READ": 33,
   "KEYMAP_WRITE": 34,
@@ -34,7 +36,8 @@
   "OFFLINE": 6,
   "STORAGE": 7,
   "BAD_VERSION": 8,
-  "NOT_SUPPORTED": 9
+  "NOT_SUPPORTED": 9,
+  "FULL": 10
  },
  "requests": [
   {
@@ -295,6 +298,33 @@
     "seconds": 0
    },
    "hex": "010031020000"
+  },
+  {
+   "name": "get_slots",
+   "cmd": "GET_SLOTS",
+   "seq": 18,
+   "args": {},
+   "hex": "01121400"
+  },
+  {
+   "name": "set_slot7_dongle",
+   "cmd": "SET_SLOT_TYPE",
+   "seq": 19,
+   "args": {
+    "slot": 6,
+    "type": 2
+   },
+   "hex": "011315020602"
+  },
+  {
+   "name": "set_mac_slot10",
+   "cmd": "SET_MAC",
+   "seq": 20,
+   "args": {
+    "target": 10,
+    "state": 2
+   },
+   "hex": "011413020a02"
   }
  ],
  "responses": [
@@ -356,9 +386,11 @@
     "ble_mac2": 255,
     "channel": 3,
     "dongle": 2,
-    "via": 1
+    "via": 1,
+    "slot": 3,
+    "nslots": 10
    },
-   "hex": "01038200161301efbeadde02570501d001ff0003000001ff030201"
+   "hex": "01038200181301efbeadde02570501d001ff0003000001ff030201030a"
   },
   {
    "name": "identify_offline",
@@ -536,6 +568,97 @@
    "status": "UNKNOWN_CMD",
    "payload": null,
    "hex": "0163ff0100"
+  },
+  {
+   "name": "slots",
+   "cmd": "GET_SLOTS",
+   "seq": 18,
+   "status": "OK",
+   "payload": {
+    "n": 10,
+    "max_dongles": 1,
+    "bt_mask": 1023,
+    "cur": 3,
+    "slots": [
+     {
+      "type": 1,
+      "flags": 0,
+      "link": 2,
+      "mac": 0
+     },
+     {
+      "type": 1,
+      "flags": 0,
+      "link": 1,
+      "mac": 1
+     },
+     {
+      "type": 1,
+      "flags": 0,
+      "link": 0,
+      "mac": 2
+     },
+     {
+      "type": 2,
+      "flags": 1,
+      "link": 2,
+      "mac": 255
+     },
+     {
+      "type": 0,
+      "flags": 0,
+      "link": 0,
+      "mac": 255
+     },
+     {
+      "type": 1,
+      "flags": 0,
+      "link": 0,
+      "mac": 0
+     },
+     {
+      "type": 1,
+      "flags": 0,
+      "link": 0,
+      "mac": 0
+     },
+     {
+      "type": 1,
+      "flags": 0,
+      "link": 0,
+      "mac": 0
+     },
+     {
+      "type": 1,
+      "flags": 0,
+      "link": 0,
+      "mac": 0
+     },
+     {
+      "type": 2,
+      "flags": 0,
+      "link": 1,
+      "mac": 255
+     }
+    ]
+   },
+   "hex": "011294002d0a01ff0303010002000100010101000002020102ff000000ff01000000010000000100000001000000020001ff"
+  },
+  {
+   "name": "set_slot_type_ok",
+   "cmd": "SET_SLOT_TYPE",
+   "seq": 19,
+   "status": "OK",
+   "payload": {},
+   "hex": "0113950000"
+  },
+  {
+   "name": "set_slot_type_full",
+   "cmd": "SET_SLOT_TYPE",
+   "seq": 19,
+   "status": "FULL",
+   "payload": null,
+   "hex": "0113950a00"
   }
  ],
  "event_reports": [
@@ -561,9 +684,11 @@
     "ble_mac2": 255,
     "channel": 3,
     "dongle": 2,
-    "via": 1
+    "via": 1,
+    "slot": 3,
+    "nslots": 10
    },
-   "hex": "01004000161301efbeadde02570501d001ff0003000001ff030201"
+   "hex": "01004000181301efbeadde02570501d001ff0003000001ff030201030a"
   },
   {
    "name": "evt_key",
@@ -656,6 +781,16 @@
    "name": "unknown_cmd",
    "hex": "01017f00",
    "status": "UNKNOWN_CMD"
+  },
+  {
+   "name": "get_slots_extra",
+   "hex": "0101140100",
+   "status": "BAD_LENGTH"
+  },
+  {
+   "name": "set_slot_type_short",
+   "hex": "0101150101",
+   "status": "BAD_LENGTH"
   }
  ],
  "bad_reports": [

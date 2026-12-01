@@ -10,7 +10,8 @@
     "microphone": "Mikrofon",
     "firmware": "Firmware",
     "about": "Info",
-    "guide": "Anleitung"
+    "guide": "Anleitung",
+    "slots": "Drahtlos"
   },
   "connection": {
     "disconnected": "Nicht verbunden",
@@ -67,7 +68,8 @@
     "LOCKED": "Diese Taste lässt sich nicht ändern.",
     "STORAGE": "Speichern im Flash der Tastatur ist fehlgeschlagen.",
     "BAD_LENGTH": "Die Tastatur hat die Anfrage nicht verstanden.",
-    "BAD_VERSION": "Diese Seite und die Tastatur-Firmware sprechen verschiedene Protokollversionen."
+    "BAD_VERSION": "Diese Seite und die Tastatur-Firmware sprechen verschiedene Protokollversionen.",
+    "FULL": "Kein Platz mehr: alle Dongle-Verbindungen sind belegt."
   },
   "overview": {
     "title": "Übersicht",
@@ -119,7 +121,8 @@
     "channelName": {
       "bt": "Bluetooth {{n}}",
       "dongle": "2.4G-Dongle",
-      "wired": "USB-Kabel"
+      "wired": "USB-Kabel",
+      "dongleSlot": "2.4G-Dongle (Platz {{n}})"
     },
     "via": "Diese Seite über",
     "viaName": {
@@ -181,7 +184,8 @@
       "profile": "Bluetooth {{n}}",
       "profileHint": "„Auto“ schaltet den Mac-Modus bei Apple-Geräten ein.",
       "profileOffline": "Verbinde die linke Hälfte, um das zu ändern.",
-      "auto": "Auto"
+      "auto": "Auto",
+      "slotsHint": "Mit Drahtlos-Plätzen stellst du den Mac-Modus jedes Bluetooth-Platzes auf der Seite Drahtlos ein."
     },
     "power": {
       "title": "Strom und Licht",
@@ -260,7 +264,10 @@
       "trans": "Transparent",
       "transHint": "Tippt die Taste der Ebene darunter.",
       "none": "Nichts",
-      "noneHint": "Die Taste macht auf dieser Ebene nichts."
+      "noneHint": "Die Taste macht auf dieser Ebene nichts.",
+      "slots": "Drahtlos-Plätze",
+      "slotsHint": "Wechselt beim Drücken zu diesem Platz. Was jeder Platz ist, stellst du auf der Seite Drahtlos ein.",
+      "slot": "Drahtlos-Platz {{n}}"
     },
     "noResults": "Keine Tasten gefunden.",
     "layoutHint": "Die Beschriftung zeigt eine US-Tastatur. Was eine Taste tippt, hängt auch vom Tastaturlayout des Computers ab.",
@@ -552,5 +559,31 @@
       "q8": "Wie aktualisiere ich die Firmware?",
       "a8": "Auf der Seite Firmware. Eine Hälfte verbindest du dazu per USB-Kabel."
     }
+  },
+  "slots": {
+    "title": "Drahtlos",
+    "description": "Zehn Plätze auf #2 + 1 2 3 4 6 7 8 9 0 `. Jeder ist ein Bluetooth-Computer, ein 2.4G-Dongle oder leer. Alle bleiben verbunden, der Wechsel geht sofort.",
+    "slot": "Platz {{n}}",
+    "current": "Aktiv",
+    "typeOf": "Art von Platz {{n}}",
+    "mac": "Mac-Modus von Platz {{n}}",
+    "type": {
+      "empty": "Leer",
+      "bt": "Bluetooth",
+      "dongle": "2.4G-Dongle"
+    },
+    "link": {
+      "0": "Nicht gekoppelt",
+      "1": "Nicht verbunden",
+      "2": "Verbunden"
+    },
+    "bound": "Gekoppelter Dongle",
+    "factory": "Dongle dieses Sets",
+    "changeTitle": "Platz {{n}} ändern?",
+    "changeBody": "Der Computer oder Dongle auf diesem Platz wird vergessen. Um ihn hier wieder zu nutzen, kopple ihn neu.",
+    "change": "Ändern",
+    "unsupported": "Die Firmware der linken Hälfte hat noch keine Drahtlos-Plätze. Aktualisiere sie auf der Seite Firmware.",
+    "wired": "Die Tastatur tippt gerade über das USB-Kabel. Ohne Kabel übernimmt der gewählte Platz.",
+    "hint": "Bis zu {{max}} Platz/Plätze können gleichzeitig ein Dongle sein. Platz-Tasten gehen auch auf jede andere Taste: Belegung, Reiter Spezial."
   }
 }

@@ -36,6 +36,8 @@ function fromVector(cmdOrEvt: string, p: Flat | null): unknown {
       channel: p.channel ?? null,
       dongle: p.dongle ?? null,
       via: p.via ?? null,
+      slot: p.slot ?? null,
+      nslots: p.nslots ?? null,
     }
   }
   if (cmdOrEvt === 'GET_LOCKS') {
@@ -125,5 +127,17 @@ describe('status from older firmware', () => {
     expect(s.cfg_crc).toBe(0x12345678)
     expect(s.channel).toBeNull()
     expect(s.via).toBeNull()
+  })
+  it('has no slot / nslots from firmware before the wireless slots (22 bytes)', () => {
+    const r = new Uint8Array(64)
+    r.set([
+      1, 9, 0x82, 0, 22, 0x01, 0, 0x78, 0x56, 0x34, 0x12, 2, 50, 0, 1, 0, 1, 255, 0, 0, 0, 0, 0, 0, 3, 2, 0,
+    ])
+    const d = decodeReport(r)
+    if (d.kind !== 'response' || d.status !== 'OK') throw new Error('not ok')
+    const s = d.payload as { channel: number | null; slot: number | null; nslots: number | null }
+    expect(s.channel).toBe(3)
+    expect(s.slot).toBeNull()
+    expect(s.nslots).toBeNull()
   })
 })

@@ -3,7 +3,7 @@
  * Used by the demo mode, during development without hardware, and by the
  * component / e2e tests.
  */
-import type { Binding, Info, StatusMsg } from '@/protocol/codec'
+import type { Binding, Info, Slot, StatusMsg } from '@/protocol/codec'
 import {
   BATTERY_UNKNOWN,
   Cap,
@@ -21,6 +21,9 @@ import {
   Target,
   Channel,
   Via,
+  SLOTS_MAX,
+  SlotFlag,
+  SlotType,
   type CmdName,
   type StatusName,
 } from '@/protocol/constants'
@@ -36,6 +39,7 @@ import {
   encodeResponse,
   encodeSetting,
   encodeSettings,
+  encodeSlots,
   encodeStatus,
 } from '@/protocol/device-codec'
 import { DEFAULT_SETTINGS, SETTINGS, settingValid, type SettingValues } from '@/protocol/settings'
@@ -57,6 +61,8 @@ export interface MockOptions {
   latency?: number
   rightOffline?: boolean
   oldHalves?: boolean
+  /** Left half firmware before the wireless slots (no GET_SLOTS). */
+  noSlots?: boolean
   /** Simulate battery drain and RSSI changes. */
   live?: boolean
 }
@@ -82,6 +88,20 @@ export class MockDongle {
   dongleLink: number = Link.UP
   via: number = Via.DONGLE
   bleMac: [number, number, number] = [0, 1, 0]
+  /** Wireless slots of the left half (as lib/slots): 1-3 BT, 4 the dongle, 5-10 BT. */
+  slots: Slot[] = Array.from({ length: SLOTS_MAX }, (_, i) =>
+    i === 3
+      ? { type: SlotType.DONGLE, flags: 0, link: Link.UP, mac: MAC_UNKNOWN }
+      : {
+          type: SlotType.BT,
+          flags: 0,
+          link: i === 0 ? Link.UP : i === 1 ? Link.OFFLINE : Link.UNPAIRED,
+          mac: 0,
+        },
+  )
+  slotCur = 3
+  maxDongles = 1
+  readonly noSlots: boolean
   settings: SettingValues = { ...DEFAULT_SETTINGS }
   keymap: Binding[][] = cloneMap(DEFAULT_KEYMAP)
   /** KEYMAP_WRITE target until KEYMAP_COMMIT, like the firmware. */
@@ -101,6 +121,7 @@ export class MockDongle {
 
   constructor(opts: MockOptions = {}) {
     this.latency = opts.latency ?? 8
+    this.noSlots = !!opts.noSlots
     const halfInfo = (target: number, hw: number, caps: number, crc = DEFAULT_CRC): Info => ({
       target,
       present: 1,
@@ -119,7 +140,11 @@ export class MockDongle {
         rssi: -46,
         info: opts.oldHalves
           ? null
-          : halfInfo(Target.LEFT, Hw.LEFT, HalfCap.SYNC | HalfCap.BLE_MAC | HalfCap.MIC),
+          : halfInfo(
+              Target.LEFT,
+              Hw.LEFT,
+              HalfCap.SYNC | HalfCap.BLE_MAC | HalfCap.MIC | (opts.noSlots ? 0 : HalfCap.SLOTS),
+            ),
       },
       {
         link: opts.rightOffline ? Link.OFFLINE : Link.UP,
@@ -168,11 +193,57 @@ export class MockDongle {
       SET_MAC: ({ target, state }) => {
         const t = target as number
         const st = state as number
-        if (st > 2 || t > 3) return { status: 'BAD_ARG' }
+        if (st > 2 || t > (this.noSlots ? 3 : SLOTS_MAX)) return { status: 'BAD_ARG' }
         if (t === 0) this.mac = st
         else if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
         else if (!this.halves[0].info) return { status: 'NOT_SUPPORTED' }
-        else this.bleMac[t - 1] = st
+        else if (!this.noSlots && this.slots[t - 1].type !== SlotType.BT) return { status: 'NOT_SUPPORTED' }
+        else {
+          if (t <= 3) this.bleMac[t - 1] = st
+          if (!this.noSlots) this.slots[t - 1].mac = st
+        }
+        this.maybeEmitStatus()
+        return { status: 'OK' }
+      },
+      GET_SLOTS: () => {
+        if (this.noSlots) return { status: 'UNKNOWN_CMD' }
+        if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
+        return {
+          status: 'OK',
+          payload: encodeSlots({
+            n: SLOTS_MAX,
+            max_dongles: this.maxDongles,
+            bt_mask: (1 << SLOTS_MAX) - 1,
+            cur: this.slotCur,
+            slots: this.slots,
+          }),
+        }
+      },
+      SET_SLOT_TYPE: ({ slot, type }) => {
+        if (this.noSlots) return { status: 'UNKNOWN_CMD' }
+        if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
+        const i = slot as number
+        const t = type as number
+        if (i >= SLOTS_MAX || t > SlotType.DONGLE) return { status: 'BAD_ARG' }
+        const old = this.slots[i]
+        if (old.type === t) return { status: 'OK' }
+        if (
+          t === SlotType.DONGLE &&
+          this.slots.filter((x) => x.type === SlotType.DONGLE).length >= this.maxDongles
+        )
+          return { status: 'FULL' }
+        this.slots[i] = {
+          type: t,
+          flags: 0,
+          link: t === SlotType.DONGLE ? Link.OFFLINE : Link.UNPAIRED,
+          mac: t === SlotType.BT ? 0 : MAC_UNKNOWN,
+        }
+        if (i < 3) this.bleMac[i] = t === SlotType.BT ? 0 : MAC_UNKNOWN
+        if (this.slots[this.slotCur].type === SlotType.EMPTY) {
+          const f = this.slots.findIndex((x) => x.type !== SlotType.EMPTY)
+          this.slotCur = f < 0 ? 0 : f
+          this.channel = this.channelOf(this.slotCur)
+        }
         this.maybeEmitStatus()
         return { status: 'OK' }
       },
@@ -271,6 +342,29 @@ export class MockDongle {
     if (opts.live) this.startLive()
   }
 
+  /** Status channel for a slot, as the firmware reports it. */
+  channelOf(slot: number) {
+    if (this.slots[slot]?.type === SlotType.DONGLE) return Channel.DONGLE
+    return slot < 3 ? slot : Channel.UNKNOWN
+  }
+
+  /** The keyboard switched to wireless slot @p slot (a slot key, demo). */
+  selectSlot(slot: number) {
+    if (this.noSlots || this.slots[slot]?.type === SlotType.EMPTY) return
+    this.slotCur = slot
+    this.channel = this.channelOf(slot)
+    this.maybeEmitStatus()
+  }
+
+  /** Bind dongle slot @p slot (Task 8 pairing, demo). */
+  bindSlot(slot: number) {
+    this.slots.forEach((x, i) => {
+      if (i !== slot && x.type === SlotType.DONGLE) x.flags &= ~SlotFlag.BOUND
+    })
+    this.slots[slot] = { ...this.slots[slot], flags: SlotFlag.BOUND, link: Link.UP }
+    this.maybeEmitStatus()
+  }
+
   status(): StatusMsg {
     const half = (h: MockHalf) => {
       const up = h.link === Link.UP
@@ -297,6 +391,8 @@ export class MockDongle {
       channel: this.channel,
       dongle: this.dongleLink,
       via: this.via,
+      slot: this.noSlots ? null : this.slotCur,
+      nslots: this.noSlots ? null : SLOTS_MAX,
     }
   }
 

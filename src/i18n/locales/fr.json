@@ -10,7 +10,8 @@
     "microphone": "Micro",
     "firmware": "Firmware",
     "about": "À propos",
-    "guide": "Guide"
+    "guide": "Guide",
+    "slots": "Sans fil"
   },
   "connection": {
     "disconnected": "Non connecté",
@@ -67,7 +68,8 @@
     "LOCKED": "Cette touche ne peut pas être modifiée.",
     "STORAGE": "L’enregistrement dans la mémoire flash du clavier a échoué.",
     "BAD_LENGTH": "Le clavier n’a pas compris la requête.",
-    "BAD_VERSION": "Cette page et le firmware du clavier utilisent des versions de protocole différentes."
+    "BAD_VERSION": "Cette page et le firmware du clavier utilisent des versions de protocole différentes.",
+    "FULL": "Plus de place : toutes les connexions dongle sont utilisées."
   },
   "overview": {
     "title": "Aperçu",
@@ -119,7 +121,8 @@
     "channelName": {
       "bt": "Bluetooth {{n}}",
       "dongle": "Dongle 2.4G",
-      "wired": "Câble USB"
+      "wired": "Câble USB",
+      "dongleSlot": "Dongle 2.4G (emplacement {{n}})"
     },
     "via": "Cette page via",
     "viaName": {
@@ -182,7 +185,8 @@
       "profile": "Bluetooth {{n}}",
       "profileHint": "« Auto » active le mode Mac pour les appareils Apple.",
       "profileOffline": "Connectez la moitié gauche pour modifier ceci.",
-      "auto": "Auto"
+      "auto": "Auto",
+      "slotsHint": "Avec les emplacements sans fil, le mode Mac de chaque emplacement Bluetooth se règle sur la page Sans fil."
     },
     "power": {
       "title": "Alimentation et lumière",
@@ -261,7 +265,10 @@
       "trans": "Transparente",
       "transHint": "Tape la touche de la couche du dessous.",
       "none": "Rien",
-      "noneHint": "La touche ne fait rien sur cette couche."
+      "noneHint": "La touche ne fait rien sur cette couche.",
+      "slots": "Emplacements sans fil",
+      "slotsHint": "Passe à cet emplacement à l'appui. Le rôle de chaque emplacement se règle sur la page Sans fil.",
+      "slot": "Emplacement sans fil {{n}}"
     },
     "noResults": "Aucune touche trouvée.",
     "layoutHint": "Les libellés correspondent à un clavier US. Ce qu’une touche tape dépend aussi de la disposition du clavier réglée sur l’ordinateur.",
@@ -557,5 +564,31 @@
       "q8": "Comment mettre à jour le firmware ?",
       "a8": "Sur la page Firmware. Pour une moitié, branchez-la avec un câble USB."
     }
+  },
+  "slots": {
+    "title": "Sans fil",
+    "description": "Dix emplacements sur #2 + 1 2 3 4 6 7 8 9 0 `. Chacun est un ordinateur Bluetooth, un dongle 2.4G ou vide. Tous restent connectés : le changement est immédiat.",
+    "slot": "Emplacement {{n}}",
+    "current": "Actif",
+    "typeOf": "Type de l'emplacement {{n}}",
+    "mac": "Mode Mac de l'emplacement {{n}}",
+    "type": {
+      "empty": "Vide",
+      "bt": "Bluetooth",
+      "dongle": "Dongle 2.4G"
+    },
+    "link": {
+      "0": "Non appairé",
+      "1": "Non connecté",
+      "2": "Connecté"
+    },
+    "bound": "Dongle appairé",
+    "factory": "Dongle de ce set",
+    "changeTitle": "Modifier l'emplacement {{n}} ?",
+    "changeBody": "L'ordinateur ou le dongle de cet emplacement est oublié. Pour l'utiliser à nouveau ici, appairez-le de nouveau.",
+    "change": "Modifier",
+    "unsupported": "Le firmware de la moitié gauche n'a pas encore d'emplacements sans fil. Mettez-le à jour sur la page Firmware.",
+    "wired": "Le clavier tape en ce moment par le câble USB. Une fois débranché, l'emplacement choisi reprend.",
+    "hint": "Jusqu'à {{max}} emplacement(s) peuvent être un dongle en même temps. Les touches d'emplacement peuvent aussi aller sur n'importe quelle autre touche : Disposition, onglet Spécial."
   }
 }

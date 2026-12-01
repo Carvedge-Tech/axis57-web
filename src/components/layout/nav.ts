@@ -5,6 +5,7 @@ import {
   Keyboard,
   LayoutDashboard,
   Mic,
+  Radio,
   SlidersHorizontal,
   type LucideIcon,
 } from 'lucide-react'
@@ -18,6 +19,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { path: '/', key: 'overview', icon: LayoutDashboard },
   { path: '/keymap', key: 'keymap', icon: Keyboard },
+  { path: '/slots', key: 'slots', icon: Radio },
   { path: '/settings', key: 'settings', icon: SlidersHorizontal },
   { path: '/microphone', key: 'microphone', icon: Mic },
   { path: '/firmware', key: 'firmware', icon: Cpu },

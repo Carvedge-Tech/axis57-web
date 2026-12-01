@@ -10,7 +10,8 @@
     "microphone": "麦克风",
     "firmware": "固件",
     "about": "关于",
-    "guide": "使用说明"
+    "guide": "使用说明",
+    "slots": "无线档位"
   },
   "connection": {
     "disconnected": "未连接",
@@ -67,7 +68,8 @@
     "LOCKED": "这个键不能修改。",
     "STORAGE": "写入键盘 flash 失败。",
     "BAD_LENGTH": "键盘无法识别这个请求。",
-    "BAD_VERSION": "本页面和键盘固件的协议版本不一致。"
+    "BAD_VERSION": "本页面和键盘固件的协议版本不一致。",
+    "FULL": "没有空位：dongle 连接已经用满。"
   },
   "overview": {
     "title": "概览",
@@ -119,7 +121,8 @@
     "channelName": {
       "bt": "蓝牙 {{n}}",
       "dongle": "2.4G dongle",
-      "wired": "数据线（有线）"
+      "wired": "数据线（有线）",
+      "dongleSlot": "2.4G dongle（档位 {{n}}）"
     },
     "via": "本页面经由",
     "viaName": {
@@ -181,7 +184,8 @@
       "profile": "蓝牙 {{n}}",
       "profileHint": "“自动”在连接苹果设备时打开 Mac 模式。",
       "profileOffline": "左手连上后才能修改。",
-      "auto": "自动"
+      "auto": "自动",
+      "slotsHint": "有无线档位的固件：每个蓝牙档位的 Mac 模式在“无线档位”页设置。"
     },
     "power": {
       "title": "电源和灯光",
@@ -260,7 +264,10 @@
       "trans": "透明",
       "transHint": "打出下一层的键。",
       "none": "无",
-      "noneHint": "这个键在本层不做任何事。"
+      "noneHint": "这个键在本层不做任何事。",
+      "slots": "无线档位",
+      "slotsHint": "按下切到这个档位。每个档位是什么，在“无线档位”页设置。",
+      "slot": "无线档位 {{n}}"
     },
     "noResults": "没有找到按键。",
     "layoutHint": "标签按美式键盘显示。实际打出的字符还取决于电脑上设置的键盘布局。",
@@ -552,5 +559,31 @@
       "q8": "怎么升级固件？",
       "a8": "在“固件”页。升级某只手时，用数据线把它插到电脑上。"
     }
+  },
+  "slots": {
+    "title": "无线档位",
+    "description": "#2 + 1 2 3 4 6 7 8 9 0 ` 共 10 个档位，每个可以是一台蓝牙电脑、一个 2.4G dongle，或者空着。所有档位一直连着，按下就切。",
+    "slot": "档位 {{n}}",
+    "current": "使用中",
+    "typeOf": "档位 {{n}} 的类型",
+    "mac": "档位 {{n}} 的 Mac 模式",
+    "type": {
+      "empty": "空",
+      "bt": "蓝牙",
+      "dongle": "2.4G dongle"
+    },
+    "link": {
+      "0": "未配对",
+      "1": "未连接",
+      "2": "已连接"
+    },
+    "bound": "已配对的 dongle",
+    "factory": "本套的 dongle",
+    "changeTitle": "修改档位 {{n}}？",
+    "changeBody": "这个档位上的电脑或 dongle 会被忘掉。要在这个档位上再用，需要重新配对。",
+    "change": "修改",
+    "unsupported": "左手的固件还没有无线档位，请在“固件”页更新。",
+    "wired": "现在键盘走 USB 线。拔掉线后回到选中的档位。",
+    "hint": "最多 {{max}} 个档位可以同时是 dongle。档位键也可以放到其他任何键上：键位页，“特殊”标签。"
   }
 }

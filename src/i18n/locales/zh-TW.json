@@ -10,7 +10,8 @@
     "microphone": "麥克風",
     "firmware": "韌體",
     "about": "關於",
-    "guide": "使用說明"
+    "guide": "使用說明",
+    "slots": "無線檔位"
   },
   "connection": {
     "disconnected": "未連線",
@@ -67,7 +68,8 @@
     "LOCKED": "這個鍵不能修改。",
     "STORAGE": "寫入鍵盤 flash 失敗。",
     "BAD_LENGTH": "鍵盤無法識別這個請求。",
-    "BAD_VERSION": "本頁面與鍵盤韌體的通訊協定版本不一致。"
+    "BAD_VERSION": "本頁面與鍵盤韌體的通訊協定版本不一致。",
+    "FULL": "沒有空位：dongle 連線已經用滿。"
   },
   "overview": {
     "title": "概覽",
@@ -119,7 +121,8 @@
     "channelName": {
       "bt": "藍牙 {{n}}",
       "dongle": "2.4G dongle",
-      "wired": "傳輸線（有線）"
+      "wired": "傳輸線（有線）",
+      "dongleSlot": "2.4G dongle（檔位 {{n}}）"
     },
     "via": "本頁面經由",
     "viaName": {
@@ -181,7 +184,8 @@
       "profile": "藍牙 {{n}}",
       "profileHint": "「自動」在連線蘋果裝置時開啟 Mac 模式。",
       "profileOffline": "左半連上後才能修改。",
-      "auto": "自動"
+      "auto": "自動",
+      "slotsHint": "有無線檔位的韌體：每個藍牙檔位的 Mac 模式在「無線檔位」頁設定。"
     },
     "power": {
       "title": "電源和燈光",
@@ -260,7 +264,10 @@
       "trans": "透明",
       "transHint": "打出下一層的鍵。",
       "none": "無",
-      "noneHint": "這個鍵在本層不做任何事。"
+      "noneHint": "這個鍵在本層不做任何事。",
+      "slots": "無線檔位",
+      "slotsHint": "按下切到這個檔位。每個檔位是什麼，在「無線檔位」頁設定。",
+      "slot": "無線檔位 {{n}}"
     },
     "noResults": "沒有找到按鍵。",
     "layoutHint": "標籤按美式鍵盤顯示。實際打出的字元還取決於電腦上設定的鍵盤佈局。",
@@ -552,5 +559,31 @@
       "q8": "怎麼更新韌體？",
       "a8": "在「韌體」頁。更新某一半時，用傳輸線把它插到電腦上。"
     }
+  },
+  "slots": {
+    "title": "無線檔位",
+    "description": "#2 + 1 2 3 4 6 7 8 9 0 ` 共 10 個檔位，每個可以是一台藍牙電腦、一個 2.4G dongle，或者空著。所有檔位一直連著，按下就切。",
+    "slot": "檔位 {{n}}",
+    "current": "使用中",
+    "typeOf": "檔位 {{n}} 的類型",
+    "mac": "檔位 {{n}} 的 Mac 模式",
+    "type": {
+      "empty": "空",
+      "bt": "藍牙",
+      "dongle": "2.4G dongle"
+    },
+    "link": {
+      "0": "未配對",
+      "1": "未連線",
+      "2": "已連線"
+    },
+    "bound": "已配對的 dongle",
+    "factory": "本套的 dongle",
+    "changeTitle": "修改檔位 {{n}}？",
+    "changeBody": "這個檔位上的電腦或 dongle 會被忘記。要在這個檔位上再用，需要重新配對。",
+    "change": "修改",
+    "unsupported": "左半的韌體還沒有無線檔位，請在「韌體」頁更新。",
+    "wired": "現在鍵盤走 USB 線。拔掉線後回到選中的檔位。",
+    "hint": "最多 {{max}} 個檔位可以同時是 dongle。檔位鍵也可以放到其他任何鍵上：鍵位頁，「特殊」分頁。"
   }
 }

@@ -10,7 +10,8 @@
     "microphone": "Microfone",
     "firmware": "Firmware",
     "about": "Sobre",
-    "guide": "Guia"
+    "guide": "Guia",
+    "slots": "Sem fio"
   },
   "connection": {
     "disconnected": "Desconectado",
@@ -67,7 +68,8 @@
     "LOCKED": "Esta tecla não pode ser alterada.",
     "STORAGE": "Falha ao salvar na memória flash do teclado.",
     "BAD_LENGTH": "O teclado não entendeu a solicitação.",
-    "BAD_VERSION": "Esta página e o firmware do teclado usam versões de protocolo diferentes."
+    "BAD_VERSION": "Esta página e o firmware do teclado usam versões de protocolo diferentes.",
+    "FULL": "Sem espaço: todas as conexões de dongle estão em uso."
   },
   "overview": {
     "title": "Visão geral",
@@ -119,7 +121,8 @@
     "channelName": {
       "bt": "Bluetooth {{n}}",
       "dongle": "Dongle 2.4G",
-      "wired": "Cabo USB"
+      "wired": "Cabo USB",
+      "dongleSlot": "Dongle 2.4G (slot {{n}})"
     },
     "via": "Esta página via",
     "viaName": {
@@ -182,7 +185,8 @@
       "profile": "Bluetooth {{n}}",
       "profileHint": "“Auto” liga o modo Mac em dispositivos Apple.",
       "profileOffline": "Conecte a metade esquerda para alterar isto.",
-      "auto": "Auto"
+      "auto": "Auto",
+      "slotsHint": "Com slots sem fio, o modo Mac de cada slot Bluetooth fica na página Sem fio."
     },
     "power": {
       "title": "Energia e luz",
@@ -261,7 +265,10 @@
       "trans": "Transparente",
       "transHint": "Digita a tecla da camada de baixo.",
       "none": "Nada",
-      "noneHint": "A tecla não faz nada nesta camada."
+      "noneHint": "A tecla não faz nada nesta camada.",
+      "slots": "Slots sem fio",
+      "slotsHint": "Ao pressionar, muda para este slot. O que cada slot é você define na página Sem fio.",
+      "slot": "Slot sem fio {{n}}"
     },
     "noResults": "Nenhuma tecla encontrada.",
     "layoutHint": "Os rótulos mostram um teclado americano. O que uma tecla digita também depende do layout de teclado configurado no computador.",
@@ -557,5 +564,31 @@
       "q8": "Como atualizo o firmware?",
       "a8": "Na página Firmware. Para uma metade, conecte-a com um cabo USB."
     }
+  },
+  "slots": {
+    "title": "Sem fio",
+    "description": "Dez slots em #2 + 1 2 3 4 6 7 8 9 0 `. Cada um é um computador Bluetooth, um dongle 2.4G ou fica vazio. Todos continuam conectados, então a troca é imediata.",
+    "slot": "Slot {{n}}",
+    "current": "Em uso",
+    "typeOf": "Tipo do slot {{n}}",
+    "mac": "Modo Mac do slot {{n}}",
+    "type": {
+      "empty": "Vazio",
+      "bt": "Bluetooth",
+      "dongle": "Dongle 2.4G"
+    },
+    "link": {
+      "0": "Não pareado",
+      "1": "Não conectado",
+      "2": "Conectado"
+    },
+    "bound": "Dongle pareado",
+    "factory": "Dongle deste conjunto",
+    "changeTitle": "Alterar o slot {{n}}?",
+    "changeBody": "O computador ou dongle deste slot é esquecido. Para usá-lo neste slot de novo, pareie outra vez.",
+    "change": "Alterar",
+    "unsupported": "O firmware da metade esquerda ainda não tem slots sem fio. Atualize na página Firmware.",
+    "wired": "Agora o teclado digita pelo cabo USB. Ao desconectar, volta ao slot escolhido.",
+    "hint": "Até {{max}} slot(s) podem ser um dongle ao mesmo tempo. As teclas de slot também vão em qualquer outra tecla: Mapa de teclas, aba Especial."
   }
 }

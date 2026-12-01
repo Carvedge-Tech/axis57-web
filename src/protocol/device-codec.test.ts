@@ -14,6 +14,7 @@ import {
   encodeResponse,
   encodeSetting,
   encodeSettings,
+  encodeSlots,
   encodeStatus,
 } from './device-codec'
 
@@ -43,6 +44,8 @@ function payloadBytes(cmd: string, p: unknown): number[] {
       return encodeCrc((p as { cfg_crc: number }).cfg_crc)
     case 'EVT_KEY':
       return encodeKeyEvent(p as never)
+    case 'GET_SLOTS':
+      return encodeSlots(p as never)
     default:
       return []
   }

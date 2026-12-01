@@ -15,6 +15,7 @@ import { OverviewPage } from '@/pages/overview'
 import { AboutPage } from '@/pages/about'
 import { GuidePage } from '@/pages/guide'
 import { SettingsPage } from '@/pages/settings'
+import { SlotsPage } from '@/pages/slots'
 import { UnsupportedPage } from '@/pages/unsupported'
 
 // Hash routing: GitHub Pages has no SPA fallback for deep links.
@@ -51,6 +52,14 @@ export function App({ env = currentEnv(), store = deviceStore }: { env?: Support
                     element={
                       <RequireDevice>
                         <KeymapPage />
+                      </RequireDevice>
+                    }
+                  />
+                  <Route
+                    path="/slots"
+                    element={
+                      <RequireDevice>
+                        <SlotsPage />
                       </RequireDevice>
                     }
                   />

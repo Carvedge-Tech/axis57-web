@@ -69,6 +69,17 @@ describe('Keymap editor', () => {
     expect(screen.getByTestId('special-trans')).toBeEnabled()
   })
 
+  it('puts a wireless slot key on FN', async () => {
+    const { mock } = await open()
+    await userEvent.click(screen.getByTestId('layer-fn'))
+    await userEvent.click(screen.getByTestId('key-12'))
+    await userEvent.click(screen.getByTestId('tab-special'))
+    await userEvent.click(screen.getByTestId('special-slot-6'))
+    expect(screen.getByTestId('special-slot-6')).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(screen.getByTestId('save'))
+    await waitFor(() => expect(mock.keymap[1][12]).toEqual({ type: T.HOLD_ACT, p1: 10, p2: 5 }))
+  })
+
   it('undo and discard', async () => {
     await open()
     await userEvent.click(screen.getByTestId('key-12'))

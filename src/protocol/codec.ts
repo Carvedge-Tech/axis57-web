@@ -61,6 +61,25 @@ export interface StatusMsg {
   dongle: number | null
   /** Via.*; null: an old ESB dongle. */
   via: number | null
+  /** Selected wireless slot 0..9 (0xff unknown); null: firmware without slots. */
+  slot: number | null
+  /** Wireless slots of the left half; null / 0: firmware without slots. */
+  nslots: number | null
+}
+
+export interface Slot {
+  type: number // SlotType.*
+  flags: number // SlotFlag.*
+  link: number // Link.*
+  mac: number // MacState.*, MAC_UNKNOWN
+}
+
+export interface Slots {
+  n: number
+  max_dongles: number
+  bt_mask: number
+  cur: number
+  slots: Slot[]
 }
 
 export interface SettingValue {
@@ -102,6 +121,8 @@ export interface RequestArgs {
   SET_SETTING: { id: number; value: number }
   RESET_SETTINGS: Record<string, never>
   SET_MAC: { target: number; state: number }
+  GET_SLOTS: Record<string, never>
+  SET_SLOT_TYPE: { slot: number; type: number }
   GET_LOCKS: { layer: number }
   KEYMAP_READ: { layer: number; start: number; count: number }
   KEYMAP_WRITE: { layer: number; start: number; count?: number; bindings: Binding[] }
@@ -122,6 +143,8 @@ export interface ResponsePayload {
   SET_SETTING: SettingValue
   RESET_SETTINGS: Record<string, never>
   SET_MAC: Record<string, never>
+  GET_SLOTS: Slots
+  SET_SLOT_TYPE: Record<string, never>
   GET_LOCKS: Locks
   KEYMAP_READ: KeymapChunk
   KEYMAP_WRITE: Record<string, never>
@@ -260,6 +283,9 @@ function args<C extends CmdName>(cmd: C, a: RequestArgs[C]): number[] {
     case 'SET_MAC':
       w.u8(x.target as number).u8(x.state as number)
       break
+    case 'SET_SLOT_TYPE':
+      w.u8(x.slot as number).u8(x.type as number)
+      break
     case 'GET_LOCKS':
       w.u8(x.layer as number)
       break
@@ -325,18 +351,15 @@ function status(r: Reader): StatusMsg {
   const cfg_crc = r.u32()
   const h: [HalfStatus, HalfStatus] = [half(r), half(r)]
   const ble_mac: [number, number, number] = [r.u8(), r.u8(), r.u8()]
-  // appended by the BLE topology firmware
+  // appended by the BLE topology firmware, then by the wireless slots
   const more = r.remaining() >= 3
-  return {
-    flags,
-    mac,
-    cfg_crc,
-    half: h,
-    ble_mac,
-    channel: more ? r.u8() : null,
-    dongle: more ? r.u8() : null,
-    via: more ? r.u8() : null,
-  }
+  const channel = more ? r.u8() : null
+  const dongle = more ? r.u8() : null
+  const via = more ? r.u8() : null
+  const slots = r.remaining() >= 2
+  const slot = slots ? r.u8() : null
+  const nslots = slots ? r.u8() : null
+  return { flags, mac, cfg_crc, half: h, ble_mac, channel, dongle, via, slot, nslots }
 }
 
 function chunk(r: Reader): KeymapChunk {
@@ -361,6 +384,19 @@ function responsePayload(cmd: CmdName, r: Reader): ResponsePayload[CmdName] {
       return { id: r.u8(), value: r.u16() }
     case 'GET_LOCKS':
       return { layer: r.u8(), exists: r.u64(), locked: r.u64() }
+    case 'GET_SLOTS': {
+      const n = r.u8()
+      const max_dongles = r.u8()
+      const bt_mask = r.u16()
+      const cur = r.u8()
+      const slots = Array.from({ length: n }, () => ({
+        type: r.u8(),
+        flags: r.u8(),
+        link: r.u8(),
+        mac: r.u8(),
+      }))
+      return { n, max_dongles, bt_mask, cur, slots }
+    }
     case 'KEYMAP_READ':
       return chunk(r)
     case 'KEYMAP_COMMIT':

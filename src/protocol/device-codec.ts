@@ -4,7 +4,7 @@
  * checked against the same vectors as the firmware, so the mock speaks
  * exactly what the dongle speaks.
  */
-import type { Binding, Info, KeyEvent, KeymapChunk, Locks, SettingValue, StatusMsg } from './codec'
+import type { Binding, Info, KeyEvent, KeymapChunk, Locks, SettingValue, Slots, StatusMsg } from './codec'
 import {
   Cmd,
   DEVID_LEN,
@@ -40,8 +40,10 @@ const FIXED_LEN: Partial<Record<CmdName, number>> = {
   IDENTIFY: 1,
   GET_LOCKS: 1,
   KEY_EVENTS: 1,
+  GET_SLOTS: 0,
   SET_MAC: 2,
   MIC_TEST: 2,
+  SET_SLOT_TYPE: 2,
   SET_SETTING: 3,
   KEYMAP_READ: 3,
   BOOTLOADER: 5,
@@ -77,6 +79,8 @@ export function decodeRequest(d: Uint8Array): DecodedRequest {
       return ok({ id: p[0], value: u16(p, 1) })
     case 'SET_MAC':
       return ok({ target: p[0], state: p[1] })
+    case 'SET_SLOT_TYPE':
+      return ok({ slot: p[0], type: p[1] })
     case 'GET_LOCKS':
       return ok({ layer: p[0] })
     case 'KEY_EVENTS':
@@ -138,12 +142,19 @@ export function encodeStatus(s: StatusMsg): number[] {
     w.u8(s.channel)
       .u8(s.dongle ?? 1)
       .u8(s.via ?? 0)
+  if (s.channel !== null && s.slot !== null) w.u8(s.slot).u8(s.nslots ?? 0)
   return w.b
 }
 
 export function encodeSettings(list: SettingValue[]): number[] {
   const w = new W().u8(list.length)
   list.forEach((s) => w.u8(s.id).u16(s.value))
+  return w.b
+}
+
+export function encodeSlots(m: Slots): number[] {
+  const w = new W().u8(m.slots.length).u8(m.max_dongles).u16(m.bt_mask).u8(m.cur)
+  m.slots.forEach((s) => w.u8(s.type).u8(s.flags).u8(s.link).u8(s.mac))
   return w.b
 }
 

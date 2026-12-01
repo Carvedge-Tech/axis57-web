@@ -302,14 +302,20 @@ function ChannelBar() {
   const { status } = useDeviceState()
   if (!status || status.via === null) return null
   const ch = status.channel
+  // firmware with wireless slots: the slot number (slots 5-10 have no channel value)
+  const slot = status.nslots && status.slot !== null && status.slot < status.nslots ? status.slot : null
   const chName =
     ch === Channel.WIRED
       ? t('overview.channelName.wired')
-      : ch === Channel.DONGLE
-        ? t('overview.channelName.dongle')
-        : ch !== null && ch <= Channel.BT3
-          ? t('overview.channelName.bt', { n: ch + 1 })
-          : '–'
+      : slot !== null
+        ? ch === Channel.DONGLE
+          ? t('overview.channelName.dongleSlot', { n: slot + 1 })
+          : t('overview.channelName.bt', { n: slot + 1 })
+        : ch === Channel.DONGLE
+          ? t('overview.channelName.dongle')
+          : ch !== null && ch <= Channel.BT3
+            ? t('overview.channelName.bt', { n: ch + 1 })
+            : '–'
   const up = (status.flags & StatusFlag.HOST_UP) !== 0
   return (
     <div
