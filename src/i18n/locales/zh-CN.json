@@ -584,6 +584,29 @@
     "change": "修改",
     "unsupported": "左手的固件还没有无线档位，请在“固件”页更新。",
     "wired": "现在键盘走 USB 线。拔掉线后回到选中的档位。",
-    "hint": "最多 {{max}} 个档位可以同时是 dongle。档位键也可以放到其他任何键上：键位页，“特殊”标签。"
+    "hint": "最多 {{max}} 个档位可以同时是 dongle。档位键也可以放到其他任何键上：键位页，“特殊”标签。",
+    "pair": {
+      "title": "给档位 {{n}} 配对 dongle",
+      "body": "dongle 会绑定到这个档位：只有这把键盘能用它，这个档位也只用这个 dongle。",
+      "plug": "把新的 dongle 插到这台电脑上，然后在浏览器的列表里选中它（“axis57 2.4G”）。",
+      "choose": "选择 dongle…",
+      "button": "配对 dongle",
+      "again": "重新配对",
+      "step": {
+        "opening": "打开 dongle 的配对窗口",
+        "binding": "键盘寻找 dongle",
+        "pairing": "配对中"
+      },
+      "done": "档位 {{n}} 现在使用这个 dongle。",
+      "doneReplaced": "档位 {{n}} 现在使用这个 dongle。它不再能和之前那把键盘一起用。",
+      "ok": "完成",
+      "fail": {
+        "oldDongle": "这个 dongle 的固件还不能配对，请在“固件”页更新。",
+        "oldKeyboard": "左手的固件还不能配对 dongle，请在“固件”页更新。",
+        "notFound": "键盘没有找到 dongle。让它插着、离键盘近一点，再试一次。",
+        "failed": "配对失败，请再试一次。",
+        "timeout": "键盘没有报告结果，请再试一次。"
+      }
+    }
   }
 }

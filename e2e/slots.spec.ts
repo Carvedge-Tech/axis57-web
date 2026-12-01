@@ -21,3 +21,12 @@ test('wireless slots: empty slot 9, put slot 6 on an FN key', async ({ page }) =
   await expect(page.getByTestId('unsaved-bar')).toHaveCount(0)
   await expect(page.getByTestId('key-12')).toContainText('BT6')
 })
+
+test('wireless slots: pair a new dongle with slot 4', async ({ page }) => {
+  await page.goto('/?demo#/slots')
+  await page.getByTestId('slot-4-pair').click()
+  await page.getByTestId('pair-start').click()
+  await expect(page.getByTestId('pair-result')).toHaveText(/Slot 4 now uses this dongle/, { timeout: 10000 })
+  await page.getByTestId('pair-close').click()
+  await expect(page.getByTestId('slot-4')).toContainText('Paired dongle')
+})

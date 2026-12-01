@@ -589,6 +589,29 @@
     "change": "Alterar",
     "unsupported": "O firmware da metade esquerda ainda não tem slots sem fio. Atualize na página Firmware.",
     "wired": "Agora o teclado digita pelo cabo USB. Ao desconectar, volta ao slot escolhido.",
-    "hint": "Até {{max}} slot(s) podem ser um dongle ao mesmo tempo. As teclas de slot também vão em qualquer outra tecla: Mapa de teclas, aba Especial."
+    "hint": "Até {{max}} slot(s) podem ser um dongle ao mesmo tempo. As teclas de slot também vão em qualquer outra tecla: Mapa de teclas, aba Especial.",
+    "pair": {
+      "title": "Parear um dongle com o slot {{n}}",
+      "body": "O dongle fica vinculado a este slot: só este teclado pode usá-lo, e este slot só usa esse dongle.",
+      "plug": "Conecte o dongle novo a este computador e escolha-o na lista do navegador (“axis57 2.4G”).",
+      "choose": "Escolher dongle…",
+      "button": "Parear dongle",
+      "again": "Parear de novo",
+      "step": {
+        "opening": "Abrindo a janela de pareamento do dongle",
+        "binding": "O teclado procura o dongle",
+        "pairing": "Pareando"
+      },
+      "done": "O slot {{n}} agora usa este dongle.",
+      "doneReplaced": "O slot {{n}} agora usa este dongle. Ele não funciona mais com o teclado de antes.",
+      "ok": "Pronto",
+      "fail": {
+        "oldDongle": "O firmware deste dongle ainda não permite pareamento. Atualize na página Firmware.",
+        "oldKeyboard": "O firmware da metade esquerda ainda não pareia dongles. Atualize na página Firmware.",
+        "notFound": "O teclado não encontrou o dongle. Deixe-o conectado e perto do teclado e tente de novo.",
+        "failed": "O pareamento falhou. Tente de novo.",
+        "timeout": "O teclado não informou um resultado. Tente de novo."
+      }
+    }
   }
 }

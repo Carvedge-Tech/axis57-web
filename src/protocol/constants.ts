@@ -31,6 +31,9 @@ export const Cmd = {
   SET_MAC: 0x13,
   GET_SLOTS: 0x14,
   SET_SLOT_TYPE: 0x15,
+  DONGLE_PAIR: 0x16,
+  DONGLE_UNBIND: 0x17,
+  SLOT_BIND: 0x18,
   GET_LOCKS: 0x20,
   KEYMAP_READ: 0x21,
   KEYMAP_WRITE: 0x22,
@@ -94,13 +97,17 @@ export const Hw = {
   PROMICRO_RIGHT: 19,
 } as const
 
-export const Cap = { SETTINGS: 1, KEYMAP: 2, KEY_EVENTS: 4, MIC_TEST: 8, SYNC: 16 } as const
+export const Cap = { SETTINGS: 1, KEYMAP: 2, KEY_EVENTS: 4, MIC_TEST: 8, SYNC: 16, PAIR: 32 } as const
 export const HalfCap = { SYNC: 1, BLE_MAC: 2, MIC: 4, SLOTS: 8 } as const
 
 /** Wireless slots of the left half (GET_SLOTS). */
 export const SLOTS_MAX = 10
 export const SlotType = { EMPTY: 0, BT: 1, DONGLE: 2 } as const
 export const SlotFlag = { BOUND: 1 } as const
+/** GET_SLOTS bind_state: binding a dongle to a slot (SLOT_BIND). */
+export const BindState = { IDLE: 0, CONNECTING: 1, PAIRING: 2, DONE: 3, FAILED: 4 } as const
+export const BIND_NONE = 0xff
+export const OOB_LEN = 40
 
 export const StatusFlag = {
   HOST_UP: 1,

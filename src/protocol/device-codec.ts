@@ -4,7 +4,17 @@
  * checked against the same vectors as the firmware, so the mock speaks
  * exactly what the dongle speaks.
  */
-import type { Binding, Info, KeyEvent, KeymapChunk, Locks, SettingValue, Slots, StatusMsg } from './codec'
+import type {
+  Binding,
+  Info,
+  KeyEvent,
+  KeymapChunk,
+  Locks,
+  Oob,
+  SettingValue,
+  Slots,
+  StatusMsg,
+} from './codec'
 import {
   Cmd,
   DEVID_LEN,
@@ -41,6 +51,9 @@ const FIXED_LEN: Partial<Record<CmdName, number>> = {
   GET_LOCKS: 1,
   KEY_EVENTS: 1,
   GET_SLOTS: 0,
+  DONGLE_UNBIND: 0,
+  DONGLE_PAIR: 1,
+  SLOT_BIND: 40,
   SET_MAC: 2,
   MIC_TEST: 2,
   SET_SLOT_TYPE: 2,
@@ -49,6 +62,13 @@ const FIXED_LEN: Partial<Record<CmdName, number>> = {
   BOOTLOADER: 5,
 }
 
+const hx = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')
+const oobOf = (p: Uint8Array): Oob => ({
+  addr_type: p[0],
+  addr: hx(p.subarray(1, 7)),
+  r: hx(p.subarray(7, 23)),
+  c: hx(p.subarray(23, 39)),
+})
 const u16 = (d: Uint8Array, o: number) => d[o] | (d[o + 1] << 8)
 const u32 = (d: Uint8Array, o: number) => (u16(d, o) | (u16(d, o + 2) << 16)) >>> 0
 
@@ -81,6 +101,10 @@ export function decodeRequest(d: Uint8Array): DecodedRequest {
       return ok({ target: p[0], state: p[1] })
     case 'SET_SLOT_TYPE':
       return ok({ slot: p[0], type: p[1] })
+    case 'DONGLE_PAIR':
+      return p[0] > 120 ? fail('BAD_ARG') : ok({ seconds: p[0] })
+    case 'SLOT_BIND':
+      return ok({ slot: p[0], ...oobOf(p.subarray(1)) })
     case 'GET_LOCKS':
       return ok({ layer: p[0] })
     case 'KEY_EVENTS':
@@ -155,7 +179,15 @@ export function encodeSettings(list: SettingValue[]): number[] {
 export function encodeSlots(m: Slots): number[] {
   const w = new W().u8(m.slots.length).u8(m.max_dongles).u16(m.bt_mask).u8(m.cur)
   m.slots.forEach((s) => w.u8(s.type).u8(s.flags).u8(s.link).u8(s.mac))
+  if (m.bind_slot !== null) w.u8(m.bind_slot).u8(m.bind_state ?? 0)
   return w.b
+}
+
+const unhex = (h: string) =>
+  Array.from({ length: h.length / 2 }, (_, i) => parseInt(h.slice(2 * i, 2 * i + 2), 16))
+
+export function encodePair(bound: number, o: Oob): number[] {
+  return [bound, o.addr_type, ...unhex(o.addr), ...unhex(o.r), ...unhex(o.c)]
 }
 
 export const encodeSetting = (s: SettingValue) => new W().u8(s.id).u16(s.value).b

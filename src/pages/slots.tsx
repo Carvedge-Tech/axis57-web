@@ -1,8 +1,9 @@
-import { Bluetooth, CircleSlash, Radio, Usb } from 'lucide-react'
+import { Bluetooth, CircleSlash, Link2, Radio, Usb } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { PairDialog } from '@/components/device/pair-dialog'
 import { PageHeader } from '@/components/page-header'
 import { Segmented } from '@/components/segmented'
 import { Button } from '@/components/ui/button'
@@ -29,6 +30,7 @@ export function SlotsPage() {
   const { status } = useDeviceState()
   const { state, reload, setType, setMac } = useSlots()
   const [ask, setAsk] = useState<{ slot: number; type: number } | null>(null)
+  const [pairSlot, setPairSlot] = useState<number | null>(null)
 
   const fail = useCallback(
     (e: unknown) => {
@@ -154,6 +156,17 @@ export function SlotsPage() {
                   </div>
                 </div>
               </div>
+              {s.type === SlotType.DONGLE && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPairSlot(i)}
+                  data-testid={`slot-${i + 1}-pair`}
+                >
+                  <Link2 />
+                  {(s.flags & SlotFlag.BOUND) !== 0 ? t('slots.pair.again') : t('slots.pair.button')}
+                </Button>
+              )}
               {s.type === SlotType.BT && (
                 <Segmented
                   label={t('slots.mac', { n: i + 1 })}
@@ -193,6 +206,8 @@ export function SlotsPage() {
       <p className="text-muted-foreground mt-4 text-sm leading-relaxed" data-testid="slots-hint">
         {t('slots.hint', { max: m.max_dongles })}
       </p>
+
+      <PairDialog slot={pairSlot} onClose={() => setPairSlot(null)} onDone={() => void reload()} />
 
       <ConfirmDialog
         open={ask !== null}

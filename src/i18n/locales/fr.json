@@ -589,6 +589,29 @@
     "change": "Modifier",
     "unsupported": "Le firmware de la moitié gauche n'a pas encore d'emplacements sans fil. Mettez-le à jour sur la page Firmware.",
     "wired": "Le clavier tape en ce moment par le câble USB. Une fois débranché, l'emplacement choisi reprend.",
-    "hint": "Jusqu'à {{max}} emplacement(s) peuvent être un dongle en même temps. Les touches d'emplacement peuvent aussi aller sur n'importe quelle autre touche : Disposition, onglet Spécial."
+    "hint": "Jusqu'à {{max}} emplacement(s) peuvent être un dongle en même temps. Les touches d'emplacement peuvent aussi aller sur n'importe quelle autre touche : Disposition, onglet Spécial.",
+    "pair": {
+      "title": "Appairer un dongle avec l'emplacement {{n}}",
+      "body": "Le dongle est lié à cet emplacement : seul ce clavier peut l'utiliser, et cet emplacement n'utilise que ce dongle.",
+      "plug": "Branchez le nouveau dongle sur cet ordinateur, puis choisissez-le dans la liste du navigateur (« axis57 2.4G »).",
+      "choose": "Choisir le dongle…",
+      "button": "Appairer un dongle",
+      "again": "Appairer de nouveau",
+      "step": {
+        "opening": "Ouverture de la fenêtre d'appairage du dongle",
+        "binding": "Le clavier cherche le dongle",
+        "pairing": "Appairage"
+      },
+      "done": "L'emplacement {{n}} utilise maintenant ce dongle.",
+      "doneReplaced": "L'emplacement {{n}} utilise maintenant ce dongle. Il ne fonctionne plus avec son ancien clavier.",
+      "ok": "Terminé",
+      "fail": {
+        "oldDongle": "Le firmware de ce dongle ne permet pas encore l'appairage. Mettez-le à jour sur la page Firmware.",
+        "oldKeyboard": "Le firmware de la moitié gauche ne sait pas encore appairer de dongle. Mettez-le à jour sur la page Firmware.",
+        "notFound": "Le clavier n'a pas trouvé le dongle. Laissez-le branché, près du clavier, et réessayez.",
+        "failed": "L'appairage a échoué. Réessayez.",
+        "timeout": "Le clavier n'a pas donné de résultat. Réessayez."
+      }
+    }
   }
 }

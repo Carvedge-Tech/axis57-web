@@ -15,6 +15,7 @@ import {
   encodeSetting,
   encodeSettings,
   encodeSlots,
+  encodePair,
   encodeStatus,
 } from './device-codec'
 
@@ -46,6 +47,10 @@ function payloadBytes(cmd: string, p: unknown): number[] {
       return encodeKeyEvent(p as never)
     case 'GET_SLOTS':
       return encodeSlots(p as never)
+    case 'DONGLE_PAIR': {
+      const x = p as { bound: number } & Parameters<typeof encodePair>[1]
+      return encodePair(x.bound, x)
+    }
     default:
       return []
   }

@@ -584,6 +584,29 @@
     "change": "Change",
     "unsupported": "The left half's firmware has no wireless slots yet. Update it on the Firmware page.",
     "wired": "The keyboard types over the USB cable now. The selected slot takes over when you unplug it.",
-    "hint": "Up to {{max}} slot(s) can be a dongle at the same time. Slot keys can go on any other key too: Keymap, tab Special."
+    "hint": "Up to {{max}} slot(s) can be a dongle at the same time. Slot keys can go on any other key too: Keymap, tab Special.",
+    "pair": {
+      "title": "Pair a dongle with slot {{n}}",
+      "body": "The dongle is bound to this slot: only this keyboard can use it, and this slot only that dongle.",
+      "plug": "Plug the new dongle into this computer, then choose it in the browser's list (“axis57 2.4G”).",
+      "choose": "Choose dongle…",
+      "button": "Pair dongle",
+      "again": "Pair again",
+      "step": {
+        "opening": "Opening the dongle's pairing window",
+        "binding": "Keyboard looks for the dongle",
+        "pairing": "Pairing"
+      },
+      "done": "Slot {{n}} now uses this dongle.",
+      "doneReplaced": "Slot {{n}} now uses this dongle. It no longer works with the keyboard it had before.",
+      "ok": "Done",
+      "fail": {
+        "oldDongle": "This dongle's firmware cannot be paired yet. Update it on the Firmware page.",
+        "oldKeyboard": "The left half's firmware cannot pair dongles yet. Update it on the Firmware page.",
+        "notFound": "The keyboard did not find the dongle. Keep it plugged in and close to the keyboard, then try again.",
+        "failed": "Pairing failed. Try again.",
+        "timeout": "The keyboard did not report a result. Try again."
+      }
+    }
   }
 }

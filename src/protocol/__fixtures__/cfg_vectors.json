@@ -12,6 +12,9 @@
   "SET_MAC": 19,
   "GET_SLOTS": 20,
   "SET_SLOT_TYPE": 21,
+  "DONGLE_PAIR": 22,
+  "DONGLE_UNBIND": 23,
+  "SLOT_BIND": 24,
   "GET_LOCKS": 32,
   "KEYMAP_READ": 33,
   "KEYMAP_WRITE": 34,
@@ -325,6 +328,35 @@
     "state": 2
    },
    "hex": "011413020a02"
+  },
+  {
+   "name": "dongle_pair_60s",
+   "cmd": "DONGLE_PAIR",
+   "seq": 21,
+   "args": {
+    "seconds": 60
+   },
+   "hex": "011516013c"
+  },
+  {
+   "name": "dongle_unbind",
+   "cmd": "DONGLE_UNBIND",
+   "seq": 22,
+   "args": {},
+   "hex": "01161700"
+  },
+  {
+   "name": "slot_bind_7",
+   "cmd": "SLOT_BIND",
+   "seq": 23,
+   "args": {
+    "slot": 6,
+    "addr_type": 1,
+    "addr": "a1b2c3d4e5c6",
+    "r": "00112233445566778899aabbccddeeff",
+    "c": "ffeeddccbbaa99887766554433221100"
+   },
+   "hex": "011718280601a1b2c3d4e5c600112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100"
   }
  ],
  "responses": [
@@ -640,9 +672,11 @@
       "link": 1,
       "mac": 255
      }
-    ]
+    ],
+    "bind_slot": 6,
+    "bind_state": 2
    },
-   "hex": "011294002d0a01ff0303010002000100010101000002020102ff000000ff01000000010000000100000001000000020001ff"
+   "hex": "011294002f0a01ff0303010002000100010101000002020102ff000000ff01000000010000000100000001000000020001ff0602"
   },
   {
    "name": "set_slot_type_ok",
@@ -659,6 +693,44 @@
    "status": "FULL",
    "payload": null,
    "hex": "0113950a00"
+  },
+  {
+   "name": "dongle_pair",
+   "cmd": "DONGLE_PAIR",
+   "seq": 21,
+   "status": "OK",
+   "payload": {
+    "bound": 0,
+    "addr_type": 1,
+    "addr": "a1b2c3d4e5c6",
+    "r": "00112233445566778899aabbccddeeff",
+    "c": "ffeeddccbbaa99887766554433221100"
+   },
+   "hex": "01159600280001a1b2c3d4e5c600112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100"
+  },
+  {
+   "name": "dongle_unbind_ok",
+   "cmd": "DONGLE_UNBIND",
+   "seq": 22,
+   "status": "OK",
+   "payload": {},
+   "hex": "0116970000"
+  },
+  {
+   "name": "slot_bind_ok",
+   "cmd": "SLOT_BIND",
+   "seq": 23,
+   "status": "OK",
+   "payload": {},
+   "hex": "0117980000"
+  },
+  {
+   "name": "slot_bind_busy",
+   "cmd": "SLOT_BIND",
+   "seq": 23,
+   "status": "BUSY",
+   "payload": null,
+   "hex": "0117980500"
   }
  ],
  "event_reports": [
@@ -790,6 +862,16 @@
   {
    "name": "set_slot_type_short",
    "hex": "0101150101",
+   "status": "BAD_LENGTH"
+  },
+  {
+   "name": "dongle_pair_too_long",
+   "hex": "0101160179",
+   "status": "BAD_ARG"
+  },
+  {
+   "name": "slot_bind_short",
+   "hex": "01011827000000000000000000000000000000000000000000000000000000000000000000000000000000",
    "status": "BAD_LENGTH"
   }
  ],

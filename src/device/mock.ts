@@ -3,7 +3,7 @@
  * Used by the demo mode, during development without hardware, and by the
  * component / e2e tests.
  */
-import type { Binding, Info, Slot, StatusMsg } from '@/protocol/codec'
+import type { Binding, Info, Oob, Slot, StatusMsg } from '@/protocol/codec'
 import {
   BATTERY_UNKNOWN,
   Cap,
@@ -24,6 +24,8 @@ import {
   SLOTS_MAX,
   SlotFlag,
   SlotType,
+  BindState,
+  BIND_NONE,
   type CmdName,
   type StatusName,
 } from '@/protocol/constants'
@@ -40,6 +42,7 @@ import {
   encodeSetting,
   encodeSettings,
   encodeSlots,
+  encodePair,
   encodeStatus,
 } from '@/protocol/device-codec'
 import { DEFAULT_SETTINGS, SETTINGS, settingValid, type SettingValues } from '@/protocol/settings'
@@ -101,6 +104,12 @@ export class MockDongle {
   )
   slotCur = 3
   maxDongles = 1
+  bindSlot: number = BIND_NONE
+  bindState: number = BindState.IDLE
+  /** Dongles in reach for SLOT_BIND (demo / tests). */
+  nearby: MockPairDongle[] = []
+  /** Time the demo binding takes per step (ms). */
+  bindStepMs = 300
   readonly noSlots: boolean
   settings: SettingValues = { ...DEFAULT_SETTINGS }
   keymap: Binding[][] = cloneMap(DEFAULT_KEYMAP)
@@ -216,8 +225,40 @@ export class MockDongle {
             bt_mask: (1 << SLOTS_MAX) - 1,
             cur: this.slotCur,
             slots: this.slots,
+            bind_slot: this.bindSlot,
+            bind_state: this.bindState,
           }),
         }
+      },
+      SLOT_BIND: (a) => {
+        if (this.noSlots) return { status: 'UNKNOWN_CMD' }
+        if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
+        const slot = a.slot as number
+        if (slot >= SLOTS_MAX || this.slots[slot].type !== SlotType.DONGLE || (a.addr_type as number) > 1)
+          return { status: 'BAD_ARG' }
+        if (this.bindState === BindState.CONNECTING || this.bindState === BindState.PAIRING)
+          return { status: 'BUSY' }
+        this.bindSlot = slot
+        this.bindState = BindState.CONNECTING
+        const oob = a as unknown as Oob
+        setTimeout(() => {
+          const d = this.nearby.find((x) => x.addr === oob.addr && x.windowOpen())
+          if (!d) {
+            this.bindState = BindState.FAILED // not found within the timeout (shortened)
+            return
+          }
+          this.bindState = BindState.PAIRING
+          setTimeout(() => {
+            if (oob.c !== d.oob().c || oob.r !== d.oob().r) {
+              this.bindState = BindState.FAILED
+              return
+            }
+            d.bindTo('1ef7001122334455')
+            this.markBound(slot)
+            this.bindState = BindState.DONE
+          }, this.bindStepMs)
+        }, this.bindStepMs)
+        return { status: 'OK' }
       },
       SET_SLOT_TYPE: ({ slot, type }) => {
         if (this.noSlots) return { status: 'UNKNOWN_CMD' }
@@ -356,8 +397,8 @@ export class MockDongle {
     this.maybeEmitStatus()
   }
 
-  /** Bind dongle slot @p slot (Task 8 pairing, demo). */
-  bindSlot(slot: number) {
+  /** Dongle slot @p slot is bound now (SLOT_BIND finished). */
+  markBound(slot: number) {
     this.slots.forEach((x, i) => {
       if (i !== slot && x.type === SlotType.DONGLE) x.flags &= ~SlotFlag.BOUND
     })
@@ -567,11 +608,90 @@ const EMPTY_INFO: Info = {
   device_id: '0000000000000000',
 }
 
+/**
+ * A second, new dongle for the pairing flow (demo / tests): answers
+ * GET_INFO, DONGLE_PAIR and DONGLE_UNBIND for itself, like app/hub_dongle
+ * without a left half.
+ */
+export class MockPairDongle {
+  readonly addr: string
+  readonly info: Info
+  /** Device id of the keyboard it is bound to, or null. */
+  boundTo: string | null = null
+  private windowUntil = 0
+  private readonly r: string
+  private readonly c: string
+  private listeners = new Set<(r: Uint8Array) => void>()
+  readonly latency: number
+  failNext: StatusName | null = null
+
+  constructor(n = 1, latency = 1) {
+    const h = (x: number) => x.toString(16).padStart(2, '0')
+    this.addr = [0x10 + n, 0x22, 0x33, 0x44, 0x55, 0xc0 | n].map(h).join('')
+    this.r = Array.from({ length: 16 }, (_, i) => h((i * 17 + n) & 0xff)).join('')
+    this.c = Array.from({ length: 16 }, (_, i) => h((i * 29 + 3 * n) & 0xff)).join('')
+    this.latency = latency
+    this.info = {
+      target: Target.DONGLE,
+      present: 1,
+      proto: PROTOCOL_VERSION,
+      hw: Hw.DONGLE,
+      caps: Cap.PAIR,
+      cfg_crc: 0,
+      version: 'v0.3.0',
+      device_id: `d0d0${n.toString(16).padStart(12, '0')}`,
+    }
+  }
+
+  windowOpen() {
+    return Date.now() < this.windowUntil
+  }
+  oob(): Oob {
+    return { addr_type: 1, addr: this.addr, r: this.r, c: this.c }
+  }
+  bindTo(keyboard: string) {
+    this.boundTo = keyboard
+    this.windowUntil = 0
+  }
+
+  receive(report: Uint8Array) {
+    const req = decodeRequest(report)
+    let out: Uint8Array
+    if (!req.ok) out = encodeResponse(req.seq, req.cmd, req.status)
+    else if (this.failNext) {
+      out = encodeResponse(req.seq, Cmd[req.cmd], this.failNext)
+      this.failNext = null
+    } else if (req.cmd === 'GET_INFO')
+      out =
+        req.args.target === Target.DONGLE
+          ? encodeResponse(req.seq, Cmd.GET_INFO, 'OK', encodeInfo(this.info))
+          : encodeResponse(
+              req.seq,
+              Cmd.GET_INFO,
+              'OK',
+              encodeInfo({ ...EMPTY_INFO, target: req.args.target as number }),
+            )
+    else if (req.cmd === 'DONGLE_PAIR') {
+      this.windowUntil = Date.now() + ((req.args.seconds as number) || 60) * 1000
+      out = encodeResponse(req.seq, Cmd.DONGLE_PAIR, 'OK', encodePair(this.boundTo ? 1 : 0, this.oob()))
+    } else if (req.cmd === 'DONGLE_UNBIND') {
+      this.boundTo = null
+      out = encodeResponse(req.seq, Cmd.DONGLE_UNBIND, 'OK')
+    } else out = encodeResponse(req.seq, Cmd[req.cmd], 'OFFLINE')
+    setTimeout(() => this.listeners.forEach((cb) => cb(out)), this.latency)
+  }
+  subscribe(cb: (r: Uint8Array) => void) {
+    this.listeners.add(cb)
+    return () => this.listeners.delete(cb)
+  }
+  stop() {}
+}
+
 export class MockTransport implements Transport {
   readonly name = 'axis57 (demo)'
-  readonly dongle: MockDongle
+  readonly dongle: Pick<MockDongle, 'receive' | 'subscribe' | 'stop'>
   private unsubs: (() => void)[] = []
-  constructor(dongle: MockDongle) {
+  constructor(dongle: Pick<MockDongle, 'receive' | 'subscribe' | 'stop'>) {
     this.dongle = dongle
   }
   async send(report: Uint8Array) {

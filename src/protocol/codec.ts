@@ -80,6 +80,17 @@ export interface Slots {
   bt_mask: number
   cur: number
   slots: Slot[]
+  /** Slot of the last SLOT_BIND (BIND_NONE) and BindState.*; null: firmware before the binding. */
+  bind_slot: number | null
+  bind_state: number | null
+}
+
+/** A dongle's LE Secure Connections OOB data (DONGLE_PAIR -> SLOT_BIND). */
+export interface Oob {
+  addr_type: number
+  addr: string // hex, 6 bytes as on the air (little endian)
+  r: string // hex, 16 bytes
+  c: string // hex, 16 bytes
 }
 
 export interface SettingValue {
@@ -123,6 +134,9 @@ export interface RequestArgs {
   SET_MAC: { target: number; state: number }
   GET_SLOTS: Record<string, never>
   SET_SLOT_TYPE: { slot: number; type: number }
+  DONGLE_PAIR: { seconds: number }
+  DONGLE_UNBIND: Record<string, never>
+  SLOT_BIND: { slot: number } & Oob
   GET_LOCKS: { layer: number }
   KEYMAP_READ: { layer: number; start: number; count: number }
   KEYMAP_WRITE: { layer: number; start: number; count?: number; bindings: Binding[] }
@@ -145,6 +159,9 @@ export interface ResponsePayload {
   SET_MAC: Record<string, never>
   GET_SLOTS: Slots
   SET_SLOT_TYPE: Record<string, never>
+  DONGLE_PAIR: { bound: number } & Oob
+  DONGLE_UNBIND: Record<string, never>
+  SLOT_BIND: Record<string, never>
   GET_LOCKS: Locks
   KEYMAP_READ: KeymapChunk
   KEYMAP_WRITE: Record<string, never>
@@ -211,6 +228,11 @@ class Writer {
   }
   binding(b: Binding) {
     return this.u8(b.type).u8(b.p1).u16(b.p2)
+  }
+  hex(h: string, n: number) {
+    if (!/^[0-9a-f]*$/i.test(h) || h.length !== 2 * n) throw new ProtocolError(`${n} hex bytes`)
+    for (let i = 0; i < n; i++) this.u8(parseInt(h.slice(2 * i, 2 * i + 2), 16))
+    return this
   }
   bytes() {
     return this.buf
@@ -285,6 +307,16 @@ function args<C extends CmdName>(cmd: C, a: RequestArgs[C]): number[] {
       break
     case 'SET_SLOT_TYPE':
       w.u8(x.slot as number).u8(x.type as number)
+      break
+    case 'DONGLE_PAIR':
+      w.u8(x.seconds as number)
+      break
+    case 'SLOT_BIND':
+      w.u8(x.slot as number)
+        .u8(x.addr_type as number)
+        .hex(x.addr as string, 6)
+        .hex(x.r as string, 16)
+        .hex(x.c as string, 16)
       break
     case 'GET_LOCKS':
       w.u8(x.layer as number)
@@ -362,6 +394,10 @@ function status(r: Reader): StatusMsg {
   return { flags, mac, cfg_crc, half: h, ble_mac, channel, dongle, via, slot, nslots }
 }
 
+function oob(r: Reader): Oob {
+  return { addr_type: r.u8(), addr: hex(r.raw(6)), r: hex(r.raw(16)), c: hex(r.raw(16)) }
+}
+
 function chunk(r: Reader): KeymapChunk {
   const layer = r.u8()
   const start = r.u8()
@@ -395,8 +431,13 @@ function responsePayload(cmd: CmdName, r: Reader): ResponsePayload[CmdName] {
         link: r.u8(),
         mac: r.u8(),
       }))
-      return { n, max_dongles, bt_mask, cur, slots }
+      const more = r.remaining() >= 2
+      const bind_slot = more ? r.u8() : null
+      const bind_state = more ? r.u8() : null
+      return { n, max_dongles, bt_mask, cur, slots, bind_slot, bind_state }
     }
+    case 'DONGLE_PAIR':
+      return { bound: r.u8(), ...oob(r) }
     case 'KEYMAP_READ':
       return chunk(r)
     case 'KEYMAP_COMMIT':

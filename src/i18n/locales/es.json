@@ -589,6 +589,29 @@
     "change": "Cambiar",
     "unsupported": "El firmware de la mitad izquierda aún no tiene ranuras inalámbricas. Actualízalo en la página Firmware.",
     "wired": "Ahora el teclado escribe por el cable USB. Al desconectarlo vuelve a la ranura elegida.",
-    "hint": "Hasta {{max}} ranura(s) pueden ser un dongle a la vez. Las teclas de ranura también van en cualquier otra tecla: Mapa de teclas, pestaña Especial."
+    "hint": "Hasta {{max}} ranura(s) pueden ser un dongle a la vez. Las teclas de ranura también van en cualquier otra tecla: Mapa de teclas, pestaña Especial.",
+    "pair": {
+      "title": "Emparejar un dongle con la ranura {{n}}",
+      "body": "El dongle queda vinculado a esta ranura: solo este teclado puede usarlo y esta ranura solo usa ese dongle.",
+      "plug": "Conecta el dongle nuevo a este ordenador y elígelo en la lista del navegador («axis57 2.4G»).",
+      "choose": "Elegir dongle…",
+      "button": "Emparejar dongle",
+      "again": "Emparejar de nuevo",
+      "step": {
+        "opening": "Abriendo la ventana de emparejamiento del dongle",
+        "binding": "El teclado busca el dongle",
+        "pairing": "Emparejando"
+      },
+      "done": "La ranura {{n}} usa ahora este dongle.",
+      "doneReplaced": "La ranura {{n}} usa ahora este dongle. Ya no funciona con el teclado que tenía antes.",
+      "ok": "Hecho",
+      "fail": {
+        "oldDongle": "El firmware de este dongle aún no permite emparejarlo. Actualízalo en la página Firmware.",
+        "oldKeyboard": "El firmware de la mitad izquierda aún no empareja dongles. Actualízalo en la página Firmware.",
+        "notFound": "El teclado no encontró el dongle. Déjalo conectado y cerca del teclado e inténtalo de nuevo.",
+        "failed": "El emparejamiento falló. Inténtalo de nuevo.",
+        "timeout": "El teclado no informó de un resultado. Inténtalo de nuevo."
+      }
+    }
   }
 }

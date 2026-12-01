@@ -584,6 +584,29 @@
     "change": "Ändern",
     "unsupported": "Die Firmware der linken Hälfte hat noch keine Drahtlos-Plätze. Aktualisiere sie auf der Seite Firmware.",
     "wired": "Die Tastatur tippt gerade über das USB-Kabel. Ohne Kabel übernimmt der gewählte Platz.",
-    "hint": "Bis zu {{max}} Platz/Plätze können gleichzeitig ein Dongle sein. Platz-Tasten gehen auch auf jede andere Taste: Belegung, Reiter Spezial."
+    "hint": "Bis zu {{max}} Platz/Plätze können gleichzeitig ein Dongle sein. Platz-Tasten gehen auch auf jede andere Taste: Belegung, Reiter Spezial.",
+    "pair": {
+      "title": "Dongle mit Platz {{n}} koppeln",
+      "body": "Der Dongle wird an diesen Platz gebunden: nur diese Tastatur kann ihn nutzen, und dieser Platz nur diesen Dongle.",
+      "plug": "Steck den neuen Dongle in diesen Computer und wähl ihn in der Liste des Browsers („axis57 2.4G“).",
+      "choose": "Dongle wählen…",
+      "button": "Dongle koppeln",
+      "again": "Neu koppeln",
+      "step": {
+        "opening": "Kopplungsfenster des Dongles öffnen",
+        "binding": "Tastatur sucht den Dongle",
+        "pairing": "Kopplung"
+      },
+      "done": "Platz {{n}} nutzt jetzt diesen Dongle.",
+      "doneReplaced": "Platz {{n}} nutzt jetzt diesen Dongle. Mit seiner bisherigen Tastatur geht er nicht mehr.",
+      "ok": "Fertig",
+      "fail": {
+        "oldDongle": "Die Firmware dieses Dongles kann noch nicht koppeln. Aktualisiere sie auf der Seite Firmware.",
+        "oldKeyboard": "Die Firmware der linken Hälfte kann noch keine Dongles koppeln. Aktualisiere sie auf der Seite Firmware.",
+        "notFound": "Die Tastatur hat den Dongle nicht gefunden. Lass ihn eingesteckt und nah an der Tastatur und versuch es noch einmal.",
+        "failed": "Die Kopplung ist fehlgeschlagen. Versuch es noch einmal.",
+        "timeout": "Die Tastatur hat kein Ergebnis gemeldet. Versuch es noch einmal."
+      }
+    }
   }
 }

@@ -5,7 +5,7 @@ import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
 import type { MockOptions } from '@/device/mock'
-import { Link, MacState, SlotType } from '@/protocol/constants'
+import { Link, MacState, SlotFlag, SlotType } from '@/protocol/constants'
 
 const env = {
   hasHid: true,
@@ -78,6 +78,46 @@ describe('Wireless slots', () => {
     await userEvent.click(within(row).getByRole('radio', { name: 'Mac' }))
     await waitFor(() => expect(mock.slots[6].mac).toBe(MacState.MAC))
     expect(within(screen.getByTestId('slot-4')).queryByRole('radio', { name: 'Mac' })).toBeNull()
+  })
+
+  it('pairs a new dongle with slot 4', async () => {
+    const { mock, store } = await open()
+    mock.bindStepMs = 20
+    const row = await screen.findByTestId('slot-4')
+    await userEvent.click(within(row).getByTestId('slot-4-pair'))
+    const dlg = await screen.findByTestId('pair-dialog')
+    await userEvent.click(within(dlg).getByTestId('pair-start'))
+    await waitFor(
+      () => expect(within(dlg).getByTestId('pair-result')).toHaveTextContent('Slot 4 now uses this dongle'),
+      {
+        timeout: 4000,
+      },
+    )
+    expect(mock.slots[3].flags & SlotFlag.BOUND).toBe(SlotFlag.BOUND)
+    expect(store.demoNewDongle?.boundTo).not.toBeNull()
+    await userEvent.click(within(dlg).getByTestId('pair-close'))
+    await waitFor(() => expect(screen.getByTestId('slot-4')).toHaveTextContent('Paired dongle'))
+    expect(within(screen.getByTestId('slot-4')).getByTestId('slot-4-pair')).toHaveTextContent('Pair again')
+  })
+
+  it('reports a dongle the keyboard cannot find', async () => {
+    const { mock, store } = await open()
+    mock.bindStepMs = 20
+    await screen.findByTestId('slot-4')
+    await userEvent.click(screen.getByTestId('slot-4-pair'))
+    const dlg = await screen.findByTestId('pair-dialog')
+    // the dongle is opened (created on first use), then carried away
+    const orig = store.openPairDongle.bind(store)
+    store.openPairDongle = async () => {
+      const d = await orig()
+      mock.nearby = []
+      return d
+    }
+    await userEvent.click(within(dlg).getByTestId('pair-start'))
+    await waitFor(() => expect(within(dlg).getByTestId('pair-result')).toHaveTextContent('did not find'), {
+      timeout: 4000,
+    })
+    expect(within(dlg).getByTestId('pair-start')).toHaveTextContent('Try again')
   })
 
   it('explains older firmware', async () => {

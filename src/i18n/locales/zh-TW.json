@@ -584,6 +584,29 @@
     "change": "修改",
     "unsupported": "左半的韌體還沒有無線檔位，請在「韌體」頁更新。",
     "wired": "現在鍵盤走 USB 線。拔掉線後回到選中的檔位。",
-    "hint": "最多 {{max}} 個檔位可以同時是 dongle。檔位鍵也可以放到其他任何鍵上：鍵位頁，「特殊」分頁。"
+    "hint": "最多 {{max}} 個檔位可以同時是 dongle。檔位鍵也可以放到其他任何鍵上：鍵位頁，「特殊」分頁。",
+    "pair": {
+      "title": "為檔位 {{n}} 配對 dongle",
+      "body": "dongle 會綁定到這個檔位：只有這把鍵盤能用它，這個檔位也只用這個 dongle。",
+      "plug": "把新的 dongle 插到這台電腦上，然後在瀏覽器的清單裡選取它（「axis57 2.4G」）。",
+      "choose": "選擇 dongle…",
+      "button": "配對 dongle",
+      "again": "重新配對",
+      "step": {
+        "opening": "開啟 dongle 的配對視窗",
+        "binding": "鍵盤尋找 dongle",
+        "pairing": "配對中"
+      },
+      "done": "檔位 {{n}} 現在使用這個 dongle。",
+      "doneReplaced": "檔位 {{n}} 現在使用這個 dongle。它不再能和之前那把鍵盤一起用。",
+      "ok": "完成",
+      "fail": {
+        "oldDongle": "這個 dongle 的韌體還不能配對，請在「韌體」頁更新。",
+        "oldKeyboard": "左半的韌體還不能配對 dongle，請在「韌體」頁更新。",
+        "notFound": "鍵盤沒有找到 dongle。讓它插著、離鍵盤近一點，再試一次。",
+        "failed": "配對失敗，請再試一次。",
+        "timeout": "鍵盤沒有回報結果，請再試一次。"
+      }
+    }
   }
 }

@@ -5,9 +5,10 @@
  */
 
 import type { DeviceEvent, Info, StatusMsg } from '@/protocol/codec'
-import { Link, Target } from '@/protocol/constants'
+import { HID_USAGE, HID_USAGE_PAGE, Link, Target, USB_VID } from '@/protocol/constants'
 import { DeviceClient, DeviceError } from './client'
-import { MockDongle, MockTransport, type MockOptions } from './mock'
+import { MockDongle, MockPairDongle, MockTransport, type MockOptions } from './mock'
+import type { PairDongle } from './pair-flow'
 import { HID_FILTERS, WebHidTransport, isConfigDevice, type Transport } from './transport'
 
 export type ConnState = 'idle' | 'connecting' | 'connected' | 'reconnecting'
@@ -31,6 +32,8 @@ const INITIAL: DeviceState = {
 }
 
 const POLL_MS = 2000
+/** "axis57 2.4G": the BLE dongle. */
+const DONGLE_PID = 0x5704
 
 export class DeviceStore {
   private state: DeviceState = INITIAL
@@ -42,6 +45,8 @@ export class DeviceStore {
   private eventListeners = new Set<(e: DeviceEvent) => void>()
   /** The mock in demo mode (tests and the demo UI poke it). */
   mock: MockDongle | null = null
+  /** Demo: the new dongle the pairing flow finds (created on first use). */
+  demoNewDongle: MockPairDongle | null = null
   private readonly hid: HID | null
 
   constructor(
@@ -186,6 +191,38 @@ export class DeviceStore {
       this.hidDevice = null
       void this.drop('reconnecting')
     }
+  }
+
+  // ---- a second device: the dongle being bound --------------------------------------
+
+  /**
+   * Ask the user for a dongle to bind (WebHID picker, needs a user gesture)
+   * and open it next to the keyboard. The dongle the page talks through
+   * already is reused (one client per device). null: cancelled.
+   */
+  async openPairDongle(): Promise<PairDongle | null> {
+    if (this.state.demo && this.mock) {
+      if (!this.demoNewDongle) {
+        this.demoNewDongle = new MockPairDongle(this.mock.nearby.length + 1)
+        this.mock.nearby.push(this.demoNewDongle)
+      }
+      const c = new DeviceClient(new MockTransport(this.demoNewDongle))
+      return { client: c, close: () => c.close() }
+    }
+    if (!this.hid) return null
+    const picked = await this.hid.requestDevice({
+      filters: [{ vendorId: USB_VID, productId: DONGLE_PID, usagePage: HID_USAGE_PAGE, usage: HID_USAGE }],
+    })
+    const dev = picked.find(isConfigDevice)
+    if (!dev) return null
+    if (dev === this.hidDevice && this.client) {
+      const c = this.client
+      return { client: c, close: async () => {} }
+    }
+    const t = new WebHidTransport(dev)
+    await t.open()
+    const c = new DeviceClient(t)
+    return { client: c, close: () => c.close() }
   }
 
   // ---- data ---------------------------------------------------------------------
