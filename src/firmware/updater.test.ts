@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { DeviceStore } from '@/device/store'
-import { Link, Target } from '@/protocol/constants'
+import { Hw, Link, Target } from '@/protocol/constants'
 import { memoryDrive } from './drive'
-import { makeUf2 } from './uf2'
+import { makeUf2, NRF52833_FAMILY } from './uf2'
 import { firmwareUpdater } from './updater'
 
 async function setup() {
@@ -54,6 +54,15 @@ describe('firmware updater', () => {
     expect(up.getSnapshot()).toMatchObject({ image: null, imageError: 'magic' })
     up.next()
     expect(up.getSnapshot().step).toBe('choose')
+  })
+
+  it('refuses an image for the other chip of the dongle', async () => {
+    const { up } = await setup()
+    up.begin(Target.DONGLE, { connected: true, fromVersion: null, hw: Hw.DONGLE833 })
+    up.setImage(img()) // nRF52840 image
+    expect(up.getSnapshot()).toMatchObject({ image: null, imageError: 'chip' })
+    up.setImage({ ...img(), data: makeUf2(4, 0x1000, NRF52833_FAMILY) })
+    expect(up.getSnapshot().imageError).toBeNull()
   })
 
   it('reports a half that is not connected', async () => {

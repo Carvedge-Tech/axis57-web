@@ -11,7 +11,7 @@ import type { DeviceStore } from '@/device/store'
 import { Link, Target } from '@/protocol/constants'
 import { DriveError, memoryDrive, pickDrive, systemPicker, writeImage, type DirectoryPicker } from './drive'
 import { fetchImage, type FwFile } from './manifest'
-import { parseUf2, type Uf2Problem } from './uf2'
+import { familyOfHw, parseUf2, type Uf2Problem } from './uf2'
 import { compareVersions } from './version'
 
 export type Step = 'choose' | 'bootloader' | 'copy' | 'writing' | 'verify' | 'done'
@@ -26,6 +26,8 @@ export interface Image {
 export interface UpdateState {
   open: boolean
   target: number // Target.*
+  /** The board's hardware id when known (Hw.*): the image must be for its chip. */
+  hw: number | null
   /** Through the dongle (restart + verify), or only the drive copy (old firmware, not connected). */
   connected: boolean
   fromVersion: string | null
@@ -43,6 +45,7 @@ export interface UpdateState {
 const CLOSED: UpdateState = {
   open: false,
   target: Target.DONGLE,
+  hw: null,
   connected: false,
   fromVersion: null,
   step: 'choose',
@@ -93,9 +96,19 @@ export class FirmwareUpdater {
   }
 
   /** Start an update of @p target (from the Firmware page). */
-  begin(target: number, opts: { connected: boolean; fromVersion: string | null; image?: FwFile }) {
+  begin(
+    target: number,
+    opts: { connected: boolean; fromVersion: string | null; image?: FwFile; hw?: number },
+  ) {
     this.unwatch()
-    this.set({ ...CLOSED, open: true, target, connected: opts.connected, fromVersion: opts.fromVersion })
+    this.set({
+      ...CLOSED,
+      open: true,
+      target,
+      hw: opts.hw || null,
+      connected: opts.connected,
+      fromVersion: opts.fromVersion,
+    })
     if (opts.image) void this.useBundled(opts.image)
   }
 
@@ -146,7 +159,8 @@ export class FirmwareUpdater {
   }
 
   setImage(img: Image) {
-    const r = parseUf2(img.data)
+    const hw = this.state.hw
+    const r = parseUf2(img.data, hw ? familyOfHw(hw) : undefined)
     if (!r.ok) {
       this.set({ image: null, imageError: r.problem })
       return

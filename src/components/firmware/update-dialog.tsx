@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Usb,
 } from 'lucide-react'
+import { CHIPS, familyOfHw } from '@/firmware/uf2'
 import { useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
@@ -147,7 +148,13 @@ export function UpdateDialog({ bundled }: { bundled: FwFile | null }) {
             {st.loading && (
               <Note icon={<Loader2 className="animate-spin" />}>{t('firmware.loadingImage')}</Note>
             )}
-            {st.imageError && <Note tone="error">{t(`firmware.imageError.${st.imageError}`)}</Note>}
+            {st.imageError && (
+              <Note tone="error">
+                {t(`firmware.imageError.${st.imageError}`, {
+                  chip: CHIPS[familyOfHw(st.hw ?? 0)].name,
+                })}
+              </Note>
+            )}
             {st.image?.source === 'file' && !/dongle|left|right/i.test(st.image.name) && (
               <Note>{t('firmware.checkName')}</Note>
             )}

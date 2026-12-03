@@ -20,6 +20,7 @@ describe('firmware manifest', () => {
     const d = path.join(mkdtempSync(path.join(tmpdir(), 'fw-')), 'v0.2.0')
     mkdirSync(d)
     writeFileSync(path.join(d, 'axis57-dongle-v0.2.0.uf2'), 'abc')
+    writeFileSync(path.join(d, 'axis57-dongle833-v0.2.0.uf2'), 'y')
     writeFileSync(path.join(d, 'axis57-left-v0.2.0.uf2'), 'x')
     writeFileSync(path.join(d, 'pca10059-dongle-v0.2.0.hex'), 'hex only') // not a UF2
     writeFileSync(path.join(d, 'axis57-right-v0.1.0.uf2'), 'old') // other version
@@ -27,6 +28,7 @@ describe('firmware manifest', () => {
     expect(m.version).toBe('v0.2.0')
     expect(m.files.map((f: { name: string; hw: number }) => [f.name, f.hw])).toEqual([
       ['axis57-dongle-v0.2.0.uf2', 1],
+      ['axis57-dongle833-v0.2.0.uf2', 4],
       ['axis57-left-v0.2.0.uf2', 16],
     ])
     expect(m.files[0].sha256).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')

@@ -92,6 +92,7 @@ export function FirmwarePage() {
               connected: true,
               fromVersion: reported ? i.version : null,
               image: image ?? undefined,
+              hw: reported ? i.hw : undefined,
             })
           }
         >
@@ -173,6 +174,7 @@ export function FirmwarePage() {
                           connected: false,
                           fromVersion: null,
                           image: f,
+                          hw: f.hw,
                         })
                       }
                     >

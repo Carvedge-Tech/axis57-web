@@ -371,7 +371,8 @@
       "empty": "Die Datei ist leer.",
       "size": "Das ist keine UF2-Datei (falsche Größe).",
       "magic": "Das ist keine UF2-Datei.",
-      "family": "Diese UF2-Datei ist für einen anderen Chip, nicht den nRF52840.",
+      "family": "Diese UF2-Datei ist für keinen axis57-Chip (nRF52840 oder nRF52833).",
+      "chip": "Diese UF2-Datei ist für einen anderen Chip: dieses Board hat den {{chip}}. Nimm die Firmware für dieses Board.",
       "sequence": "Diese UF2-Datei ist beschädigt.",
       "address": "Diese Datei würde den Bootloader überschreiben. Verwende ein Anwendungs-Image (axis57-…uf2)."
     },

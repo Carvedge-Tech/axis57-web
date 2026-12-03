@@ -376,7 +376,8 @@
       "empty": "Le fichier est vide.",
       "size": "Ce n’est pas un fichier UF2 (taille incorrecte).",
       "magic": "Ce n’est pas un fichier UF2.",
-      "family": "Ce fichier UF2 est destiné à une autre puce que le nRF52840.",
+      "family": "Ce fichier UF2 n'est pas pour une puce axis57 (nRF52840 ou nRF52833).",
+      "chip": "Ce fichier UF2 est pour une autre puce : cette carte a le {{chip}}. Utilisez le firmware de cette carte.",
       "sequence": "Ce fichier UF2 est endommagé.",
       "address": "Ce fichier écraserait le bootloader. Utilisez une image d’application (axis57-…uf2)."
     },

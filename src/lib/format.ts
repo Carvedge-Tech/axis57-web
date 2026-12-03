@@ -4,6 +4,8 @@ export function hardwareName(hw: number): string | null {
   switch (hw) {
     case Hw.DONGLE:
       return 'axis57 dongle'
+    case Hw.DONGLE833:
+      return 'axis57 dongle (nRF52833)'
     case Hw.PCA10059:
       return 'nRF52840 Dongle'
     case Hw.PROMICRO_DONGLE:

@@ -376,7 +376,8 @@
       "empty": "El archivo está vacío.",
       "size": "No es un archivo UF2 (el tamaño es incorrecto).",
       "magic": "No es un archivo UF2.",
-      "family": "Este archivo UF2 es para otro chip, no para el nRF52840.",
+      "family": "Este archivo UF2 no es para un chip de axis57 (nRF52840 o nRF52833).",
+      "chip": "Este archivo UF2 es para otro chip: esta placa tiene el {{chip}}. Usa el firmware de esta placa.",
       "sequence": "Este archivo UF2 está dañado.",
       "address": "Este archivo sobrescribiría el bootloader. Usa una imagen de aplicación (axis57-…uf2)."
     },

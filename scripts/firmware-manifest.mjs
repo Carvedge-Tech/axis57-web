@@ -21,6 +21,7 @@ import path from 'node:path'
 // image name prefix -> target and hardware id (docs/CONFIG_PROTOCOL.md)
 export const IMAGES = {
   'axis57-dongle': { target: 'dongle', hw: 1 },
+  'axis57-dongle833': { target: 'dongle', hw: 4 },
   'promicro-dongle': { target: 'dongle', hw: 3 },
   'axis57-left': { target: 'left', hw: 16 },
   'axis57-right': { target: 'right', hw: 17 },

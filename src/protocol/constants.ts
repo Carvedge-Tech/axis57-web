@@ -91,6 +91,8 @@ export const Hw = {
   DONGLE: 1,
   PCA10059: 2,
   PROMICRO_DONGLE: 3,
+  /** axis57 dongle with the nRF52833 (QFN40) */
+  DONGLE833: 4,
   LEFT: 16,
   RIGHT: 17,
   PROMICRO_LEFT: 18,
