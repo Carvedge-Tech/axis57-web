@@ -54,7 +54,7 @@ describe('Wireless slots', () => {
   })
 
   it('an empty slot changes without asking; a second dongle is not offered', async () => {
-    const { mock } = await open()
+    const { mock } = await open({ maxDongles: 1 })
     await screen.findByTestId('slot-6')
     await pick(6, 'Empty')
     await userEvent.click(

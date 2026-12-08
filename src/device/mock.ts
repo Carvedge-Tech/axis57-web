@@ -66,6 +66,8 @@ export interface MockOptions {
   oldHalves?: boolean
   /** Left half firmware before the wireless slots (no GET_SLOTS). */
   noSlots?: boolean
+  /** dongle slots the keyboard holds at once (firmware: 9; older: 1) */
+  maxDongles?: number
   /** Simulate battery drain and RSSI changes. */
   live?: boolean
 }
@@ -103,7 +105,7 @@ export class MockDongle {
         },
   )
   slotCur = 3
-  maxDongles = 1
+  maxDongles = 9 // axis57-fw hub_proto.conf (Task 9)
   bindSlot: number = BIND_NONE
   bindState: number = BindState.IDLE
   /** Dongles in reach for SLOT_BIND (demo / tests). */
@@ -131,6 +133,7 @@ export class MockDongle {
   constructor(opts: MockOptions = {}) {
     this.latency = opts.latency ?? 8
     this.noSlots = !!opts.noSlots
+    if (opts.maxDongles !== undefined) this.maxDongles = opts.maxDongles
     const halfInfo = (target: number, hw: number, caps: number, crc = DEFAULT_CRC): Info => ({
       target,
       present: 1,
