@@ -232,7 +232,7 @@ export const DEFAULT_KEYMAP: Binding[][] = [
     CC(0xea),
     CC(0xe9),
     CC(0xe2),
-    ___,
+    K(N(0)),
     K(N(1)),
     K(N(2)),
     K(N(3)),
