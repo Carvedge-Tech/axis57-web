@@ -69,7 +69,7 @@ export function LevelView({ meter, active }: { meter: () => LevelMeter | null; a
       ? 'data-[on=1]:bg-destructive data-[on=p]:bg-destructive/60'
       : i >= SEGMENTS - 8
         ? 'data-[on=1]:bg-warn data-[on=p]:bg-warn/60'
-        : 'data-[on=1]:bg-fn data-[on=p]:bg-fn/60'
+        : 'data-[on=1]:bg-ok data-[on=p]:bg-ok/60'
 
   return (
     <div className="space-y-4" data-testid="level-view" data-active={active || undefined}>
@@ -77,7 +77,7 @@ export function LevelView({ meter, active }: { meter: () => LevelMeter | null; a
         <div className="absolute inset-x-0 top-1/2 h-px bg-current opacity-10" />
         <canvas
           ref={canvas}
-          className={active ? 'text-fn size-full' : 'text-muted-foreground/40 size-full'}
+          className={active ? 'text-ok size-full' : 'text-muted-foreground/40 size-full'}
         />
       </div>
       <div className="flex items-center gap-3">

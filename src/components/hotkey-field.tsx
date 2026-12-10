@@ -94,12 +94,12 @@ export function HotkeyField({
       <div
         className={cn(
           'relative flex h-9 min-w-44 items-center justify-center rounded-lg border px-3 transition-colors',
-          recording ? 'border-fn bg-fn/5' : 'bg-muted/40',
+          recording ? 'border-ok bg-ok/5' : 'bg-muted/40',
         )}
         data-testid={testId && `${testId}-value`}
       >
         {recording ? (
-          <span className="text-fn flex items-center gap-2 text-xs font-medium">
+          <span className="text-ok flex items-center gap-2 text-xs font-medium">
             <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.2, repeat: Infinity }}>
               <Circle className="size-2.5 fill-current" />
             </motion.span>

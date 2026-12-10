@@ -98,7 +98,7 @@ export function KeyboardView({
                   locked && 'text-foreground/80',
                   sel && 'border-foreground ring-foreground/15 z-10 ring-[0.2em]',
                   rejected === k.pos && 'border-destructive ring-destructive/25 ring-[0.2em]',
-                  down && 'bg-fn/25 border-fn translate-y-[0.08em] shadow-none',
+                  down && 'bg-ok/25 border-ok translate-y-[0.08em] shadow-none',
                 )}
                 style={{
                   left: pct(k.x - CAP / 2 + 0.6 - B.x0, W),
@@ -111,13 +111,13 @@ export function KeyboardView({
                 {locked && <LockBadge />}
                 {tested?.has(k.pos) && !down && (
                   <span
-                    className="bg-fn/70 absolute inset-x-[22%] bottom-[9%] h-[0.12em] rounded-full"
+                    className="bg-ok/70 absolute inset-x-[22%] bottom-[9%] h-[0.12em] rounded-full"
                     data-testid={`tested-${k.pos}`}
                   />
                 )}
                 {changed?.has(k.pos) && (
                   <span
-                    className="bg-fn absolute top-[7%] left-[8%] size-[0.38em] rounded-full"
+                    className="bg-warn absolute top-[7%] left-[8%] size-[0.38em] rounded-full"
                     data-testid={`changed-${k.pos}`}
                   />
                 )}

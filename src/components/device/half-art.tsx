@@ -50,7 +50,7 @@ export function HalfArt({
           width={w}
           height={h}
           rx="7"
-          className="fill-fn"
+          className="fill-ok"
           initial={{ opacity: 0 }}
           animate={{ opacity: [0, 0.35, 0, 0.35, 0, 0.35, 0] }}
           transition={{ duration: 1.2 }}

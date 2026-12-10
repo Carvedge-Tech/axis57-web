@@ -161,8 +161,8 @@
       },
       "hotkeyHint": {
         "base": "Mic key alone, e.g. dictate.",
-        "fn": "Holding #1 (green), e.g. translate.",
-        "sys": "Holding #2 (orange), e.g. ask."
+        "fn": "Holding #1 (red), e.g. translate.",
+        "sys": "Holding #2 (blue), e.g. ask."
       },
       "tail": "Release delay",
       "tailHint": "The hotkey and the mic stay on this long after you let go, so your last word gets through."
@@ -224,8 +224,8 @@
     },
     "layerHint": {
       "base": "What every key types normally.",
-      "fn": "Active while you hold #1 (right thumb, green). Transparent keys type the base key.",
-      "sys": "Active while you hold #2 (left thumb, orange). Mode and Bluetooth keys stay where they are printed.",
+      "fn": "Active while you hold #1 (right thumb, red). Transparent keys type the base key.",
+      "sys": "Active while you hold #2 (left thumb, blue). Mode and Bluetooth keys stay where they are printed.",
       "adj": "Active while you hold #1 and #2: the bootloader keys. Read only."
     },
     "keyName": "{{half}}, row {{row}}, key {{col}}",
@@ -458,7 +458,7 @@
       "wiredHow": "A USB cable to either half",
       "wiredSwitch": "Plugging in switches by itself; #2 + Esc switches back",
       "wiredMic": "“axis57 Wired”",
-      "note": "#2 is the left thumb key with the orange dot. Each of the 10 slots can be Bluetooth, a dongle or empty (Wireless page). The keyboard remembers the channel when switched off."
+      "note": "#2 is the left thumb key with the blue dot. Each of the 10 slots can be Bluetooth, a dongle or empty (Wireless page). The keyboard remembers the channel when switched off."
     },
     "connect": {
       "title": "Connecting",
@@ -519,7 +519,7 @@
     },
     "keys": {
       "title": "System keys",
-      "intro": "Hold #2 (left thumb, orange) and press:",
+      "intro": "Hold #2 (left thumb, blue) and press:",
       "colKey": "Key",
       "colAction": "Action",
       "usbK": "Esc (USB)",

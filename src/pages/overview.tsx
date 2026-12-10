@@ -276,7 +276,7 @@ function DongleCard({ info }: { info: Info | null }) {
         <Row label={t('overview.macMode')}>{mac ? t('common.on') : t('common.off')}</Row>
         {flags & StatusFlag.PAIRING ? (
           <Row label={t('overview.pairing')}>
-            <span className="text-fn">{t('overview.pairingOpen')}</span>
+            <span className="text-ok">{t('overview.pairingOpen')}</span>
           </Row>
         ) : null}
       </div>

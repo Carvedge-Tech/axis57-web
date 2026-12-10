@@ -6,7 +6,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* keycap accent colours (keycaps/palettes.json, silver): layer 1 FN green, layer 2 SYS orange */
+  /* layer colours as printed on the keycaps (keycaps/factory, accent red_blue):
+     layer 1 FN red #C8372D, layer 2 SYS blue #2D6BD6. --ok / --warn are status colours. */
   --color-fn: var(--fn);
   --color-sys: var(--sys);
   --color-ok: var(--ok);
@@ -54,8 +55,8 @@
 }
 
 :root {
-  --fn: oklch(0.63 0.13 165);
-  --sys: oklch(0.7 0.16 52);
+  --fn: oklch(0.555 0.184 28.5);
+  --sys: oklch(0.548 0.177 260.5);
   --ok: oklch(0.63 0.13 165);
   --warn: oklch(0.75 0.15 75);
   --background: oklch(1 0 0);
@@ -93,8 +94,8 @@
 }
 
 .dark {
-  --fn: oklch(0.72 0.13 165);
-  --sys: oklch(0.76 0.15 55);
+  --fn: oklch(0.66 0.18 28.5);
+  --sys: oklch(0.66 0.16 260.5);
   --ok: oklch(0.72 0.13 165);
   --warn: oklch(0.8 0.14 80);
   --background: oklch(0.145 0 0);

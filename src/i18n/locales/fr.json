@@ -162,8 +162,8 @@
       },
       "hotkeyHint": {
         "base": "Touche micro seule, p. ex. dicter.",
-        "fn": "En maintenant #1 (vert), p. ex. traduire.",
-        "sys": "En maintenant #2 (orange), p. ex. demander."
+        "fn": "En maintenant #1 (rouge), p. ex. traduire.",
+        "sys": "En maintenant #2 (bleu), p. ex. demander."
       },
       "tail": "Délai au relâchement",
       "tailHint": "Le raccourci et le micro restent actifs ce temps après le relâchement, pour que votre dernier mot passe."
@@ -225,8 +225,8 @@
     },
     "layerHint": {
       "base": "Ce que chaque touche tape normalement.",
-      "fn": "Active tant que vous maintenez #1 (pouce droit, vert). Les touches transparentes tapent la touche de base.",
-      "sys": "Active tant que vous maintenez #2 (pouce gauche, orange). Les touches de mode et Bluetooth restent à leur place imprimée.",
+      "fn": "Active tant que vous maintenez #1 (pouce droit, rouge). Les touches transparentes tapent la touche de base.",
+      "sys": "Active tant que vous maintenez #2 (pouce gauche, bleu). Les touches de mode et Bluetooth restent à leur place imprimée.",
       "adj": "Active tant que vous maintenez #1 et #2 : les touches bootloader. Lecture seule."
     },
     "keyName": "{{half}}, rangée {{row}}, touche {{col}}",
@@ -463,7 +463,7 @@
       "wiredHow": "Un câble USB sur l’une des moitiés",
       "wiredSwitch": "Le branchement bascule tout seul ; #2 + Esc revient",
       "wiredMic": "« axis57 Wired »",
-      "note": "#2 est la touche du pouce gauche avec le point orange. Chacun des 10 emplacements peut être Bluetooth, un dongle ou vide (page Sans fil). Le clavier garde le canal en mémoire une fois éteint."
+      "note": "#2 est la touche du pouce gauche avec le point bleu. Chacun des 10 emplacements peut être Bluetooth, un dongle ou vide (page Sans fil). Le clavier garde le canal en mémoire une fois éteint."
     },
     "connect": {
       "title": "Connexion",
@@ -524,7 +524,7 @@
     },
     "keys": {
       "title": "Touches système",
-      "intro": "Maintenez #2 (pouce gauche, orange) et appuyez sur :",
+      "intro": "Maintenez #2 (pouce gauche, bleu) et appuyez sur :",
       "colKey": "Touche",
       "colAction": "Action",
       "usbK": "Esc (USB)",

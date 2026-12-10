@@ -23,7 +23,7 @@ export function ConnectionPill() {
       <span
         className={cn(
           'size-2 rounded-full',
-          conn === 'connected' && (demo ? 'bg-sys' : 'bg-ok'),
+          conn === 'connected' && (demo ? 'bg-warn' : 'bg-ok'),
           (conn === 'connecting' || conn === 'reconnecting') && 'bg-warn animate-pulse',
           conn === 'idle' && 'bg-muted-foreground/40',
         )}

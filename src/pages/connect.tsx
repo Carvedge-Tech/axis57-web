@@ -116,10 +116,10 @@ function DongleArt() {
         </g>
         <rect x="128" y="6" width="32" height="30" rx="6" className="fill-foreground" />
         <rect x="136" y="0" width="16" height="8" rx="1.5" className="fill-muted-foreground/60" />
-        <circle cx="144" cy="24" r="3" className="fill-fn" />
+        <circle cx="144" cy="24" r="3" className="fill-ok" />
       </svg>
       <motion.span
-        className="bg-fn/25 absolute top-[18px] left-1/2 size-3 -translate-x-1/2 rounded-full"
+        className="bg-ok/25 absolute top-[18px] left-1/2 size-3 -translate-x-1/2 rounded-full"
         animate={{ scale: [1, 3.2], opacity: [0.7, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
       />

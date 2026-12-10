@@ -298,17 +298,17 @@ export function KeymapPage() {
             {t(`keymap.layer.${l.key}`)}
             {l.id === LAYER.ADJ && <Lock className="size-3 opacity-70" />}
             {layerDirty.has(l.id) && (
-              <span className="bg-fn absolute -top-0.5 -right-0.5 size-2 rounded-full" />
+              <span className="bg-warn absolute -top-0.5 -right-0.5 size-2 rounded-full" />
             )}
           </button>
         ))}
       </div>
       {tester.on ? (
         <div
-          className="bg-fn/10 border-fn/30 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-2.5 text-sm"
+          className="bg-ok/10 border-ok/30 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-2.5 text-sm"
           data-testid="tester-bar"
         >
-          <Activity className="text-fn size-4" />
+          <Activity className="text-ok size-4" />
           <span className="font-medium">{t(demo ? 'keymap.tester.hintDemo' : 'keymap.tester.hint')}</span>
           <span className="flex-1" />
           <span className="text-muted-foreground tabular-nums" data-testid="tester-count">

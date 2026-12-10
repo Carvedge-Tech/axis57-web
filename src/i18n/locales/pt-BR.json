@@ -162,8 +162,8 @@
       },
       "hotkeyHint": {
         "base": "Só a tecla do microfone, ex.: ditar.",
-        "fn": "Segurando #1 (verde), ex.: traduzir.",
-        "sys": "Segurando #2 (laranja), ex.: perguntar."
+        "fn": "Segurando #1 (vermelho), ex.: traduzir.",
+        "sys": "Segurando #2 (azul), ex.: perguntar."
       },
       "tail": "Atraso ao soltar",
       "tailHint": "O atalho e o microfone continuam ligados por este tempo depois que você solta, para a última palavra chegar."
@@ -225,8 +225,8 @@
     },
     "layerHint": {
       "base": "O que cada tecla digita normalmente.",
-      "fn": "Ativa enquanto você segura #1 (polegar direito, verde). Teclas transparentes digitam a tecla da base.",
-      "sys": "Ativa enquanto você segura #2 (polegar esquerdo, laranja). As teclas de modo e Bluetooth ficam onde estão impressas.",
+      "fn": "Ativa enquanto você segura #1 (polegar direito, vermelho). Teclas transparentes digitam a tecla da base.",
+      "sys": "Ativa enquanto você segura #2 (polegar esquerdo, azul). As teclas de modo e Bluetooth ficam onde estão impressas.",
       "adj": "Ativa enquanto você segura #1 e #2: as teclas do bootloader. Somente leitura."
     },
     "keyName": "{{half}}, linha {{row}}, tecla {{col}}",
@@ -463,7 +463,7 @@
       "wiredHow": "Um cabo USB em qualquer metade",
       "wiredSwitch": "Ao conectar troca sozinho; #2 + Esc volta",
       "wiredMic": "“axis57 Wired”",
-      "note": "#2 é a tecla do polegar esquerdo com o ponto laranja. Cada um dos 10 slots pode ser Bluetooth, um dongle ou vazio (página Sem fio). O teclado lembra o canal ao desligar."
+      "note": "#2 é a tecla do polegar esquerdo com o ponto azul. Cada um dos 10 slots pode ser Bluetooth, um dongle ou vazio (página Sem fio). O teclado lembra o canal ao desligar."
     },
     "connect": {
       "title": "Conexão",
@@ -524,7 +524,7 @@
     },
     "keys": {
       "title": "Teclas do sistema",
-      "intro": "Segure #2 (polegar esquerdo, laranja) e pressione:",
+      "intro": "Segure #2 (polegar esquerdo, azul) e pressione:",
       "colKey": "Tecla",
       "colAction": "Ação",
       "usbK": "Esc (USB)",

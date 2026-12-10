@@ -161,8 +161,8 @@
       },
       "hotkeyHint": {
         "base": "Nur die Mikrofontaste, z. B. Diktieren.",
-        "fn": "Mit gehaltener #1 (grün), z. B. Übersetzen.",
-        "sys": "Mit gehaltener #2 (orange), z. B. Fragen."
+        "fn": "Mit gehaltener #1 (rot), z. B. Übersetzen.",
+        "sys": "Mit gehaltener #2 (blau), z. B. Fragen."
       },
       "tail": "Verzögerung beim Loslassen",
       "tailHint": "Kürzel und Mikrofon bleiben nach dem Loslassen so lange an, damit das letzte Wort ankommt."
@@ -224,8 +224,8 @@
     },
     "layerHint": {
       "base": "Was jede Taste normalerweise tippt.",
-      "fn": "Aktiv, solange du #1 hältst (rechter Daumen, grün). Transparente Tasten tippen die Basistaste.",
-      "sys": "Aktiv, solange du #2 hältst (linker Daumen, orange). Modus- und Bluetooth-Tasten bleiben, wo sie aufgedruckt sind.",
+      "fn": "Aktiv, solange du #1 hältst (rechter Daumen, rot). Transparente Tasten tippen die Basistaste.",
+      "sys": "Aktiv, solange du #2 hältst (linker Daumen, blau). Modus- und Bluetooth-Tasten bleiben, wo sie aufgedruckt sind.",
       "adj": "Aktiv, solange du #1 und #2 hältst: die Bootloader-Tasten. Nur lesbar."
     },
     "keyName": "{{half}}, Reihe {{row}}, Taste {{col}}",
@@ -458,7 +458,7 @@
       "wiredHow": "USB-Kabel an eine der Hälften",
       "wiredSwitch": "Einstecken wechselt von selbst; #2 + Esc wechselt zurück",
       "wiredMic": "„axis57 Wired“",
-      "note": "#2 ist die linke Daumentaste mit dem orangen Punkt. Jeder der 10 Plätze kann Bluetooth, ein Dongle oder leer sein (Seite „Drahtlos“). Die Tastatur merkt sich den Kanal auch ausgeschaltet."
+      "note": "#2 ist die linke Daumentaste mit dem blauen Punkt. Jeder der 10 Plätze kann Bluetooth, ein Dongle oder leer sein (Seite „Drahtlos“). Die Tastatur merkt sich den Kanal auch ausgeschaltet."
     },
     "connect": {
       "title": "Verbinden",
@@ -519,7 +519,7 @@
     },
     "keys": {
       "title": "Systemtasten",
-      "intro": "Halte #2 (linker Daumen, orange) und drücke:",
+      "intro": "Halte #2 (linker Daumen, blau) und drücke:",
       "colKey": "Taste",
       "colAction": "Wirkung",
       "usbK": "Esc (USB)",

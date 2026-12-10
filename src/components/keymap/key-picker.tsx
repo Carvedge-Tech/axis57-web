@@ -195,7 +195,7 @@ export function KeyPicker({
             <Button variant="outline" size="sm" onClick={() => setCapture((c) => !c)} data-testid="capture">
               {capture ? (
                 <>
-                  <Circle className="text-fn size-2.5 animate-pulse fill-current" />
+                  <Circle className="text-destructive size-2.5 animate-pulse fill-current" />
                   {t('keymap.capturing')}
                 </>
               ) : (

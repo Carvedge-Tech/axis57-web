@@ -31,7 +31,7 @@ function useManifest() {
 
 const BADGE: Record<UpdateState, { icon: typeof CheckCircle2; cls: string }> = {
   current: { icon: CheckCircle2, cls: 'text-ok' },
-  update: { icon: ArrowUpCircle, cls: 'text-fn' },
+  update: { icon: ArrowUpCircle, cls: 'text-ok' },
   newer: { icon: CheckCircle2, cls: 'text-muted-foreground' },
   unknown: { icon: HelpCircle, cls: 'text-muted-foreground' },
 }

@@ -333,8 +333,8 @@ function LedPreview({ pct }: { pct: number }) {
   const a = Math.min(1, 0.2 + pct / 50)
   return (
     <span className="relative flex size-5 items-center justify-center" aria-hidden="true">
-      <span className="bg-fn absolute size-5 rounded-full blur-md" style={{ opacity: a * 0.8 }} />
-      <span className="bg-fn relative size-2.5 rounded-full" style={{ opacity: 0.35 + a * 0.65 }} />
+      <span className="absolute size-5 rounded-full bg-[#2D6BD6] blur-md" style={{ opacity: a * 0.8 }} />
+      <span className="relative size-2.5 rounded-full bg-[#2D6BD6]" style={{ opacity: 0.35 + a * 0.65 }} />
     </span>
   )
 }

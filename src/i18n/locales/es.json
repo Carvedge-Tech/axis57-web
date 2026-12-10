@@ -162,8 +162,8 @@
       },
       "hotkeyHint": {
         "base": "Solo la tecla del micrófono, p. ej. dictar.",
-        "fn": "Manteniendo #1 (verde), p. ej. traducir.",
-        "sys": "Manteniendo #2 (naranja), p. ej. preguntar."
+        "fn": "Manteniendo #1 (rojo), p. ej. traducir.",
+        "sys": "Manteniendo #2 (azul), p. ej. preguntar."
       },
       "tail": "Retardo al soltar",
       "tailHint": "El atajo y el micrófono siguen activos este tiempo después de soltar, para que tu última palabra llegue."
@@ -225,8 +225,8 @@
     },
     "layerHint": {
       "base": "Lo que escribe cada tecla normalmente.",
-      "fn": "Activa mientras mantienes #1 (pulgar derecho, verde). Las teclas transparentes escriben la tecla base.",
-      "sys": "Activa mientras mantienes #2 (pulgar izquierdo, naranja). Las teclas de modo y Bluetooth se quedan donde están impresas.",
+      "fn": "Activa mientras mantienes #1 (pulgar derecho, rojo). Las teclas transparentes escriben la tecla base.",
+      "sys": "Activa mientras mantienes #2 (pulgar izquierdo, azul). Las teclas de modo y Bluetooth se quedan donde están impresas.",
       "adj": "Activa mientras mantienes #1 y #2: las teclas del bootloader. Solo lectura."
     },
     "keyName": "{{half}}, fila {{row}}, tecla {{col}}",
@@ -463,7 +463,7 @@
       "wiredHow": "Un cable USB a cualquiera de las mitades",
       "wiredSwitch": "Al enchufar cambia solo; #2 + Esc vuelve",
       "wiredMic": "«axis57 Wired»",
-      "note": "#2 es la tecla del pulgar izquierdo con el punto naranja. Cada una de las 10 ranuras puede ser Bluetooth, un dongle o estar vacía (página Inalámbrico). El teclado recuerda el canal al apagarse."
+      "note": "#2 es la tecla del pulgar izquierdo con el punto azul. Cada una de las 10 ranuras puede ser Bluetooth, un dongle o estar vacía (página Inalámbrico). El teclado recuerda el canal al apagarse."
     },
     "connect": {
       "title": "Conexión",
@@ -524,7 +524,7 @@
     },
     "keys": {
       "title": "Teclas del sistema",
-      "intro": "Mantén #2 (pulgar izquierdo, naranja) y pulsa:",
+      "intro": "Mantén #2 (pulgar izquierdo, azul) y pulsa:",
       "colKey": "Tecla",
       "colAction": "Acción",
       "usbK": "Esc (USB)",
