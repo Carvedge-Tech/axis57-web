@@ -3,7 +3,7 @@
 # ("carvedge-deploy[bot]"), so no personal account shows up as the pusher;
 # then push the same refs to the private backup remote "humarobot" (SSH).
 #
-#   scripts/push-org.sh [refs...]     # default: master slots-10
+#   scripts/push-org.sh [refs...]     # default: master
 #   scripts/push-org.sh --token       # print an installation token (1 h) for the REST API
 #
 # Needs the App's private key in ~/.config/axis57/carvedge-deploy.pem (mode 600).
@@ -48,7 +48,7 @@ if [[ "${1:-}" == "--token" ]]; then
 fi
 
 refs=("$@")
-((${#refs[@]})) || refs=(master slots-10)
+((${#refs[@]})) || refs=(master)
 tok=$(install_token)
 auth=$(printf 'x-access-token:%s' "$tok" | openssl base64 -A)
 echo "push to $OWNER/$REPO as the App: ${refs[*]}"
