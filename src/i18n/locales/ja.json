@@ -129,7 +129,10 @@
       "0": "左側（USB）",
       "1": "右側（USB）",
       "2": "2.4G ドングル"
-    }
+    },
+    "dongleSlot": "2.4G · スロット {{n}}",
+    "currentChannel": "現在のチャンネル",
+    "macModeShort": "Mac モード"
   },
   "settings": {
     "title": "設定",

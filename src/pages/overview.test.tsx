@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
-import { Link, Target, Via } from '@/protocol/constants'
+import { Link, SlotType, Target, Via } from '@/protocol/constants'
 
 const CHROME =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36'
@@ -26,7 +26,7 @@ describe('Overview', () => {
     expect(within(left).getByText('86')).toBeInTheDocument()
     expect(within(left).getByText('Connected')).toBeInTheDocument()
     expect(within(screen.getByTestId('half-1')).getByTestId('power-1')).toHaveTextContent('Charging')
-    expect(screen.getByTestId('dongle-version')).toHaveTextContent('v0.2.0')
+    expect(await screen.findByTestId('dongle-version')).toHaveTextContent('v0.2.0')
     expect(screen.getByTestId('connection-pill')).toHaveTextContent('Demo')
   })
 
@@ -86,6 +86,54 @@ describe('Overview', () => {
     await waitFor(() => expect(within(screen.getByTestId('half-0')).getByText('In sync')).toBeInTheDocument())
     m.setHalf(1, { link: Link.UP })
     await waitFor(() => expect(within(screen.getByTestId('half-1')).getByText('In sync')).toBeInTheDocument())
+  })
+
+  it('puts the connected dongles right of the halves, in slot order', async () => {
+    const store = await connected({ dongles: { 3: Link.UP, 5: Link.UP, 8: Link.UP, 6: Link.OFFLINE } })
+    const col = await screen.findByTestId('dongles')
+    await waitFor(() => expect(within(col).getAllByRole('heading')).toHaveLength(3))
+    expect(
+      within(col)
+        .getAllByRole('heading')
+        .map((h) => h.textContent),
+    ).toEqual(['2.4G · Slot 4', '2.4G · Slot 6', '2.4G · Slot 9'])
+    expect(screen.queryByTestId('dongle-card-6')).toBeNull() // offline: not shown
+    // after the halves in the grid
+    const grid = col.parentElement!
+    expect([...grid.children].map((c) => c.getAttribute('data-testid'))).toEqual([
+      'half-0',
+      'half-1',
+      'dongles',
+    ])
+    // the selected slot is marked; only the dongle the page runs through has a version
+    expect(within(screen.getByTestId('dongle-card-3')).getByTestId('dongle-current-3')).toBeInTheDocument()
+    expect(within(screen.getByTestId('dongle-card-5')).queryByTestId('dongle-version')).toBeNull()
+    store.mock!.selectSlot(5)
+    await waitFor(() =>
+      expect(within(screen.getByTestId('dongle-card-5')).getByTestId('dongle-current-5')).toBeInTheDocument(),
+    )
+    expect(screen.queryByTestId('dongle-current-3')).toBeNull()
+  })
+
+  it('has no dongle column without a connected dongle', async () => {
+    const store = await connected({ dongles: { 3: Link.OFFLINE } })
+    store.mock!.via = Via.LEFT
+    store.mock!.selectSlot(0)
+    await store.refreshStatus()
+    await waitFor(() => expect(screen.queryByTestId('dongle-card-3')).toBeNull())
+    expect(screen.queryByTestId('dongles')).toBeNull()
+    expect(store.mock!.slots[3].type).toBe(SlotType.DONGLE)
+  })
+
+  it('shows the one dongle of firmware without slots', async () => {
+    await connected({ noSlots: true })
+    expect(await screen.findByTestId('dongle-card')).toBeInTheDocument()
+    expect(screen.getByTestId('dongle-version')).toHaveTextContent('v0.2.0')
+  })
+
+  it('shows the Mac mode of the current channel in the channel bar', async () => {
+    await connected()
+    expect(within(screen.getByTestId('channel-bar')).getByTestId('mac-mode')).toHaveTextContent('Mac mode')
   })
 
   it('disconnect returns to the connect page', async () => {

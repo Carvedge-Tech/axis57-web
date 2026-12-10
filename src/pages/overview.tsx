@@ -6,7 +6,6 @@ import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { BatteryRing } from '@/components/device/battery-ring'
 import { HalfArt } from '@/components/device/half-art'
-import { SignalBars } from '@/components/device/signal-bars'
 import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -18,6 +17,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { DeviceError } from '@/device/client'
 import { useDeviceState, useDeviceStore } from '@/device/context'
+import { useSlots } from '@/device/use-slots'
 import type { HalfStatus, Info } from '@/protocol/codec'
 import {
   BATTERY_UNKNOWN,
@@ -26,6 +26,7 @@ import {
   MacState,
   PowerFlag,
   StatusFlag,
+  SlotType,
   Sync,
   Target,
   Via,
@@ -185,16 +186,6 @@ function HalfCard({ index, h, info }: { index: 0 | 1; h: HalfStatus; info: Info 
       </div>
 
       <div className="divide-border/70 divide-y border-t">
-        <Row label={t('overview.signal')}>
-          {up && h.rssi !== 0 ? (
-            <>
-              <span className="text-muted-foreground text-xs tabular-nums">{h.rssi} dBm</span>
-              <SignalBars rssi={h.rssi} />
-            </>
-          ) : (
-            <span className="text-muted-foreground">–</span>
-          )}
-        </Row>
         <Row label={t('overview.firmware')}>
           {info?.present ? (
             <span className="tabular-nums">{info.version || '–'}</span>
@@ -226,60 +217,116 @@ function HalfCard({ index, h, info }: { index: 0 | 1; h: HalfStatus; info: Info 
   )
 }
 
-function DongleCard({ info }: { info: Info | null }) {
+/**
+ * One 2.4G dongle. @p slot: its wireless slot (null: firmware without slots, the
+ * one dongle). Version, model and bootloader come from GET_INFO target 0, which
+ * only the dongle this page is plugged into answers: @p here.
+ */
+function DongleCard({
+  slot,
+  link,
+  current,
+  here,
+  info,
+  index,
+}: {
+  slot: number | null
+  link: number | null
+  current: boolean
+  here: boolean
+  info: Info | null
+  index: number
+}) {
   const { t } = useTranslation()
   const { status } = useDeviceState()
   const flags = status?.flags ?? 0
-  const mac = status?.mac === MacState.MAC
-  // BLE topology: the left half answers; only the dongle itself can identify / restart it
-  const topo = status?.via != null
-  const here = !topo || status?.via === Via.DONGLE
+  const esb = status?.via == null // old ESB dongle: no BLE topology
+  const shown = here && info?.present
   return (
     <motion.section
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: EASE, delay: 0.03 }}
+      transition={{ duration: 0.45, ease: EASE, delay: 0.12 + index * 0.05 }}
       className="bg-card ring-foreground/10 flex flex-col rounded-2xl p-5 ring-1"
-      data-testid="dongle-card"
+      data-testid={slot === null ? 'dongle-card' : `dongle-card-${slot}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="font-heading text-base font-semibold">{t('overview.target.0')}</h2>
-          <p className="text-muted-foreground mt-1 text-xs">{info?.present ? hardwareName(info.hw) : ''}</p>
-          {topo && status?.dongle != null && (
-            <div className="mt-1.5">
-              <LinkBadge link={status.dongle} />
-            </div>
-          )}
+          <h2 className="font-heading text-base font-semibold">
+            {slot === null ? t('overview.target.0') : t('overview.dongleSlot', { n: slot + 1 })}
+          </h2>
+          <p className="text-muted-foreground mt-1 text-xs">{shown ? hardwareName(info.hw) : ''}</p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {link !== null && <LinkBadge link={link} />}
+            {current && (
+              <Badge variant="secondary" data-testid={`dongle-current-${slot ?? 0}`}>
+                {t('overview.currentChannel')}
+              </Badge>
+            )}
+          </div>
         </div>
-        <BoardMenu target={Target.DONGLE} disabled={!here} />
+        {here && <BoardMenu target={Target.DONGLE} />}
       </div>
-      <div className="my-6 flex justify-center">
-        <div className="bg-foreground relative flex h-16 w-12 items-center justify-center rounded-xl shadow-sm">
-          <div className="bg-muted-foreground/60 absolute -top-2 h-3 w-6 rounded-sm" />
+      <div className="my-4 flex justify-center">
+        <div className="bg-foreground relative flex h-14 w-10 items-center justify-center rounded-xl shadow-sm">
+          <div className="bg-muted-foreground/60 absolute -top-2 h-3 w-5 rounded-sm" />
           <Usb className="text-background size-5" />
         </div>
       </div>
-      <div className="divide-border/70 divide-y border-t">
-        <Row label={t('overview.firmware')}>
-          <span className="tabular-nums" data-testid="dongle-version">
-            {(info?.present && info.version) || '–'}
-          </span>
-        </Row>
-        {!topo && (
-          <Row label={t('overview.host')}>
-            {flags & StatusFlag.HOST_UP ? t('overview.hostUp') : t('overview.hostDown')}
-          </Row>
-        )}
-        <Row label={t('overview.macMode')}>{mac ? t('common.on') : t('common.off')}</Row>
-        {flags & StatusFlag.PAIRING ? (
-          <Row label={t('overview.pairing')}>
-            <span className="text-ok">{t('overview.pairingOpen')}</span>
-          </Row>
-        ) : null}
-      </div>
+      {(here || esb) && (
+        <div className="divide-border/70 divide-y border-t">
+          {here && (
+            <Row label={t('overview.firmware')}>
+              <span className="tabular-nums" data-testid="dongle-version">
+                {(info?.present && info.version) || '–'}
+              </span>
+            </Row>
+          )}
+          {esb && (
+            <>
+              <Row label={t('overview.host')}>
+                {flags & StatusFlag.HOST_UP ? t('overview.hostUp') : t('overview.hostDown')}
+              </Row>
+              <Row label={t('overview.macMode')}>
+                {status?.mac === MacState.MAC ? t('common.on') : t('common.off')}
+              </Row>
+            </>
+          )}
+        </div>
+      )}
     </motion.section>
   )
+}
+
+interface DongleView {
+  slot: number | null
+  link: number | null
+  current: boolean
+  here: boolean
+}
+
+/**
+ * The dongles to show: the left half's dongle slots that are connected, in slot
+ * order. Firmware without slots: its one dongle, if it is connected or this page
+ * runs through it.
+ */
+function useDongles(): DongleView[] {
+  const { status } = useDeviceState()
+  const { state } = useSlots()
+  if (!status) return []
+  const viaDongle = status.via === Via.DONGLE
+  if (status.via === null) return [{ slot: null, link: null, current: true, here: true }] // ESB dongle
+  if (state.kind === 'ok') {
+    const cur = status.slot ?? state.slots.cur
+    return state.slots.slots.flatMap((s, i) =>
+      s.type === SlotType.DONGLE && s.link === Link.UP
+        ? [{ slot: i, link: s.link, current: i === cur, here: viaDongle && i === cur }]
+        : [],
+    )
+  }
+  if (state.kind === 'unsupported' && (status.dongle === Link.UP || viaDongle))
+    return [{ slot: null, link: status.dongle, current: status.channel === Channel.DONGLE, here: viaDongle }]
+  return [] // loading / error
 }
 
 /** BLE topology: where the keyboard types and how this page reaches it. */
@@ -318,6 +365,10 @@ function ChannelBar() {
           {up ? t('overview.hostUp') : t('overview.hostDown')}
         </span>
       </span>
+      <span className="flex items-center gap-2" data-testid="mac-mode">
+        <span className="text-muted-foreground">{t('overview.macModeShort')}</span>
+        <span className="font-medium">{status.mac === MacState.MAC ? t('common.on') : t('common.off')}</span>
+      </span>
       <span className="flex items-center gap-2">
         <span className="text-muted-foreground">{t('overview.via')}</span>
         <span className="font-medium" data-testid="via">
@@ -332,6 +383,7 @@ export function OverviewPage() {
   const { t } = useTranslation()
   const store = useDeviceStore()
   const { status, info } = useDeviceState()
+  const dongles = useDongles()
   if (!status) return null
 
   return (
@@ -363,10 +415,21 @@ export function OverviewPage() {
       />
 
       <ChannelBar />
-      <div className="grid gap-4 md:grid-cols-[1fr_minmax(220px,0.8fr)_1fr]">
+      <div
+        className={cn(
+          'grid items-start gap-4',
+          dongles.length ? 'md:grid-cols-[1fr_1fr_minmax(200px,0.7fr)]' : 'md:grid-cols-2',
+        )}
+      >
         <HalfCard index={0} h={status.half[0]} info={info[Target.LEFT]} />
-        <DongleCard info={info[Target.DONGLE]} />
         <HalfCard index={1} h={status.half[1]} info={info[Target.RIGHT]} />
+        {dongles.length > 0 && (
+          <div className="flex flex-col gap-4" data-testid="dongles">
+            {dongles.map((d, i) => (
+              <DongleCard key={d.slot ?? 'one'} {...d} index={i} info={info[Target.DONGLE]} />
+            ))}
+          </div>
+        )}
       </div>
 
       {status.half.some((h) => h.link !== Link.UP) && (

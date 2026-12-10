@@ -129,7 +129,10 @@
       "0": "linke Hälfte (USB)",
       "1": "rechte Hälfte (USB)",
       "2": "2.4G-Dongle"
-    }
+    },
+    "dongleSlot": "2.4G · Platz {{n}}",
+    "currentChannel": "Aktueller Kanal",
+    "macModeShort": "Mac-Modus"
   },
   "settings": {
     "title": "Einstellungen",

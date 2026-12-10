@@ -68,6 +68,8 @@ export interface MockOptions {
   noSlots?: boolean
   /** dongle slots the keyboard holds at once (firmware: 9; older: 1) */
   maxDongles?: number
+  /** Dongle slots (index -> link) instead of the default (slot 4, connected); others Bluetooth. */
+  dongles?: Record<number, number>
   /** Simulate battery drain and RSSI changes. */
   live?: boolean
 }
@@ -134,6 +136,16 @@ export class MockDongle {
     this.latency = opts.latency ?? 8
     this.noSlots = !!opts.noSlots
     if (opts.maxDongles !== undefined) this.maxDongles = opts.maxDongles
+    if (opts.dongles) {
+      const d = opts.dongles
+      this.slots = this.slots.map((s, i) =>
+        i in d
+          ? { type: SlotType.DONGLE, flags: SlotFlag.BOUND, link: d[i], mac: MAC_UNKNOWN }
+          : s.type === SlotType.DONGLE
+            ? { type: SlotType.BT, flags: 0, link: Link.UNPAIRED, mac: 0 }
+            : s,
+      )
+    }
     const halfInfo = (target: number, hw: number, caps: number, crc = DEFAULT_CRC): Info => ({
       target,
       present: 1,

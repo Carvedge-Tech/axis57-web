@@ -129,7 +129,10 @@
       "0": "左半（USB）",
       "1": "右半（USB）",
       "2": "2.4G dongle"
-    }
+    },
+    "dongleSlot": "2.4G · 檔位 {{n}}",
+    "currentChannel": "目前通道",
+    "macModeShort": "Mac 模式"
   },
   "settings": {
     "title": "設定",
