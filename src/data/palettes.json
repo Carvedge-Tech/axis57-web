@@ -3,7 +3,7 @@
   "silver": {
     "name": "Silver / 白银",
     "alpha": "#F4F4F1",
-    "mod": "#D7D9DC",
+    "mod": "#B8BBC0",
     "l0": "#1D1D1F",
     "l1": "#1FA37A",
     "l2": "#E9823A",
@@ -88,6 +88,11 @@
       "name": "Graphite mono",
       "l1": "#5C5E64",
       "l2": "#8E9196"
+    },
+    "red_blue": {
+      "name": "Red / Blue",
+      "l1": "#C8372D",
+      "l2": "#2D6BD6"
     }
   }
 }
