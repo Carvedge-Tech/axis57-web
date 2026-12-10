@@ -194,7 +194,7 @@
       "sleepHint": "Halves sleep when no key is pressed for this long; any key wakes them. Never sleeps on USB power.",
       "never": "Never",
       "led": "LED brightness",
-      "ledHint": "Brightness of the status lights on the halves and the dongle."
+      "ledHint": "Brightness of the status light on each half."
     },
     "footer": "A right half that is off gets changed settings the next time it connects to the left half."
   },

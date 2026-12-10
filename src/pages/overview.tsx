@@ -229,7 +229,6 @@ function HalfCard({ index, h, info }: { index: 0 | 1; h: HalfStatus; info: Info 
 function DongleCard({ info }: { info: Info | null }) {
   const { t } = useTranslation()
   const { status } = useDeviceState()
-  const { identify } = useActions()
   const flags = status?.flags ?? 0
   const mac = status?.mac === MacState.MAC
   // BLE topology: the left half answers; only the dongle itself can identify / restart it
@@ -259,7 +258,6 @@ function DongleCard({ info }: { info: Info | null }) {
         <div className="bg-foreground relative flex h-16 w-12 items-center justify-center rounded-xl shadow-sm">
           <div className="bg-muted-foreground/60 absolute -top-2 h-3 w-6 rounded-sm" />
           <Usb className="text-background size-5" />
-          <span className="bg-fn absolute bottom-2 size-1.5 rounded-full" />
         </div>
       </div>
       <div className="divide-border/70 divide-y border-t">
@@ -279,18 +277,6 @@ function DongleCard({ info }: { info: Info | null }) {
             <span className="text-ok">{t('overview.pairingOpen')}</span>
           </Row>
         ) : null}
-      </div>
-      <div className="mt-auto pt-4">
-        <Button
-          variant="outline"
-          className="w-full"
-          disabled={!here}
-          data-testid="identify-0"
-          onClick={() => void identify(Target.DONGLE)}
-        >
-          <Lightbulb />
-          {t('overview.identify')}
-        </Button>
       </div>
     </motion.section>
   )

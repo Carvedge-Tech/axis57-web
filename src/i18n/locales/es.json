@@ -195,7 +195,7 @@
       "sleepHint": "Las mitades entran en reposo si no se pulsa ninguna tecla durante este tiempo; cualquier tecla las despierta. Nunca con alimentación USB.",
       "never": "Nunca",
       "led": "Brillo del LED",
-      "ledHint": "Brillo de las luces de estado de las mitades y del dongle."
+      "ledHint": "Brillo de la luz de estado de cada mitad."
     },
     "footer": "Una mitad derecha apagada recibe los ajustes cambiados la próxima vez que se conecte a la izquierda."
   },

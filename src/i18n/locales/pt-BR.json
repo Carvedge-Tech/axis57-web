@@ -195,7 +195,7 @@
       "sleepHint": "As metades entram em repouso se nenhuma tecla for pressionada por este tempo; qualquer tecla as acorda. Nunca na energia USB.",
       "never": "Nunca",
       "led": "Brilho do LED",
-      "ledHint": "Brilho das luzes de status das metades e do dongle."
+      "ledHint": "Brilho da luz de status de cada metade."
     },
     "footer": "Uma metade direita desligada recebe as configurações alteradas na próxima vez que se conectar à esquerda."
   },

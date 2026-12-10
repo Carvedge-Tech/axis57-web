@@ -195,7 +195,7 @@
       "sleepHint": "Les moitiés se mettent en veille si aucune touche n’est pressée pendant ce temps ; n’importe quelle touche les réveille. Jamais sur alimentation USB.",
       "never": "Jamais",
       "led": "Luminosité des LED",
-      "ledHint": "Luminosité des voyants d’état des moitiés et du dongle."
+      "ledHint": "Luminosité du voyant d’état de chaque moitié."
     },
     "footer": "Une moitié droite éteinte reçoit les réglages modifiés à sa prochaine connexion à la moitié gauche."
   },

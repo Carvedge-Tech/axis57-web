@@ -179,6 +179,7 @@ export class MockDongle {
       IDENTIFY: ({ target }) => {
         const t = target as number
         if (t > Target.RIGHT) return { status: 'BAD_ARG' }
+        if (t === Target.DONGLE) return { status: 'NOT_SUPPORTED' } // dongles have no light
         if (t !== Target.DONGLE && this.halves[t - 1].link !== Link.UP) return { status: 'OFFLINE' }
         this.onIdentify?.(t)
         return { status: 'OK' }

@@ -108,7 +108,7 @@ describe('Overview', () => {
     mock.selectSlot(7) // slot 8: no channel value, the slot number
     await store.refreshStatus()
     await waitFor(() => expect(within(bar).getByTestId('channel')).toHaveTextContent('Bluetooth 8'))
-    // the left half cannot restart / identify the dongle
-    expect(screen.getByTestId('identify-0')).toBeDisabled()
+    // dongles have no light: nothing to identify
+    expect(screen.queryByTestId('identify-0')).toBeNull()
   })
 })

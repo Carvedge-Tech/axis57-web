@@ -194,7 +194,7 @@
       "sleepHint": "Die Hälften schlafen, wenn so lange keine Taste gedrückt wird; jede Taste weckt sie. An USB-Strom nie.",
       "never": "Nie",
       "led": "LED-Helligkeit",
-      "ledHint": "Helligkeit der Statusleuchten auf den Hälften und dem Dongle."
+      "ledHint": "Helligkeit der Statusleuchte an jeder Hälfte."
     },
     "footer": "Eine ausgeschaltete rechte Hälfte bekommt geänderte Einstellungen, sobald sie sich wieder mit der linken verbindet."
   },
