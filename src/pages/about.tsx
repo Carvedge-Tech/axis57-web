@@ -28,7 +28,10 @@ export function AboutPage() {
       <div className="bg-card ring-foreground/10 mb-6 flex items-center gap-4 rounded-2xl p-5 ring-1">
         <Logo className="size-12" />
         <div>
-          <div className="font-heading text-lg font-semibold">axis57</div>
+          <div className="font-heading text-lg font-semibold">{t('app.name')}</div>
+          <div className="text-muted-foreground text-sm" data-testid="about-maker">
+            {t('about.maker')}
+          </div>
           <div className="text-muted-foreground text-sm" data-testid="about-version">
             {t('about.version', { version: __APP_VERSION__, protocol: PROTOCOL_VERSION })}
             {info[0]?.version ? ` · ${t('about.dongle', { version: info[0].version })}` : ''}

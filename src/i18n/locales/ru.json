@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "axis57",
+    "name": "AXIS-57",
     "tagline": "Настройка клавиатуры"
   },
   "nav": {
@@ -428,6 +428,7 @@
   "about": {
     "title": "О программе",
     "version": "Настройщик {{version}}, протокол {{protocol}}",
+    "maker": "Производитель: Carvedge",
     "dongle": "донгл {{version}}",
     "privacy": {
       "title": "Работает в браузере",

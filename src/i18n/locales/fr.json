@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "axis57",
+    "name": "AXIS-57",
     "tagline": "Configurateur de clavier"
   },
   "nav": {
@@ -423,6 +423,7 @@
   "about": {
     "title": "À propos",
     "version": "Configurateur {{version}}, protocole {{protocol}}",
+    "maker": "Fabriqué par Carvedge",
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "Fonctionne dans votre navigateur",
