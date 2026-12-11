@@ -39,6 +39,20 @@ describe('Keymap editor', () => {
     await waitFor(() => expect(screen.queryByTestId('unsaved-bar')).not.toBeInTheDocument())
   })
 
+  it('shows only the new layer after a layer change', async () => {
+    await open()
+    // left row 1 col 1 (position 7): Q on the base layer, F2 on FN
+    const cap = () => screen.getByTestId('key-7')
+    expect(cap()).toHaveTextContent('Q')
+    await userEvent.click(screen.getByTestId('layer-fn'))
+    await waitFor(() => expect(cap()).toHaveTextContent('F2'))
+    expect(cap()).not.toHaveTextContent('Q')
+    expect(within(cap()).getAllByTestId('legend-7')).toHaveLength(1)
+    await userEvent.click(screen.getByTestId('layer-base'))
+    await waitFor(() => expect(cap()).toHaveTextContent('Q'))
+    expect(within(cap()).getAllByTestId('legend-7')).toHaveLength(1)
+  })
+
   it('adds modifiers to a key and searches', async () => {
     const { mock } = await open()
     await userEvent.click(screen.getByTestId('layer-fn'))

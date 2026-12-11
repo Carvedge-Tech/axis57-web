@@ -1,9 +1,11 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { CAP, KEYS, halfOutline, type KeyGeom } from '@/data/layout'
 import type { Binding } from '@/protocol/codec'
 import { BindingType } from '@/protocol/constants'
 import { capLabel } from '@/keys/labels'
 import { isEditable, LAYER } from '@/keys/rules'
+import { sweepDelay } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { CapContent, LockBadge } from './keycap'
 
@@ -18,6 +20,9 @@ const B = {
 const W = B.x1 - B.x0
 const H = B.y1 - B.y0
 const pct = (v: number, total: number) => `${(v / total) * 100}%`
+/** Layer change: the legends fade in from left to right within this time (s). */
+const LAYER_WAVE_S = 0.12
+const LAYER_FADE_S = 0.1
 
 /** Lower layers a transparent key falls through to (ADJ: SYS, then BASE). */
 function inheritedBinding(map: Binding[][], layer: number, pos: number): Binding | null {
@@ -47,6 +52,7 @@ export function KeyboardView({
   rejected?: number | null
 }) {
   const { t } = useTranslation()
+  const still = useReducedMotion()
   const label = (k: KeyGeom) =>
     t('keymap.keyName', {
       half: t(k.hand === 'L' ? 'keymap.left' : 'keymap.right'),
@@ -107,7 +113,20 @@ export function KeyboardView({
                   height: pct(CAP - 1.2, H),
                 }}
               >
-                <CapContent label={l} inherited={inh ? capLabel(inh) : null} />
+                {/* keyed by layer: a new layer replaces the legend and fades it in */}
+                <motion.span
+                  key={layer}
+                  className="flex items-center justify-center"
+                  data-testid={`legend-${k.pos}`}
+                  initial={still ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{
+                    duration: LAYER_FADE_S,
+                    delay: sweepDelay(k.x, B.x0, W, LAYER_WAVE_S),
+                  }}
+                >
+                  <CapContent label={l} inherited={inh ? capLabel(inh) : null} />
+                </motion.span>
                 {locked && <LockBadge />}
                 {tested?.has(k.pos) && !down && (
                   <span
