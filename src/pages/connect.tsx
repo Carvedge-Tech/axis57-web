@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { KeyboardArt } from '@/components/device/keyboard-art'
 import { Button } from '@/components/ui/button'
 import { useDeviceState, useDeviceStore } from '@/device/context'
+import { EASE } from '@/lib/motion'
 
 export const UDEV_RULE =
   'KERNEL=="hidraw*", ATTRS{idVendor}=="2fe3", ATTRS{idProduct}=="570[0-4]", MODE="0660", TAG+="uaccess"'
@@ -26,7 +27,7 @@ export function ConnectPage() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.4, ease: EASE }}
         className="w-full max-w-lg text-center"
       >
         <KeyboardArt className="mx-auto w-full max-w-md" />

@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import { useEffect } from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
 import { AppShell } from '@/components/layout/app-shell'
@@ -31,64 +32,66 @@ export function App({ env = currentEnv(), store = deviceStore }: { env?: Support
 
   return (
     <DeviceStoreContext.Provider value={store}>
-      <ThemeProvider>
-        <TooltipProvider>
-          {problem ? (
-            <UnsupportedPage problem={problem} />
-          ) : (
-            <HashRouter>
-              <AppShell>
-                <Routes>
-                  <Route
-                    path="/"
-                    element={
-                      <RequireDevice>
-                        <OverviewPage />
-                      </RequireDevice>
-                    }
-                  />
-                  <Route
-                    path="/keymap"
-                    element={
-                      <RequireDevice>
-                        <KeymapPage />
-                      </RequireDevice>
-                    }
-                  />
-                  <Route
-                    path="/slots"
-                    element={
-                      <RequireDevice>
-                        <SlotsPage />
-                      </RequireDevice>
-                    }
-                  />
-                  <Route
-                    path="/settings"
-                    element={
-                      <RequireDevice>
-                        <SettingsPage />
-                      </RequireDevice>
-                    }
-                  />
-                  <Route
-                    path="/microphone"
-                    element={
-                      <RequireDevice>
-                        <MicrophonePage />
-                      </RequireDevice>
-                    }
-                  />
-                  <Route path="/firmware" element={<FirmwarePage />} />
-                  <Route path="/guide" element={<GuidePage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                </Routes>
-              </AppShell>
-            </HashRouter>
-          )}
-          <Toaster />
-        </TooltipProvider>
-      </ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <ThemeProvider>
+          <TooltipProvider>
+            {problem ? (
+              <UnsupportedPage problem={problem} />
+            ) : (
+              <HashRouter>
+                <AppShell>
+                  <Routes>
+                    <Route
+                      path="/"
+                      element={
+                        <RequireDevice>
+                          <OverviewPage />
+                        </RequireDevice>
+                      }
+                    />
+                    <Route
+                      path="/keymap"
+                      element={
+                        <RequireDevice>
+                          <KeymapPage />
+                        </RequireDevice>
+                      }
+                    />
+                    <Route
+                      path="/slots"
+                      element={
+                        <RequireDevice>
+                          <SlotsPage />
+                        </RequireDevice>
+                      }
+                    />
+                    <Route
+                      path="/settings"
+                      element={
+                        <RequireDevice>
+                          <SettingsPage />
+                        </RequireDevice>
+                      }
+                    />
+                    <Route
+                      path="/microphone"
+                      element={
+                        <RequireDevice>
+                          <MicrophonePage />
+                        </RequireDevice>
+                      }
+                    />
+                    <Route path="/firmware" element={<FirmwarePage />} />
+                    <Route path="/guide" element={<GuidePage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                  </Routes>
+                </AppShell>
+              </HashRouter>
+            )}
+            <Toaster />
+          </TooltipProvider>
+        </ThemeProvider>
+      </MotionConfig>
     </DeviceStoreContext.Provider>
   )
 }

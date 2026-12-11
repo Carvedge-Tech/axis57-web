@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { EASE } from '@/lib/motion'
 
 export function SettingsSection({
   icon,
@@ -19,7 +20,7 @@ export function SettingsSection({
     <motion.section
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: index * 0.04 }}
+      transition={{ duration: 0.4, ease: EASE, delay: index * 0.04 }}
       className="grid gap-4 md:grid-cols-[minmax(0,220px)_1fr] md:gap-8"
     >
       <div className="pt-1">

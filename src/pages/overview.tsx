@@ -33,8 +33,7 @@ import {
 } from '@/protocol/constants'
 import { hardwareName } from '@/lib/format'
 import { cn } from '@/lib/utils'
-
-const EASE = [0.22, 1, 0.36, 1] as const
+import { EASE } from '@/lib/motion'
 
 function useActions() {
   const store = useDeviceStore()

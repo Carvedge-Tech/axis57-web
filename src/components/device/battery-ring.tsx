@@ -1,7 +1,8 @@
 import { Zap } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { batteryTone } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { EASE } from '@/lib/motion'
 
 /** Circular battery gauge; @p pct null = unknown. */
 export function BatteryRing({
@@ -17,6 +18,8 @@ export function BatteryRing({
 }) {
   const r = 44
   const c = 2 * Math.PI * r
+  // MotionConfig reducedMotion only drops transforms: stop the ring and the loop here
+  const still = useReducedMotion()
   const frac = pct === null ? 0 : Math.max(0, Math.min(100, pct)) / 100
   return (
     <div className="relative" style={{ width: size, height: size }} role="img" aria-label={label}>
@@ -30,9 +33,9 @@ export function BatteryRing({
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
-          initial={{ strokeDashoffset: c }}
+          initial={{ strokeDashoffset: still ? c * (1 - frac) : c }}
           animate={{ strokeDashoffset: c * (1 - frac) }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={still ? { duration: 0 } : { duration: 0.9, ease: EASE }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -43,7 +46,7 @@ export function BatteryRing({
         {charging && (
           <motion.span
             className="text-warn"
-            animate={{ opacity: [0.45, 1, 0.45] }}
+            animate={still ? undefined : { opacity: [0.45, 1, 0.45] }}
             transition={{ duration: 2.4, repeat: Infinity }}
           >
             <Zap className="size-3.5 fill-current" />

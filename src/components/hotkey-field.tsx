@@ -1,5 +1,5 @@
 import { Circle, Pencil, RotateCcw, X } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KeyCombo } from '@/components/kbd'
@@ -54,6 +54,7 @@ export function HotkeyField({
   testId?: string
 }) {
   const { t } = useTranslation()
+  const still = useReducedMotion()
   const [recording, setRecording] = useState(false)
   const held = useRef(new Set<string>())
   const parts = comboParts(hotkeyMods(value), hotkeyUsage(value))
@@ -100,7 +101,10 @@ export function HotkeyField({
       >
         {recording ? (
           <span className="text-ok flex items-center gap-2 text-xs font-medium">
-            <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.2, repeat: Infinity }}>
+            <motion.span
+              animate={still ? undefined : { opacity: [1, 0.3, 1] }}
+              transition={{ duration: 1.2, repeat: Infinity }}
+            >
               <Circle className="size-2.5 fill-current" />
             </motion.span>
             {t('settings.hotkey.listening')}

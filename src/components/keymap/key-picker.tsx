@@ -13,6 +13,7 @@ import { Action } from '@/keys/default-keymap'
 import { LAYER, lockReason } from '@/keys/rules'
 import { cn } from '@/lib/utils'
 import { CapContent } from './keycap'
+import { EASE } from '@/lib/motion'
 
 type Tab =
   | 'basic'
@@ -139,7 +140,7 @@ export function KeyPicker({
       key={`${layer}-${geom.pos}`}
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.25, ease: EASE }}
       className="bg-card ring-foreground/10 rounded-2xl ring-1"
       data-testid="key-picker"
     >

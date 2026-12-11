@@ -1,10 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { SWEEP_CAP_S, SWEEP_PAUSE_S, SWEEP_S, sweepDelay } from '@/lib/motion'
 import { CAP, KEYS, KEY_BY_POS, MIC_POS, halfOutline } from '@/data/layout'
 
 const TILT = 7 // degrees each half turns outwards, like on a desk
 const PAD = 14 // mm around both halves, room for the tilt
-const WAVE_S = 1.4 // seconds for the light to cross the board
-const WAVE_PAUSE_S = 2.6
 
 // The layer keys carry only a coloured dot on the printed caps (keycaps/keymap.json).
 const LAYER_DOTS: Record<string, string> = { 'L,4,2': 'fill-sys', 'R,4,2': 'fill-fn' }
@@ -35,10 +34,10 @@ export function KeyboardArt({ className }: { className?: string }) {
   const span = x1 - x0
   // Same timing for every cap, shifted by its x: the light crosses the board.
   const wave = (x: number) => ({
-    duration: 0.9,
-    delay: 0.6 + ((x - x0) / span) * WAVE_S,
+    duration: SWEEP_CAP_S,
+    delay: 0.6 + sweepDelay(x, x0, span),
     repeat: Infinity,
-    repeatDelay: WAVE_S + WAVE_PAUSE_S - 0.9,
+    repeatDelay: SWEEP_S + SWEEP_PAUSE_S - SWEEP_CAP_S,
     ease: 'easeInOut' as const,
   })
   const mic = micSlot()
