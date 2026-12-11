@@ -147,7 +147,8 @@ describe('Keymap editor', () => {
     const { mock } = await open()
     await userEvent.click(screen.getByTestId('key-tester'))
     await waitFor(() => expect(mock.keyEvents).toBe(true))
-    await userEvent.click(screen.getByTestId('nav-overview'))
+    // not the overview: it keeps key events on for its live keys
+    await userEvent.click(screen.getByTestId('nav-settings'))
     await waitFor(() => expect(mock.keyEvents).toBe(false))
   })
 })

@@ -27,10 +27,9 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
-import { useDeviceState, useDeviceStore } from '@/device/context'
-import { KEY_BY_USAGE } from '@/keys/hid'
+import { useDeviceState } from '@/device/context'
 import { useKeyTester } from '@/keys/use-key-tester'
-import { BindingType } from '@/protocol/constants'
+import { useDemoKeys } from '@/keys/use-live-keys'
 import { KEYS, KEY_BY_POS } from '@/data/layout'
 import { DeviceError } from '@/device/client'
 import { dirtyCount, useKeymapEditor } from '@/keys/editor'
@@ -53,7 +52,6 @@ export function KeymapPage() {
   const [selected, setSelected] = useState<number | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
-  const store = useDeviceStore()
   const { demo } = useDeviceState()
 
   useEffect(() => {
@@ -85,30 +83,8 @@ export function KeymapPage() {
   // while testing, show the layer the keyboard is on
   const shownLayer = tester.on && tester.layers > 1 ? 31 - Math.clz32(tester.layers) : layer
 
-  // demo: the computer's keyboard plays the axis57 (base layer positions)
-  useEffect(() => {
-    if (!tester.on || !demo || !st.device) return
-    const base = st.device[0]
-    const posOf = (code: string) => {
-      const usage = [...KEY_BY_USAGE.values()].find((k) => k.code === code)?.usage
-      return usage === undefined
-        ? -1
-        : base.findIndex((b) => b.type === BindingType.KEY && b.p1 === 0 && b.p2 === usage)
-    }
-    const on = (down: boolean) => (e: KeyboardEvent) => {
-      if (e.repeat || (e.target as HTMLElement)?.tagName === 'INPUT') return
-      const p = posOf(e.code)
-      if (p >= 0) store.mock?.pressKey(p, down)
-    }
-    const d = on(true)
-    const u = on(false)
-    window.addEventListener('keydown', d)
-    window.addEventListener('keyup', u)
-    return () => {
-      window.removeEventListener('keydown', d)
-      window.removeEventListener('keyup', u)
-    }
-  }, [tester.on, demo, st.device, store])
+  // demo: the computer's keyboard plays the AXIS-57
+  useDemoKeys(tester.on)
 
   const save = useCallback(async () => {
     try {

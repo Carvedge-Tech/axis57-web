@@ -18,7 +18,7 @@ const LAYER_DOTS: Record<string, string> = { 'L,4,2': 'fill-sys', 'R,4,2': 'fill
  * Microphone opening on the left half: the mirror image of the right half's
  * mic key (inner thumb), where the left half has no key. 10 x 1.5 mm.
  */
-export function micSlot() {
+function micSlot() {
   const mic = KEY_BY_POS.get(MIC_POS)!
   const l = halfOutline('L', MARGIN)
   const r = halfOutline('R', MARGIN)
@@ -38,6 +38,7 @@ export interface SweepRange {
  * - @p sweep: a soft light crosses the caps over and over ('idle'; 'fast'
  *   while connecting), timed over @p range so two halves form one wave.
  * - @p flash: change it to send one green light across the half (identify).
+ * - @p down: positions held on the keyboard, lit green.
  */
 export function HalfArt({
   hand,
@@ -45,6 +46,7 @@ export function HalfArt({
   sweep,
   range,
   flash,
+  down,
   className,
 }: {
   hand: 'L' | 'R'
@@ -52,6 +54,7 @@ export function HalfArt({
   sweep?: 'idle' | 'fast'
   range?: SweepRange
   flash?: number
+  down?: ReadonlySet<number>
   className?: string
 }) {
   const still = useReducedMotion()
@@ -118,13 +121,17 @@ export function HalfArt({
       )}
       {ks.map((k) => {
         const id = `${k.hand},${k.row},${k.col}`
+        const held = down?.has(k.pos)
         return (
           <g key={k.pos}>
             <rect
               {...capRect(k)}
+              data-pos={k.pos}
+              data-down={held ? '' : undefined}
               className={cn(
+                held ? 'fill-ok duration-75' : 'duration-300',
                 'transition-colors',
-                active ? (k.mod ? 'fill-foreground/20' : 'fill-background') : 'fill-background/50',
+                !held && (active ? (k.mod ? 'fill-foreground/20' : 'fill-background') : 'fill-background/50'),
               )}
             />
             {LAYER_DOTS[id] && (

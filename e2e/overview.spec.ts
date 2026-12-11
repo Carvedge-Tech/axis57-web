@@ -64,3 +64,15 @@ test('the connect page art sweeps', async ({ page }) => {
   )) as number[]
   expect(peak[0]).toBeGreaterThan(0.6) // resting 0.4, lit 0.85
 })
+
+test('demo: the overview shows the keys held live', async ({ page }) => {
+  await page.goto('/?demo')
+  await expect(page.getByTestId('half-0')).toContainText('Connected')
+  // A sits on the left half, home row
+  const a = page.locator('[data-testid=half-art-L] [data-down]')
+  await expect(a).toHaveCount(0)
+  await page.keyboard.down('KeyA')
+  await expect(a).toHaveCount(1)
+  await page.keyboard.up('KeyA')
+  await expect(a).toHaveCount(0)
+})

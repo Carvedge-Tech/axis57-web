@@ -33,6 +33,7 @@ import {
 } from '@/protocol/constants'
 import { hardwareName } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { useLiveKeys } from '@/keys/use-live-keys'
 import { EASE } from '@/lib/motion'
 
 function useActions() {
@@ -142,7 +143,17 @@ function BoardMenu({ target, disabled }: { target: number; disabled?: boolean })
   )
 }
 
-function HalfCard({ index, h, info }: { index: 0 | 1; h: HalfStatus; info: Info | null }) {
+function HalfCard({
+  index,
+  h,
+  info,
+  down,
+}: {
+  index: 0 | 1
+  h: HalfStatus
+  info: Info | null
+  down: ReadonlySet<number>
+}) {
   const { t } = useTranslation()
   const { identify } = useActions()
   const [flash, setFlash] = useState(0)
@@ -173,7 +184,13 @@ function HalfCard({ index, h, info }: { index: 0 | 1; h: HalfStatus; info: Info 
       <div className="my-5 flex items-center gap-5">
         <BatteryRing pct={pct} charging={pk === 'charging'} size={104} label={t('overview.battery')} />
         <div className="min-w-0 flex-1">
-          <HalfArt hand={index === 0 ? 'L' : 'R'} active={up} flash={flash} className="max-w-44" />
+          <HalfArt
+            hand={index === 0 ? 'L' : 'R'}
+            active={up}
+            flash={flash}
+            down={down}
+            className="max-w-44"
+          />
           <p
             className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs"
             data-testid={`power-${index}`}
@@ -383,6 +400,8 @@ export function OverviewPage() {
   const store = useDeviceStore()
   const { status, info } = useDeviceState()
   const dongles = useDongles()
+  // the keys held on the keyboard light up in the pictures
+  const { down } = useLiveKeys()
   if (!status) return null
 
   return (
@@ -420,8 +439,8 @@ export function OverviewPage() {
           dongles.length ? 'md:grid-cols-[1fr_1fr_minmax(200px,0.7fr)]' : 'md:grid-cols-2',
         )}
       >
-        <HalfCard index={0} h={status.half[0]} info={info[Target.LEFT]} />
-        <HalfCard index={1} h={status.half[1]} info={info[Target.RIGHT]} />
+        <HalfCard index={0} h={status.half[0]} info={info[Target.LEFT]} down={down} />
+        <HalfCard index={1} h={status.half[1]} info={info[Target.RIGHT]} down={down} />
         {dongles.length > 0 && (
           <div className="flex flex-col gap-4" data-testid="dongles">
             {dongles.map((d, i) => (

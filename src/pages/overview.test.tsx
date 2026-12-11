@@ -159,4 +159,18 @@ describe('Overview', () => {
     // dongles have no light: nothing to identify
     expect(screen.queryByTestId('identify-0')).toBeNull()
   })
+
+  it('lights the keys held on the keyboard and stops key events when leaving', async () => {
+    const store = await connected()
+    const mock = store.mock!
+    await waitFor(() => expect(mock.keyEvents).toBe(true))
+    const key = () => screen.getByTestId('half-art-L').querySelector('[data-pos="12"]')!
+    mock.pressKey(12, true)
+    await waitFor(() => expect(key()).toHaveAttribute('data-down'))
+    mock.pressKey(12, false)
+    await waitFor(() => expect(key()).not.toHaveAttribute('data-down'))
+
+    await userEvent.click(screen.getByTestId('nav-settings'))
+    await waitFor(() => expect(mock.keyEvents).toBe(false))
+  })
 })
