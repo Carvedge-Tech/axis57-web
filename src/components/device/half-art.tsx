@@ -10,6 +10,9 @@ const IDLE_CAP = { opacity: [0, 0.14, 0] }
 const IDLE_MIC = { opacity: [0.4, 0.85, 0.4] }
 const FLASH_CAP = { opacity: [0, 0.75, 0] }
 const FLASH_MIC = { opacity: [0, 1, 0] }
+const GREET_CAP = { opacity: [0, 0.22, 0] }
+/** The greeting starts once the half has landed in its card. */
+const GREET_DELAY_S = 0.5
 
 // The layer keys carry only a coloured dot on the printed caps (keycaps/keymap.json).
 const LAYER_DOTS: Record<string, string> = { 'L,4,2': 'fill-sys', 'R,4,2': 'fill-fn' }
@@ -39,6 +42,7 @@ export interface SweepRange {
  *   while connecting), timed over @p range so two halves form one wave.
  * - @p flash: change it to send one green light across the half (identify).
  * - @p down: positions held on the keyboard, lit green.
+ * - @p greet: one soft light across the half after it lands (just connected).
  */
 export function HalfArt({
   hand,
@@ -47,6 +51,7 @@ export function HalfArt({
   range,
   flash,
   down,
+  greet,
   className,
 }: {
   hand: 'L' | 'R'
@@ -55,6 +60,7 @@ export function HalfArt({
   range?: SweepRange
   flash?: number
   down?: ReadonlySet<number>
+  greet?: boolean
   className?: string
 }) {
   const still = useReducedMotion()
@@ -150,6 +156,20 @@ export function HalfArt({
           </g>
         )
       })}
+      {greet && !still && (
+        <g data-testid="half-greet">
+          {ks.map((k) => (
+            <motion.rect
+              key={k.pos}
+              {...capRect(k)}
+              className="fill-foreground pointer-events-none"
+              initial={{ opacity: 0 }}
+              animate={GREET_CAP}
+              transition={{ ...once(k.x), delay: GREET_DELAY_S + sweepDelay(k.x, b.x0, w) }}
+            />
+          ))}
+        </g>
+      )}
       {flash !== undefined && flash > 0 && (
         <g key={flash} data-testid="half-sweep">
           {ks.map((k) => (

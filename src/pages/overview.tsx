@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion'
+import { animate, motion, useReducedMotion } from 'framer-motion'
 import { BatteryCharging, Cpu, EllipsisVertical, Lightbulb, LogOut, Plug, RefreshCw, Usb } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/confirm-dialog'
@@ -34,7 +34,8 @@ import {
 import { hardwareName } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLiveKeys } from '@/keys/use-live-keys'
-import { EASE } from '@/lib/motion'
+import { EASE, FLY_S, justConnected } from '@/lib/motion'
+import { flyFrom, peekHalf } from '@/components/device/fly'
 
 function useActions() {
   const store = useDeviceStore()
@@ -157,6 +158,28 @@ function HalfCard({
   const { t } = useTranslation()
   const { identify } = useActions()
   const [flash, setFlash] = useState(0)
+  const still = useReducedMotion()
+  const hand = index === 0 ? 'L' : 'R'
+  const { connectedAt } = useDeviceState()
+  // greet only right after connecting, not when coming back from another page
+  const [greet] = useState(() => justConnected(connectedAt))
+  const [spot] = useState(() => (greet && !still ? peekHalf(hand, connectedAt) : null))
+  const art = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = art.current
+    if (!spot || !el) return
+    const r = el.getBoundingClientRect()
+    const from = flyFrom(spot, { cx: r.left + r.width / 2, cy: r.top + r.height / 2, width: el.offsetWidth })
+    const a = animate(
+      el,
+      { x: [from.x, 0], y: [from.y, 0], scale: [from.scale, 1], rotate: [from.rotate, 0] },
+      { duration: FLY_S, ease: EASE },
+    )
+    return () => {
+      a.stop()
+      el.style.transform = '' // measured again from the card's own place (StrictMode runs this twice)
+    }
+  }, [spot])
   const target = index + 1
   const up = h.link === Link.UP
   const pct = up && h.battery !== BATTERY_UNKNOWN ? h.battery : null
@@ -165,9 +188,10 @@ function HalfCard({
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 10 }}
+      // a flying half needs its card in place: no rise, a quick fade
+      initial={spot ? { opacity: 0.4 } : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: EASE, delay: index * 0.06 }}
+      transition={{ duration: spot ? 0.25 : 0.45, ease: EASE, delay: spot ? 0 : index * 0.06 }}
       className="bg-card ring-foreground/10 flex flex-col rounded-2xl p-5 ring-1"
       data-testid={`half-${index}`}
     >
@@ -184,13 +208,10 @@ function HalfCard({
       <div className="my-5 flex items-center gap-5">
         <BatteryRing pct={pct} charging={pk === 'charging'} size={104} label={t('overview.battery')} />
         <div className="min-w-0 flex-1">
-          <HalfArt
-            hand={index === 0 ? 'L' : 'R'}
-            active={up}
-            flash={flash}
-            down={down}
-            className="max-w-44"
-          />
+          {/* right after connecting the half flies in from the connect page */}
+          <div ref={art} className="relative z-10 max-w-44">
+            <HalfArt hand={hand} active={up} flash={flash} down={down} greet={greet} />
+          </div>
           <p
             className="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs"
             data-testid={`power-${index}`}

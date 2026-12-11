@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SWEEP_S, sweepDelay } from './motion'
+import { LANDING_MS, SWEEP_S, justConnected, sweepDelay } from './motion'
 
 describe('sweepDelay', () => {
   it('starts at the left edge and ends at the sweep time on the right edge', () => {
@@ -17,5 +17,15 @@ describe('sweepDelay', () => {
   it('scales to another total time', () => {
     expect(sweepDelay(50, 0, 100, 0.2)).toBeCloseTo(0.1)
     expect(sweepDelay(5, 0, 0)).toBe(0)
+  })
+})
+
+describe('justConnected', () => {
+  it('is true only within LANDING_MS after connecting', () => {
+    expect(justConnected(null, 1000)).toBe(false)
+    expect(justConnected(1000, 1000)).toBe(true)
+    expect(justConnected(1000, 1000 + LANDING_MS - 1)).toBe(true)
+    expect(justConnected(1000, 1000 + LANDING_MS)).toBe(false)
+    expect(justConnected(2000, 1000)).toBe(false)
   })
 })

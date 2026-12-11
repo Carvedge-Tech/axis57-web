@@ -19,3 +19,14 @@ export function sweepDelay(x: number, x0: number, span: number, total = SWEEP_S)
   const f = Math.min(1, Math.max(0, (x - x0) / span))
   return f * total
 }
+
+/** Seconds a half takes to fly from the connect page into its card. */
+export const FLY_S = 0.55
+
+/** A card mounting this soon after the connection came up greets it with a sweep. */
+export const LANDING_MS = 1500
+
+/** True right after connecting (not when coming back to the page later). */
+export function justConnected(connectedAt: number | null, now = Date.now()) {
+  return connectedAt !== null && now - connectedAt >= 0 && now - connectedAt < LANDING_MS
+}

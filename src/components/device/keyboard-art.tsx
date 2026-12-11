@@ -1,5 +1,7 @@
+import { useLayoutEffect, useRef } from 'react'
 import { halfOutline } from '@/data/layout'
 import { cn } from '@/lib/utils'
+import { rememberHalf } from './fly'
 import { HalfArt } from './half-art'
 
 const TILT = 7 // degrees each half turns outwards, like on a desk
@@ -17,10 +19,22 @@ const pct = (v: number, total: number) => `${(v / total) * 100}%`
 /**
  * Both halves from the real switch positions, turned slightly outwards, with a
  * soft light sweeping across the caps while the page waits for a keyboard
- * (faster while connecting). Each half is its own element, so it can move
- * into the overview cards.
+ * (faster while connecting). Where each half is drawn is remembered, so it
+ * can fly into its overview card on connecting (./fly).
  */
 export function KeyboardArt({ connecting, className }: { connecting?: boolean; className?: string }) {
+  const refs = useRef<Partial<Record<'L' | 'R', HTMLDivElement | null>>>({})
+  // measured on every render (connecting re-renders) and on resizes
+  useLayoutEffect(() => {
+    const measure = () =>
+      HALVES.forEach(({ hand }) => {
+        const el = refs.current[hand]
+        if (el) rememberHalf(hand, el, hand === 'L' ? -TILT : TILT)
+      })
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  })
   return (
     <div
       className={cn('relative', className)}
@@ -31,6 +45,9 @@ export function KeyboardArt({ connecting, className }: { connecting?: boolean; c
       {HALVES.map(({ hand, b }) => (
         <div
           key={hand}
+          ref={(el) => {
+            refs.current[hand] = el
+          }}
           className="absolute"
           style={{
             left: pct(b.x0 - X0, W),

@@ -20,6 +20,8 @@ export interface DeviceState {
   info: [Info | null, Info | null, Info | null] // dongle, left, right
   status: StatusMsg | null
   error: string | null
+  /** Date.now() when the connection came up (null: not connected). */
+  connectedAt: number | null
 }
 
 const INITIAL: DeviceState = {
@@ -29,6 +31,7 @@ const INITIAL: DeviceState = {
   info: [null, null, null],
   status: null,
   error: null,
+  connectedAt: null,
 }
 
 /** Keys held on the keyboard and its layer mask (bit 0 = base), from EVT_KEY. */
@@ -221,7 +224,7 @@ export class DeviceStore {
       this.set({ error: e instanceof Error ? e.message : String(e) })
       throw e
     }
-    this.set({ conn: 'connected' })
+    this.set({ conn: 'connected', connectedAt: Date.now() })
     this.poll = setInterval(() => void this.refreshStatus(), POLL_MS)
     // the keyboard forgets KEY_EVENTS on a new connection
     if (this.keyUsers > 0) void this.switchKeyEvents(true).catch(() => {})

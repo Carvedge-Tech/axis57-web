@@ -76,3 +76,22 @@ test('demo: the overview shows the keys held live', async ({ page }) => {
   await page.keyboard.up('KeyA')
   await expect(a).toHaveCount(0)
 })
+
+test('connecting: the halves fly from the connect page into the cards and greet', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  const art = page.getByTestId('keyboard-art').getByTestId('half-art-L')
+  await expect(art).toBeVisible()
+  const from = (await art.boundingBox())!
+  await page.getByTestId('demo-button').click()
+  const half = page.getByTestId('half-0').getByTestId('half-art-L')
+  await expect(half).toBeVisible()
+  // first frames: still near the connect page; then in the card
+  const early = (await half.boundingBox())!
+  await page.waitForTimeout(900)
+  const end = (await half.boundingBox())!
+  expect(Math.abs(early.y - from.y)).toBeLessThan(Math.abs(end.y - from.y))
+  await expect(page.getByTestId('half-0').getByTestId('half-greet')).toHaveCount(1)
+  expect(errors).toEqual([])
+})
