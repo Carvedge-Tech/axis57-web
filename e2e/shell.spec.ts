@@ -5,17 +5,17 @@ test.use({ locale: 'en-US' })
 test('loads the connect page', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByTestId('connect-page')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Connect your axis57' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Connect your AXIS-57' })).toBeVisible()
 })
 
 test('switches language and remembers it', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('language-menu').click()
   await page.getByTestId('lang-zh-CN').click()
-  await expect(page.getByRole('heading', { name: '连接你的 axis57' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '连接你的 AXIS-57' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
   await page.reload()
-  await expect(page.getByRole('heading', { name: '连接你的 axis57' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '连接你的 AXIS-57' })).toBeVisible()
 })
 
 test('switches theme', async ({ page }) => {

@@ -32,7 +32,7 @@
     "label": "Idioma"
   },
   "connect": {
-    "title": "Conecta tu axis57",
+    "title": "Conecta tu AXIS-57",
     "body": "Conecta una mitad del teclado (cable USB) o el dongle 2.4G a este ordenador, pulsa el botón y elige «axis57 Wired» o «axis57 2.4G».",
     "hintMode": "Por Bluetooth la página no llega al teclado: usa un cable USB o el dongle 2.4G. Los ajustes llegan igualmente a ambas mitades.",
     "hintLinux": "En Linux, añade primero una regla udev para que el navegador pueda abrir el dispositivo.",
@@ -300,13 +300,13 @@
       "skipped_other": "Se omitieron {{count}} teclas: el teclado no las acepta en esa posición.",
       "skipped_many": "Se omitieron {{count}} teclas: el teclado no las acepta en esa posición.",
       "json": "Este archivo no es un JSON válido.",
-      "format": "No es un archivo de distribución de axis57.",
+      "format": "No es un archivo de distribución de AXIS-57.",
       "shape": "Este archivo de distribución está dañado o es para otro teclado."
     },
     "tester": {
       "toggle": "Probador de teclas",
       "hint": "Pulsa teclas en el teclado: se iluminan aquí y se muestra la capa activa.",
-      "hintDemo": "Demo: pulsa teclas del teclado de este ordenador para tocar el axis57.",
+      "hintDemo": "Demo: pulsa teclas del teclado de este ordenador para tocar el AXIS-57.",
       "count": "{{seen}} de {{total}} teclas probadas",
       "reset": "Empezar de nuevo"
     }
@@ -323,7 +323,7 @@
     "leftOffline": "El micrófono está en la mitad izquierda. Conéctala para probarlo.",
     "error": {
       "denied": "El navegador no tiene permiso para usar el micrófono. Permítelo en la barra de direcciones (icono del micrófono) e inténtalo de nuevo.",
-      "notFound": "No se encontró ningún micrófono axis57 («axis57 Wired» o «axis57 2.4G»). Vuelve a conectar el cable o el dongle e inténtalo de nuevo.",
+      "notFound": "No se encontró ningún micrófono AXIS-57 («axis57 Wired» o «axis57 2.4G»). Vuelve a conectar el cable o el dongle e inténtalo de nuevo.",
       "unsupported": "Este navegador no puede grabar audio.",
       "offline": "La mitad izquierda no está conectada.",
       "device": "El teclado no encendió el micrófono.",
@@ -379,7 +379,7 @@
       "empty": "El archivo está vacío.",
       "size": "No es un archivo UF2 (el tamaño es incorrecto).",
       "magic": "No es un archivo UF2.",
-      "family": "Este archivo UF2 no es para un chip de axis57 (nRF52840 o nRF52833).",
+      "family": "Este archivo UF2 no es para un chip de AXIS-57 (nRF52840 o nRF52833).",
       "chip": "Este archivo UF2 es para otro chip: esta placa tiene el {{chip}}. Usa el firmware de esta placa.",
       "sequence": "Este archivo UF2 está dañado.",
       "address": "Este archivo sobrescribiría el bootloader. Usa una imagen de aplicación (axis57-…uf2)."
@@ -558,7 +558,7 @@
       "a2": "La izquierda está apagada, en reposo o fuera de alcance. Enciéndela o pulsa una de sus teclas. Si las mitades se emparejaron con otras, vuelve a emparejarlas (Conexión, las dos mitades).",
       "q3": "La app de dictado no oye nada",
       "a3": "Comprueba que la app usa el micrófono del canal actual («axis57 Wired», «axis57 2.4G» o «axis57 Bluetooth») y que la luz del micrófono está morada. Por Bluetooth, axis57-mic debe estar en marcha.",
-      "q4": "La app no muestra el micrófono axis57",
+      "q4": "La app no muestra el micrófono AXIS-57",
       "a4": "Algunas apps solo buscan micrófonos al arrancar. Cierra la app del todo (también desde la bandeja) y ábrela de nuevo tras conectar.",
       "q5": "El ordenador muestra el teclado pero no se conecta por Bluetooth",
       "a5": "El canal pertenece a otro ordenador. En el teclado mantén #2 + 5 durante 2 s, quita «axis57» en el ordenador y empareja de nuevo.",

@@ -32,7 +32,7 @@
     "label": "Sprache"
   },
   "connect": {
-    "title": "Verbinde deine axis57",
+    "title": "Verbinde deine AXIS-57",
     "body": "Verbinde eine Tastaturhälfte per USB-Kabel oder den 2.4G-Dongle mit diesem Computer, klicke dann auf die Schaltfläche und wähle „axis57 Wired“ oder „axis57 2.4G“.",
     "hintMode": "Über Bluetooth erreicht die Seite die Tastatur nicht: nutze ein USB-Kabel oder den 2.4G-Dongle. Die Einstellungen erreichen so beide Hälften.",
     "hintLinux": "Unter Linux zuerst eine udev-Regel anlegen, damit der Browser das Gerät öffnen darf.",
@@ -296,13 +296,13 @@
       "skipped_one": "{{count}} Taste wurde ausgelassen: Die Tastatur akzeptiert sie dort nicht.",
       "skipped_other": "{{count}} Tasten wurden ausgelassen: Die Tastatur akzeptiert sie dort nicht.",
       "json": "Diese Datei ist kein gültiges JSON.",
-      "format": "Das ist keine axis57-Belegungsdatei.",
+      "format": "Das ist keine AXIS-57-Belegungsdatei.",
       "shape": "Diese Belegungsdatei ist beschädigt oder für eine andere Tastatur."
     },
     "tester": {
       "toggle": "Tastentest",
       "hint": "Drücke Tasten auf der Tastatur: Sie leuchten hier auf, und die aktuelle Ebene wird angezeigt.",
-      "hintDemo": "Demo: Drücke Tasten auf der Tastatur dieses Computers, um die axis57 zu spielen.",
+      "hintDemo": "Demo: Drücke Tasten auf der Tastatur dieses Computers, um die AXIS-57 zu spielen.",
       "count": "{{seen}} von {{total}} Tasten getestet",
       "reset": "Neu beginnen"
     }
@@ -318,7 +318,7 @@
     "leftOffline": "Das Mikrofon sitzt in der linken Hälfte. Verbinde sie, um es zu testen.",
     "error": {
       "denied": "Der Browser darf das Mikrofon nicht nutzen. Erlaube es in der Adressleiste (Mikrofon-Symbol) und versuche es erneut.",
-      "notFound": "Kein axis57-Mikrofon („axis57 Wired“ oder „axis57 2.4G“) gefunden. Stecke Kabel oder Dongle neu ein und versuche es erneut.",
+      "notFound": "Kein AXIS-57-Mikrofon („axis57 Wired“ oder „axis57 2.4G“) gefunden. Stecke Kabel oder Dongle neu ein und versuche es erneut.",
       "unsupported": "Dieser Browser kann keinen Ton aufnehmen.",
       "offline": "Die linke Hälfte ist nicht verbunden.",
       "device": "Die Tastatur hat das Mikrofon nicht eingeschaltet.",
@@ -374,7 +374,7 @@
       "empty": "Die Datei ist leer.",
       "size": "Das ist keine UF2-Datei (falsche Größe).",
       "magic": "Das ist keine UF2-Datei.",
-      "family": "Diese UF2-Datei ist für keinen axis57-Chip (nRF52840 oder nRF52833).",
+      "family": "Diese UF2-Datei ist für keinen AXIS-57-Chip (nRF52840 oder nRF52833).",
       "chip": "Diese UF2-Datei ist für einen anderen Chip: dieses Board hat den {{chip}}. Nimm die Firmware für dieses Board.",
       "sequence": "Diese UF2-Datei ist beschädigt.",
       "address": "Diese Datei würde den Bootloader überschreiben. Verwende ein Anwendungs-Image (axis57-…uf2)."
@@ -553,7 +553,7 @@
       "a2": "Die linke Hälfte ist aus, schläft oder ist außer Reichweite. Schalte sie ein oder drücke eine ihrer Tasten. Waren die Hälften mit anderen Hälften gekoppelt, koppele sie neu (Verbinden, die beiden Hälften).",
       "q3": "Die Diktier-App hört nichts",
       "a3": "Prüfe, ob die App das Mikrofon des aktuellen Kanals nutzt („axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“) und die Mikrofonleuchte lila ist. Für Bluetooth muss axis57-mic laufen.",
-      "q4": "Die App zeigt das axis57-Mikrofon nicht an",
+      "q4": "Die App zeigt das AXIS-57-Mikrofon nicht an",
       "a4": "Manche Apps suchen Mikrofone nur beim Start. Beende die App vollständig (auch im Infobereich) und öffne sie nach dem Einstecken neu.",
       "q5": "Der Computer zeigt die Tastatur, verbindet sich aber nicht per Bluetooth",
       "a5": "Der Kanal gehört einem anderen Computer. Halte an der Tastatur #2 + 5 für 2 s, entferne „axis57“ am Computer und koppele neu.",

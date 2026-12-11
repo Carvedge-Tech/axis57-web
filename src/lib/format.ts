@@ -3,9 +3,9 @@ import { Hw } from '@/protocol/constants'
 export function hardwareName(hw: number): string | null {
   switch (hw) {
     case Hw.DONGLE:
-      return 'axis57 dongle'
+      return 'AXIS-57 dongle'
     case Hw.DONGLE833:
-      return 'axis57 dongle (nRF52833)'
+      return 'AXIS-57 dongle (nRF52833)'
     case Hw.PCA10059:
       return 'nRF52840 Dongle'
     case Hw.PROMICRO_DONGLE:
@@ -14,7 +14,7 @@ export function hardwareName(hw: number): string | null {
       return 'Pro Micro nRF52840'
     case Hw.LEFT:
     case Hw.RIGHT:
-      return 'axis57 rev B'
+      return 'AXIS-57 rev B'
     default:
       return null
   }

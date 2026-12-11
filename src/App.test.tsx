@@ -11,7 +11,7 @@ describe('App', () => {
     await i18n.changeLanguage('en')
     render(<App env={{ hasHid: true, secure: true, userAgent: CHROME }} />)
     expect(screen.getByTestId('connect-page')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Connect your axis57' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Connect your AXIS-57' })).toBeInTheDocument()
   })
 
   it('shows the unsupported page without WebHID', async () => {

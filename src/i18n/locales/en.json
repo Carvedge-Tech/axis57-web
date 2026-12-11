@@ -32,7 +32,7 @@
     "label": "Language"
   },
   "connect": {
-    "title": "Connect your axis57",
+    "title": "Connect your AXIS-57",
     "body": "Plug a keyboard half (USB cable) or the 2.4G dongle into this computer, then click the button and choose “axis57 Wired” or “axis57 2.4G”.",
     "hintMode": "Over Bluetooth the page can’t reach the keyboard: use a USB cable or the 2.4G dongle. Settings reach both halves either way.",
     "hintLinux": "On Linux, add a udev rule first so the browser may open the device.",
@@ -296,13 +296,13 @@
       "skipped_one": "{{count}} key was left out: the keyboard does not accept it there.",
       "skipped_other": "{{count}} keys were left out: the keyboard does not accept them there.",
       "json": "This file is not valid JSON.",
-      "format": "This is not an axis57 keymap file.",
+      "format": "This is not an AXIS-57 keymap file.",
       "shape": "This keymap file is damaged or for another keyboard."
     },
     "tester": {
       "toggle": "Key tester",
       "hint": "Press keys on the keyboard: they light up here, and the layer you are on is shown.",
-      "hintDemo": "Demo: press keys on this computer's keyboard to play the axis57.",
+      "hintDemo": "Demo: press keys on this computer's keyboard to play the AXIS-57.",
       "count": "{{seen}} of {{total}} keys tested",
       "reset": "Start over"
     }
@@ -318,7 +318,7 @@
     "leftOffline": "The microphone is on the left half. Connect it to test the microphone.",
     "error": {
       "denied": "The browser was not allowed to use the microphone. Allow it in the address bar (microphone icon) and try again.",
-      "notFound": "No axis57 microphone (“axis57 Wired” or “axis57 2.4G”) was found. Re-plug the cable or the dongle, then try again.",
+      "notFound": "No AXIS-57 microphone (“axis57 Wired” or “axis57 2.4G”) was found. Re-plug the cable or the dongle, then try again.",
       "unsupported": "This browser can't record audio.",
       "offline": "The left half is not connected.",
       "device": "The keyboard did not turn the microphone on.",
@@ -374,7 +374,7 @@
       "empty": "The file is empty.",
       "size": "This is not a UF2 file (its size is wrong).",
       "magic": "This is not a UF2 file.",
-      "family": "This UF2 file is not for an axis57 chip (nRF52840 or nRF52833).",
+      "family": "This UF2 file is not for an AXIS-57 chip (nRF52840 or nRF52833).",
       "chip": "This UF2 file is for another chip: this board has the {{chip}}. Use the image for this board.",
       "sequence": "This UF2 file is damaged.",
       "address": "This file would overwrite the bootloader. Use an application image (axis57-…uf2)."
@@ -553,7 +553,7 @@
       "a2": "The left half is off, asleep or out of reach. Switch it on or press one of its keys. If the halves were paired with other halves, pair them again (Connecting, the two halves).",
       "q3": "The dictation app hears nothing",
       "a3": "Check that the app uses the microphone of the current channel (“axis57 Wired”, “axis57 2.4G” or “axis57 Bluetooth”) and that the mic light is purple. For Bluetooth, axis57-mic must be running.",
-      "q4": "The app doesn't list the axis57 microphone",
+      "q4": "The app doesn't list the AXIS-57 microphone",
       "a4": "Some apps only look for microphones when they start. Quit the app completely (also from the tray) and open it again after plugging in.",
       "q5": "The computer lists the keyboard but can't connect over Bluetooth",
       "a5": "The channel belongs to another computer. On the keyboard hold #2 + 5 for 2 s, remove “axis57” on the computer, then pair again.",

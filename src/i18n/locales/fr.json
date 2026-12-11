@@ -32,7 +32,7 @@
     "label": "Langue"
   },
   "connect": {
-    "title": "Connectez votre axis57",
+    "title": "Connectez votre AXIS-57",
     "body": "Branchez une moitié du clavier (câble USB) ou le dongle 2.4G sur cet ordinateur, cliquez sur le bouton et choisissez « axis57 Wired » ou « axis57 2.4G ».",
     "hintMode": "En Bluetooth, la page ne peut pas joindre le clavier : utilisez un câble USB ou le dongle 2.4G. Les réglages atteignent les deux moitiés dans les deux cas.",
     "hintLinux": "Sous Linux, ajoutez d’abord une règle udev pour que le navigateur puisse ouvrir l’appareil.",
@@ -300,13 +300,13 @@
       "skipped_other": "{{count}} touches ont été ignorées : le clavier ne les accepte pas à cet endroit.",
       "skipped_many": "{{count}} touches ont été ignorées : le clavier ne les accepte pas à cet endroit.",
       "json": "Ce fichier n’est pas un JSON valide.",
-      "format": "Ce n’est pas un fichier de disposition axis57.",
+      "format": "Ce n’est pas un fichier de disposition AXIS-57.",
       "shape": "Ce fichier de disposition est endommagé ou destiné à un autre clavier."
     },
     "tester": {
       "toggle": "Test des touches",
       "hint": "Appuyez sur les touches du clavier : elles s’allument ici et la couche active s’affiche.",
-      "hintDemo": "Démo : appuyez sur les touches du clavier de cet ordinateur pour jouer de l’axis57.",
+      "hintDemo": "Démo : appuyez sur les touches du clavier de cet ordinateur pour jouer de l’AXIS-57.",
       "count": "{{seen}} touches testées sur {{total}}",
       "reset": "Recommencer"
     }
@@ -323,7 +323,7 @@
     "leftOffline": "Le micro est dans la moitié gauche. Connectez-la pour le tester.",
     "error": {
       "denied": "Le navigateur n’est pas autorisé à utiliser le micro. Autorisez-le dans la barre d’adresse (icône du micro) et réessayez.",
-      "notFound": "Aucun micro axis57 (« axis57 Wired » ou « axis57 2.4G ») trouvé. Rebranchez le câble ou le dongle, puis réessayez.",
+      "notFound": "Aucun micro AXIS-57 (« axis57 Wired » ou « axis57 2.4G ») trouvé. Rebranchez le câble ou le dongle, puis réessayez.",
       "unsupported": "Ce navigateur ne peut pas enregistrer de son.",
       "offline": "La moitié gauche n’est pas connectée.",
       "device": "Le clavier n’a pas allumé le micro.",
@@ -379,7 +379,7 @@
       "empty": "Le fichier est vide.",
       "size": "Ce n’est pas un fichier UF2 (taille incorrecte).",
       "magic": "Ce n’est pas un fichier UF2.",
-      "family": "Ce fichier UF2 n'est pas pour une puce axis57 (nRF52840 ou nRF52833).",
+      "family": "Ce fichier UF2 n'est pas pour une puce AXIS-57 (nRF52840 ou nRF52833).",
       "chip": "Ce fichier UF2 est pour une autre puce : cette carte a le {{chip}}. Utilisez le firmware de cette carte.",
       "sequence": "Ce fichier UF2 est endommagé.",
       "address": "Ce fichier écraserait le bootloader. Utilisez une image d’application (axis57-…uf2)."
@@ -558,7 +558,7 @@
       "a2": "La gauche est éteinte, en veille ou hors de portée. Allumez-la ou appuyez sur une de ses touches. Si les moitiés ont été appairées avec d’autres, appairez-les à nouveau (Connexion, les deux moitiés).",
       "q3": "L’app de dictée n’entend rien",
       "a3": "Vérifiez que l’app utilise le micro du canal actuel (« axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth ») et que le voyant micro est violet. En Bluetooth, axis57-mic doit tourner.",
-      "q4": "L’app n’affiche pas le micro axis57",
+      "q4": "L’app n’affiche pas le micro AXIS-57",
       "a4": "Certaines apps ne cherchent les micros qu’au démarrage. Quittez complètement l’app (aussi depuis la barre système) et rouvrez-la après le branchement.",
       "q5": "L’ordinateur voit le clavier mais ne se connecte pas en Bluetooth",
       "a5": "Le canal appartient à un autre ordinateur. Sur le clavier, maintenez #2 + 5 pendant 2 s, supprimez « axis57 » sur l’ordinateur, puis appairez à nouveau.",

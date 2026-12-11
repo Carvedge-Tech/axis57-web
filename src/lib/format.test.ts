@@ -16,7 +16,7 @@ describe('format', () => {
     expect(batteryTone(80)).toContain('ok')
   })
   it('names hardware', () => {
-    expect(hardwareName(1)).toBe('axis57 dongle')
+    expect(hardwareName(1)).toBe('AXIS-57 dongle')
     expect(hardwareName(99)).toBeNull()
   })
 })

@@ -27,5 +27,5 @@ test('language menu lists all ten', async ({ page }) => {
   await page.getByTestId('language-menu').click()
   for (const c of CODES) await expect(page.getByTestId(`lang-${c}`)).toBeVisible()
   await page.getByTestId('lang-ja').click()
-  await expect(page.getByRole('heading', { name: 'axis57 を接続' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'AXIS-57 を接続' })).toBeVisible()
 })
