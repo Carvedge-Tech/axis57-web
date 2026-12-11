@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest'
+import { DeviceStore } from './store'
+
+async function demo() {
+  const store = new DeviceStore(null)
+  await store.connectDemo({ latency: 1 })
+  return { store, mock: store.mock! }
+}
+
+const until = async (f: () => boolean) => {
+  for (let i = 0; i < 100 && !f(); i++) await new Promise((r) => setTimeout(r, 5))
+  expect(f()).toBe(true)
+}
+
+describe('DeviceStore key events', () => {
+  it('stays on while anyone uses them and goes off after the last release', async () => {
+    const { store, mock } = await demo()
+    const a = store.acquireKeyEvents()
+    const b = store.acquireKeyEvents()
+    await Promise.all([a.ready, b.ready])
+    expect(mock.keyEvents).toBe(true)
+
+    a.release()
+    a.release() // twice is harmless
+    await new Promise((r) => setTimeout(r, 20))
+    expect(mock.keyEvents).toBe(true)
+
+    b.release()
+    await until(() => !mock.keyEvents)
+  })
+
+  it('tracks the keys held and the layers', async () => {
+    const { store, mock } = await demo()
+    const k = store.acquireKeyEvents()
+    await k.ready
+    mock.pressKey(12, true)
+    mock.pressKey(56, true) // #1
+    await until(() => store.getKeySnapshot().down.size === 2)
+    expect(store.getKeySnapshot().layers & 0b10).toBeTruthy()
+    mock.pressKey(12, false)
+    mock.pressKey(56, false)
+    await until(() => store.getKeySnapshot().down.size === 0)
+    expect(store.getKeySnapshot().layers).toBe(1)
+    k.release()
+    expect(store.getKeySnapshot().down.size).toBe(0)
+  })
+
+  it('switches them on again after a reconnect', async () => {
+    const { store, mock } = await demo()
+    const k = store.acquireKeyEvents()
+    await k.ready
+    mock.holdBootloader = true
+    mock.onReboot!(0)
+    await until(() => store.getSnapshot().conn === 'reconnecting')
+    mock.keyEvents = false // a rebooted keyboard forgets it
+    await store.demoBoot()
+    await until(() => mock.keyEvents)
+    k.release()
+    await until(() => !mock.keyEvents)
+  })
+})

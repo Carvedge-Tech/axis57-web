@@ -31,6 +31,13 @@ const INITIAL: DeviceState = {
   error: null,
 }
 
+/** Keys held on the keyboard and its layer mask (bit 0 = base), from EVT_KEY. */
+export interface KeyState {
+  down: ReadonlySet<number>
+  layers: number
+}
+const KEYS_IDLE: KeyState = { down: new Set(), layers: 1 }
+
 const POLL_MS = 2000
 /** "axis57 2.4G": the BLE dongle. */
 const DONGLE_PID = 0x5704
@@ -43,6 +50,10 @@ export class DeviceStore {
   private poll: ReturnType<typeof setInterval> | null = null
   private unsubEvents: (() => void) | null = null
   private eventListeners = new Set<(e: DeviceEvent) => void>()
+  private keyUsers = 0
+  private keyOn: Promise<void> | null = null
+  private keyState: KeyState = KEYS_IDLE
+  private keyListeners = new Set<() => void>()
   /** The mock in demo mode (tests and the demo UI poke it). */
   mock: MockDongle | null = null
   /** Demo: the new dongle the pairing flow finds (created on first use). */
@@ -76,6 +87,54 @@ export class DeviceStore {
   onEvent(cb: (e: DeviceEvent) => void) {
     this.eventListeners.add(cb)
     return () => this.eventListeners.delete(cb)
+  }
+
+  // ---- key events: shared by the key tester and the overview ----------------------
+
+  /**
+   * Use EVT_KEY while the returned release() is not called. KEY_EVENTS is on
+   * while anyone uses it (switched on again after a reconnect) and off after
+   * the last release. @p ready settles with the first KEY_EVENTS request.
+   */
+  acquireKeyEvents(): { release: () => void; ready: Promise<void> } {
+    this.keyUsers++
+    const ready = this.keyUsers === 1 || !this.keyOn ? this.switchKeyEvents(true) : this.keyOn
+    let done = false
+    return {
+      ready,
+      release: () => {
+        if (done) return
+        done = true
+        if (--this.keyUsers === 0) void this.switchKeyEvents(false).catch(() => {})
+      },
+    }
+  }
+
+  subscribeKeys = (cb: () => void) => {
+    this.keyListeners.add(cb)
+    return () => this.keyListeners.delete(cb)
+  }
+  getKeySnapshot = () => this.keyState
+
+  private setKeys(k: KeyState) {
+    this.keyState = k
+    this.keyListeners.forEach((cb) => cb())
+  }
+
+  private switchKeyEvents(on: boolean): Promise<void> {
+    if (!on) {
+      this.keyOn = null
+      this.setKeys(KEYS_IDLE)
+    }
+    if (!this.client || this.state.conn !== 'connected') return Promise.resolve()
+    const req = this.client.request('KEY_EVENTS', { on }).then(() => {})
+    if (on) {
+      this.keyOn = req
+      req.catch(() => {
+        if (this.keyOn === req) this.keyOn = null
+      })
+    }
+    return req
   }
 
   /** The request client; throws when not connected. */
@@ -164,6 +223,8 @@ export class DeviceStore {
     }
     this.set({ conn: 'connected' })
     this.poll = setInterval(() => void this.refreshStatus(), POLL_MS)
+    // the keyboard forgets KEY_EVENTS on a new connection
+    if (this.keyUsers > 0) void this.switchKeyEvents(true).catch(() => {})
   }
 
   private async drop(conn: ConnState) {
@@ -173,6 +234,8 @@ export class DeviceStore {
     this.unsubEvents = null
     const c = this.client
     this.client = null
+    this.keyOn = null
+    if (this.keyState !== KEYS_IDLE) this.setKeys(KEYS_IDLE)
     this.set({ ...INITIAL, conn, demo: this.state.demo && conn !== 'idle' })
     await c?.close()
   }
@@ -260,6 +323,13 @@ export class DeviceStore {
       const next = [...this.state.info] as DeviceState['info']
       next[e.payload.target] = e.payload
       this.set({ info: next })
+    }
+    if (e.event === 'EVT_KEY' && this.keyUsers > 0) {
+      const { pos, pressed, layers } = e.payload
+      const down = new Set(this.keyState.down)
+      if (pressed) down.add(pos)
+      else down.delete(pos)
+      this.setKeys({ down, layers })
     }
     this.eventListeners.forEach((cb) => cb(e))
   }

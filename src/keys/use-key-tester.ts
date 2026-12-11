@@ -1,9 +1,10 @@
 /**
- * Key tester: asks the dongle for EVT_KEY and tracks which keys are down,
- * which were pressed at least once, and the active layers.
+ * Key tester: keeps key events on (shared with the overview, see
+ * DeviceStore.acquireKeyEvents) and tracks which keys were pressed at least
+ * once and how many presses there were.
  */
-import { useCallback, useEffect, useState } from 'react'
-import { useDeviceState, useDeviceStore } from '@/device/context'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useDeviceState, useDeviceStore, useKeyState } from '@/device/context'
 
 export interface KeyTesterState {
   on: boolean
@@ -13,55 +14,72 @@ export interface KeyTesterState {
   presses: number
 }
 
-const OFF: KeyTesterState = { on: false, down: new Set(), seen: new Set(), layers: 1, presses: 0 }
+const NONE: ReadonlySet<number> = new Set()
 
 export function useKeyTester(onError: (e: unknown) => void) {
   const store = useDeviceStore()
   const { conn } = useDeviceState()
-  const [st, setSt] = useState<KeyTesterState>(OFF)
+  const keys = useKeyState()
+  const [on, setOnState] = useState(false)
+  const [seen, setSeen] = useState<ReadonlySet<number>>(NONE)
+  const [presses, setPresses] = useState(0)
+  const release = useRef<(() => void) | null>(null)
 
+  // count presses from the events (the key state only says what is down now)
   useEffect(() => {
-    if (!st.on) return
+    if (!on) return
     const off = store.onEvent((e) => {
-      if (e.event !== 'EVT_KEY') return
-      const { pos, pressed, layers } = e.payload
-      setSt((s) => {
-        const down = new Set(s.down)
-        const seen = new Set(s.seen)
-        if (pressed) {
-          down.add(pos)
-          seen.add(pos)
-        } else down.delete(pos)
-        return { ...s, down, seen, layers, presses: s.presses + (pressed ? 1 : 0) }
-      })
+      if (e.event !== 'EVT_KEY' || !e.payload.pressed) return
+      const { pos } = e.payload
+      setSeen((s) => (s.has(pos) ? s : new Set(s).add(pos)))
+      setPresses((n) => n + 1)
     })
     return () => {
       off()
     }
-  }, [st.on, store])
+  }, [on, store])
 
-  useEffect(() => {
-    if (!st.on) return
-    return () => {
-      void store.device.request('KEY_EVENTS', { on: false }).catch(() => {})
-    }
-  }, [st.on, store])
+  // leaving the page releases the key events
+  useEffect(
+    () => () => {
+      release.current?.()
+      release.current = null
+    },
+    [],
+  )
 
   const setOn = useCallback(
-    async (on: boolean) => {
+    async (next: boolean) => {
+      release.current?.()
+      release.current = null
+      setSeen(NONE)
+      setPresses(0)
+      if (!next) {
+        setOnState(false)
+        return
+      }
+      const k = store.acquireKeyEvents()
+      release.current = k.release
       try {
-        await store.device.request('KEY_EVENTS', { on })
-        setSt(on ? { ...OFF, on: true } : OFF)
+        await k.ready
+        setOnState(true)
       } catch (e) {
+        k.release()
+        if (release.current === k.release) release.current = null
         onError(e)
       }
     },
     [store, onError],
   )
 
-  const resetSeen = useCallback(() => setSt((s) => ({ ...s, seen: new Set(), presses: 0 })), [])
+  const resetSeen = useCallback(() => {
+    setSeen(NONE)
+    setPresses(0)
+  }, [])
 
-  // the dongle forgets the tester after a reconnect
-  const live = st.on && conn === 'connected'
-  return { ...(live ? st : OFF), setOn, resetSeen }
+  const live = on && conn === 'connected'
+  const st: KeyTesterState = live
+    ? { on: true, down: keys.down, seen, layers: keys.layers, presses }
+    : { on: false, down: NONE, seen: NONE, layers: 1, presses: 0 }
+  return { ...st, setOn, resetSeen }
 }
