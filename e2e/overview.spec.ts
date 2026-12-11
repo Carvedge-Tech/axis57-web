@@ -31,3 +31,36 @@ test('bootloader asks for confirmation', async ({ page }) => {
   await expect(page.getByTestId('reconnecting')).toBeVisible()
   await expect(page.getByTestId('overview')).toBeVisible({ timeout: 5000 })
 })
+
+// Opacity of the first and the last cap of a sweep, read every frame.
+const peakOpacity = (sel: string) =>
+  `new Promise((done) => {
+    const peak = [0, 0]
+    const t0 = performance.now()
+    const f = () => {
+      const r = document.querySelectorAll(${JSON.stringify(sel)})
+      if (r.length) [r[0], r[r.length - 1]].forEach((e, i) => (peak[i] = Math.max(peak[i], +getComputedStyle(e).opacity)))
+      if (performance.now() - t0 < 2500) requestAnimationFrame(f)
+      else done(peak)
+    }
+    f()
+  })`
+
+test('identify sends a light across the half', async ({ page }) => {
+  await page.goto('/?demo')
+  await expect(page.getByTestId('half-0')).toContainText('Connected')
+  await page.getByTestId('identify-1').click()
+  const peak = (await page.evaluate(
+    peakOpacity('[data-testid=half-0] [data-testid=half-sweep] rect'),
+  )) as number[]
+  expect(Math.min(...peak)).toBeGreaterThan(0.3)
+})
+
+test('the connect page art sweeps', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('keyboard-art')).toBeVisible()
+  const peak = (await page.evaluate(
+    peakOpacity('[data-testid=keyboard-art] [data-testid=mic-slot]'),
+  )) as number[]
+  expect(peak[0]).toBeGreaterThan(0.6) // resting 0.4, lit 0.85
+})

@@ -22,7 +22,9 @@ const device = (page: ReactNode) => <RequireDevice>{page}</RequireDevice>
 export function AnimatedRoutes() {
   const location = useLocation()
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    // no initial={false}: framer passes it to every motion element inside the
+    // page, and their mount animations (sweeps, keyframe loops) would not play
+    <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
         data-testid="page"

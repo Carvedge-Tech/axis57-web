@@ -30,7 +30,7 @@ export function ConnectPage() {
         transition={{ duration: 0.4, ease: EASE }}
         className="w-full max-w-lg text-center"
       >
-        <KeyboardArt className="mx-auto w-full max-w-md" />
+        <KeyboardArt connecting={busy} className="mx-auto w-full max-w-md" />
         <h1 className="font-heading mt-8 mb-3 text-3xl font-semibold tracking-tight">{t('connect.title')}</h1>
         <p className="text-muted-foreground mx-auto mb-8 max-w-md leading-relaxed">{t('connect.body')}</p>
         <div className="flex flex-col items-center gap-3">
