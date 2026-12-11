@@ -1,5 +1,5 @@
 import { animate, motion, useReducedMotion } from 'framer-motion'
-import { BatteryCharging, Cpu, EllipsisVertical, Lightbulb, LogOut, Plug, RefreshCw, Usb } from 'lucide-react'
+import { BatteryCharging, Cpu, EllipsisVertical, Lightbulb, LogOut, Plug, RefreshCw } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -35,6 +35,7 @@ import { hardwareName } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLiveKeys } from '@/keys/use-live-keys'
 import { EASE, FLY_S, justConnected } from '@/lib/motion'
+import { DongleArt } from '@/components/device/dongle-art'
 import { flyFrom, peekHalf } from '@/components/device/fly'
 
 function useActions() {
@@ -275,7 +276,9 @@ function DongleCard({
   index: number
 }) {
   const { t } = useTranslation()
-  const { status } = useDeviceState()
+  const { status, connectedAt } = useDeviceState()
+  // greet only right after connecting through this dongle
+  const [greet] = useState(() => here && justConnected(connectedAt))
   const flags = status?.flags ?? 0
   const esb = status?.via == null // old ESB dongle: no BLE topology
   const shown = here && info?.present
@@ -305,10 +308,8 @@ function DongleCard({
         {here && <BoardMenu target={Target.DONGLE} />}
       </div>
       <div className="my-4 flex justify-center">
-        <div className="bg-foreground relative flex h-14 w-10 items-center justify-center rounded-xl shadow-sm">
-          <div className="bg-muted-foreground/60 absolute -top-2 h-3 w-5 rounded-sm" />
-          <Usb className="text-background size-5" />
-        </div>
+        {/* link null: firmware without slots, the one dongle the page runs through */}
+        <DongleArt active={link === Link.UP || link === null} greet={greet} className="h-16 w-auto" />
       </div>
       {(here || esb) && (
         <div className="divide-border/70 divide-y border-t">

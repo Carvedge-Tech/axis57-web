@@ -98,6 +98,11 @@ describe('Overview', () => {
         .map((h) => h.textContent),
     ).toEqual(['2.4G · Slot 4', '2.4G · Slot 6', '2.4G · Slot 9'])
     expect(screen.queryByTestId('dongle-card-6')).toBeNull() // offline: not shown
+    // every card draws the dongle, online
+    for (const slot of [3, 5, 8]) {
+      const art = within(screen.getByTestId(`dongle-card-${slot}`)).getByTestId('dongle-art')
+      expect(art).not.toHaveAttribute('data-inactive')
+    }
     // after the halves in the grid
     const grid = col.parentElement!
     expect([...grid.children].map((c) => c.getAttribute('data-testid'))).toEqual([
