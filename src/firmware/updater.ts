@@ -198,7 +198,7 @@ export class FirmwareUpdater {
     this.set({ loading: false, step: 'copy', error: gone ? null : 'stillThere' })
   }
 
-  /** The user restarted it by hand (reset button, ADJ key). */
+  /** The user restarted it by hand (ADJ key). */
   skipBootloader() {
     this.set({ step: 'copy', error: null })
   }
