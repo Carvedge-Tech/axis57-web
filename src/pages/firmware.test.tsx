@@ -32,12 +32,12 @@ async function serve(version = 'v0.3.0') {
   })
 }
 
-async function open(connect = true) {
+async function open(connect = true, via?: number) {
   await i18n.changeLanguage('en')
   window.location.hash = '#/firmware'
   const store = new DeviceStore(null)
   render(<App env={env} store={store} />)
-  if (connect) await store.connectDemo({ latency: 0 })
+  if (connect) await store.connectDemo({ latency: 0, via })
   await screen.findByTestId('firmware-page')
   return { store, mock: store.mock }
 }
@@ -73,10 +73,28 @@ describe('Firmware page', () => {
     await waitFor(() => expect(screen.getByTestId('fw-state-0')).toHaveTextContent('up to date'))
   })
 
+  it('lists only the board on USB: the dongle', async () => {
+    await serve()
+    await open()
+    expect(await screen.findByTestId('fw-row-0')).toBeInTheDocument()
+    expect(screen.queryByTestId('fw-row-1')).toBeNull()
+    expect(screen.queryByTestId('fw-row-2')).toBeNull()
+    expect(screen.getByTestId('fw-usb-only')).toBeInTheDocument()
+  })
+
+  it('the right half alone on USB can be updated', async () => {
+    await serve()
+    await open(true, 1)
+    expect(await screen.findByTestId('fw-row-2')).toBeInTheDocument()
+    expect(screen.queryByTestId('fw-row-0')).toBeNull()
+    expect(screen.queryByTestId('fw-row-1')).toBeNull()
+    await waitFor(() => expect(screen.getByTestId('fw-update-2')).toBeEnabled())
+  })
+
   it('rejects a wrong local file', async () => {
     await serve()
     await open()
-    await userEvent.click(screen.getByTestId('fw-update-1'))
+    await userEvent.click(screen.getByTestId('fw-update-0'))
     const input = await screen.findByTestId('fw-file')
     await userEvent.upload(input, new File([new Uint8Array(512)], 'notes.uf2'))
     expect(await screen.findByText('This is not a UF2 file.')).toBeInTheDocument()

@@ -11,8 +11,19 @@ import { imageFor, loadManifest, type FwFile, type FwManifest } from '@/firmware
 import { useFirmwareUpdater } from '@/firmware/updater'
 import { updateState, type UpdateState } from '@/firmware/version'
 import { hardwareName } from '@/lib/format'
-import { Hw, Link, Target } from '@/protocol/constants'
+import { Hw, Link, Target, Via } from '@/protocol/constants'
 import { cn } from '@/lib/utils'
+
+/** The board on this computer's USB, by the status' via field; null: firmware before it
+ * (all boards are listed then). Only that one can be updated here: its bootloader drive
+ * appears on this computer.
+ */
+function usbTarget(via: number | null | undefined): number | null {
+  if (via === Via.LEFT) return Target.LEFT
+  if (via === Via.RIGHT) return Target.RIGHT
+  if (via === Via.DONGLE) return Target.DONGLE
+  return null
+}
 
 /** Hardware of a board when it did not report it (old firmware): the axis57 boards. */
 const DEFAULT_HW = [Hw.DONGLE, Hw.LEFT, Hw.RIGHT]
@@ -43,13 +54,17 @@ export function FirmwarePage() {
   const manifest = useManifest()
   const [up, updater] = useFirmwareUpdater()
   const connected = conn === 'connected'
+  const onUsb = connected ? usbTarget(status?.via) : null
+  const targets = onUsb === null ? [Target.DONGLE, Target.LEFT, Target.RIGHT] : [onUsb]
 
   const row = (target: number) => {
     const i = info[target]
     const reported = !!i?.present
     const hw = reported && i.hw ? i.hw : DEFAULT_HW[target]
     const image = imageFor(manifest ?? null, hw)
-    const online = target === Target.DONGLE ? connected : status?.half[target - 1].link === Link.UP
+    const online =
+      target === onUsb ||
+      (onUsb === null && (target === Target.DONGLE ? connected : status?.half[target - 1].link === Link.UP))
     const state: UpdateState = reported ? updateState(i.version, manifest?.version) : 'unknown'
     const b = BADGE[state]
     const Icon = b.icon
@@ -122,9 +137,16 @@ export function FirmwarePage() {
             </span>
           </div>
           {connected ? (
-            <div className="bg-card ring-foreground/10 divide-border/70 divide-y rounded-2xl ring-1">
-              {[Target.DONGLE, Target.LEFT, Target.RIGHT].map(row)}
-            </div>
+            <>
+              <div className="bg-card ring-foreground/10 divide-border/70 divide-y rounded-2xl ring-1">
+                {targets.map(row)}
+              </div>
+              {onUsb !== null && (
+                <p className="text-muted-foreground mt-2 text-xs leading-relaxed" data-testid="fw-usb-only">
+                  {t('firmware.usbOnly')}
+                </p>
+              )}
+            </>
           ) : (
             <div className="bg-card ring-foreground/10 flex flex-col items-start gap-3 rounded-2xl p-5 ring-1 sm:flex-row sm:items-center">
               <Plug className="text-muted-foreground size-5 shrink-0" />

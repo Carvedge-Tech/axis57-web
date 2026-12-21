@@ -343,7 +343,8 @@
   "firmware": {
     "title": "Firmware",
     "description": "Comprueba las versiones de tus placas y actualízalas.",
-    "yours": "Tu teclado",
+    "yours": "Dispositivo conectado",
+    "usbOnly": "Aquí solo se puede actualizar el dispositivo conectado por USB a este ordenador. Para actualizar otra placa (la otra mitad o el dongle), conecta su cable USB a este ordenador y conéctate a ella.",
     "latest": "Última: {{version}} ({{date}})",
     "noBundle": "Este sitio no incluye firmware",
     "noBundleHint": "Esta copia del configurador se creó sin archivos de firmware. Descárgalos de las versiones publicadas del firmware.",

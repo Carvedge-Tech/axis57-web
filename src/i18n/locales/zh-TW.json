@@ -338,7 +338,8 @@
   "firmware": {
     "title": "韌體",
     "description": "檢視各塊板子的韌體版本並升級。",
-    "yours": "你的鍵盤",
+    "yours": "已連接的裝置",
+    "usbOnly": "只有用 USB 連著這台電腦的裝置能在這裡升級。要升級另一塊板（另一隻手或 dongle），把它的 USB 插到這台電腦上，再連接它。",
     "latest": "最新版本：{{version}}（{{date}}）",
     "noBundle": "本站點沒有附帶韌體",
     "noBundleHint": "這份設定工具構建時沒有附帶韌體檔案，請到韌體釋出頁下載。",

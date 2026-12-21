@@ -338,7 +338,8 @@
   "firmware": {
     "title": "固件",
     "description": "查看各块板子的固件版本并升级。",
-    "yours": "你的键盘",
+    "yours": "已连接的设备",
+    "usbOnly": "只有用 USB 连着这台电脑的设备能在这里升级。要升级另一块板（另一只手或 dongle），把它的 USB 插到这台电脑上，再连接它。",
     "latest": "最新版本：{{version}}（{{date}}）",
     "noBundle": "本站点没有附带固件",
     "noBundleHint": "这份配置工具构建时没有附带固件文件，请到固件发布页下载。",

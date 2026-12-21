@@ -338,7 +338,8 @@
   "firmware": {
     "title": "Firmware",
     "description": "Check the versions on your boards and update them.",
-    "yours": "Your keyboard",
+    "yours": "Connected device",
+    "usbOnly": "Only the device on this computer’s USB can be updated here. To update another board (the other half or the dongle), plug its USB cable into this computer and connect to it.",
     "latest": "Latest: {{version}} ({{date}})",
     "noBundle": "No firmware attached to this site",
     "noBundleHint": "This copy of the configurator was built without firmware files. Get them from the firmware releases.",

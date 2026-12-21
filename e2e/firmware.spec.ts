@@ -39,16 +39,16 @@ test.beforeEach(async ({ page }) => {
   )
 })
 
-test('firmware: update the right half in the demo', async ({ page }) => {
+test('firmware: update the board on USB (the dongle) in the demo', async ({ page }) => {
   await page.goto('/?demo#/firmware')
-  await expect(page.getByTestId('fw-state-2')).toHaveText('v0.3.0 available')
-  await page.getByTestId('fw-update-2').click()
+  await expect(page.getByTestId('fw-row-2')).toHaveCount(0)
+  await expect(page.getByTestId('fw-state-0')).toHaveText('v0.3.0 available')
+  await page.getByTestId('fw-update-0').click()
   await expect(page.getByTestId('fw-use-bundled')).toContainText('v0.3.0')
   await page.getByTestId('fw-next').click()
-  await expect(page.getByTestId('fw-dialog')).toContainText('USB cable')
   await page.getByTestId('fw-boot').click()
   await page.getByTestId('fw-pick-drive').click()
   await expect(page.getByTestId('fw-done')).toHaveAttribute('data-result', 'ok', { timeout: 8000 })
   await page.getByTestId('fw-close').click()
-  await expect(page.getByTestId('fw-state-2')).toHaveText('up to date')
+  await expect(page.getByTestId('fw-state-0')).toHaveText('up to date')
 })

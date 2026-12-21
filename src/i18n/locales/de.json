@@ -338,7 +338,8 @@
   "firmware": {
     "title": "Firmware",
     "description": "Prüfe die Versionen deiner Platinen und aktualisiere sie.",
-    "yours": "Deine Tastatur",
+    "yours": "Verbundenes Gerät",
+    "usbOnly": "Hier lässt sich nur das Gerät aktualisieren, das per USB an diesem Computer hängt. Für eine andere Platine (die andere Hälfte oder den Dongle) deren USB-Kabel hier einstecken und mit ihr verbinden.",
     "latest": "Aktuell: {{version}} ({{date}})",
     "noBundle": "Dieser Seite liegt keine Firmware bei",
     "noBundleHint": "Diese Kopie des Konfigurators wurde ohne Firmware-Dateien gebaut. Lade sie aus den Firmware-Releases.",

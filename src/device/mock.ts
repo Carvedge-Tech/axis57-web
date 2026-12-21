@@ -72,6 +72,8 @@ export interface MockOptions {
   dongles?: Record<number, number>
   /** Simulate battery drain and RSSI changes. */
   live?: boolean
+  /** The board on USB (status via): default the dongle. */
+  via?: number
 }
 
 type Handler = (args: Record<string, unknown>) => { status: StatusName; payload?: number[] }
@@ -134,6 +136,7 @@ export class MockDongle {
 
   constructor(opts: MockOptions = {}) {
     this.latency = opts.latency ?? 8
+    if (opts.via !== undefined) this.via = opts.via
     this.noSlots = !!opts.noSlots
     if (opts.maxDongles !== undefined) this.maxDongles = opts.maxDongles
     if (opts.dongles) {

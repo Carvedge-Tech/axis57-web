@@ -343,7 +343,8 @@
   "firmware": {
     "title": "Firmware",
     "description": "Vérifiez les versions de vos cartes et mettez-les à jour.",
-    "yours": "Votre clavier",
+    "yours": "Appareil connecté",
+    "usbOnly": "Seul l’appareil branché en USB sur cet ordinateur peut être mis à jour ici. Pour une autre carte (l’autre moitié ou le dongle), branchez son câble USB sur cet ordinateur et connectez-vous à elle.",
     "latest": "Dernière : {{version}} ({{date}})",
     "noBundle": "Aucun firmware joint à ce site",
     "noBundleHint": "Cette copie du configurateur a été construite sans fichiers de firmware. Récupérez-les dans les versions publiées du firmware.",
