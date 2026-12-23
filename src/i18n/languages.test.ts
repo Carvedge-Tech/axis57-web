@@ -53,6 +53,9 @@ describe('languages', () => {
       it('has no empty strings', () => {
         expect(loc.filter(([, v]) => v === '').map(([k]) => k)).toEqual([])
       })
+      it('does not expose component models', () => {
+        expect(loc.filter(([, v]) => /nrf|52833|52840|pro micro/i.test(v)).map(([k]) => k)).toEqual([])
+      })
       it('has every plural form the language uses', () => {
         const forms = new Intl.PluralRules(code).resolvedOptions().pluralCategories
         const keys = new Set(loc.map(([k]) => k))

@@ -15,8 +15,11 @@ describe('format', () => {
     expect(batteryTone(20)).toContain('warn')
     expect(batteryTone(80)).toContain('ok')
   })
-  it('names hardware', () => {
-    expect(hardwareName(1)).toBe('AXIS-57 dongle')
+  it('names hardware without exposing component models', () => {
+    expect(hardwareName(4)).toBe('AXIS-57 dongle')
+    for (const hw of [1, 2, 3, 4, 16, 17, 18, 19]) {
+      expect(hardwareName(hw) ?? '').not.toMatch(/nrf|52833|52840|pro micro/i)
+    }
     expect(hardwareName(99)).toBeNull()
   })
 })

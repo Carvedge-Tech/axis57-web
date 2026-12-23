@@ -20,16 +20,12 @@ import { fileURLToPath } from 'node:url'
 
 // Image name prefix -> target and hardware id (docs/CONFIG_PROTOCOL.md).
 export const IMAGES = {
-  'axis57-dongle': { target: 'dongle', hw: 1 },
-  'axis57-dongle833': { target: 'dongle', hw: 4 },
-  'promicro-dongle': { target: 'dongle', hw: 3 },
+  'axis57-dongle': { target: 'dongle', hw: 4 },
   'axis57-left': { target: 'left', hw: 16 },
   'axis57-right': { target: 'right', hw: 17 },
-  'promicro-left': { target: 'left', hw: 18 },
-  'promicro-right': { target: 'right', hw: 19 },
 }
 
-const REQUIRED = ['axis57-dongle833', 'axis57-left', 'axis57-right']
+const REQUIRED = Object.keys(IMAGES)
 const FORMAL_VERSION = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const RELEASE_DATE = /^\d{4}-\d{2}-\d{2}$/
 

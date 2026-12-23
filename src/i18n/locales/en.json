@@ -377,8 +377,8 @@
       "empty": "The file is empty.",
       "size": "This is not a UF2 file (its size is wrong).",
       "magic": "This is not a UF2 file.",
-      "family": "This UF2 file is not for an AXIS-57 chip (nRF52840 or nRF52833).",
-      "chip": "This UF2 file is for another chip: this board has the {{chip}}. Use the image for this board.",
+      "family": "This is not an AXIS-57 firmware file.",
+      "chip": "This firmware file is for another AXIS-57 board. Use the file for this board.",
       "sequence": "This UF2 file is damaged.",
       "address": "This file would overwrite the bootloader. Use an application image (axis57-…uf2)."
     },

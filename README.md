@@ -89,7 +89,7 @@ node scripts/firmware-manifest.mjs DIR # a specific release directory
 ```
 
 The source directory must contain `SHA256SUMS` and the required current-version
-UF2 images (`axis57-dongle833`, `axis57-left`, and `axis57-right`). The script
+UF2 images (`axis57-dongle`, `axis57-left`, and `axis57-right`). The script
 rejects non-release versions, missing images, mixed versions, empty files and
 checksum mismatches. It copies only known UF2 images and writes `manifest.json`
 with version, date, hardware id, size and SHA-256. Without a manifest the page

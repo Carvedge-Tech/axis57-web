@@ -88,15 +88,9 @@ export const BATTERY_UNKNOWN = 0xff
 
 export const Hw = {
   UNKNOWN: 0,
-  DONGLE: 1,
-  PCA10059: 2,
-  PROMICRO_DONGLE: 3,
-  /** axis57 dongle with the nRF52833 (QFN40) */
-  DONGLE833: 4,
+  DONGLE: 4,
   LEFT: 16,
   RIGHT: 17,
-  PROMICRO_LEFT: 18,
-  PROMICRO_RIGHT: 19,
 } as const
 
 export const Cap = { SETTINGS: 1, KEYMAP: 2, KEY_EVENTS: 4, MIC_TEST: 8, SYNC: 16, PAIR: 32 } as const

@@ -6,7 +6,7 @@ describe('UF2 drive', () => {
   it('picks a UF2 bootloader drive and reads its board id', async () => {
     const d = memoryDrive(() => {})
     const p = await pickDrive(async () => d)
-    expect(p.boardId).toBe('nRF52840-axis57-demo')
+    expect(p.boardId).toBe('AXIS57-demo')
   })
   it('refuses a folder that is not a UF2 drive, and reports a cancelled picker', async () => {
     const notUf2: Drive = {

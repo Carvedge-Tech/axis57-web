@@ -40,7 +40,7 @@ export class DriveError extends Error {
 
 export interface PickedDrive {
   drive: Drive
-  /** INFO_UF2.TXT, e.g. "UF2 Bootloader 0.11.0 ... Board-ID: nRF52840-nicenano" */
+  /** INFO_UF2.TXT, including the bootloader's Board-ID line. */
   info: string
   boardId: string | null
 }
@@ -107,7 +107,7 @@ export async function writeImage(
 /** In-memory UF2 drive (demo mode, tests). @p onWrite gets the written file. */
 export function memoryDrive(
   onWrite: (data: Uint8Array) => void,
-  info = 'UF2 Bootloader 0.11.0\nModel: axis57 (demo)\nBoard-ID: nRF52840-axis57-demo\n',
+  info = 'UF2 Bootloader 0.11.0\nModel: axis57 (demo)\nBoard-ID: AXIS57-demo\n',
 ): Drive {
   return {
     name: 'NICENANO',

@@ -16,7 +16,7 @@ const resp = (body: unknown, ok = true) =>
     arrayBuffer: async () => (body as Uint8Array).buffer,
   }) as unknown as Response
 
-const REQUIRED = ['axis57-dongle833', 'axis57-left', 'axis57-right']
+const REQUIRED = ['axis57-dongle', 'axis57-left', 'axis57-right']
 const sum = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
 
 function release(version = 'v0.3.3', extra: Record<string, string | Buffer> = {}, sums?: string) {
@@ -40,8 +40,8 @@ function release(version = 'v0.3.3', extra: Record<string, string | Buffer> = {}
 describe('firmware manifest build', () => {
   it('strictly verifies and deterministically lists a formal release', () => {
     const dir = release('v0.3.3', {
-      'promicro-right-v0.3.3.uf2': 'promicro right',
-      'promicro-left-v0.3.3.uf2': 'promicro left',
+      'retired-right-v0.3.3.uf2': 'retired right',
+      'retired-left-v0.3.3.uf2': 'retired left',
       'axis57-left-v0.3.3.hex': 'not public',
       'notes.txt': 'not public',
     })
@@ -54,9 +54,9 @@ describe('firmware manifest build', () => {
         {
           target: 'dongle',
           hw: 4,
-          name: 'axis57-dongle833-v0.3.3.uf2',
-          size: 22,
-          sha256: sum('axis57-dongle833 image'),
+          name: 'axis57-dongle-v0.3.3.uf2',
+          size: 19,
+          sha256: sum('axis57-dongle image'),
         },
         {
           target: 'left',
@@ -71,20 +71,6 @@ describe('firmware manifest build', () => {
           name: 'axis57-right-v0.3.3.uf2',
           size: 18,
           sha256: sum('axis57-right image'),
-        },
-        {
-          target: 'left',
-          hw: 18,
-          name: 'promicro-left-v0.3.3.uf2',
-          size: 13,
-          sha256: sum('promicro left'),
-        },
-        {
-          target: 'right',
-          hw: 19,
-          name: 'promicro-right-v0.3.3.uf2',
-          size: 14,
-          sha256: sum('promicro right'),
         },
       ],
     })
@@ -166,7 +152,7 @@ describe('firmware manifest client', () => {
         {
           target: 'dongle',
           hw: 4,
-          name: 'axis57-dongle833-v0.2.0.uf2',
+          name: 'axis57-dongle-v0.2.0.uf2',
           size: 3,
           sha256: 'a'.repeat(64),
         },
@@ -175,7 +161,7 @@ describe('firmware manifest client', () => {
     expect(await loadManifest(async () => resp(manifest))).toEqual(manifest)
     expect(await loadManifest(async () => resp(null, false))).toBeNull()
     expect(await loadManifest(async () => resp({ version: 1 }))).toBeNull()
-    expect(imageFor(manifest, 4)?.name).toBe('axis57-dongle833-v0.2.0.uf2')
+    expect(imageFor(manifest, 4)?.name).toBe('axis57-dongle-v0.2.0.uf2')
     expect(imageFor(manifest, 16)).toBeNull()
     await expect(
       loadManifest(async () =>

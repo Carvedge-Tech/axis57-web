@@ -5,7 +5,7 @@ import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
 import { sha256Hex, type FwManifest } from '@/firmware/manifest'
-import { makeUf2 } from '@/firmware/uf2'
+import { DONGLE_FAMILY, makeUf2 } from '@/firmware/uf2'
 import { firmwareUpdater } from '@/firmware/updater'
 
 const env = {
@@ -15,22 +15,45 @@ const env = {
     'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36',
 }
 
-const IMG = makeUf2(8)
+const HALF_IMG = makeUf2(8)
+const DONGLE_IMG = makeUf2(8, 0x1000, DONGLE_FAMILY)
 
 async function serve(version = 'v0.3.0') {
-  const sha = await sha256Hex(IMG)
+  const halfSha = await sha256Hex(HALF_IMG)
+  const dongleSha = await sha256Hex(DONGLE_IMG)
   const files = [
-    { target: 'dongle', hw: 1, name: `axis57-dongle-${version}.uf2`, size: IMG.length, sha256: sha },
-    { target: 'left', hw: 16, name: `axis57-left-${version}.uf2`, size: IMG.length, sha256: sha },
-    { target: 'right', hw: 17, name: `axis57-right-${version}.uf2`, size: IMG.length, sha256: sha },
+    {
+      target: 'dongle',
+      hw: 4,
+      name: `axis57-dongle-${version}.uf2`,
+      size: DONGLE_IMG.length,
+      sha256: dongleSha,
+    },
+    {
+      target: 'left',
+      hw: 16,
+      name: `axis57-left-${version}.uf2`,
+      size: HALF_IMG.length,
+      sha256: halfSha,
+    },
+    {
+      target: 'right',
+      hw: 17,
+      name: `axis57-right-${version}.uf2`,
+      size: HALF_IMG.length,
+      sha256: halfSha,
+    },
   ]
   const m: FwManifest = { version, date: '2026-11-28', files: files as FwManifest['files'] }
   vi.stubGlobal('fetch', async (url: string) => {
     if (url.endsWith('manifest.json')) return { ok: true, json: async () => m } as Response
-    if (url.endsWith('.uf2')) return { ok: true, arrayBuffer: async () => IMG.slice().buffer } as Response
+    if (url.endsWith('.uf2')) {
+      const image = url.includes('axis57-dongle-') ? DONGLE_IMG : HALF_IMG
+      return { ok: true, arrayBuffer: async () => image.slice().buffer } as Response
+    }
     return { ok: false, status: 404 } as Response
   })
-  return sha
+  return halfSha
 }
 
 async function open(connect = true, via?: number) {

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { DeviceStore } from '@/device/store'
 import { Hw, Link, Target } from '@/protocol/constants'
 import { memoryDrive } from './drive'
-import { makeUf2, NRF52833_FAMILY } from './uf2'
+import { makeUf2, DONGLE_FAMILY } from './uf2'
 import { firmwareUpdater } from './updater'
 
 async function setup() {
@@ -47,7 +47,7 @@ describe('firmware updater', () => {
     expect(up.getSnapshot()).toMatchObject({ result: 'ok', newVersion: 'v0.2.1' })
   })
 
-  it('refuses a file that is not an nRF52840 UF2', async () => {
+  it('refuses a file that is not valid AXIS-57 firmware', async () => {
     const { up } = await setup()
     up.begin(Target.DONGLE, { connected: true, fromVersion: null })
     up.setImage({ ...img(), data: new Uint8Array(512) })
@@ -58,10 +58,10 @@ describe('firmware updater', () => {
 
   it('refuses an image for the other chip of the dongle', async () => {
     const { up } = await setup()
-    up.begin(Target.DONGLE, { connected: true, fromVersion: null, hw: Hw.DONGLE833 })
-    up.setImage(img()) // nRF52840 image
+    up.begin(Target.DONGLE, { connected: true, fromVersion: null, hw: Hw.DONGLE })
+    up.setImage(img()) // keyboard-half image
     expect(up.getSnapshot()).toMatchObject({ image: null, imageError: 'chip' })
-    up.setImage({ ...img(), data: makeUf2(4, 0x1000, NRF52833_FAMILY) })
+    up.setImage({ ...img(), data: makeUf2(4, 0x1000, DONGLE_FAMILY) })
     expect(up.getSnapshot().imageError).toBeNull()
   })
 

@@ -5,40 +5,45 @@ test.use({ locale: 'en-US' })
 
 let imageSha256 = ''
 
-/** A tiny valid nRF52840 UF2 (same layout as src/firmware/uf2.ts makeUf2). */
-function uf2(n: number): Buffer {
+/** A tiny valid keyboard-half UF2 (same layout as src/firmware/uf2.ts makeUf2). */
+function uf2(n: number, start = 0x26000, family = 2913282112): Buffer {
   const b = Buffer.alloc(n * 512)
   for (let i = 0; i < n; i++) {
     const o = i * 512
     b.writeUInt32LE(0x0a324655, o)
     b.writeUInt32LE(0x9e5d5157, o + 4)
     b.writeUInt32LE(0x2000, o + 8)
-    b.writeUInt32LE(0x26000 + 256 * i, o + 12)
+    b.writeUInt32LE(start + 256 * i, o + 12)
     b.writeUInt32LE(256, o + 16)
     b.writeUInt32LE(i, o + 20)
     b.writeUInt32LE(n, o + 24)
-    b.writeUInt32LE(0xada52840, o + 28)
+    b.writeUInt32LE(family, o + 28)
     b.writeUInt32LE(0x0ab16f30, o + 508)
   }
   return b
 }
 
 test.beforeEach(async ({ page }) => {
-  const img = uf2(16)
-  imageSha256 = createHash('sha256').update(img).digest('hex')
-  const files = ['dongle', 'left', 'right'].map((t, i) => ({
-    target: t,
-    hw: [1, 16, 17][i],
-    name: `axis57-${t}-v0.3.0.uf2`,
-    size: img.length,
-    sha256: imageSha256,
-  }))
+  const halfImage = uf2(16)
+  const dongleImage = uf2(16, 0x1000, 1646171002)
+  imageSha256 = createHash('sha256').update(halfImage).digest('hex')
+  const files = ['dongle', 'left', 'right'].map((t, i) => {
+    const image = i === 0 ? dongleImage : halfImage
+    return {
+      target: t,
+      hw: [4, 16, 17][i],
+      name: `axis57-${t}-v0.3.0.uf2`,
+      size: image.length,
+      sha256: createHash('sha256').update(image).digest('hex'),
+    }
+  })
   await page.route('**/firmware/manifest.json', (r) =>
     r.fulfill({ json: { version: 'v0.3.0', date: '2026-11-28', files } }),
   )
-  await page.route('**/firmware/*.uf2', (r) =>
-    r.fulfill({ body: img, contentType: 'application/octet-stream' }),
-  )
+  await page.route('**/firmware/*.uf2', (r) => {
+    const image = r.request().url().includes('axis57-dongle-') ? dongleImage : halfImage
+    return r.fulfill({ body: image, contentType: 'application/octet-stream' })
+  })
 })
 
 test('firmware: update the board on USB (the dongle) in the demo', async ({ page }) => {
