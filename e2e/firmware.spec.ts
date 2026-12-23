@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test'
 
 test.use({ locale: 'en-US' })
 
+let imageSha256 = ''
+
 /** A tiny valid nRF52840 UF2 (same layout as src/firmware/uf2.ts makeUf2). */
 function uf2(n: number): Buffer {
   const b = Buffer.alloc(n * 512)
@@ -23,13 +25,13 @@ function uf2(n: number): Buffer {
 
 test.beforeEach(async ({ page }) => {
   const img = uf2(16)
-  const sha256 = createHash('sha256').update(img).digest('hex')
+  imageSha256 = createHash('sha256').update(img).digest('hex')
   const files = ['dongle', 'left', 'right'].map((t, i) => ({
     target: t,
     hw: [1, 16, 17][i],
     name: `axis57-${t}-v0.3.0.uf2`,
     size: img.length,
-    sha256,
+    sha256: imageSha256,
   }))
   await page.route('**/firmware/manifest.json', (r) =>
     r.fulfill({ json: { version: 'v0.3.0', date: '2026-11-28', files } }),
@@ -43,6 +45,13 @@ test('firmware: update the board on USB (the dongle) in the demo', async ({ page
   await page.goto('/?demo#/firmware')
   await expect(page.getByTestId('fw-row-2')).toHaveCount(0)
   await expect(page.getByTestId('fw-state-0')).toHaveText('v0.3.0 available')
+  const download = page.getByTestId('fw-download-axis57-left-v0.3.0.uf2')
+  await expect(download).toHaveAttribute('href', '/firmware/axis57-left-v0.3.0.uf2')
+  await expect(page.getByTestId('fw-sha256-axis57-left-v0.3.0.uf2')).toHaveText(imageSha256)
+  await expect(page.getByTestId('fw-release-page')).toHaveAttribute(
+    'href',
+    'https://github.com/Carvedge-Tech/axis57-web/releases/tag/firmware-latest',
+  )
   await page.getByTestId('fw-update-0').click()
   await expect(page.getByTestId('fw-use-bundled')).toContainText('v0.3.0')
   await page.getByTestId('fw-next').click()

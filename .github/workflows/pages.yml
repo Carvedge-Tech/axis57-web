@@ -1,20 +1,22 @@
-# Build and test the configurator, then publish it on GitHub Pages.
-# Enable once: repository Settings -> Pages -> Source: GitHub Actions.
-# Firmware files: put a firmware release (axis57-fw scripts/release.sh output,
-# the dist/<version> directory) in firmware-release/ of this repository, or
-# leave it out and the site says it has no firmware attached.
+# Build and test the configurator, attach the verified public firmware mirror,
+# then publish the complete static site on GitHub Pages.
 name: Pages
 
 on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      firmware_version:
+        description: Expected formal firmware version (vX.Y.Z); empty accepts the mirror metadata
+        required: false
+        type: string
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# A newer web push or firmware publication supersedes a build that has not deployed.
+# A failed replacement never changes the last successful Pages deployment.
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -38,23 +40,69 @@ jobs:
       - run: npm run test:e2e
         env:
           CI: '1'
-      # last: the e2e server builds with base '/' into the same dist/
-      - name: Bundle firmware
+
+      # firmware-latest is a public Release in this repository. The private
+      # firmware repository publishes only approved UF2 files, reduced
+      # SHA256SUMS and non-sensitive version/date metadata to it.
+      - name: Download the public firmware mirror
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          rel=$(ls -d firmware-release/v* 2>/dev/null | sort -V | tail -1 || true)
-          if [ -n "$rel" ]; then node scripts/firmware-manifest.mjs "$rel"; else echo "no firmware release"; fi
+          set -euo pipefail
+          rm -rf firmware-release
+          mkdir firmware-release
+          gh release download firmware-latest \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir firmware-release \
+            --pattern '*.uf2' \
+            --pattern 'SHA256SUMS-v*' \
+            --pattern 'firmware-release-v*.json'
+
+      - name: Verify and bundle the mirrored firmware
+        env:
+          EXPECTED_FIRMWARE_VERSION: ${{ inputs.firmware_version }}
+        run: |
+          set -euo pipefail
+          mapfile -t metadata < <(find firmware-release -maxdepth 1 -type f \
+            -name 'firmware-release-v*.json' -print)
+          if [[ ${#metadata[@]} -ne 1 ]]; then
+            echo "firmware-latest must contain exactly one version metadata asset" >&2
+            exit 1
+          fi
+          version=$(jq -er '.version | select(test("^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"))' \
+            "${metadata[0]}")
+          date=$(jq -er '.date | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))' \
+            "${metadata[0]}")
+          test "$(basename "${metadata[0]}")" = "firmware-release-$version.json"
+          sums="firmware-release/SHA256SUMS-$version"
+          test -s "$sums"
+          cp "$sums" firmware-release/SHA256SUMS
+          if [[ -n "${EXPECTED_FIRMWARE_VERSION:-}" && "$version" != "$EXPECTED_FIRMWARE_VERSION" ]]; then
+            echo "firmware mirror is $version, expected $EXPECTED_FIRMWARE_VERSION" >&2
+            exit 1
+          fi
+          node scripts/firmware-manifest.mjs firmware-release \
+            --version "$version" --date "$date"
+
+      # Playwright builds with base '/' into dist, so the final Pages build is last.
       - name: Build
         run: npm run build
         env:
-          # project pages live under /<repository>/
           BASE_URL: /${{ github.event.repository.name }}/
-      - name: Check the asset paths
-        run: grep -q 'src="/${{ github.event.repository.name }}/assets/' dist/index.html
+      - name: Check the asset paths and firmware payload
+        run: |
+          set -euo pipefail
+          grep -q 'src="/${{ github.event.repository.name }}/assets/' dist/index.html
+          test -s dist/firmware/manifest.json
+          jq -e '.files | length >= 3' dist/firmware/manifest.json >/dev/null
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:

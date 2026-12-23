@@ -355,6 +355,8 @@
     "update": "更新…",
     "install": "インストール…",
     "download": "ダウンロード",
+    "sha256": "SHA-256",
+    "releasePage": "予備ダウンロードページ",
     "manualTitleSection": "すべてのファームウェアファイル",
     "manualIntro": "まだここに接続できないボード（古いファームウェア、Bluetooth モード）用、または保存用です。「インストール」は、ブートローダー状態のボードにファイルをコピーします。",
     "dialogTitle": "{{who}}を更新",

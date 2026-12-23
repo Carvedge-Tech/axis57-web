@@ -355,6 +355,8 @@
     "update": "升級…",
     "install": "安裝…",
     "download": "下載",
+    "sha256": "SHA-256",
+    "releasePage": "備用下載頁",
     "manualTitleSection": "所有韌體檔案",
     "manualIntro": "用於暫時連不上這裡的板子（舊韌體、藍牙模式），或者留一份備份。「安裝」會把檔案複製到處於 bootloader 的板子上。",
     "dialogTitle": "升級{{who}}",

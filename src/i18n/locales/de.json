@@ -355,6 +355,8 @@
     "update": "Aktualisieren…",
     "install": "Installieren…",
     "download": "Herunterladen",
+    "sha256": "SHA-256",
+    "releasePage": "Alternative Downloadseite",
     "manualTitleSection": "Alle Firmware-Dateien",
     "manualIntro": "Für Platinen, die sich hier noch nicht verbinden können (ältere Firmware, Bluetooth-Modus), oder zum Aufbewahren. „Installieren“ kopiert die Datei auf eine Platine im Bootloader.",
     "dialogTitle": "{{who}} aktualisieren",

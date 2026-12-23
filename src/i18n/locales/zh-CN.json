@@ -355,6 +355,8 @@
     "update": "升级…",
     "install": "安装…",
     "download": "下载",
+    "sha256": "SHA-256",
+    "releasePage": "备用下载页",
     "manualTitleSection": "所有固件文件",
     "manualIntro": "用于暂时连不上这里的板子（旧固件、蓝牙模式），或者留一份备份。“安装”会把文件拷到处于 bootloader 的板子上。",
     "dialogTitle": "升级{{who}}",

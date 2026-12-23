@@ -360,6 +360,8 @@
     "update": "Mettre à jour…",
     "install": "Installer…",
     "download": "Télécharger",
+    "sha256": "SHA-256",
+    "releasePage": "Page de téléchargement de secours",
     "manualTitleSection": "Tous les fichiers de firmware",
     "manualIntro": "Pour les cartes qui ne peuvent pas encore se connecter ici (ancien firmware, mode Bluetooth) ou pour en garder une copie. « Installer » copie le fichier sur une carte en bootloader.",
     "dialogTitle": "Mettre à jour : {{who}}",

@@ -355,6 +355,8 @@
     "update": "Update…",
     "install": "Install…",
     "download": "Download",
+    "sha256": "SHA-256",
+    "releasePage": "Backup download page",
     "manualTitleSection": "All firmware files",
     "manualIntro": "For boards that can't connect here yet (older firmware, Bluetooth mode) or to keep a copy. Install copies the file onto a board in its bootloader.",
     "dialogTitle": "Update {{who}}",

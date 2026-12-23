@@ -18,17 +18,52 @@ export interface FwManifest {
 export const TARGET_OF_ID: FwTarget[] = ['dongle', 'left', 'right']
 
 const BASE = `${import.meta.env.BASE_URL}firmware/`
+const FORMAL_VERSION = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
+const RELEASE_DATE = /^\d{4}-\d{2}-\d{2}$/
+const SAFE_UF2_NAME = /^[A-Za-z0-9._-]+\.uf2$/
+
+function validDate(value: string) {
+  if (!RELEASE_DATE.test(value)) return false
+  const parsed = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value
+}
 
 function valid(m: unknown): m is FwManifest {
   const o = m as FwManifest
-  return (
-    !!o &&
-    typeof o.version === 'string' &&
-    Array.isArray(o.files) &&
-    o.files.every(
-      (f) => typeof f.name === 'string' && typeof f.hw === 'number' && /^[0-9a-f]{64}$/.test(f.sha256),
-    )
-  )
+  if (
+    !o ||
+    typeof o.version !== 'string' ||
+    !FORMAL_VERSION.test(o.version) ||
+    typeof o.date !== 'string' ||
+    !validDate(o.date) ||
+    !Array.isArray(o.files) ||
+    !o.files.length
+  ) {
+    return false
+  }
+  const names = new Set<string>()
+  const hardware = new Set<number>()
+  return o.files.every((f) => {
+    if (
+      !f ||
+      !['dongle', 'left', 'right'].includes(f.target) ||
+      !Number.isSafeInteger(f.hw) ||
+      f.hw < 0 ||
+      typeof f.name !== 'string' ||
+      !SAFE_UF2_NAME.test(f.name) ||
+      !f.name.endsWith(`-${o.version}.uf2`) ||
+      !Number.isSafeInteger(f.size) ||
+      f.size <= 0 ||
+      !/^[0-9a-f]{64}$/.test(f.sha256) ||
+      names.has(f.name) ||
+      hardware.has(f.hw)
+    ) {
+      return false
+    }
+    names.add(f.name)
+    hardware.add(f.hw)
+    return true
+  })
 }
 
 /** null when the site was built without firmware. */
@@ -58,6 +93,7 @@ export async function fetchImage(f: FwFile, fetcher: typeof fetch = fetch): Prom
   const r = await fetcher(`${BASE}${f.name}`)
   if (!r.ok) throw new Error(`download failed: ${r.status}`)
   const data = new Uint8Array(await r.arrayBuffer())
+  if (data.length !== f.size) throw new Error(`size mismatch: expected ${f.size}, got ${data.length}`)
   if ((await sha256Hex(data)) !== f.sha256) throw new Error('checksum mismatch')
   return data
 }

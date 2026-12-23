@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpCircle, CheckCircle2, Cpu, Download, HelpCircle, Plug } from 'lucide-react'
+import { ArrowUpCircle, CheckCircle2, Cpu, Download, ExternalLink, HelpCircle, Plug } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { UpdateDialog } from '@/components/firmware/update-dialog'
@@ -13,6 +13,8 @@ import { updateState, type UpdateState } from '@/firmware/version'
 import { hardwareName } from '@/lib/format'
 import { Hw, Link, Target, Via } from '@/protocol/constants'
 import { cn } from '@/lib/utils'
+
+const PUBLIC_RELEASE_URL = 'https://github.com/Carvedge-Tech/axis57-web/releases/tag/firmware-latest'
 
 /** The board on this computer's USB, by the status' via field; null: firmware before it
  * (all boards are listed then). Only that one can be updated here: its bootloader drive
@@ -161,8 +163,25 @@ export function FirmwarePage() {
         </section>
 
         <section>
-          <h2 className="font-heading mb-1 text-[15px] font-semibold">{t('firmware.manualTitleSection')}</h2>
-          <p className="text-muted-foreground mb-3 text-sm leading-relaxed">{t('firmware.manualIntro')}</p>
+          <div className="mb-3 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-heading mb-1 text-[15px] font-semibold">
+                {t('firmware.manualTitleSection')}
+              </h2>
+              <p className="text-muted-foreground text-sm leading-relaxed">{t('firmware.manualIntro')}</p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              nativeButton={false}
+              render={
+                <a href={PUBLIC_RELEASE_URL} target="_blank" rel="noreferrer" data-testid="fw-release-page" />
+              }
+            >
+              <ExternalLink />
+              {t('firmware.releasePage')}
+            </Button>
+          </div>
           {files.length ? (
             <div className="bg-card ring-foreground/10 divide-border/70 divide-y rounded-2xl ring-1">
               {(['dongle', 'left', 'right'] as const).flatMap((tg) =>
@@ -173,16 +192,29 @@ export function FirmwarePage() {
                     data-testid={`fw-file-${f.name}`}
                   >
                     <Cpu className="text-muted-foreground size-4 shrink-0" />
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-[1_1_20rem]">
                       <div className="truncate text-sm font-medium">{f.name}</div>
                       <div className="text-muted-foreground text-xs">
                         {hardwareName(f.hw)} · {Math.round(f.size / 1024)} KB
+                      </div>
+                      <div className="text-muted-foreground mt-1 text-[10px] leading-relaxed">
+                        <span>{t('firmware.sha256')}:</span>{' '}
+                        <code className="break-all font-mono" data-testid={`fw-sha256-${f.name}`}>
+                          {f.sha256}
+                        </code>
                       </div>
                     </div>
                     <Button
                       variant="ghost"
                       size="sm"
-                      render={<a href={`${import.meta.env.BASE_URL}firmware/${f.name}`} download />}
+                      nativeButton={false}
+                      render={
+                        <a
+                          href={`${import.meta.env.BASE_URL}firmware/${f.name}`}
+                          download
+                          data-testid={`fw-download-${f.name}`}
+                        />
+                      }
                     >
                       <Download />
                       {t('firmware.download')}

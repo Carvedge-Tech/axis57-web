@@ -355,6 +355,8 @@
     "update": "업데이트…",
     "install": "설치…",
     "download": "다운로드",
+    "sha256": "SHA-256",
+    "releasePage": "백업 다운로드 페이지",
     "manualTitleSection": "모든 펌웨어 파일",
     "manualIntro": "아직 여기에 연결할 수 없는 보드(오래된 펌웨어, 블루투스 모드)용이거나 보관용입니다. “설치”는 부트로더 상태의 보드에 파일을 복사합니다.",
     "dialogTitle": "{{who}} 업데이트",

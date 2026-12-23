@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -15,44 +16,190 @@ const resp = (body: unknown, ok = true) =>
     arrayBuffer: async () => (body as Uint8Array).buffer,
   }) as unknown as Response
 
-describe('firmware manifest', () => {
-  it('is built from a release directory', () => {
-    const d = path.join(mkdtempSync(path.join(tmpdir(), 'fw-')), 'v0.2.0')
-    mkdirSync(d)
-    writeFileSync(path.join(d, 'axis57-dongle-v0.2.0.uf2'), 'abc')
-    writeFileSync(path.join(d, 'axis57-dongle833-v0.2.0.uf2'), 'y')
-    writeFileSync(path.join(d, 'axis57-left-v0.2.0.uf2'), 'x')
-    writeFileSync(path.join(d, 'pca10059-dongle-v0.2.0.hex'), 'hex only') // not a UF2
-    writeFileSync(path.join(d, 'axis57-right-v0.1.0.uf2'), 'old') // other version
-    const m = buildManifest(d)
-    expect(m.version).toBe('v0.2.0')
-    expect(m.files.map((f: { name: string; hw: number }) => [f.name, f.hw])).toEqual([
-      ['axis57-dongle-v0.2.0.uf2', 1],
-      ['axis57-dongle833-v0.2.0.uf2', 4],
-      ['axis57-left-v0.2.0.uf2', 16],
-    ])
-    expect(m.files[0].sha256).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')
+const REQUIRED = ['axis57-dongle833', 'axis57-left', 'axis57-right']
+const sum = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
+
+function release(version = 'v0.3.3', extra: Record<string, string | Buffer> = {}, sums?: string) {
+  const dir = path.join(mkdtempSync(path.join(tmpdir(), 'fw-')), version)
+  mkdirSync(dir)
+  const files: Record<string, string | Buffer> = Object.fromEntries(
+    REQUIRED.map((name) => [`${name}-${version}.uf2`, `${name} image`]),
+  )
+  Object.assign(files, extra)
+  for (const [name, data] of Object.entries(files)) writeFileSync(path.join(dir, name), data)
+  writeFileSync(
+    path.join(dir, 'SHA256SUMS'),
+    sums ??
+      Object.entries(files)
+        .map(([name, data]) => `${sum(data)}  ${name}`)
+        .join('\n') + '\n',
+  )
+  return dir
+}
+
+describe('firmware manifest build', () => {
+  it('strictly verifies and deterministically lists a formal release', () => {
+    const dir = release('v0.3.3', {
+      'promicro-right-v0.3.3.uf2': 'promicro right',
+      'promicro-left-v0.3.3.uf2': 'promicro left',
+      'axis57-left-v0.3.3.hex': 'not public',
+      'notes.txt': 'not public',
+    })
+    const manifest = buildManifest(dir, { version: 'v0.3.3', date: '2026-12-23' })
+
+    expect(manifest).toEqual({
+      version: 'v0.3.3',
+      date: '2026-12-23',
+      files: [
+        {
+          target: 'dongle',
+          hw: 4,
+          name: 'axis57-dongle833-v0.3.3.uf2',
+          size: 22,
+          sha256: sum('axis57-dongle833 image'),
+        },
+        {
+          target: 'left',
+          hw: 16,
+          name: 'axis57-left-v0.3.3.uf2',
+          size: 17,
+          sha256: sum('axis57-left image'),
+        },
+        {
+          target: 'right',
+          hw: 17,
+          name: 'axis57-right-v0.3.3.uf2',
+          size: 18,
+          sha256: sum('axis57-right image'),
+        },
+        {
+          target: 'left',
+          hw: 18,
+          name: 'promicro-left-v0.3.3.uf2',
+          size: 13,
+          sha256: sum('promicro left'),
+        },
+        {
+          target: 'right',
+          hw: 19,
+          name: 'promicro-right-v0.3.3.uf2',
+          size: 14,
+          sha256: sum('promicro right'),
+        },
+      ],
+    })
   })
 
+  it.each(['v0.3.3-rc1', 'v01.2.3', '0.3.3', 'v1.2', 'latest'])(
+    'rejects non-release version %s',
+    (version) => {
+      const dir = release('v0.3.3')
+      expect(() => buildManifest(dir, { version, date: '2026-12-23' })).toThrow(/version/i)
+    },
+  )
+
+  it('rejects a missing required image', () => {
+    const dir = release()
+    writeFileSync(
+      path.join(dir, 'SHA256SUMS'),
+      REQUIRED.slice(0, 2)
+        .map((name) => {
+          const filename = `${name}-v0.3.3.uf2`
+          return `${sum(`${name} image`)}  ${filename}`
+        })
+        .join('\n') + '\n',
+    )
+    expect(() => buildManifest(dir, { date: '2026-12-23' })).toThrow(/axis57-right/)
+  })
+
+  it('accepts the ./ filenames written by the firmware release script', () => {
+    const dir = release()
+    const sums = REQUIRED.map((name) => {
+      const filename = `${name}-v0.3.3.uf2`
+      return `${sum(`${name} image`)}  ./${filename}`
+    }).join('\n')
+    writeFileSync(path.join(dir, 'SHA256SUMS'), `${sums}\n`)
+    expect(buildManifest(dir, { date: '2026-12-23' }).files).toHaveLength(3)
+  })
+
+  it('rejects a checksum mismatch', () => {
+    const dir = release()
+    writeFileSync(path.join(dir, 'axis57-left-v0.3.3.uf2'), 'tampered')
+    expect(() => buildManifest(dir, { date: '2026-12-23' })).toThrow(/checksum.*axis57-left/i)
+  })
+
+  it('rejects missing, duplicate and unsafe checksum entries', () => {
+    const noSums = release()
+    writeFileSync(path.join(noSums, 'SHA256SUMS'), '')
+    expect(() => buildManifest(noSums, { date: '2026-12-23' })).toThrow(/SHA256SUMS/)
+
+    const duplicate = release()
+    const line = `${sum('axis57-left image')}  axis57-left-v0.3.3.uf2`
+    writeFileSync(path.join(duplicate, 'SHA256SUMS'), `${line}\n${line}\n`)
+    expect(() => buildManifest(duplicate, { date: '2026-12-23' })).toThrow(/duplicate/i)
+
+    const unsafe = release()
+    writeFileSync(path.join(unsafe, 'SHA256SUMS'), `${'a'.repeat(64)}  ../secret.uf2\n`)
+    expect(() => buildManifest(unsafe, { date: '2026-12-23' })).toThrow(/filename|path/i)
+  })
+
+  it('rejects an image with a different version or no data', () => {
+    const wrong = release('v0.3.3', { 'axis57-left-v0.3.2.uf2': 'old' })
+    expect(() => buildManifest(wrong, { date: '2026-12-23' })).toThrow(/v0\.3\.2/)
+
+    const empty = release('v0.3.3', { 'axis57-left-v0.3.3.uf2': '' })
+    expect(() => buildManifest(empty, { date: '2026-12-23' })).toThrow(/empty/i)
+  })
+
+  it('rejects an invalid explicit release date', () => {
+    const dir = release()
+    expect(() => buildManifest(dir, { date: '23/12/2026' })).toThrow(/date/i)
+  })
+})
+
+describe('firmware manifest client', () => {
   it('loads and picks images by hardware', async () => {
-    const m: FwManifest = {
+    const manifest: FwManifest = {
       version: 'v0.2.0',
       date: '2026-11-28',
-      files: [{ target: 'dongle', hw: 1, name: 'a.uf2', size: 3, sha256: 'a'.repeat(64) }],
+      files: [
+        {
+          target: 'dongle',
+          hw: 4,
+          name: 'axis57-dongle833-v0.2.0.uf2',
+          size: 3,
+          sha256: 'a'.repeat(64),
+        },
+      ],
     }
-    expect(await loadManifest(async () => resp(m))).toEqual(m)
+    expect(await loadManifest(async () => resp(manifest))).toEqual(manifest)
     expect(await loadManifest(async () => resp(null, false))).toBeNull()
     expect(await loadManifest(async () => resp({ version: 1 }))).toBeNull()
-    expect(imageFor(m, 1)?.name).toBe('a.uf2')
-    expect(imageFor(m, 16)).toBeNull()
+    expect(imageFor(manifest, 4)?.name).toBe('axis57-dongle833-v0.2.0.uf2')
+    expect(imageFor(manifest, 16)).toBeNull()
+    await expect(
+      loadManifest(async () =>
+        resp({
+          ...manifest,
+          files: [{ ...manifest.files[0], name: '../secret-v0.2.0.uf2' }],
+        }),
+      ),
+    ).resolves.toBeNull()
   })
 
-  it('checks the hash of a download', async () => {
+  it('checks the size and hash of a download', async () => {
     const data = new TextEncoder().encode('abc')
-    const f = { target: 'dongle' as const, hw: 1, name: 'a.uf2', size: 3, sha256: await sha256Hex(data) }
-    expect(Array.from(await fetchImage(f, async () => resp(data)))).toEqual(Array.from(data))
-    await expect(fetchImage({ ...f, sha256: '0'.repeat(64) }, async () => resp(data))).rejects.toThrow(
+    const file = {
+      target: 'dongle' as const,
+      hw: 4,
+      name: 'a.uf2',
+      size: 3,
+      sha256: await sha256Hex(data),
+    }
+    expect(Array.from(await fetchImage(file, async () => resp(data)))).toEqual(Array.from(data))
+    await expect(fetchImage({ ...file, sha256: '0'.repeat(64) }, async () => resp(data))).rejects.toThrow(
       'checksum',
     )
+    await expect(fetchImage({ ...file, size: 4 }, async () => resp(data))).rejects.toThrow('size')
   })
 })

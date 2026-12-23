@@ -360,6 +360,8 @@
     "update": "Actualizar…",
     "install": "Instalar…",
     "download": "Descargar",
+    "sha256": "SHA-256",
+    "releasePage": "Página de descarga alternativa",
     "manualTitleSection": "Todos los archivos de firmware",
     "manualIntro": "Para placas que aún no pueden conectarse aquí (firmware antiguo, modo Bluetooth) o para guardar una copia. «Instalar» copia el archivo a una placa en su bootloader.",
     "dialogTitle": "Actualizar: {{who}}",

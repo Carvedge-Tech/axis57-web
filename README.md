@@ -80,16 +80,27 @@ on both sides (`src/keys/default-keymap.test.ts`, `tests/user_cfg`).
 
 ## Firmware files
 
-The Firmware page offers the images in `public/firmware/` (not in git):
+For local development, the Firmware page uses verified images in
+`public/firmware/` (not in git):
 
 ```bash
-npm run firmware                       # newest ../axis57-fw/dist/v* release
-node scripts/firmware-manifest.mjs DIR # a given release directory
+npm run firmware                       # newest formal ../axis57-fw/dist/v* release
+node scripts/firmware-manifest.mjs DIR # a specific release directory
 ```
 
-This copies the `.uf2` images and writes `manifest.json` (version, target,
-hardware id, size, SHA-256). Without it the page says no firmware is attached
-and the wizard still accepts a local `.uf2` file.
+The source directory must contain `SHA256SUMS` and the required current-version
+UF2 images (`axis57-dongle833`, `axis57-left`, and `axis57-right`). The script
+rejects non-release versions, missing images, mixed versions, empty files and
+checksum mismatches. It copies only known UF2 images and writes `manifest.json`
+with version, date, hardware id, size and SHA-256. Without a manifest the page
+still accepts a local `.uf2` file.
+
+Production firmware comes from this repository's public fixed Release,
+[`firmware-latest`](https://github.com/Carvedge-Tech/axis57-web/releases/tag/firmware-latest).
+The private firmware repository publishes only verified, versioned UF2 assets,
+a reduced checksum file and version/date metadata there. This public Release is
+also the Firmware page's backup download location. The web repository never
+receives a credential that can read the private firmware repository.
 
 ## Deploying
 
@@ -97,8 +108,26 @@ Any static host works; the site uses relative asset paths and hash routes.
 For a sub-path set `BASE_URL` at build time (`BASE_URL=/axis57-web/ npm run build`).
 
 `.github/workflows/pages.yml` builds, tests and publishes to GitHub Pages on
-every push to `main` (enable Pages with source _GitHub Actions_). To bundle
-firmware there, commit a release directory as `firmware-release/v<version>/`.
+every push to `master` and on `workflow_dispatch`. Before the final build it
+downloads `firmware-latest` from this public repository and verifies its formal
+version, metadata, required targets, sizes and SHA-256 values. A dispatched run
+may provide `firmware_version`; a mismatch fails instead of deploying the wrong
+release. The deploy job depends on the complete build job, so a failed download,
+verification, test or build leaves the previous Pages deployment running.
+
+Repository setup:
+
+1. In **Settings → Pages**, select **GitHub Actions** as the source.
+2. Keep workflow token permissions at their normal read-only default. The Pages
+   workflow itself requests only `contents: read`, `pages: write`, and
+   `id-token: write`.
+3. Do not add the private firmware App key or any private-repository token here.
+   The private `axis57-fw` workflow owns publication to `firmware-latest`.
+
+Manual recovery: first rerun **Publish public firmware** in the private firmware
+repository for its highest formal version. After the public assets are correct,
+rerun **Pages** here with the same `firmware_version`. Repeated publication of
+the same version is safe; versioned filenames avoid browser cache collisions.
 
 ## Languages
 

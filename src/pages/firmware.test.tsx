@@ -30,6 +30,7 @@ async function serve(version = 'v0.3.0') {
     if (url.endsWith('.uf2')) return { ok: true, arrayBuffer: async () => IMG.slice().buffer } as Response
     return { ok: false, status: 404 } as Response
   })
+  return sha
 }
 
 async function open(connect = true, via?: number) {
@@ -108,9 +109,23 @@ describe('Firmware page', () => {
     expect(firmwareUpdater(store).getSnapshot().open).toBe(false)
   })
 
+  it('shows verified direct downloads and the public fallback release', async () => {
+    const sha = await serve()
+    await open(false)
+    const name = 'axis57-left-v0.3.0.uf2'
+    const row = await screen.findByTestId(`fw-file-${name}`)
+    expect(within(row).getByTestId(`fw-sha256-${name}`)).toHaveTextContent(sha)
+    expect(within(row).getByTestId(`fw-download-${name}`)).toHaveAttribute('href', `/firmware/${name}`)
+    expect(screen.getByTestId('fw-release-page')).toHaveAttribute(
+      'href',
+      'https://github.com/Carvedge-Tech/axis57-web/releases/tag/firmware-latest',
+    )
+  })
+
   it('says when the site has no firmware', async () => {
     vi.stubGlobal('fetch', async () => ({ ok: false, status: 404 }) as Response)
     await open()
     expect(await screen.findByTestId('fw-latest')).toHaveTextContent('No firmware attached')
+    expect(screen.getByTestId('fw-release-page')).toBeInTheDocument()
   })
 })
