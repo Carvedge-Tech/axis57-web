@@ -79,6 +79,12 @@ export const Setting = {
   MIC_HOTKEY_SYS: 6,
   SLEEP_MIN: 7,
   LED_MAX_PCT: 8,
+  MIC_CANCEL_ON_KEY: 9,
+  MIC_LED_EFFECT: 10,
+  MIC_LED_COLOR_A: 11,
+  MIC_LED_COLOR_B: 12,
+  MIC_LED_RAINBOW_MS: 13,
+  MIC_LED_BLINK_MS: 14,
 } as const
 export type SettingName = keyof typeof Setting
 

@@ -60,7 +60,7 @@ describe('Settings', () => {
     const thumb = screen.getByTestId('mic-tail').querySelector('input[type=range]') as HTMLInputElement
     thumb.focus()
     fireEvent.keyDown(thumb, { key: 'ArrowRight' })
-    expect(await screen.findByText("Saving to the keyboard's flash failed.")).toBeInTheDocument()
+    expect((await screen.findAllByText("Saving to the keyboard's flash failed.")).length).toBeGreaterThan(0)
     await waitFor(() => expect(screen.getByTestId('mic-tail-value')).toHaveTextContent('150 ms'))
     expect(mock.settings[Setting.MIC_TAIL_MS]).toBe(150)
   })
@@ -82,6 +82,65 @@ describe('Settings', () => {
         'true',
       ),
     )
+  })
+
+  it('configures tap exit without swallowing the triggering key contract', async () => {
+    const { mock } = await open()
+    const group = screen.getByTestId('mic-exit')
+    expect(within(group).getByRole('radio', { name: 'Mic key only' })).toHaveAttribute('aria-checked', 'true')
+    await userEvent.click(within(group).getByRole('radio', { name: 'Any other key' }))
+    await waitFor(() => expect(mock.settings[Setting.MIC_CANCEL_ON_KEY]).toBe(1))
+  })
+
+  it('edits all three microphone light modes and RGB565 colours', async () => {
+    const { mock } = await open()
+    expect(screen.getByTestId('mic-led-preview').querySelectorAll('span')).toHaveLength(2)
+
+    await userEvent.click(within(screen.getByTestId('mic-effect')).getByRole('radio', { name: 'Rainbow' }))
+    expect(await screen.findByTestId('mic-rainbow')).toBeInTheDocument()
+    expect(screen.queryByTestId('mic-color-a')).toBeNull()
+    const rainbow = screen.getByTestId('mic-rainbow').querySelector('input[type=range]') as HTMLInputElement
+    rainbow.focus()
+    fireEvent.keyDown(rainbow, { key: 'ArrowRight' })
+    await waitFor(() => expect(mock.settings[Setting.MIC_LED_RAINBOW_MS]).toBe(6500))
+
+    await userEvent.click(
+      within(screen.getByTestId('mic-effect')).getByRole('radio', { name: 'Two colours' }),
+    )
+    expect(await screen.findByTestId('mic-color-a')).toBeInTheDocument()
+    expect(screen.getByTestId('mic-color-b')).toBeInTheDocument()
+    const hex = within(screen.getByTestId('mic-color-a')).getByLabelText('First colour HEX')
+    await userEvent.clear(hex)
+    await userEvent.type(hex, '#FF0000')
+    await waitFor(() => expect(mock.settings[Setting.MIC_LED_COLOR_A]).toBe(0xf800))
+    expect(screen.getByTestId('mic-blink-value')).toHaveTextContent('500 ms')
+  })
+
+  it('rolls back a rejected microphone mode change', async () => {
+    const { mock } = await open()
+    mock.failNext = { cmd: 'SET_SETTING', status: 'STORAGE' }
+    await userEvent.click(within(screen.getByTestId('mic-effect')).getByRole('radio', { name: 'Rainbow' }))
+    expect((await screen.findAllByText("Saving to the keyboard's flash failed.")).length).toBeGreaterThan(0)
+    await waitFor(() =>
+      expect(within(screen.getByTestId('mic-effect')).getByRole('radio', { name: 'Solid' })).toHaveAttribute(
+        'aria-checked',
+        'true',
+      ),
+    )
+  })
+
+  it('keeps old settings usable and never sends unsupported microphone settings', async () => {
+    const { mock } = await open({ oldSettings: true })
+    expect(screen.getByTestId('mic-settings-upgrade')).toHaveTextContent('Update both keyboard halves')
+    expect(screen.queryByTestId('mic-exit')).toBeNull()
+    expect(screen.queryByTestId('mic-effect')).toBeNull()
+    const tail = screen.getByTestId('mic-tail').querySelector('input[type=range]') as HTMLInputElement
+    tail.focus()
+    fireEvent.keyDown(tail, { key: 'ArrowRight' })
+    await waitFor(() => expect(mock.settings[Setting.MIC_TAIL_MS]).toBe(160))
+    expect(
+      mock.log.some((entry) => entry.cmd === 'SET_SETTING' && Number(entry.args.id) > Setting.LED_MAX_PCT),
+    ).toBe(false)
   })
 
   it('resets after confirmation', async () => {

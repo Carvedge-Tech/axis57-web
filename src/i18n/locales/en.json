@@ -168,7 +168,29 @@
         "sys": "Holding #2 (blue), e.g. ask."
       },
       "tail": "Release delay",
-      "tailHint": "The hotkey and the mic stay on this long after you let go, so your last word gets through."
+      "tailHint": "The hotkey and the mic stay on this long after you let go, so your last word gets through.",
+      "upgrade": "Update both keyboard halves to use tap-exit and microphone light settings. Existing settings still work.",
+      "exit": {
+        "title": "Exit after a tap",
+        "hint": "Choose what ends a microphone session started by a short tap. The other key still types or performs its action.",
+        "mic": "Mic key only",
+        "any": "Any other key"
+      },
+      "light": {
+        "title": "Microphone light",
+        "hint": "Shown on both halves while the microphone is on. It takes priority over every other light.",
+        "solid": "Solid",
+        "rainbow": "Rainbow",
+        "blink": "Two colours",
+        "preview": "Microphone light preview on both halves",
+        "color": "Colour",
+        "colorA": "First colour",
+        "colorB": "Second colour",
+        "rainbowSpeed": "Rainbow cycle",
+        "rainbowHint": "Time for one complete turn. A shorter time moves faster.",
+        "blinkTime": "Colour duration",
+        "blinkHint": "Each colour stays on for this long before switching."
+      }
     },
     "hotkey": {
       "record": "Record",

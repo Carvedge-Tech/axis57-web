@@ -10,7 +10,7 @@ export interface SettingMeta {
   min: number
   max: number
   def: number
-  kind: 'ms' | 'minutes' | 'percent' | 'hotkey'
+  kind: 'ms' | 'minutes' | 'percent' | 'hotkey' | 'boolean' | 'effect' | 'color'
 }
 
 export const SETTINGS: SettingMeta[] = [
@@ -22,6 +22,19 @@ export const SETTINGS: SettingMeta[] = [
   { id: Setting.MIC_HOTKEY_SYS, name: 'MIC_HOTKEY_SYS', min: 0, max: 0xffff, def: 0x056d, kind: 'hotkey' },
   { id: Setting.SLEEP_MIN, name: 'SLEEP_MIN', min: 0, max: 240, def: 30, kind: 'minutes' },
   { id: Setting.LED_MAX_PCT, name: 'LED_MAX_PCT', min: 1, max: 100, def: 12, kind: 'percent' },
+  { id: Setting.MIC_CANCEL_ON_KEY, name: 'MIC_CANCEL_ON_KEY', min: 0, max: 1, def: 0, kind: 'boolean' },
+  { id: Setting.MIC_LED_EFFECT, name: 'MIC_LED_EFFECT', min: 0, max: 2, def: 0, kind: 'effect' },
+  { id: Setting.MIC_LED_COLOR_A, name: 'MIC_LED_COLOR_A', min: 0, max: 0xffff, def: 0x2807, kind: 'color' },
+  { id: Setting.MIC_LED_COLOR_B, name: 'MIC_LED_COLOR_B', min: 0, max: 0xffff, def: 0x07ff, kind: 'color' },
+  {
+    id: Setting.MIC_LED_RAINBOW_MS,
+    name: 'MIC_LED_RAINBOW_MS',
+    min: 1000,
+    max: 20000,
+    def: 6000,
+    kind: 'ms',
+  },
+  { id: Setting.MIC_LED_BLINK_MS, name: 'MIC_LED_BLINK_MS', min: 100, max: 5000, def: 500, kind: 'ms' },
 ]
 
 export const SETTING_BY_ID = new Map(SETTINGS.map((s) => [s.id, s]))

@@ -169,7 +169,29 @@
         "sys": "En maintenant #2 (bleu), p. ex. demander."
       },
       "tail": "Délai au relâchement",
-      "tailHint": "Le raccourci et le micro restent actifs ce temps après le relâchement, pour que votre dernier mot passe."
+      "tailHint": "Le raccourci et le micro restent actifs ce temps après le relâchement, pour que votre dernier mot passe.",
+      "upgrade": "Mettez à jour les deux moitiés pour régler la sortie par touche et l’éclairage du micro. Les réglages existants restent utilisables.",
+      "exit": {
+        "title": "Quitter après un appui bref",
+        "hint": "Choisissez ce qui termine une session lancée par un appui bref. L’autre touche continue de saisir ou d’exécuter son action.",
+        "mic": "Touche micro uniquement",
+        "any": "Toute autre touche"
+      },
+      "light": {
+        "title": "Éclairage du micro",
+        "hint": "Affiché sur les deux moitiés quand le micro est actif, avec priorité sur tous les autres voyants.",
+        "solid": "Couleur fixe",
+        "rainbow": "Arc-en-ciel",
+        "blink": "Deux couleurs",
+        "preview": "Aperçu de l’éclairage du micro sur les deux moitiés",
+        "color": "Couleur",
+        "colorA": "Première couleur",
+        "colorB": "Deuxième couleur",
+        "rainbowSpeed": "Cycle arc-en-ciel",
+        "rainbowHint": "Durée d’un tour complet. Une durée plus courte accélère l’effet.",
+        "blinkTime": "Durée de la couleur",
+        "blinkHint": "Chaque couleur reste affichée pendant cette durée avant de changer."
+      }
     },
     "hotkey": {
       "record": "Enregistrer",

@@ -168,7 +168,29 @@
         "sys": "Mit gehaltener #2 (blau), z. B. Fragen."
       },
       "tail": "Verzögerung beim Loslassen",
-      "tailHint": "Kürzel und Mikrofon bleiben nach dem Loslassen so lange an, damit das letzte Wort ankommt."
+      "tailHint": "Kürzel und Mikrofon bleiben nach dem Loslassen so lange an, damit das letzte Wort ankommt.",
+      "upgrade": "Aktualisiere beide Tastaturhälften, um Beenden per Taste und Mikrofonlicht einzustellen. Vorhandene Einstellungen funktionieren weiter.",
+      "exit": {
+        "title": "Nach kurzem Druck beenden",
+        "hint": "Legt fest, was eine per kurzem Druck gestartete Mikrofonsitzung beendet. Die andere Taste wird weiterhin normal ausgeführt.",
+        "mic": "Nur Mikrofontaste",
+        "any": "Jede andere Taste"
+      },
+      "light": {
+        "title": "Mikrofonlicht",
+        "hint": "Wird bei aktivem Mikrofon auf beiden Hälften angezeigt und hat Vorrang vor allen anderen Lichtern.",
+        "solid": "Einfarbig",
+        "rainbow": "Regenbogen",
+        "blink": "Zwei Farben",
+        "preview": "Vorschau des Mikrofonlichts auf beiden Hälften",
+        "color": "Farbe",
+        "colorA": "Erste Farbe",
+        "colorB": "Zweite Farbe",
+        "rainbowSpeed": "Regenbogenzyklus",
+        "rainbowHint": "Dauer einer vollständigen Runde. Kürzer bedeutet schneller.",
+        "blinkTime": "Farbdauer",
+        "blinkHint": "So lange bleibt jede Farbe vor dem Wechsel sichtbar."
+      }
     },
     "hotkey": {
       "record": "Aufnehmen",

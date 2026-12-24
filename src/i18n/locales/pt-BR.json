@@ -169,7 +169,29 @@
         "sys": "Segurando #2 (azul), ex.: perguntar."
       },
       "tail": "Atraso ao soltar",
-      "tailHint": "O atalho e o microfone continuam ligados por este tempo depois que você solta, para a última palavra chegar."
+      "tailHint": "O atalho e o microfone continuam ligados por este tempo depois que você solta, para a última palavra chegar.",
+      "upgrade": "Atualize as duas metades para configurar a saída por tecla e a luz do microfone. As configurações atuais continuam funcionando.",
+      "exit": {
+        "title": "Sair após um toque",
+        "hint": "Escolha o que encerra uma sessão iniciada por um toque curto. A outra tecla ainda digita ou executa sua ação.",
+        "mic": "Só a tecla do microfone",
+        "any": "Qualquer outra tecla"
+      },
+      "light": {
+        "title": "Luz do microfone",
+        "hint": "Aparece nas duas metades enquanto o microfone está ligado e tem prioridade sobre todas as outras luzes.",
+        "solid": "Cor fixa",
+        "rainbow": "Arco-íris",
+        "blink": "Duas cores",
+        "preview": "Prévia da luz do microfone nas duas metades",
+        "color": "Cor",
+        "colorA": "Primeira cor",
+        "colorB": "Segunda cor",
+        "rainbowSpeed": "Ciclo do arco-íris",
+        "rainbowHint": "Tempo de uma volta completa. Menos tempo significa maior velocidade.",
+        "blinkTime": "Duração da cor",
+        "blinkHint": "Cada cor permanece por este tempo antes de trocar."
+      }
     },
     "hotkey": {
       "record": "Gravar",

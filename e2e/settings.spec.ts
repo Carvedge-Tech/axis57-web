@@ -18,6 +18,19 @@ test('settings: change sleep, record a hotkey, set a profile Mac mode', async ({
   await page.keyboard.up('Control')
   await expect(page.getByTestId('hotkey-base-value')).toHaveText('CtrlShiftK')
 
+  await page.getByTestId('mic-exit').getByRole('radio', { name: 'Any other key' }).click()
+  await expect(page.getByTestId('mic-exit').getByRole('radio', { name: 'Any other key' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
+  await page.getByTestId('mic-effect').getByRole('radio', { name: 'Rainbow' }).click()
+  await expect(page.getByTestId('mic-rainbow')).toBeVisible()
+  await page.getByTestId('mic-effect').getByRole('radio', { name: 'Two colours' }).click()
+  await page.getByLabel('First colour HEX').fill('#FF0000')
+  await page.getByLabel('Second colour HEX').fill('#0000FF')
+  await expect(page.getByTestId('mic-blink-value')).toHaveText('500 ms')
+  await expect(page.getByTestId('mic-led-preview').locator('span')).toHaveCount(2)
+
   // 2.4G and USB follow the Bluetooth profile's Mac mode: no separate switch
   await expect(page.getByTestId('mac-dongle')).toHaveCount(0)
   await page.getByTestId('mac-ble-1').getByRole('radio', { name: 'Mac' }).click()

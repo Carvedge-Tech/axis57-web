@@ -68,6 +68,8 @@ export interface MockOptions {
   noSlots?: boolean
   /** dongle slots the keyboard holds at once (firmware: 9; older: 1) */
   maxDongles?: number
+  /** Firmware that reports only settings 1..8 and rejects newer ids. */
+  oldSettings?: boolean
   /** Dongle slots (index -> link) instead of the default (slot 4, connected); others Bluetooth. */
   dongles?: Record<number, number>
   /** Simulate battery drain and RSSI changes. */
@@ -117,6 +119,7 @@ export class MockDongle {
   /** Time the demo binding takes per step (ms). */
   bindStepMs = 300
   readonly noSlots: boolean
+  readonly oldSettings: boolean
   settings: SettingValues = { ...DEFAULT_SETTINGS }
   keymap: Binding[][] = cloneMap(DEFAULT_KEYMAP)
   /** KEYMAP_WRITE target until KEYMAP_COMMIT, like the firmware. */
@@ -138,6 +141,7 @@ export class MockDongle {
     this.latency = opts.latency ?? 8
     if (opts.via !== undefined) this.via = opts.via
     this.noSlots = !!opts.noSlots
+    this.oldSettings = !!opts.oldSettings
     if (opts.maxDongles !== undefined) this.maxDongles = opts.maxDongles
     if (opts.dongles) {
       const d = opts.dongles
@@ -201,12 +205,17 @@ export class MockDongle {
       },
       GET_SETTINGS: () => ({
         status: 'OK',
-        payload: encodeSettings(SETTINGS.map((m) => ({ id: m.id, value: this.settings[m.id] }))),
+        payload: encodeSettings(
+          SETTINGS.filter((m) => !this.oldSettings || m.id <= Setting.LED_MAX_PCT).map((m) => ({
+            id: m.id,
+            value: this.settings[m.id],
+          })),
+        ),
       }),
       SET_SETTING: ({ id, value }) => {
         const i = id as number
         const v = value as number
-        if (!settingValid(i, v)) return { status: 'BAD_ARG' }
+        if ((this.oldSettings && i > Setting.LED_MAX_PCT) || !settingValid(i, v)) return { status: 'BAD_ARG' }
         this.settings[i] = v
         this.syncMicBindings()
         this.configChanged()

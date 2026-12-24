@@ -1,11 +1,14 @@
 /**
- * The configuration blob of axis57-fw lib/user_cfg (format 1): same bytes,
- * same CRC-32, so the page can compute the CRC a configuration will have.
+ * The configuration blob of axis57-fw lib/user_cfg: same bytes and CRC-32,
+ * so the page can compute the CRC a configuration will have. Current firmware
+ * uses format 2; an eight-setting device still uses format 1.
  */
 import type { Binding } from '@/protocol/codec'
 import { SETTINGS, type SettingValues } from '@/protocol/settings'
 
-export const BLOB_LEN = 988
+export const BLOB_LEN = 1000
+export const BLOB_V1_LEN = 988
+const V1_SETTINGS = 8
 const MAGIC = 0x43373541 // "A57C"
 
 const TABLE = (() => {
@@ -26,12 +29,15 @@ export function crc32(d: Uint8Array): number {
 }
 
 export function serialize(settings: SettingValues, map: Binding[][]): Uint8Array {
-  const out = new Uint8Array(BLOB_LEN)
+  const current = SETTINGS.every((s) => settings[s.id] !== undefined)
+  const meta = current ? SETTINGS : SETTINGS.slice(0, V1_SETTINGS)
+  if (!meta.every((s) => settings[s.id] !== undefined)) throw new Error('incomplete settings')
+  const out = new Uint8Array(current ? BLOB_LEN : BLOB_V1_LEN)
   const v = new DataView(out.buffer)
   v.setUint32(0, MAGIC, true)
-  out.set([1, map.length, 60, SETTINGS.length], 4)
-  SETTINGS.forEach((s, i) => v.setUint16(8 + 2 * i, settings[s.id], true))
-  let o = 8 + 2 * SETTINGS.length
+  out.set([current ? 2 : 1, map.length, 60, meta.length], 4)
+  meta.forEach((s, i) => v.setUint16(8 + 2 * i, settings[s.id], true))
+  let o = 8 + 2 * meta.length
   for (const layer of map) {
     for (const b of layer) {
       out[o] = b.type
@@ -46,5 +52,5 @@ export function serialize(settings: SettingValues, map: Binding[][]): Uint8Array
 
 export function configCrc(settings: SettingValues, map: Binding[][]): number {
   const b = serialize(settings, map)
-  return new DataView(b.buffer).getUint32(BLOB_LEN - 4, true)
+  return new DataView(b.buffer).getUint32(b.length - 4, true)
 }
