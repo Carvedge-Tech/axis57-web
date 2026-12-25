@@ -31,7 +31,7 @@ test('settings: change sleep, record a hotkey', async ({ page }) => {
   await expect(page.getByTestId('mic-blink-value')).toHaveText('500 ms')
   await expect(page.getByTestId('mic-led-preview').locator('span')).toHaveCount(2)
 
-  // 2.4G and USB follow the Bluetooth profile's Mac mode: no separate switch
+  // System selection belongs to the wireless slots page.
   await expect(page.getByTestId('mac-dongle')).toHaveCount(0)
   await expect(page.getByTestId('mac-ble-1')).toHaveCount(0)
 })
@@ -53,17 +53,25 @@ test('brightness stays green with a glow while microphone effects change', async
   await expect(pin).toHaveCSS('background-color', 'rgb(34, 197, 94)')
 
   for (const name of ['Rainbow', 'Two colours']) {
-    await page.getByTestId('mic-effect').getByRole('radio', { name }).click()
+    const mode = page.getByTestId('mic-effect').getByRole('radio', { name })
+    await mode.click()
+    await expect(mode).toHaveAttribute('aria-checked', 'true')
     const colors = () =>
       page
         .locator('[data-led] i')
         .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).backgroundColor))
+    await expect(page.locator('[data-led] i')).toHaveCount(2)
     const [first] = await colors()
+    // Sample several times per 500 ms dwell. One-second polls can miss every other colour.
     await expect
-      .poll(async () => {
-        const current = await colors()
-        return current.length === 2 && current[0] !== first && new Set(current).size === 1
-      })
+      .poll(
+        async () => {
+          const current = await colors()
+          return current.length === 2 && current[0] !== first && new Set(current).size === 1
+        },
+        { intervals: [90, 120, 150] },
+      )
       .toBe(true)
+    await expect(pin).toHaveCSS('background-color', 'rgb(34, 197, 94)')
   }
 })
