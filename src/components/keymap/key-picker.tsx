@@ -12,7 +12,9 @@ import { capLabel, sameBinding } from '@/keys/labels'
 import { Action } from '@/keys/default-keymap'
 import { LAYER, lockReason } from '@/keys/rules'
 import { cn } from '@/lib/utils'
-import { CapContent } from './keycap'
+import { useContext } from 'react'
+import { MacLayout } from './layout-context'
+import { CapContent, KeySymbol } from './keycap'
 import { EASE } from '@/lib/motion'
 
 type Tab =
@@ -76,6 +78,7 @@ export function KeyPicker({
   original: Binding
   onChange: (b: Binding) => void
 }) {
+  const mac = useContext(MacLayout)
   const { t } = useTranslation()
   const [tab, setTab] = useState<Tab>('basic')
   const [query, setQuery] = useState('')
@@ -146,7 +149,7 @@ export function KeyPicker({
     >
       <div className="flex items-center gap-4 border-b px-5 py-4">
         <div className="bg-secondary border-foreground/10 flex size-14 shrink-0 items-center justify-center rounded-xl border text-[15px] shadow-[0_2px_0_0] shadow-foreground/10">
-          <CapContent label={cur} />
+          <CapContent label={cur} base={layer === LAYER.BASE} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-muted-foreground text-xs">{where}</div>
@@ -188,7 +191,7 @@ export function KeyPicker({
                     on ? 'bg-foreground text-background border-foreground' : 'hover:bg-muted',
                   )}
                 >
-                  {l}
+                  <KeySymbol text={l} mac={mac} />
                 </button>
               )
             })}
@@ -309,7 +312,15 @@ export function KeyPicker({
                       on && 'border-foreground bg-foreground text-background',
                     )}
                   >
-                    <span className="truncate">{o.label}</span>
+                    <span className="truncate">
+                      <KeySymbol
+                        text={o.label}
+                        mac={mac}
+                        stacked
+                        pair={!mods}
+                        shiftOnly={mods === Mod.LSFT || mods === Mod.RSFT}
+                      />
+                    </span>
                   </button>
                 )
               })}

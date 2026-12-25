@@ -27,7 +27,11 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
-import { useDeviceState } from '@/device/context'
+import { Link, MacState } from '@/protocol/constants'
+import { Segmented } from '@/components/segmented'
+import { SystemLabel } from '@/components/system-label'
+import { MacLayout } from '@/components/keymap/layout-context'
+import { useDeviceStore, useDeviceState } from '@/device/context'
 import { useKeyTester } from '@/keys/use-key-tester'
 import { useDemoKeys } from '@/keys/use-live-keys'
 import { KEYS, KEY_BY_POS } from '@/data/layout'
@@ -47,7 +51,29 @@ const LAYERS = [
 
 export function KeymapPage() {
   const { t } = useTranslation()
-  const [st, editor] = useKeymapEditor()
+  const store = useDeviceStore()
+  const { status, info } = useDeviceState()
+  const owner = info[1]?.device_id
+  const online = status?.half[0].link === Link.UP
+  const [supported, setSupported] = useState(false)
+  const [mac, setMac] = useState(status?.mac === MacState.MAC)
+  useEffect(() => {
+    let live = true
+    if (online)
+      void store.device
+        .request('GET_LOCKS', { layer: 128 })
+        .then((r) => {
+          if (live) setSupported(r.layer === 128)
+        })
+        .catch(() => {
+          if (live) setSupported(false)
+        })
+    return () => {
+      live = false
+    }
+  }, [store, owner, online])
+  const editingMac = supported && mac
+  const [st, editor] = useKeymapEditor(editingMac)
   const [layer, setLayer] = useState<number>(LAYER.BASE)
   const [selected, setSelected] = useState<number | null>(null)
   const [confirmReset, setConfirmReset] = useState(false)
@@ -143,7 +169,7 @@ export function KeymapPage() {
     const url = URL.createObjectURL(new Blob([exportKeymap(st.draft)], { type: 'application/json' }))
     const a = document.createElement('a')
     a.href = url
-    a.download = 'axis57-keymap.json'
+    a.download = editingMac ? 'axis57-mac-keymap.json' : 'axis57-keymap.json'
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
@@ -187,217 +213,242 @@ export function KeymapPage() {
   const geom = selected !== null ? KEY_BY_POS.get(selected) : undefined
 
   return (
-    <div data-testid="keymap-page" className="pb-24">
-      <PageHeader
-        title={t('keymap.title')}
-        description={t('keymap.description')}
-        actions={
-          <>
-            <label className="mr-2 flex cursor-pointer items-center gap-2 text-sm font-medium">
-              <Switch
-                checked={tester.on}
-                onCheckedChange={(on) => void tester.setOn(on)}
-                disabled={!ready}
-                data-testid="key-tester"
-              />
-              {t('keymap.tester.toggle')}
-            </label>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => editor.undoEdit()}
-              disabled={!st.undo.length}
-              aria-label={t('keymap.undo')}
-              title={t('keymap.undo')}
-              data-testid="undo"
-            >
-              <Undo2 />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => editor.redoEdit()}
-              disabled={!st.redo.length}
-              aria-label={t('keymap.redo')}
-              title={t('keymap.redo')}
-            >
-              <Redo2 />
-            </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    variant="outline"
-                    size="icon-sm"
-                    aria-label={t('overview.more')}
-                    data-testid="keymap-menu"
-                  />
-                }
-              >
-                <EllipsisVertical />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-52">
-                <DropdownMenuItem onClick={() => fileRef.current?.click()} disabled={!ready}>
-                  <Upload />
-                  {t('keymap.importAction')}
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={onExport} disabled={!ready} data-testid="export">
-                  <Download />
-                  {t('keymap.exportAction')}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setConfirmReset(true)}
-                  disabled={!ready || st.saving}
-                  data-testid="reset-keymap"
-                >
-                  <RotateCcw />
-                  {t('keymap.resetAction')}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <input
-              ref={fileRef}
-              type="file"
-              accept=".json,application/json"
-              className="hidden"
-              data-testid="import-file"
-              onChange={(e) => {
-                const f = e.target.files?.[0]
-                e.target.value = ''
-                if (f) void onImport(f)
-              }}
-            />
-          </>
-        }
-      />
-
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="tablist" aria-label={t('keymap.layers')}>
-        {LAYERS.map((l) => (
-          <button
-            key={l.id}
-            role="tab"
-            aria-selected={shownLayer === l.id}
-            data-testid={`layer-${l.key}`}
-            onClick={() => setLayer(l.id)}
-            className={cn(
-              'relative flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
-              shownLayer === l.id
-                ? 'border-foreground bg-foreground text-background'
-                : 'hover:bg-muted text-muted-foreground',
-              tester.on && tester.layers & (1 << l.id) && shownLayer !== l.id && 'border-fn text-foreground',
-            )}
-          >
-            <span className={cn('size-2 rounded-full', l.dot)} />
-            {t(`keymap.layer.${l.key}`)}
-            {l.id === LAYER.ADJ && <Lock className="size-3 opacity-70" />}
-            {layerDirty.has(l.id) && (
-              <span className="bg-warn absolute -top-0.5 -right-0.5 size-2 rounded-full" />
-            )}
-          </button>
-        ))}
-      </div>
-      {tester.on ? (
-        <div
-          className="bg-ok/10 border-ok/30 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-2.5 text-sm"
-          data-testid="tester-bar"
-        >
-          <Activity className="text-ok size-4" />
-          <span className="font-medium">{t(demo ? 'keymap.tester.hintDemo' : 'keymap.tester.hint')}</span>
-          <span className="flex-1" />
-          <span className="text-muted-foreground tabular-nums" data-testid="tester-count">
-            {t('keymap.tester.count', { seen: tester.seen.size, total: KEYS.length })}
-          </span>
-          <Button variant="ghost" size="sm" onClick={tester.resetSeen} disabled={!tester.seen.size}>
-            {t('keymap.tester.reset')}
-          </Button>
-        </div>
-      ) : (
-        <p className="text-muted-foreground mb-5 text-sm">{t(`keymap.layerHint.${LAYERS[layer].key}`)}</p>
-      )}
-
-      <div className="bg-card ring-foreground/10 mb-6 rounded-2xl p-4 ring-1 md:p-6">
-        {ready ? (
-          <KeyboardView
-            map={st.draft!}
-            layer={shownLayer}
-            selected={selected}
-            pressed={tester.on ? tester.down : undefined}
-            tested={tester.on ? tester.seen : undefined}
-            onSelect={(p) => setSelected((s) => (s === p ? null : p))}
-            changed={changed}
-            rejected={st.rejected?.layer === shownLayer ? st.rejected.pos : null}
-          />
-        ) : (
-          <Skeleton className="aspect-[2.6/1] w-full rounded-xl" />
-        )}
-      </div>
-
-      {ready && geom ? (
-        <KeyPicker
-          geom={geom}
-          layer={shownLayer}
-          binding={st.draft![shownLayer][geom.pos]}
-          original={st.device![shownLayer][geom.pos]}
-          onChange={(b: Binding) => editor.edit(shownLayer, geom.pos, b)}
-        />
-      ) : (
-        <div className="text-muted-foreground flex items-center justify-center gap-2 rounded-2xl border border-dashed py-10 text-sm">
-          <MousePointerClick className="size-4" />
-          {t('keymap.selectHint')}
-        </div>
-      )}
-
-      <AnimatePresence>
-        {dirty > 0 && (
-          <motion.div
-            initial={{ y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-            className="fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 md:pl-60"
-            data-testid="unsaved-bar"
-          >
-            <div className="bg-foreground text-background flex items-center gap-3 rounded-full py-2 pr-2 pl-5 shadow-xl">
-              <span className="text-sm font-medium">{t('keymap.unsaved', { count: dirty })}</span>
+    <MacLayout.Provider value={editingMac}>
+      <div data-testid="keymap-page" className="pb-24">
+        <PageHeader
+          title={t('keymap.title')}
+          description={t('keymap.description')}
+          actions={
+            <>
+              {supported && (
+                <Segmented
+                  label={t('keymap.title')}
+                  testId="layout-system"
+                  value={editingMac ? 1 : 0}
+                  disabled={!ready || st.saving || tester.on}
+                  onChange={(v) => {
+                    setSelected(null)
+                    setMac(v === 1)
+                  }}
+                  options={[
+                    { value: 0, label: <SystemLabel mac={false} /> },
+                    { value: 1, label: <SystemLabel mac /> },
+                  ]}
+                />
+              )}
+              <label className="mr-2 flex cursor-pointer items-center gap-2 text-sm font-medium">
+                <Switch
+                  checked={tester.on}
+                  onCheckedChange={(on) => void tester.setOn(on)}
+                  disabled={!ready}
+                  data-testid="key-tester"
+                />
+                {t('keymap.tester.toggle')}
+              </label>
               <Button
                 variant="ghost"
-                size="sm"
-                className="text-background hover:bg-background/15 hover:text-background rounded-full"
-                onClick={() => editor.discard()}
-                disabled={st.saving}
-                data-testid="discard"
+                size="icon-sm"
+                onClick={() => editor.undoEdit()}
+                disabled={!st.undo.length}
+                aria-label={t('keymap.undo')}
+                title={t('keymap.undo')}
+                data-testid="undo"
               >
-                {t('keymap.discard')}
+                <Undo2 />
               </Button>
               <Button
-                size="sm"
-                className="bg-background text-foreground hover:bg-background/90 rounded-full px-4"
-                onClick={() => void save()}
-                disabled={st.saving}
-                data-testid="save"
+                variant="ghost"
+                size="icon-sm"
+                onClick={() => editor.redoEdit()}
+                disabled={!st.redo.length}
+                aria-label={t('keymap.redo')}
+                title={t('keymap.redo')}
               >
-                {st.saving ? t('keymap.saving') : t('keymap.save')}
+                <Redo2 />
               </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button
+                      variant="outline"
+                      size="icon-sm"
+                      aria-label={t('overview.more')}
+                      data-testid="keymap-menu"
+                    />
+                  }
+                >
+                  <EllipsisVertical />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-52">
+                  <DropdownMenuItem onClick={() => fileRef.current?.click()} disabled={!ready}>
+                    <Upload />
+                    {t('keymap.importAction')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={onExport} disabled={!ready} data-testid="export">
+                    <Download />
+                    {t('keymap.exportAction')}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => setConfirmReset(true)}
+                    disabled={!ready || st.saving}
+                    data-testid="reset-keymap"
+                  >
+                    <RotateCcw />
+                    {t('keymap.resetAction')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <input
+                ref={fileRef}
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                data-testid="import-file"
+                onChange={(e) => {
+                  const f = e.target.files?.[0]
+                  e.target.value = ''
+                  if (f) void onImport(f)
+                }}
+              />
+            </>
+          }
+        />
 
-      <ConfirmDialog
-        open={confirmReset}
-        onOpenChange={setConfirmReset}
-        title={t('keymap.resetTitle')}
-        description={t('keymap.resetBody')}
-        confirm={t('keymap.resetAction')}
-        destructive
-        onConfirm={() =>
-          void editor
-            .resetDefault()
-            .then(() => toast.success(t('keymap.resetDone')))
-            .catch(fail)
-        }
-      />
-    </div>
+        <div
+          className="mb-4 flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label={t('keymap.layers')}
+        >
+          {LAYERS.map((l) => (
+            <button
+              key={l.id}
+              role="tab"
+              aria-selected={shownLayer === l.id}
+              data-testid={`layer-${l.key}`}
+              onClick={() => setLayer(l.id)}
+              className={cn(
+                'relative flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+                shownLayer === l.id
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'hover:bg-muted text-muted-foreground',
+                tester.on &&
+                  tester.layers & (1 << l.id) &&
+                  shownLayer !== l.id &&
+                  'border-fn text-foreground',
+              )}
+            >
+              <span className={cn('size-2 rounded-full', l.dot)} />
+              {t(`keymap.layer.${l.key}`)}
+              {l.id === LAYER.ADJ && <Lock className="size-3 opacity-70" />}
+              {layerDirty.has(l.id) && (
+                <span className="bg-warn absolute -top-0.5 -right-0.5 size-2 rounded-full" />
+              )}
+            </button>
+          ))}
+        </div>
+        {tester.on ? (
+          <div
+            className="bg-ok/10 border-ok/30 mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-2.5 text-sm"
+            data-testid="tester-bar"
+          >
+            <Activity className="text-ok size-4" />
+            <span className="font-medium">{t(demo ? 'keymap.tester.hintDemo' : 'keymap.tester.hint')}</span>
+            <span className="flex-1" />
+            <span className="text-muted-foreground tabular-nums" data-testid="tester-count">
+              {t('keymap.tester.count', { seen: tester.seen.size, total: KEYS.length })}
+            </span>
+            <Button variant="ghost" size="sm" onClick={tester.resetSeen} disabled={!tester.seen.size}>
+              {t('keymap.tester.reset')}
+            </Button>
+          </div>
+        ) : (
+          <p className="text-muted-foreground mb-5 text-sm">{t(`keymap.layerHint.${LAYERS[layer].key}`)}</p>
+        )}
+
+        <div className="bg-card ring-foreground/10 mb-6 rounded-2xl p-4 ring-1 md:p-6">
+          {ready ? (
+            <KeyboardView
+              map={st.draft!}
+              layer={shownLayer}
+              selected={selected}
+              pressed={tester.on ? tester.down : undefined}
+              tested={tester.on ? tester.seen : undefined}
+              onSelect={(p) => setSelected((s) => (s === p ? null : p))}
+              changed={changed}
+              rejected={st.rejected?.layer === shownLayer ? st.rejected.pos : null}
+            />
+          ) : (
+            <Skeleton className="aspect-[2.6/1] w-full rounded-xl" />
+          )}
+        </div>
+
+        {ready && geom ? (
+          <KeyPicker
+            geom={geom}
+            layer={shownLayer}
+            binding={st.draft![shownLayer][geom.pos]}
+            original={st.device![shownLayer][geom.pos]}
+            onChange={(b: Binding) => editor.edit(shownLayer, geom.pos, b)}
+          />
+        ) : (
+          <div className="text-muted-foreground flex items-center justify-center gap-2 rounded-2xl border border-dashed py-10 text-sm">
+            <MousePointerClick className="size-4" />
+            {t('keymap.selectHint')}
+          </div>
+        )}
+
+        <AnimatePresence>
+          {dirty > 0 && (
+            <motion.div
+              initial={{ y: 80, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 80, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+              className="fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 md:pl-60"
+              data-testid="unsaved-bar"
+            >
+              <div className="bg-foreground text-background flex items-center gap-3 rounded-full py-2 pr-2 pl-5 shadow-xl">
+                <span className="text-sm font-medium">{t('keymap.unsaved', { count: dirty })}</span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-background hover:bg-background/15 hover:text-background rounded-full"
+                  onClick={() => editor.discard()}
+                  disabled={st.saving}
+                  data-testid="discard"
+                >
+                  {t('keymap.discard')}
+                </Button>
+                <Button
+                  size="sm"
+                  className="bg-background text-foreground hover:bg-background/90 rounded-full px-4"
+                  onClick={() => void save()}
+                  disabled={st.saving}
+                  data-testid="save"
+                >
+                  {st.saving ? t('keymap.saving') : t('keymap.save')}
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <ConfirmDialog
+          open={confirmReset}
+          onOpenChange={setConfirmReset}
+          title={t('keymap.resetTitle')}
+          description={t('keymap.resetBody')}
+          confirm={t('keymap.resetAction')}
+          destructive
+          onConfirm={() =>
+            void editor
+              .resetDefault()
+              .then(() => toast.success(t('keymap.resetDone')))
+              .catch(fail)
+          }
+        />
+      </div>
+    </MacLayout.Provider>
   )
 }

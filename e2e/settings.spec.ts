@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.use({ locale: 'en-US' })
 
-test('settings: change sleep, record a hotkey, set a profile Mac mode', async ({ page }) => {
+test('settings: change sleep, record a hotkey', async ({ page }) => {
   await page.goto('/?demo#/settings')
   await expect(page.getByTestId('hold-short-value')).toHaveText('1.0 s')
 
@@ -33,39 +33,36 @@ test('settings: change sleep, record a hotkey, set a profile Mac mode', async ({
 
   // 2.4G and USB follow the Bluetooth profile's Mac mode: no separate switch
   await expect(page.getByTestId('mac-dongle')).toHaveCount(0)
-  await page.getByTestId('mac-ble-1').getByRole('radio', { name: 'Mac' }).click()
-  await expect(page.getByTestId('mac-ble-1').getByRole('radio', { name: 'Mac' })).toHaveAttribute(
-    'aria-checked',
-    'true',
-  )
+  await expect(page.getByTestId('mac-ble-1')).toHaveCount(0)
 })
 
-test('brightness pin follows the selected colour and changes intensity independently', async ({ page }) => {
+test('brightness stays green with a glow while microphone effects change', async ({ page }) => {
   await page.goto('/?demo#/settings')
   const pin = page.getByTestId('brightness-pin')
   await expect(pin).toHaveCSS('width', '8px')
   await expect(pin).toHaveCSS('height', '8px')
-  await expect(pin).toHaveCSS('background-color', 'rgb(181, 0, 255)')
+  await expect(pin).toHaveCSS('background-color', 'rgb(34, 197, 94)')
   await page.getByLabel('First colour HEX').fill('#FF0000')
-  await expect(pin).toHaveCSS('background-color', 'rgb(255, 0, 0)')
+  await expect(pin).toHaveCSS('background-color', 'rgb(34, 197, 94)')
+  await expect(pin).not.toHaveCSS('box-shadow', 'none')
   const slider = page.getByTestId('led').locator('input[type=range]')
   await slider.press('End')
   await expect(pin).toHaveCSS('opacity', '1')
   await slider.press('Home')
   await expect(pin).toHaveCSS('opacity', '0.46')
-  await expect(pin).toHaveCSS('background-color', 'rgb(255, 0, 0)')
+  await expect(pin).toHaveCSS('background-color', 'rgb(34, 197, 94)')
 
   for (const name of ['Rainbow', 'Two colours']) {
     await page.getByTestId('mic-effect').getByRole('radio', { name }).click()
     const colors = () =>
       page
-        .locator('[data-led] i, [data-testid="brightness-pin"]')
+        .locator('[data-led] i')
         .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).backgroundColor))
     const [first] = await colors()
     await expect
       .poll(async () => {
         const current = await colors()
-        return current.length === 3 && current[0] !== first && new Set(current).size === 1
+        return current.length === 2 && current[0] !== first && new Set(current).size === 1
       })
       .toBe(true)
   }

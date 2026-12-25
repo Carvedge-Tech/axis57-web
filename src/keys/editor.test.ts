@@ -15,6 +15,24 @@ async function setup() {
 const ctl = { type: T.KEY, p1: 0, p2: 0xe0 }
 
 describe('keymap editor', () => {
+  it('saves and resets the Mac bank without touching the PC bank or its draft', async () => {
+    const { ed, store, mock } = await setup()
+    const mac = keymapEditor(store, true)
+    await mac.load()
+    const initial = structuredClone(mock.macMap)
+    expect(initial).not.toEqual(mock.keymap)
+    ed.edit(0, 12, { type: T.KEY, p1: 0, p2: 29 })
+    mac.edit(0, 12, ctl)
+    expect(await mac.save()).toBe(true)
+    expect(mock.macMap[0][12]).toEqual(ctl)
+    expect(mock.keymap).toEqual(DEFAULT_KEYMAP)
+    expect(dirtyCount(ed.getSnapshot())).toBe(1)
+    await ed.save()
+    await mac.resetDefault()
+    expect(mock.macMap).toEqual(initial)
+    expect(mock.keymap[0][12].p2).toBe(29)
+    await store.disconnect()
+  })
   it('loads the keymap from the dongle', async () => {
     const { ed } = await setup()
     expect(ed.getSnapshot().device).toEqual(DEFAULT_KEYMAP)

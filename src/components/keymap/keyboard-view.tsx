@@ -94,6 +94,7 @@ export function KeyboardView({
                 data-testid={`key-${k.pos}`}
                 data-down={down ? '' : undefined}
                 aria-label={label(k)}
+                title={l.kind === 'key' || l.kind === 'consumer' ? l.name : undefined}
                 aria-pressed={sel}
                 onClick={() => onSelect?.(k.pos)}
                 className={cn(
@@ -125,7 +126,7 @@ export function KeyboardView({
                     delay: sweepDelay(k.x, B.x0, W, LAYER_WAVE_S),
                   }}
                 >
-                  <CapContent label={l} inherited={inh ? capLabel(inh) : null} />
+                  <CapContent base={layer === LAYER.BASE} label={l} inherited={inh ? capLabel(inh) : null} />
                 </motion.span>
                 {locked && <LockBadge />}
                 {tested?.has(k.pos) && !down && (

@@ -40,7 +40,11 @@
     "reset": "Cause du redémarrage",
     "faults": "Erreurs consécutives",
     "watchdog": "Chien de garde",
-    "hint": "Les compteurs démarrent avec la moitié gauche. En cas de latence, actualisez et exportez avant de redémarrer. Les durées excluent la radio et l’ordinateur."
+    "hint": "Les compteurs démarrent avec la moitié gauche. En cas de latence, actualisez et exportez avant de redémarrer. Les durées excluent la radio et l’ordinateur.",
+    "policyHint": "Les valeurs effectives dépendent de l’hôte Bluetooth.",
+    "balancedHint": "Actif 10 ms, jusqu’à 30 événements ignorés au repos. Arrière-plan 30–50 ms.",
+    "fastHint": "Actif 10 ms sans saut. Consomme davantage.",
+    "ecoHint": "Arrière-plan 60–90 ms. Recherche rapide de 10 s au lieu de 30 s."
   },
   "connection": {
     "writing": "Enregistrement en cours. Gardez le clavier allumé.",
@@ -602,7 +606,7 @@
       "clearK": "5, maintenir 2 s",
       "clearA": "Oublier l’ordinateur du canal Bluetooth actuel",
       "macK": "Y (moitié droite, touche la plus intérieure de la deuxième rangée), maintenir 1 s",
-      "macA": "Mode Mac du canal actuel oui/non : Ctrl et Cmd s’échangent",
+      "macA": "Basculer entre les dispositions PC et Mac",
       "bootK": "#1 + #2 + Esc / `, maintenir 2 s",
       "bootA": "Redémarrer la moitié gauche / droite dans le bootloader (mise à jour du firmware)"
     },
@@ -625,7 +629,7 @@
       "q5": "L’ordinateur voit le clavier mais ne se connecte pas en Bluetooth",
       "a5": "Le canal appartient à un autre ordinateur. Sur le clavier, maintenez #2 + 5 pendant 2 s, supprimez « axis57 » sur l’ordinateur, puis appairez à nouveau.",
       "q6": "Sur Mac, Ctrl et Cmd sont inversés",
-      "a6": "Basculez le mode Mac : maintenez #2 et Y (la touche la plus intérieure de la deuxième rangée de la moitié droite) pendant 1 s. Le 2.4G et le filaire suivent le mode Mac du canal Bluetooth actuel.",
+      "a6": "Choisissez le système dans le profil ou maintenez #2 et Y une seconde. Les anciens firmwares échangent seulement Ctrl et Command.",
       "q7": "Cette page ne trouve pas le clavier",
       "a7": "Utilisez Chrome ou Edge sur un ordinateur et branchez un câble USB ou le dongle (le Bluetooth seul ne suffit pas). Sous Linux, ajoutez la règle udev affichée sur l’écran de connexion.",
       "q8": "Comment mettre à jour le firmware ?",

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
-import { Link, MacState, Setting } from '@/protocol/constants'
+import { Setting } from '@/protocol/constants'
 
 const env = {
   hasHid: true,
@@ -70,18 +70,12 @@ describe('Settings', () => {
     expect(screen.queryByTestId('mac-dongle')).toBeNull()
   })
 
-  it('sets a BLE profile Mac mode, disabled while the left half is offline', async () => {
+  it('moves system selection out of settings and exposes radio policy', async () => {
     const { mock } = await open()
-    const row = screen.getByTestId('mac-ble-2')
-    await userEvent.click(within(row).getByRole('radio', { name: 'PC' }))
-    await waitFor(() => expect(mock.bleMac[1]).toBe(MacState.PC))
-    mock.setHalf(0, { link: Link.OFFLINE })
-    await waitFor(() =>
-      expect(within(screen.getByTestId('mac-ble-1')).getByRole('radiogroup')).toHaveAttribute(
-        'aria-disabled',
-        'true',
-      ),
-    )
+    expect(screen.queryByTestId('mac-ble-2')).toBeNull()
+    const group = await screen.findByTestId('radio-policy')
+    await userEvent.click(within(group).getAllByRole('radio')[1])
+    await waitFor(() => expect(mock.radioPolicy).toBe(1))
   })
 
   it('configures tap exit without swallowing the triggering key contract', async () => {

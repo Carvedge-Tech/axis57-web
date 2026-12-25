@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/components/page-header'
 import { Button } from '@/components/ui/button'
-import { Segmented } from '@/components/segmented'
 import { DeviceError } from '@/device/client'
 import { useDeviceStore, useDeviceState } from '@/device/context'
 import { snapshot, type Snapshot } from '@/device/diagnostics'
@@ -57,29 +56,20 @@ export function DiagnosticsPage() {
   const invalidate = useCallback(() => {
     seq.current++
   }, [])
-  const refresh = useCallback(
-    async (policy?: number) => {
-      const id = ++seq.current
-      setBusy(true)
-      setError('')
-      try {
-        if (!online) throw new DeviceError('GET_DIAGNOSTICS', 'OFFLINE')
-        if (policy !== undefined) {
-          const client = store.device
-          await client.request('SET_RADIO_POLICY', { policy })
-          await store.confirmSave(client)
-          if (id !== seq.current) return
-        }
-        const next = await snapshot(store)
-        if (id === seq.current) setReport(next)
-      } catch (e) {
-        if (id === seq.current) setError(e instanceof DeviceError ? e.status : 'generic')
-      } finally {
-        if (id === seq.current) setBusy(false)
-      }
-    },
-    [store, online],
-  )
+  const refresh = useCallback(async () => {
+    const id = ++seq.current
+    setBusy(true)
+    setError('')
+    try {
+      if (!online) throw new DeviceError('GET_DIAGNOSTICS', 'OFFLINE')
+      const next = await snapshot(store)
+      if (id === seq.current) setReport(next)
+    } catch (e) {
+      if (id === seq.current) setError(e instanceof DeviceError ? e.status : 'generic')
+    } finally {
+      if (id === seq.current) setBusy(false)
+    }
+  }, [store, online])
   useEffect(() => {
     const id = ++seq.current
     void Promise.resolve().then(() => {
@@ -143,15 +133,7 @@ export function DiagnosticsPage() {
                 {new Date(r.capturedAt).toLocaleString()} · {channel} · {r.firmware.left || '—'}
               </p>
             </div>
-            <Segmented
-              disabled={busy || !!error}
-              value={r.policy}
-              testId="radio-policy"
-              label={t('diag.policy')}
-              onChange={(p) => void refresh(p)}
-              className="grid max-w-full grid-cols-3 [&_button]:break-words [&_button]:px-2"
-              options={['balanced', 'fast', 'eco'].map((k, value) => ({ value, label: t('diag.' + k) }))}
-            />
+            <span>{t('diag.' + ['balanced', 'fast', 'eco'][r.policy])}</span>
           </section>
           <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
             <Readings

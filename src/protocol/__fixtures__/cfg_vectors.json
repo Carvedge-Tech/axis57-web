@@ -24,6 +24,7 @@
   "KEYMAP_COMMIT": 35,
   "KEYMAP_DISCARD": 36,
   "KEYMAP_RESET": 37,
+  "MAC_RESET": 38,
   "KEY_EVENTS": 48,
   "MIC_TEST": 49
  },
@@ -298,6 +299,42 @@
    "seq": 16,
    "args": {},
    "hex": "01102500"
+  },
+  {
+   "name": "mac_reset",
+   "cmd": "MAC_RESET",
+   "seq": 34,
+   "args": {},
+   "hex": "01222600"
+  },
+  {
+   "name": "mac_read",
+   "cmd": "KEYMAP_READ",
+   "seq": 35,
+   "args": {
+    "layer": 128,
+    "start": 12,
+    "count": 1
+   },
+   "hex": "01232103800c01"
+  },
+  {
+   "name": "mac_write",
+   "cmd": "KEYMAP_WRITE",
+   "seq": 36,
+   "args": {
+    "layer": 128,
+    "start": 12,
+    "count": 1,
+    "bindings": [
+     {
+      "type": 2,
+      "p1": 0,
+      "p2": 227
+     }
+    ]
+   },
+   "hex": "01242207800c010200e300"
   },
   {
    "name": "key_events_on",
@@ -642,6 +679,35 @@
     "cfg_crc": 16909060
    },
    "hex": "0110a5000404030201"
+  },
+  {
+   "name": "mac_reset",
+   "cmd": "MAC_RESET",
+   "seq": 34,
+   "status": "OK",
+   "payload": {
+    "cfg_crc": 16909060
+   },
+   "hex": "0122a6000404030201"
+  },
+  {
+   "name": "mac_read",
+   "cmd": "KEYMAP_READ",
+   "seq": 35,
+   "status": "OK",
+   "payload": {
+    "layer": 128,
+    "start": 12,
+    "count": 1,
+    "bindings": [
+     {
+      "type": 2,
+      "p1": 0,
+      "p2": 227
+     }
+    ]
+   },
+   "hex": "0123a10007800c010200e300"
   },
   {
    "name": "unknown_cmd",

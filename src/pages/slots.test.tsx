@@ -25,8 +25,9 @@ async function open(opts: MockOptions = {}) {
 }
 
 async function pick(slot: number, label: string) {
-  await userEvent.click(screen.getByTestId(`slot-${slot}-type`))
-  await userEvent.click(await screen.findByRole('option', { name: label }))
+  await userEvent.click(
+    within(screen.getByTestId('slot-' + slot + '-type')).getByRole('radio', { name: label }),
+  )
 }
 
 describe('Wireless slots', () => {
@@ -62,12 +63,9 @@ describe('Wireless slots', () => {
     )
     await waitFor(() => expect(screen.getByTestId('slot-6-type')).toHaveTextContent('Empty'))
     expect(mock.slots[5].link).toBe(Link.UNPAIRED)
-    await userEvent.click(screen.getByTestId('slot-6-type'))
-    expect(await screen.findByRole('option', { name: '2.4G dongle' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    )
-    await userEvent.click(screen.getByRole('option', { name: 'Bluetooth' }))
+    const group = within(screen.getByTestId('slot-6-type'))
+    expect(group.getByRole('radio', { name: '2.4G dongle' })).toBeDisabled()
+    await pick(6, 'Bluetooth')
     expect(screen.queryByTestId('confirm-dialog')).not.toBeInTheDocument()
     await waitFor(() => expect(mock.slots[5].type).toBe(SlotType.BT))
   })
@@ -77,7 +75,8 @@ describe('Wireless slots', () => {
     const row = await screen.findByTestId('slot-7')
     await userEvent.click(within(row).getByRole('radio', { name: 'Mac' }))
     await waitFor(() => expect(mock.slots[6].mac).toBe(MacState.MAC))
-    expect(within(screen.getByTestId('slot-4')).queryByRole('radio', { name: 'Mac' })).toBeNull()
+    await userEvent.click(within(screen.getByTestId('slot-4')).getByRole('radio', { name: 'Mac' }))
+    await waitFor(() => expect(mock.slots[3].mac).toBe(MacState.MAC))
   })
 
   it('pairs a new dongle with slot 4', async () => {

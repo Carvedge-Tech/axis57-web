@@ -91,10 +91,10 @@ export function HotkeyField({
   }, [recording, onChange])
 
   return (
-    <div className="flex items-center gap-2" data-testid={testId}>
+    <div className="flex max-w-full flex-wrap items-center gap-2" data-testid={testId}>
       <div
         className={cn(
-          'relative flex h-9 min-w-44 items-center justify-center rounded-lg border px-3 transition-colors',
+          'relative flex h-9 min-w-32 flex-1 sm:min-w-44 items-center justify-center rounded-lg border px-3 transition-colors',
           recording ? 'border-ok bg-ok/5' : 'bg-muted/40',
         )}
         data-testid={testId && `${testId}-value`}

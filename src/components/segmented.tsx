@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 
 export interface SegmentOption<T extends string | number> {
   value: T
+  disabled?: boolean
   label: ReactNode
 }
 
@@ -46,11 +47,12 @@ export function Segmented<T extends string | number>({
             type="button"
             role="radio"
             aria-checked={on}
-            disabled={disabled}
+            disabled={disabled || o.disabled}
+            aria-disabled={disabled || o.disabled}
             data-value={o.value}
             onClick={() => !on && onChange(o.value)}
             className={cn(
-              'focus-visible:ring-ring/50 relative rounded-md px-3 py-1 font-medium transition-colors outline-none focus-visible:ring-2',
+              'focus-visible:ring-ring/50 relative disabled:opacity-40 rounded-md px-3 py-1 font-medium transition-colors outline-none focus-visible:ring-2',
               on ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
             )}
           >

@@ -24,7 +24,7 @@ function SaveNotice() {
       data-testid="save-status"
       role={error ? 'alert' : 'status'}
       className={cn(
-        'sticky top-14 z-10 border-b bg-background px-4 py-2 text-center text-sm',
+        'pointer-events-none fixed top-16 left-1/2 z-50 -translate-x-1/2 rounded-full border bg-background px-4 py-2 text-center text-sm shadow-sm',
         error ? 'text-destructive' : 'text-muted-foreground',
       )}
     >

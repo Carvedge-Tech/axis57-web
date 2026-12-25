@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion'
-import { AlertTriangle, Apple, Keyboard, Mic, Moon, RotateCcw, Timer } from 'lucide-react'
+import { AlertTriangle, Radio, Keyboard, Mic, Moon, RotateCcw, Timer } from 'lucide-react'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -12,12 +12,12 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Slider } from '@/components/ui/slider'
-import { Switch } from '@/components/ui/switch'
+import { parseDiagnostics } from '@/device/diagnostics'
 import { KEYS, KEY_BY_POS, MIC_POS, halfOutline } from '@/data/layout'
 import { DeviceError } from '@/device/client'
 import { useDeviceState, useDeviceStore } from '@/device/context'
 import { useSettings } from '@/device/use-settings'
-import { Link, MAC_UNKNOWN, MacState, Setting } from '@/protocol/constants'
+import { Link, Setting } from '@/protocol/constants'
 import { DEFAULT_SETTINGS, SETTING_BY_ID, type SettingValues } from '@/protocol/settings'
 import { micEffectRgb, hexToLedColor, ledHue, hueToLedColor, rgb565ToHex, rgbToHex } from '@/lib/color'
 import { cn } from '@/lib/utils'
@@ -258,7 +258,7 @@ function pinLevel(pct: number) {
   return pct <= 0 ? 0 : 0.4 + 0.6 * Math.sqrt(Math.min(100, pct) / 100)
 }
 
-// One colour and one clock for the keyboard and brightness slider.
+// Both microphone indicators share a clock. The brightness sample stays green.
 function LedPreviewScope({ values, children }: { values: SettingValues; children: ReactNode }) {
   const still = useReducedMotion()
   const effect = values[Setting.MIC_LED_EFFECT] ?? 0
@@ -312,8 +312,37 @@ export function SettingsPage() {
   const seconds = (ms: number) => t('settings.seconds', { value: (ms / 1000).toFixed(1) })
   const millis = (ms: number) => t('settings.millis', { value: ms })
 
-  const setMac = (target: number, state: number) =>
-    store.device.request('SET_MAC', { target, state }).then(() => store.refreshStatus(), fail)
+  const online = status?.half[0].link === Link.UP
+  const [policy, setPolicy] = useState<number | null>(null)
+  const [sending, setSending] = useState(false)
+  useEffect(() => {
+    let active = true
+    if (online)
+      void store.device
+        .request('GET_DIAGNOSTICS', {})
+        .then((data) => {
+          if (active) setPolicy(parseDiagnostics(data).policy)
+        })
+        .catch(() => {
+          if (active) setPolicy(null)
+        })
+    return () => {
+      active = false
+    }
+  }, [online, store])
+  async function changePolicy(value: number) {
+    setSending(true)
+    try {
+      const dev = store.device
+      await dev.request('SET_RADIO_POLICY', { policy: value })
+      await store.confirmSave(dev)
+      setPolicy(parseDiagnostics(await dev.request('GET_DIAGNOSTICS', {})).policy)
+    } catch (e) {
+      fail(e)
+    } finally {
+      setSending(false)
+    }
+  }
 
   if (loadError) {
     return (
@@ -332,8 +361,6 @@ export function SettingsPage() {
   }
 
   const v = values
-  const leftUp = status?.half[0].link === Link.UP
-  const bleKnown = !!status && status.ble_mac.some((m) => m !== MAC_UNKNOWN) && leftUp
   const micAdvanced = [
     Setting.MIC_CANCEL_ON_KEY,
     Setting.MIC_LED_EFFECT,
@@ -555,55 +582,29 @@ export function SettingsPage() {
             )}
           </SettingsSection>
 
-          <SettingsSection
-            index={2}
-            icon={<Apple />}
-            title={t('settings.mac.title')}
-            description={t('settings.mac.description')}
-          >
-            {/* old ESB dongle only: now 2.4G and USB follow the Bluetooth profile */}
-            {status?.via === null && (
-              <SettingRow title={t('settings.mac.dongle')} description={t('settings.mac.dongleHint')}>
-                <Switch
-                  checked={status?.mac === MacState.MAC}
-                  onCheckedChange={(on) => void setMac(0, on ? MacState.MAC : MacState.AUTO)}
-                  aria-label={t('settings.mac.dongle')}
-                  data-testid="mac-dongle"
-                />
-              </SettingRow>
-            )}
-            {!!status?.nslots && (
-              <p className="text-muted-foreground px-5 py-3 text-sm" data-testid="mac-slots-hint">
-                {t('settings.mac.slotsHint')}
-              </p>
-            )}
-            {[0, 1, 2].map((p) => (
-              <SettingRow
-                key={p}
-                title={t('settings.mac.profile', { n: p + 1 })}
-                description={
-                  p === 0
-                    ? bleKnown
-                      ? t('settings.mac.profileHint')
-                      : t('settings.mac.profileOffline')
-                    : undefined
-                }
-                testId={`mac-ble-${p + 1}`}
-              >
+          {online && policy !== null && (
+            <SettingsSection
+              index={2}
+              icon={<Radio />}
+              title={t('diag.policy')}
+              description={t('diag.policyHint')}
+            >
+              <div className="flex flex-col gap-3 px-5 py-4">
                 <Segmented
-                  label={t('settings.mac.profile', { n: p + 1 })}
-                  value={bleKnown ? status!.ble_mac[p] : null}
-                  disabled={!bleKnown}
-                  onChange={(x) => void setMac(p + 1, x)}
-                  options={[
-                    { value: MacState.AUTO, label: t('settings.mac.auto') },
-                    { value: MacState.MAC, label: 'Mac' },
-                    { value: MacState.PC, label: 'PC' },
-                  ]}
+                  value={policy}
+                  disabled={sending}
+                  onChange={(x) => void changePolicy(x)}
+                  label={t('diag.policy')}
+                  testId="radio-policy"
+                  className="grid max-w-full grid-cols-3 self-start [&_button]:break-words [&_button]:px-2"
+                  options={['balanced', 'fast', 'eco'].map((k, value) => ({ value, label: t('diag.' + k) }))}
                 />
-              </SettingRow>
-            ))}
-          </SettingsSection>
+                <p className="text-sm text-muted-foreground">
+                  {t('diag.' + ['balanced', 'fast', 'eco'][policy] + 'Hint')}
+                </p>
+              </div>
+            </SettingsSection>
+          )}
 
           <SettingsSection
             index={3}
@@ -682,7 +683,11 @@ function LedPreview({ pct }: { pct: number }) {
         <i
           data-testid="brightness-pin"
           className="block size-full rounded-full"
-          style={{ backgroundColor: 'var(--pin-color)', opacity: pinLevel(pct) }}
+          style={{
+            backgroundColor: '#22c55e',
+            opacity: pinLevel(pct),
+            boxShadow: '0 0 5px 1px rgb(34 197 94 / 55%)',
+          }}
         />
       </span>
     </span>

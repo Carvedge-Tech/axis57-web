@@ -40,7 +40,11 @@
     "reset": "Motivo da reinicialização",
     "faults": "Falhas seguidas",
     "watchdog": "Watchdog",
-    "hint": "Os dados iniciam com a metade esquerda. Se houver atraso, atualize e exporte antes de reiniciar. Os tempos excluem o rádio e o computador."
+    "hint": "Os dados iniciam com a metade esquerda. Se houver atraso, atualize e exporte antes de reiniciar. Os tempos excluem o rádio e o computador.",
+    "policyHint": "O host Bluetooth define os valores efetivos.",
+    "balancedHint": "Ativo 10 ms, até 30 eventos ignorados em repouso. Segundo plano 30–50 ms.",
+    "fastHint": "Ativo 10 ms sem pular eventos. Maior consumo.",
+    "ecoHint": "Segundo plano 60–90 ms. Busca rápida de 10 s em vez de 30 s."
   },
   "connection": {
     "writing": "Salvando. Mantenha o teclado ligado.",
@@ -602,7 +606,7 @@
       "clearK": "5, segurar 2 s",
       "clearA": "Esquecer o computador do canal Bluetooth atual",
       "macK": "Y (metade direita, tecla mais interna da segunda fileira), segurar 1 s",
-      "macA": "Modo Mac do canal atual liga/desliga: Ctrl e Cmd trocam de lugar",
+      "macA": "Alternar entre layouts de PC e Mac",
       "bootK": "#1 + #2 + Esc / `, segurar 2 s",
       "bootA": "Reiniciar a metade esquerda / direita no bootloader (para atualizar o firmware)"
     },
@@ -625,7 +629,7 @@
       "q5": "O computador mostra o teclado mas não conecta pelo Bluetooth",
       "a5": "O canal pertence a outro computador. No teclado, segure #2 + 5 por 2 s, remova “axis57” no computador e pareie de novo.",
       "q6": "No Mac, Ctrl e Cmd estão trocados",
-      "a6": "Troque o modo Mac: segure #2 e Y (a tecla mais interna da segunda fileira da metade direita) por 1 s. 2.4G e cabo seguem o modo Mac do canal Bluetooth atual.",
+      "a6": "Escolha o sistema no perfil ou segure #2 e Y por um segundo. O firmware antigo só troca Ctrl e Command.",
       "q7": "Esta página não encontra o teclado",
       "a7": "Use Chrome ou Edge em um computador e conecte um cabo USB ou o dongle (só Bluetooth não basta). No Linux, adicione a regra udev mostrada na tela de conexão.",
       "q8": "Como atualizo o firmware?",

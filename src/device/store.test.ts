@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Via, Channel } from '@/protocol/constants'
 import { DeviceStore } from './store'
 
 async function demo() {
@@ -13,8 +14,19 @@ const until = async (f: () => boolean) => {
 }
 
 describe('DeviceStore key events', () => {
+  it.each([Channel.BT1, Channel.UNKNOWN])('closes the dongle page on Bluetooth %i', async (channel) => {
+    const { store, mock } = await demo()
+    mock.channel = channel
+    mock.slotCur = channel === Channel.UNKNOWN ? 7 : 0
+    await store.refreshStatus()
+    expect(store.getSnapshot().conn).toBe('idle')
+    await store.refreshStatus()
+    expect(store.getSnapshot().conn).toBe('idle')
+  })
   it('recovers on the same link after three missed status replies', async () => {
     const { store, mock } = await demo()
+    mock.via = Via.LEFT
+    await store.refreshStatus()
     const client = store.device
     for (let i = 0; i < 3; i++) {
       mock.failNext = { cmd: 'GET_STATUS', status: 'OFFLINE' }

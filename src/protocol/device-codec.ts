@@ -48,6 +48,7 @@ const FIXED_LEN: Partial<Record<CmdName, number>> = {
   RESET_SETTINGS: 0,
   KEYMAP_COMMIT: 0,
   KEYMAP_DISCARD: 0,
+  MAC_RESET: 0,
   KEYMAP_RESET: 0,
   GET_INFO: 1,
   IDENTIFY: 1,

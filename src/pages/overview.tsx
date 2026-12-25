@@ -1,20 +1,13 @@
 import { animate, motion, useReducedMotion } from 'framer-motion'
-import { BatteryCharging, Cpu, EllipsisVertical, Lightbulb, LogOut, Plug, RefreshCw } from 'lucide-react'
+import { BatteryCharging, Lightbulb, LogOut, Plug, RefreshCw } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ConfirmDialog } from '@/components/confirm-dialog'
 import { BatteryRing } from '@/components/device/battery-ring'
 import { HalfArt } from '@/components/device/half-art'
 import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import { DeviceError } from '@/device/client'
 import { useDeviceState, useDeviceStore } from '@/device/context'
 import { useSlots } from '@/device/use-slots'
@@ -47,11 +40,6 @@ function useActions() {
   }
   return {
     identify: (target: number) => store.device.request('IDENTIFY', { target }).catch(fail),
-    bootloader: (target: number) =>
-      store.device
-        .request('BOOTLOADER', { target })
-        .then(() => toast.success(t('overview.bootloaderSent')))
-        .catch(fail),
   }
 }
 
@@ -103,46 +91,6 @@ function syncKey(h: HalfStatus, info: Info | null): string {
     default:
       return 'unknown'
   }
-}
-
-function BoardMenu({ target, disabled }: { target: number; disabled?: boolean }) {
-  const { t } = useTranslation()
-  const [confirm, setConfirm] = useState(false)
-  const { bootloader } = useActions()
-  const who = t(`overview.target.${target}`)
-  return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t('overview.more')}
-              disabled={disabled}
-              data-testid={`more-${target}`}
-            />
-          }
-        >
-          <EllipsisVertical />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-48">
-          <DropdownMenuItem onClick={() => setConfirm(true)} data-testid={`bootloader-${target}`}>
-            <Cpu />
-            {t('overview.bootloader')}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <ConfirmDialog
-        open={confirm}
-        onOpenChange={setConfirm}
-        title={t('overview.bootloaderTitle', { who })}
-        description={t(target === Target.DONGLE ? 'overview.bootloaderDongle' : 'overview.bootloaderHalf')}
-        confirm={t('overview.bootloaderConfirm')}
-        onConfirm={() => void bootloader(target)}
-      />
-    </>
-  )
 }
 
 function HalfCard({
@@ -203,7 +151,6 @@ function HalfCard({
             <LinkBadge link={h.link} />
           </div>
         </div>
-        <BoardMenu target={target} disabled={!up} />
       </div>
 
       <div className="my-5 flex items-center gap-5">
@@ -305,7 +252,6 @@ function DongleCard({
             )}
           </div>
         </div>
-        {here && <BoardMenu target={Target.DONGLE} />}
       </div>
       <div className="my-4 flex justify-center">
         {/* link null: firmware without slots, the one dongle the page runs through */}

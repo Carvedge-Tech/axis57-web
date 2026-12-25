@@ -145,6 +145,7 @@ export interface RequestArgs {
   KEYMAP_WRITE: { layer: number; start: number; count?: number; bindings: Binding[] }
   KEYMAP_COMMIT: Record<string, never>
   KEYMAP_DISCARD: Record<string, never>
+  MAC_RESET: Record<string, never>
   KEYMAP_RESET: Record<string, never>
   KEY_EVENTS: { on: number | boolean }
   MIC_TEST: { on: number | boolean; seconds?: number }
@@ -173,6 +174,7 @@ export interface ResponsePayload {
   KEYMAP_WRITE: Record<string, never>
   KEYMAP_COMMIT: { cfg_crc: number }
   KEYMAP_DISCARD: Record<string, never>
+  MAC_RESET: { cfg_crc: number }
   KEYMAP_RESET: { cfg_crc: number }
   KEY_EVENTS: Record<string, never>
   MIC_TEST: Record<string, never>
@@ -458,6 +460,7 @@ function responsePayload(cmd: CmdName, r: Reader): ResponsePayload[CmdName] {
     case 'KEYMAP_READ':
       return chunk(r)
     case 'KEYMAP_COMMIT':
+    case 'MAC_RESET':
     case 'KEYMAP_RESET':
       return { cfg_crc: r.u32() }
     default:

@@ -47,7 +47,9 @@ export class KeymapEditor {
   private listeners = new Set<() => void>()
   private readonly store: DeviceStore
 
-  constructor(store: DeviceStore) {
+  private readonly bank: number
+  constructor(store: DeviceStore, mac = false) {
+    this.bank = mac ? 128 : 0
     this.store = store
     let prev = store.getSnapshot().conn
     store.subscribe(() => {
@@ -57,11 +59,7 @@ export class KeymapEditor {
         this.key = null
         this.set(IDLE)
       }
-      if (
-        conn === 'connected' &&
-        this.state.status === 'ready' &&
-        draftKey(store.getSnapshot()) !== this.key
-      ) {
+      if (conn === 'connected' && this.state.status === 'ready' && this.owner() !== this.key) {
         this.generation++
         this.key = null
         this.set(IDLE)
@@ -85,6 +83,11 @@ export class KeymapEditor {
   }
 
   /** Read the keymap from the dongle (keeps a draft unless @p force). */
+  private owner() {
+    const id = draftKey(this.store.getSnapshot())
+    return id && this.bank ? id + ':mac' : id
+  }
+
   async load(force = false) {
     if (this.state.status === 'loading') return
     if (this.state.status === 'ready' && !force) return
@@ -92,13 +95,13 @@ export class KeymapEditor {
     this.set({ status: 'loading', loadError: null })
     try {
       const client = this.store.device
-      const owner = draftKey(this.store.getSnapshot())
+      const owner = this.owner()
       const map: Keymap = []
       for (let layer = 0; layer < LAYERS; layer++) {
         const l: Binding[] = []
         for (let start = 0; start < 60; start += KM_MAX) {
           const r = await client.request('KEYMAP_READ', {
-            layer,
+            layer: layer | this.bank,
             start,
             count: Math.min(KM_MAX, 60 - start),
           })
@@ -107,7 +110,7 @@ export class KeymapEditor {
         }
         map.push(l)
       }
-      if (owner !== draftKey(this.store.getSnapshot())) throw new DeviceError('KEYMAP_READ', 'CLOSED')
+      if (owner !== this.owner()) throw new DeviceError('KEYMAP_READ', 'CLOSED')
       this.key = owner
       const restored = force ? null : this.cache.restore(owner, map)
       this.set({
@@ -176,12 +179,12 @@ export class KeymapEditor {
     const plan = writePlan(device, draft)
     if (!plan.length) return false
     const generation = this.generation
-    if (this.key !== draftKey(this.store.getSnapshot())) throw new DeviceError('KEYMAP_WRITE', 'CLOSED')
+    if (this.key !== this.owner()) throw new DeviceError('KEYMAP_WRITE', 'CLOSED')
     let committed = false
     this.set({ saving: true, rejected: null })
     const dev = this.store.device
     try {
-      for (const c of plan) await dev.request('KEYMAP_WRITE', c)
+      for (const c of plan) await dev.request('KEYMAP_WRITE', { ...c, layer: c.layer | this.bank })
       const { cfg_crc } = await dev.request('KEYMAP_COMMIT', {})
       committed = true
       await this.store.confirmSave(dev, cfg_crc)
@@ -204,7 +207,7 @@ export class KeymapEditor {
   /** Default keymap on the keyboard (settings kept), then reload. */
   async resetDefault() {
     const dev = this.store.device
-    const { cfg_crc } = await dev.request('KEYMAP_RESET', {})
+    const { cfg_crc } = await dev.request(this.bank ? 'MAC_RESET' : 'KEYMAP_RESET', {})
     await this.store.confirmSave(dev, cfg_crc)
     await this.load(true)
   }
@@ -212,18 +215,20 @@ export class KeymapEditor {
 
 export const dirtyCount = (s: EditorState) => (s.device && s.draft ? changes(s.device, s.draft).length : 0)
 
-const editors = new WeakMap<DeviceStore, KeymapEditor>()
+const macEditors = new WeakMap<DeviceStore, KeymapEditor>()
+const pcEditors = new WeakMap<DeviceStore, KeymapEditor>()
 
-export function keymapEditor(store: DeviceStore): KeymapEditor {
+export function keymapEditor(store: DeviceStore, mac = false): KeymapEditor {
+  const editors = mac ? macEditors : pcEditors
   let e = editors.get(store)
   if (!e) {
-    e = new KeymapEditor(store)
+    e = new KeymapEditor(store, mac)
     editors.set(store, e)
   }
   return e
 }
 
-export function useKeymapEditor(): [EditorState, KeymapEditor] {
-  const editor = keymapEditor(useDeviceStore())
+export function useKeymapEditor(mac = false): [EditorState, KeymapEditor] {
+  const editor = keymapEditor(useDeviceStore(), mac)
   return [useSyncExternalStore(editor.subscribe, editor.getSnapshot), editor]
 }

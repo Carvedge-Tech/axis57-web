@@ -153,8 +153,8 @@ describe('Overview', () => {
     expect(within(bar).getByTestId('channel')).toHaveTextContent('2.4G dongle')
     expect(within(bar).getByTestId('via')).toHaveTextContent('2.4G dongle')
     const mock = store.mock!
-    mock.selectSlot(1) // slot 2 = BT2
     mock.via = Via.RIGHT
+    mock.selectSlot(1) // slot 2 = BT2
     await store.refreshStatus()
     await waitFor(() => expect(within(bar).getByTestId('channel')).toHaveTextContent('Bluetooth 2'))
     expect(within(bar).getByTestId('via')).toHaveTextContent('right half')

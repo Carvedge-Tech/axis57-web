@@ -40,7 +40,11 @@
     "reset": "Reset-Grund",
     "faults": "Fehler in Folge",
     "watchdog": "Watchdog",
-    "hint": "Die Zähler starten mit der linken Hälfte. Bei Verzögerung vor dem Neustart aktualisieren und exportieren. Funk und Rechner sind in den Zeiten nicht enthalten."
+    "hint": "Die Zähler starten mit der linken Hälfte. Bei Verzögerung vor dem Neustart aktualisieren und exportieren. Funk und Rechner sind in den Zeiten nicht enthalten.",
+    "policyHint": "Der Bluetooth-Host bestimmt die tatsächlichen Werte.",
+    "balancedHint": "Aktiv 10 ms, im Leerlauf bis zu 30 Ereignisse überspringen. Hintergrund 30–50 ms.",
+    "fastHint": "Aktiv 10 ms ohne Auslassen. Höherer Verbrauch.",
+    "ecoHint": "Hintergrund 60–90 ms. Schnellsuche 10 statt 30 s."
   },
   "connection": {
     "writing": "Speichern läuft. Tastatur eingeschaltet lassen.",
@@ -597,7 +601,7 @@
       "clearK": "5, 2 s halten",
       "clearA": "Den Computer des aktuellen Bluetooth-Kanals vergessen",
       "macK": "Y (rechte Hälfte, innerste Taste der zweiten Reihe), 1 s halten",
-      "macA": "Mac-Modus für den aktuellen Kanal an/aus: Ctrl und Cmd tauschen",
+      "macA": "PC- und Mac-Belegung wechseln",
       "bootK": "#1 + #2 + Esc / `, 2 s halten",
       "bootA": "Linke / rechte Hälfte in den Bootloader starten (für Firmware-Updates)"
     },
@@ -620,7 +624,7 @@
       "q5": "Der Computer zeigt die Tastatur, verbindet sich aber nicht per Bluetooth",
       "a5": "Der Kanal gehört einem anderen Computer. Halte an der Tastatur #2 + 5 für 2 s, entferne „axis57“ am Computer und koppele neu.",
       "q6": "Auf dem Mac sind Ctrl und Cmd vertauscht",
-      "a6": "Schalte den Mac-Modus um: Halte #2 und Y (die innerste Taste der zweiten Reihe rechts) 1 s. 2.4G und Kabel nutzen den Mac-Modus des aktuellen Bluetooth-Kanals.",
+      "a6": "System im Funkplatz wählen oder #2 und Y eine Sekunde halten. Ältere Firmware tauscht nur Strg und Command.",
       "q7": "Diese Seite findet die Tastatur nicht",
       "a7": "Nutze Chrome oder Edge auf einem Computer und verbinde ein USB-Kabel oder den Dongle (Bluetooth allein reicht nicht). Unter Linux füge die udev-Regel vom Verbindungsbildschirm hinzu.",
       "q8": "Wie aktualisiere ich die Firmware?",

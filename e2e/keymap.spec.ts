@@ -51,3 +51,59 @@ test('key tester in the demo: the computer keyboard plays the axis57', async ({ 
   await expect(page.getByTestId('key-7')).not.toHaveAttribute('data-down', '')
   await expect(page.getByTestId('tester-count')).toHaveText('1 of 57 keys tested')
 })
+
+test('two layouts keep separate changes', async ({ page }) => {
+  await page.goto('/?demo#/keymap')
+  const layouts = page.getByTestId('layout-system')
+  const mac = layouts.getByRole('radio', { name: 'Mac' })
+  await mac.click()
+  for (const [symbol, name] of [
+    ['⌘', 'Cmd'],
+    ['⌥', 'Opt'],
+    ['⌃', 'Ctrl'],
+  ]) {
+    await expect(page.locator('[data-pos]').filter({ hasText: symbol })).toContainText(name)
+  }
+  await page.getByTestId('key-12').click()
+  await page.getByTestId('capture').click()
+  await page.keyboard.press('z')
+  await page.getByTestId('save').click()
+  await expect(page.getByTestId('unsaved-bar')).toHaveCount(0)
+  await layouts.getByRole('radio', { name: 'PC' }).click()
+  await expect(page.locator('[data-pos]').filter({ hasText: 'Win' }).locator('svg')).toBeVisible()
+  await expect(page.getByTestId('key-12')).not.toContainText('Z')
+  await mac.click()
+  await expect(page.getByTestId('key-12')).toContainText('Z')
+})
+
+test('printed shift pairs, plain captions and dedicated symbols match their bindings', async ({ page }) => {
+  await page.goto('/?demo#/keymap')
+  const cap = (pos: number) => page.getByTestId('key-' + pos)
+  await expect(cap(1)).toHaveText('!1')
+  await expect(cap(35)).toHaveText('^6')
+  await expect(cap(43)).toHaveText(':;')
+  for (const pos of [0, 25, 27, 28]) await expect(cap(pos).locator('svg')).toHaveCount(0)
+  for (const [pos, name] of [
+    [6, 'Tab'],
+    [12, 'Caps'],
+    [18, 'Shift'],
+    [57, 'Bksp'],
+    [58, 'Enter'],
+  ] as const) {
+    await expect(cap(pos)).toHaveText(name)
+    await expect(cap(pos).locator('svg')).toBeVisible()
+  }
+  await cap(12).click()
+  await expect(page.getByTestId('opt-k30')).toHaveText('!1')
+  await expect(page.getByTestId('opt-k42')).toHaveText('Bksp')
+  await page.getByTestId('layer-fn').click()
+  await expect(cap(47)).toHaveText('{')
+  await expect(cap(43)).toHaveText('}')
+  await expect(cap(51)).toHaveText('+')
+  await expect(cap(40)).toHaveText('[')
+  await expect(cap(48)).toHaveText('Del')
+  await page.getByTestId('layer-sys').click()
+  await expect(cap(43)).toHaveText('*')
+  await expect(cap(40)).toHaveText('7')
+  await expect(cap(9)).toHaveText('Home')
+})

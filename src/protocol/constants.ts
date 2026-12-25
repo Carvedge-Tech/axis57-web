@@ -43,6 +43,7 @@ export const Cmd = {
   KEYMAP_COMMIT: 0x23,
   KEYMAP_DISCARD: 0x24,
   KEYMAP_RESET: 0x25,
+  MAC_RESET: 0x26,
   KEY_EVENTS: 0x30,
   MIC_TEST: 0x31,
 } as const

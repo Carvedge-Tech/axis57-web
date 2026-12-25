@@ -104,7 +104,7 @@ export class MockDongle {
   /** Wireless slots of the left half (as lib/slots): 1-3 BT, 4 the dongle, 5-10 BT. */
   slots: Slot[] = Array.from({ length: SLOTS_MAX }, (_, i) =>
     i === 3
-      ? { type: SlotType.DONGLE, flags: 0, link: Link.UP, mac: MAC_UNKNOWN }
+      ? { type: SlotType.DONGLE, flags: 0, link: Link.UP, mac: 2 }
       : {
           type: SlotType.BT,
           flags: 0,
@@ -123,6 +123,8 @@ export class MockDongle {
   readonly noSlots: boolean
   readonly oldSettings: boolean
   settings: SettingValues = { ...DEFAULT_SETTINGS }
+  macMap = defaultMacMap()
+  private stagingMac = false
   keymap: Binding[][] = cloneMap(DEFAULT_KEYMAP)
   /** KEYMAP_WRITE target until KEYMAP_COMMIT, like the firmware. */
   staging: Binding[][] | null = null
@@ -149,7 +151,7 @@ export class MockDongle {
       const d = opts.dongles
       this.slots = this.slots.map((s, i) =>
         i in d
-          ? { type: SlotType.DONGLE, flags: SlotFlag.BOUND, link: d[i], mac: MAC_UNKNOWN }
+          ? { type: SlotType.DONGLE, flags: SlotFlag.BOUND, link: d[i], mac: 2 }
           : s.type === SlotType.DONGLE
             ? { type: SlotType.BT, flags: 0, link: Link.UNPAIRED, mac: 0 }
             : s,
@@ -264,9 +266,11 @@ export class MockDongle {
         if (t === 0) this.mac = st
         else if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
         else if (!this.halves[0].info) return { status: 'NOT_SUPPORTED' }
-        else if (!this.noSlots && this.slots[t - 1].type !== SlotType.BT) return { status: 'NOT_SUPPORTED' }
+        else if (!this.noSlots && this.slots[t - 1].type === SlotType.EMPTY)
+          return { status: 'NOT_SUPPORTED' }
         else {
-          if (t <= 3) this.bleMac[t - 1] = st
+          if (this.slotCur === t - 1) this.mac = st
+          if (t <= 3 && this.slots[t - 1].type === SlotType.BT) this.bleMac[t - 1] = st
           if (!this.noSlots) this.slots[t - 1].mac = st
         }
         this.maybeEmitStatus()
@@ -335,7 +339,7 @@ export class MockDongle {
           type: t,
           flags: 0,
           link: t === SlotType.DONGLE ? Link.OFFLINE : Link.UNPAIRED,
-          mac: t === SlotType.BT ? 0 : MAC_UNKNOWN,
+          mac: t === SlotType.BT ? 0 : t === SlotType.DONGLE ? 2 : MAC_UNKNOWN,
         }
         if (i < 3) this.bleMac[i] = t === SlotType.BT ? 0 : MAC_UNKNOWN
         if (this.slots[this.slotCur].type === SlotType.EMPTY) {
@@ -347,34 +351,40 @@ export class MockDongle {
         return { status: 'OK' }
       },
       GET_LOCKS: ({ layer }) => {
-        const l = layer as number
+        if (this.oldSettings && Number(layer) >= 128) return { status: 'BAD_ARG' }
+        const mac = !!((layer as number) & 128)
+        const l = (layer as number) & 127
         if (l > 3) return { status: 'BAD_ARG' }
         return {
           status: 'OK',
-          payload: encodeLocks({ layer: l, exists: EXISTS_MASK, locked: lockedMask(l) }),
+          payload: encodeLocks({ layer: mac ? l | 128 : l, exists: EXISTS_MASK, locked: lockedMask(l) }),
         }
       },
       KEYMAP_READ: ({ layer, start, count }) => {
-        const l = layer as number
+        const mac = !!((layer as number) & 128)
+        const l = (layer as number) & 127
         const st = start as number
         const n = count as number
         if (l > 3 || st + n > 60) return { status: 'BAD_ARG' }
         return {
           status: 'OK',
           payload: encodeKeymap({
-            layer: l,
+            layer: mac ? l | 128 : l,
             start: st,
             count: n,
-            bindings: this.keymap[l].slice(st, st + n),
+            bindings: (mac ? this.macMap : this.keymap)[l].slice(st, st + n),
           }),
         }
       },
       KEYMAP_WRITE: ({ layer, start, bindings }) => {
-        const l = layer as number
+        const mac = !!((layer as number) & 128)
+        const l = (layer as number) & 127
         const st = start as number
         const bs = bindings as Binding[]
         if (l > 3 || st + bs.length > 60) return { status: 'BAD_ARG' }
-        this.staging ??= cloneMap(this.keymap)
+        if (this.staging && mac !== this.stagingMac) return { status: 'BUSY' }
+        this.stagingMac = mac
+        this.staging ??= cloneMap(mac ? this.macMap : this.keymap)
         for (let i = 0; i < bs.length; i++) {
           const r = checkBinding(l, st + i, bs[i], this.staging[l][st + i])
           if (r !== 'ok')
@@ -387,7 +397,8 @@ export class MockDongle {
       KEYMAP_COMMIT: () => {
         if (this.staging) {
           for (let l = 0; l <= 2; l++) this.staging[l][MIC_POS] = { ...this.keymap[l][MIC_POS] }
-          this.keymap = this.staging
+          if (this.stagingMac) this.macMap = this.staging
+          else this.keymap = this.staging
           this.staging = null
           this.flags &= ~StatusFlag.KM_DIRTY
           this.configChanged()
@@ -417,6 +428,14 @@ export class MockDongle {
         if (this.halves[0].link !== Link.UP) return { status: 'OFFLINE' }
         this.micTest(true, (secs || 60) * 1000)
         return { status: 'OK' }
+      },
+      MAC_RESET: () => {
+        this.staging = null
+        this.flags &= ~StatusFlag.KM_DIRTY
+        this.macMap = defaultMacMap()
+        this.syncMicBindings()
+        this.configChanged()
+        return { status: 'OK', payload: encodeCrc(this.info.cfg_crc) }
       },
       KEYMAP_RESET: () => {
         this.staging = null
@@ -451,6 +470,7 @@ export class MockDongle {
   selectSlot(slot: number) {
     if (this.noSlots || this.slots[slot]?.type === SlotType.EMPTY) return
     this.slotCur = slot
+    this.mac = this.slots[slot].mac
     this.channel = this.channelOf(slot)
     this.maybeEmitStatus()
   }
@@ -507,7 +527,11 @@ export class MockDongle {
     const ids = [Setting.MIC_HOTKEY_BASE, Setting.MIC_HOTKEY_FN, Setting.MIC_HOTKEY_SYS]
     ids.forEach((id, l) => {
       const v = this.settings[id]
-      this.keymap[l][MIC_POS] = { type: BindingType.MIC, p1: (v >> 8) & 0xff, p2: v & 0xff }
+      this.macMap[l][MIC_POS] = this.keymap[l][MIC_POS] = {
+        type: BindingType.MIC,
+        p1: (v >> 8) & 0xff,
+        p2: v & 0xff,
+      }
     })
   }
 
@@ -651,6 +675,15 @@ export class MockDongle {
   }
 }
 
+function defaultMacMap() {
+  const map = cloneMap(DEFAULT_KEYMAP)
+  for (const b of map.flat())
+    if (b.type === BindingType.KEY) {
+      b.p1 = (b.p1 & 0x66) | ((b.p1 & 0x11) << 3) | ((b.p1 & 0x88) >> 3)
+      if ([224, 227, 228, 231].includes(b.p2)) b.p2 ^= 3
+    }
+  return map
+}
 const DEFAULT_CRC = configCrc(DEFAULT_SETTINGS, DEFAULT_KEYMAP)
 const MIC_POS = 59
 const cloneMap = (m: Binding[][]) => m.map((l) => l.map((b) => ({ ...b })))

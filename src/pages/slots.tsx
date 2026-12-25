@@ -7,7 +7,7 @@ import { PairDialog } from '@/components/device/pair-dialog'
 import { PageHeader } from '@/components/page-header'
 import { Segmented } from '@/components/segmented'
 import { Button } from '@/components/ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { SystemLabel } from '@/components/system-label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { DeviceError } from '@/device/client'
 import { useDeviceState } from '@/device/context'
@@ -97,15 +97,15 @@ export function SlotsPage() {
           const canBt = (m.bt_mask & (1 << i)) !== 0
           const canDongle = m.max_dongles > 0 && (s.type === SlotType.DONGLE || dongles < m.max_dongles)
           const items = [
-            { value: String(SlotType.BT), label: t('slots.type.bt'), disabled: !canBt },
-            { value: String(SlotType.DONGLE), label: t('slots.type.dongle'), disabled: !canDongle },
-            { value: String(SlotType.EMPTY), label: t('slots.type.empty'), disabled: false },
+            { value: SlotType.BT, label: t('slots.type.bt'), disabled: !canBt },
+            { value: SlotType.DONGLE, label: t('slots.type.dongle'), disabled: !canDongle },
+            { value: SlotType.EMPTY, label: t('slots.type.empty'), disabled: false },
           ]
           const active = i === m.cur
           return (
             <div
               key={i}
-              className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-6"
+              className="flex flex-col gap-3 px-5 py-4 xl:flex-row xl:items-center xl:gap-4"
               data-testid={`slot-${i + 1}`}
               data-active={active || undefined}
             >
@@ -167,38 +167,28 @@ export function SlotsPage() {
                   {(s.flags & SlotFlag.BOUND) !== 0 ? t('slots.pair.again') : t('slots.pair.button')}
                 </Button>
               )}
-              {s.type === SlotType.BT && (
+              {s.type !== SlotType.EMPTY && s.mac <= MacState.PC && (
                 <Segmented
                   label={t('slots.mac', { n: i + 1 })}
                   value={s.mac <= MacState.PC ? s.mac : null}
                   onChange={(x) => void setMac(i, x).catch(fail)}
                   options={[
-                    { value: MacState.AUTO, label: t('settings.mac.auto') },
-                    { value: MacState.MAC, label: 'Mac' },
-                    { value: MacState.PC, label: 'PC' },
+                    ...(s.type === SlotType.BT
+                      ? [{ value: MacState.AUTO, label: t('settings.mac.auto') }]
+                      : []),
+                    { value: MacState.MAC, label: <SystemLabel mac={true} /> },
+                    { value: MacState.PC, label: <SystemLabel mac={false} /> },
                   ]}
                 />
               )}
-              <Select
-                items={items.map(({ value, label }) => ({ value, label }))}
-                value={String(s.type)}
-                onValueChange={(x) => x !== null && change(i, s, Number(x))}
-              >
-                <SelectTrigger
-                  className="w-40"
-                  data-testid={`slot-${i + 1}-type`}
-                  aria-label={t('slots.typeOf', { n: i + 1 })}
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {items.map((o) => (
-                    <SelectItem key={o.value} value={o.value} disabled={o.disabled}>
-                      {o.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Segmented
+                testId={`slot-${i + 1}-type`}
+                label={t('slots.typeOf', { n: i + 1 })}
+                value={s.type}
+                onChange={(x) => change(i, s, x)}
+                options={items}
+                className="max-w-full [&_button]:px-2"
+              />
             </div>
           )
         })}

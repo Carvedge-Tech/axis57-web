@@ -21,7 +21,7 @@ export function SettingsSection({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: EASE, delay: index * 0.04 }}
-      className="grid gap-4 md:grid-cols-[minmax(0,220px)_1fr] md:gap-8"
+      className="grid grid-cols-1 gap-4 xl:grid-cols-[220px_minmax(0,1fr)] xl:gap-8"
     >
       <div className="pt-1">
         <h2 className="font-heading flex items-center gap-2 text-[15px] font-semibold">

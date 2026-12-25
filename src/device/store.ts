@@ -5,7 +5,16 @@
  */
 
 import type { DeviceEvent, Info, StatusMsg } from '@/protocol/codec'
-import { HID_USAGE, HID_USAGE_PAGE, Link, StatusFlag, Target, USB_VID } from '@/protocol/constants'
+import {
+  Via,
+  Channel,
+  HID_USAGE,
+  HID_USAGE_PAGE,
+  Link,
+  StatusFlag,
+  Target,
+  USB_VID,
+} from '@/protocol/constants'
 import { DeviceClient, DeviceError } from './client'
 import { MockDongle, MockPairDongle, MockTransport, type MockOptions } from './mock'
 import type { PairDongle } from './pair-flow'
@@ -223,6 +232,7 @@ export class DeviceStore {
       const dongle = await c.request('GET_INFO', { target: Target.DONGLE })
       const status = await c.request('GET_STATUS', {})
       if (c !== this.client) return
+      if (this.leftDongle(status)) return
       this.set({ info: [dongle, null, null], status })
       await Promise.all([this.refreshInfo(Target.LEFT), this.refreshInfo(Target.RIGHT)])
     } catch (e) {
@@ -316,6 +326,7 @@ export class DeviceStore {
     try {
       const status = await client.request('GET_STATUS', {}, { retries: 0 })
       if (this.client !== client) return
+      if (this.leftDongle(status)) return
       const recovering = this.missed >= 3
       this.missed = 0
       if (recovering) {
@@ -327,6 +338,10 @@ export class DeviceStore {
       } else this.applyStatus(status)
     } catch {
       if (client !== this.client || ++this.missed !== 3) return
+      if (this.state.status?.via === Via.DONGLE) {
+        await this.disconnect()
+        return
+      }
       this.keyOn = null
       this.setKeys(KEYS_IDLE)
       // Keep probing the same HID handle; no permission prompt or switch to a different board.
@@ -342,6 +357,7 @@ export class DeviceStore {
       const status = await client.request('GET_STATUS', {}, { retries: 0 })
       if (this.client !== client || this.state.conn !== 'connected')
         throw new DeviceError('GET_STATUS', 'CLOSED')
+      if (this.leftDongle(status)) throw new DeviceError('GET_STATUS', 'CLOSED')
       this.applyStatus(status)
       if (status.via !== null && status.half[0].link !== Link.UP)
         throw new DeviceError('GET_STATUS', 'OFFLINE')
@@ -362,7 +378,20 @@ export class DeviceStore {
     this.set({ info: next })
   }
 
+  // Higher Bluetooth slots use UNKNOWN plus a valid slot number.
+  private leftDongle(status: StatusMsg) {
+    if (status.via !== Via.DONGLE || status.half[0].link !== Link.UP) return false
+    const bt =
+      status.channel !== null &&
+      (status.channel <= Channel.BT3 ||
+        (status.channel === Channel.UNKNOWN && status.slot !== null && status.slot < 10))
+    if (!bt) return false
+    void this.disconnect()
+    return true
+  }
+
   private applyStatus(status: StatusMsg) {
+    if (this.leftDongle(status)) return
     const prev = this.state.status
     this.set({ status })
     // a half (re)connected: it may run other firmware now

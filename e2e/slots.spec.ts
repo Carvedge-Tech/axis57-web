@@ -7,10 +7,12 @@ test('wireless slots: empty slot 9, put slot 6 on an FN key', async ({ page }) =
   await expect(page.getByTestId('slot-10')).toBeVisible()
   await expect(page.getByTestId('slot-4-type')).toHaveText(/2\.4G dongle/)
 
-  await page.getByTestId('slot-9-type').click()
-  await page.getByRole('option', { name: 'Empty' }).click()
+  await page.getByTestId('slot-9-type').getByRole('radio', { name: 'Empty' }).click()
   await page.getByTestId('confirm-dialog').getByRole('button', { name: 'Change' }).click()
-  await expect(page.getByTestId('slot-9-type')).toHaveText(/Empty/)
+  await expect(page.getByTestId('slot-9-type').getByRole('radio', { name: 'Empty' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
 
   await page.getByTestId('nav-keymap').click()
   await page.getByTestId('layer-fn').click()
@@ -29,4 +31,23 @@ test('wireless slots: pair a new dongle with slot 4', async ({ page }) => {
   await expect(page.getByTestId('pair-result')).toHaveText(/Slot 4 now uses this dongle/, { timeout: 10000 })
   await page.getByTestId('pair-close').click()
   await expect(page.getByTestId('slot-4')).toContainText('Paired dongle')
+})
+
+test('changing the dongle system keeps its row in place', async ({ page }) => {
+  await page.goto('/?demo#/slots')
+  const slot = page.getByTestId('slot-4')
+  const mac = slot.getByRole('radio', { name: 'Mac' })
+  await expect(mac).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  await slot.scrollIntoViewIfNeeded()
+  const before = await slot.boundingBox()
+  await mac.click()
+  await expect(mac).toHaveAttribute('aria-checked', 'true')
+  const after = await slot.boundingBox()
+  expect(after!.y).toBeCloseTo(before!.y, 0)
+  await page.getByTestId('nav-keymap').click()
+  await expect(page.getByTestId('layout-system').getByRole('radio', { name: 'Mac' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  )
 })

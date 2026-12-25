@@ -41,6 +41,7 @@ function payloadBytes(cmd: string, p: unknown): number[] {
     case 'KEYMAP_READ':
       return encodeKeymap(p as never)
     case 'KEYMAP_COMMIT':
+    case 'MAC_RESET':
     case 'KEYMAP_RESET':
       return encodeCrc((p as { cfg_crc: number }).cfg_crc)
     case 'EVT_KEY':

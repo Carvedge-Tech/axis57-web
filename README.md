@@ -10,13 +10,19 @@ is static files and everything runs in the browser.
 
 | Page        | What it does                                                                                                                                                                                        |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Overview    | battery, charging, signal, firmware and settings sync of the dongle and both halves; flash a board's LED to identify it; restart a board into its bootloader                                        |
+| Overview    | battery, charging, signal, firmware and settings sync of the dongle and both halves; flash a board's LED to identify it                                                                             |
 | Keymap      | edit the four layers on a drawing of the real keyboard; fixed keys (layer keys, mic key, Bluetooth / 2.4G / Mac keys, bootloader layer) are locked; undo / redo, import / export, reset; key tester |
-| Settings    | hold times, microphone hotkeys/release delay/tap-exit behavior and solid/rainbow/two-colour microphone light, Mac mode per Bluetooth profile, sleep time, LED brightness                            |
+| Settings    | hold times, microphone hotkeys/release delay/tap-exit behavior and solid/rainbow/two-colour microphone light, wireless policy, sleep time, LED brightness                                           |
 | Microphone  | live level and waveform of the keyboard microphone, 5 s recording and playback                                                                                                                      |
-| Diagnostics | inspect input queues, wireless links and reset causes, change the radio policy and export a local JSON report                                                                                       |
+| Diagnostics | inspect input queues, wireless links and reset causes, view the radio policy and export a local JSON report                                                                                         |
 | Guide       | how to connect, the microphone, lights, system keys, sleep, common problems (no keyboard needed)                                                                                                    |
 | Firmware    | installed vs. bundled versions; update wizard (restart into the UF2 bootloader, write the file to the drive, check the new version)                                                                 |
+
+Firmware supporting two layouts stores four layers each for PC and Mac.
+Choose the layout to edit in Keymap and assign it per slot in Wireless slots.
+Only Bluetooth slots support automatic detection. Selecting Bluetooth closes
+the previous dongle configuration session. Connect a half by USB to inspect
+a Bluetooth session.
 
 On firmware v0.3.6, open Diagnostics and refresh the report before restarting
 if typing slows down. The counters cover the current left controller uptime.

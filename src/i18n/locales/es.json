@@ -40,7 +40,11 @@
     "reset": "Causa del reinicio",
     "faults": "Fallos seguidos",
     "watchdog": "Watchdog",
-    "hint": "Los datos se cuentan desde el arranque de la mitad izquierda. Si hay retrasos, actualiza y exporta antes de reiniciar. Los tiempos excluyen la radio y el equipo."
+    "hint": "Los datos se cuentan desde el arranque de la mitad izquierda. Si hay retrasos, actualiza y exporta antes de reiniciar. Los tiempos excluyen la radio y el equipo.",
+    "policyHint": "El equipo Bluetooth decide los valores reales.",
+    "balancedHint": "Activo 10 ms, hasta 30 eventos omitidos en reposo. Segundo plano 30–50 ms.",
+    "fastHint": "Activo 10 ms sin omitir eventos. Mayor consumo.",
+    "ecoHint": "Segundo plano 60–90 ms. Búsqueda rápida de 10 s en vez de 30 s."
   },
   "connection": {
     "writing": "Guardando. Mantén el teclado encendido.",
@@ -602,7 +606,7 @@
       "clearK": "5, mantener 2 s",
       "clearA": "Olvidar el ordenador del canal Bluetooth actual",
       "macK": "Y (mitad derecha, tecla más interior de la segunda fila), mantener 1 s",
-      "macA": "Modo Mac del canal actual sí/no: Ctrl y Cmd se intercambian",
+      "macA": "Alternar el mapa de PC y Mac",
       "bootK": "#1 + #2 + Esc / `, mantener 2 s",
       "bootA": "Reiniciar la mitad izquierda / derecha en el bootloader (para actualizar el firmware)"
     },
@@ -625,7 +629,7 @@
       "q5": "El ordenador muestra el teclado pero no se conecta por Bluetooth",
       "a5": "El canal pertenece a otro ordenador. En el teclado mantén #2 + 5 durante 2 s, quita «axis57» en el ordenador y empareja de nuevo.",
       "q6": "En un Mac, Ctrl y Cmd están al revés",
-      "a6": "Cambia el modo Mac: mantén #2 e Y (la tecla más interior de la segunda fila de la mitad derecha) durante 1 s. 2.4G y cable usan el modo Mac del canal Bluetooth actual.",
+      "a6": "Elige el sistema en la ranura o mantén #2 e Y un segundo. El firmware anterior solo intercambia Ctrl y Command.",
       "q7": "Esta página no encuentra el teclado",
       "a7": "Usa Chrome o Edge en un ordenador y conecta un cable USB o el dongle (Bluetooth solo no basta). En Linux añade la regla udev que aparece en la pantalla de conexión.",
       "q8": "¿Cómo actualizo el firmware?",
