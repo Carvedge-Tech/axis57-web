@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router'
 import { RequireDevice } from '@/components/require-device'
 import { EASE } from '@/lib/motion'
 import { AboutPage } from '@/pages/about'
+import { DiagnosticsPage } from '@/pages/diagnostics'
 import { FirmwarePage } from '@/pages/firmware'
 import { GuidePage } from '@/pages/guide'
 import { KeymapPage } from '@/pages/keymap'
@@ -38,6 +39,7 @@ export function AnimatedRoutes() {
           <Route path="/slots" element={device(<SlotsPage />)} />
           <Route path="/settings" element={device(<SettingsPage />)} />
           <Route path="/microphone" element={device(<MicrophonePage />)} />
+          <Route path="/diagnostics" element={device(<DiagnosticsPage />)} />
           <Route path="/firmware" element={<FirmwarePage />} />
           <Route path="/guide" element={<GuidePage />} />
           <Route path="/about" element={<AboutPage />} />

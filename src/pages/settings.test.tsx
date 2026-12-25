@@ -92,9 +92,33 @@ describe('Settings', () => {
     await waitFor(() => expect(mock.settings[Setting.MIC_CANCEL_ON_KEY]).toBe(1))
   })
 
+  it('keeps legacy purple until explicitly normalized and leaves brightness alone', async () => {
+    const { mock } = await open()
+    const field = within(screen.getByTestId('mic-color-a'))
+    expect(field.getByLabelText('First colour HEX')).toHaveValue('#B500FF')
+    mock.settings[Setting.MIC_LED_COLOR_A] = 0x2807
+    window.location.hash = '#/firmware'
+    await screen.findByTestId('firmware-page')
+    window.location.hash = '#/settings'
+    await screen.findByDisplayValue('#290039')
+    const legacyField = within(screen.getByTestId('mic-color-a'))
+    const brightness = mock.settings[Setting.LED_MAX_PCT]
+    expect(mock.settings[Setting.MIC_LED_COLOR_A]).toBe(0x2807)
+    await userEvent.click(legacyField.getByRole('button', { name: 'Remove extra dimming' }))
+    await waitFor(() => expect(legacyField.getByLabelText('First colour HEX')).toHaveValue('#B500FF'))
+    expect(mock.settings[Setting.LED_MAX_PCT]).toBe(brightness)
+    await userEvent.click(legacyField.getByRole('button', { name: /White/ }))
+    await waitFor(() => expect(mock.settings[Setting.MIC_LED_COLOR_A]).toBe(0xffff))
+    expect(mock.settings[Setting.LED_MAX_PCT]).toBe(brightness)
+  })
+
   it('edits all three microphone light modes and RGB565 colours', async () => {
     const { mock } = await open()
-    expect(screen.getByTestId('mic-led-preview').querySelectorAll('span')).toHaveLength(2)
+    const preview = screen.getByTestId('mic-led-preview')
+    expect(preview.querySelectorAll('[data-led]')).toHaveLength(2)
+    expect(preview.querySelector('[data-led="L"]')).toBeInTheDocument()
+    expect(preview.querySelector('[data-led="R"]')).toBeInTheDocument()
+    expect(screen.getByTestId('mic-effect').querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(3)
 
     await userEvent.click(within(screen.getByTestId('mic-effect')).getByRole('radio', { name: 'Rainbow' }))
     expect(await screen.findByTestId('mic-rainbow')).toBeInTheDocument()
@@ -146,9 +170,11 @@ describe('Settings', () => {
   it('resets after confirmation', async () => {
     const { mock } = await open()
     mock.settings[Setting.SLEEP_MIN] = 5
+    await userEvent.click(screen.getByRole('button', { name: /First colour · White/ }))
     await userEvent.click(screen.getByTestId('reset-settings'))
     await userEvent.click(screen.getByTestId('confirm-ok'))
     await waitFor(() => expect(mock.log.some((l) => l.cmd === 'RESET_SETTINGS')).toBe(true))
     await waitFor(() => expect(screen.getByTestId('sleep')).toHaveTextContent('30 minutes'))
+    expect(screen.getByLabelText('First colour HEX')).toHaveValue('#B500FF')
   })
 })

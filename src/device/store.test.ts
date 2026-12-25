@@ -13,6 +13,22 @@ const until = async (f: () => boolean) => {
 }
 
 describe('DeviceStore key events', () => {
+  it('recovers on the same link after three missed status replies', async () => {
+    const { store, mock } = await demo()
+    const client = store.device
+    for (let i = 0; i < 3; i++) {
+      mock.failNext = { cmd: 'GET_STATUS', status: 'OFFLINE' }
+      await store.refreshStatus()
+      expect(store.getSnapshot().conn).toBe(i === 2 ? 'reconnecting' : 'connected')
+    }
+    expect(store.getSnapshot().status).toBeNull()
+    await store.refreshStatus()
+    expect(store.getSnapshot().conn).toBe('connected')
+    expect(store.device).toBe(client)
+    expect(store.getSnapshot().info[1]?.present).toBe(1)
+    await store.disconnect()
+  })
+
   it('stays on while anyone uses them and goes off after the last release', async () => {
     const { store, mock } = await demo()
     const a = store.acquireKeyEvents()

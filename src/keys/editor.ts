@@ -1,7 +1,6 @@
 /**
  * Keymap editing session: the keymap on the device, the draft, undo / redo,
- * save. One per DeviceStore, so a draft survives switching pages; it is
- * dropped when the dongle disconnects.
+ * save. One per DeviceStore. Reapply local edits only after reading the device.
  */
 import { useSyncExternalStore } from 'react'
 import { useDeviceStore } from '@/device/context'
@@ -10,6 +9,7 @@ import type { DeviceStore } from '@/device/store'
 import type { Binding } from '@/protocol/codec'
 import { KM_MAX } from '@/protocol/constants'
 import { changes, cloneKeymap, setBinding, writePlan, type KeyRef, type Keymap } from './keymap-model'
+import { DraftCache, draftKey } from './drafts'
 import { LAYERS } from '@/data/layout'
 
 export interface EditorState {
@@ -19,6 +19,7 @@ export interface EditorState {
   undo: Keymap[]
   redo: Keymap[]
   saving: boolean
+  conflict: Keymap | null
   /** Binding the keyboard refused on the last save. */
   rejected: (KeyRef & { reason: 'LOCKED' | 'BAD_ARG' }) | null
   loadError: DeviceError | null
@@ -31,6 +32,7 @@ const IDLE: EditorState = {
   undo: [],
   redo: [],
   saving: false,
+  conflict: null,
   rejected: null,
   loadError: null,
 }
@@ -38,6 +40,9 @@ const IDLE: EditorState = {
 const UNDO_MAX = 100
 
 export class KeymapEditor {
+  private readonly cache = new DraftCache()
+  private key: string | null = null
+  private generation = 0
   private state: EditorState = IDLE
   private listeners = new Set<() => void>()
   private readonly store: DeviceStore
@@ -47,7 +52,20 @@ export class KeymapEditor {
     let prev = store.getSnapshot().conn
     store.subscribe(() => {
       const conn = store.getSnapshot().conn
-      if (conn !== prev && conn !== 'connected') this.set(IDLE)
+      if (conn !== prev && conn !== 'connected') {
+        this.generation++
+        this.key = null
+        this.set(IDLE)
+      }
+      if (
+        conn === 'connected' &&
+        this.state.status === 'ready' &&
+        draftKey(store.getSnapshot()) !== this.key
+      ) {
+        this.generation++
+        this.key = null
+        this.set(IDLE)
+      }
       prev = conn
     })
   }
@@ -60,6 +78,9 @@ export class KeymapEditor {
 
   private set(patch: Partial<EditorState>) {
     this.state = { ...this.state, ...patch }
+    const { device, draft, conflict } = this.state
+    if (device && draft && !conflict && (patch.device || patch.draft))
+      this.cache.save(this.key, device, draft)
     this.listeners.forEach((cb) => cb())
   }
 
@@ -67,28 +88,49 @@ export class KeymapEditor {
   async load(force = false) {
     if (this.state.status === 'loading') return
     if (this.state.status === 'ready' && !force) return
+    const generation = ++this.generation
     this.set({ status: 'loading', loadError: null })
     try {
+      const client = this.store.device
+      const owner = draftKey(this.store.getSnapshot())
       const map: Keymap = []
       for (let layer = 0; layer < LAYERS; layer++) {
         const l: Binding[] = []
         for (let start = 0; start < 60; start += KM_MAX) {
-          const r = await this.store.device.request('KEYMAP_READ', {
+          const r = await client.request('KEYMAP_READ', {
             layer,
             start,
             count: Math.min(KM_MAX, 60 - start),
           })
+          if (generation !== this.generation) return
           l.push(...r.bindings)
         }
         map.push(l)
       }
-      this.set({ status: 'ready', device: map, draft: cloneKeymap(map), undo: [], redo: [], rejected: null })
+      if (owner !== draftKey(this.store.getSnapshot())) throw new DeviceError('KEYMAP_READ', 'CLOSED')
+      this.key = owner
+      const restored = force ? null : this.cache.restore(owner, map)
+      this.set({
+        status: 'ready',
+        device: map,
+        draft: restored && !restored.conflict ? restored.draft : cloneKeymap(map),
+        conflict: restored?.conflict ? restored.draft : null,
+        undo: [],
+        redo: [],
+        rejected: null,
+      })
     } catch (e) {
+      if (generation !== this.generation) return
       this.set({
         status: 'error',
         loadError: e instanceof DeviceError ? e : new DeviceError('KEYMAP_READ', 'TIMEOUT'),
       })
     }
+  }
+
+  resolveConflict(restore: boolean) {
+    const { conflict, device } = this.state
+    if (conflict && device) this.set({ draft: restore ? conflict : cloneKeymap(device), conflict: null })
   }
 
   edit(layer: number, pos: number, b: Binding) {
@@ -130,29 +172,40 @@ export class KeymapEditor {
   /** Write the changes and commit. Throws DeviceError (rejected binding in state). */
   async save() {
     const { device, draft } = this.state
-    if (!device || !draft || this.state.saving) return
+    if (!device || !draft || this.state.saving || this.state.conflict) return false
     const plan = writePlan(device, draft)
-    if (!plan.length) return
+    if (!plan.length) return false
+    const generation = this.generation
+    if (this.key !== draftKey(this.store.getSnapshot())) throw new DeviceError('KEYMAP_WRITE', 'CLOSED')
+    let committed = false
     this.set({ saving: true, rejected: null })
     const dev = this.store.device
     try {
       for (const c of plan) await dev.request('KEYMAP_WRITE', c)
-      await dev.request('KEYMAP_COMMIT', {})
+      const { cfg_crc } = await dev.request('KEYMAP_COMMIT', {})
+      committed = true
+      await this.store.confirmSave(dev, cfg_crc)
+      if (generation !== this.generation) return false
       this.set({ device: cloneKeymap(draft), undo: [], redo: [] })
+      return true
     } catch (e) {
       // drop the dongle's staging copy: nothing half-written stays
-      await dev.request('KEYMAP_DISCARD', {}).catch(() => {})
+      if (!committed && generation === this.generation)
+        await dev.request('KEYMAP_DISCARD', {}).catch(() => {})
+      if (generation !== this.generation) throw e
       if (e instanceof DeviceError && e.location && (e.status === 'LOCKED' || e.status === 'BAD_ARG'))
         this.set({ rejected: { ...e.location, reason: e.status } })
       throw e
     } finally {
-      this.set({ saving: false })
+      if (generation === this.generation) this.set({ saving: false })
     }
   }
 
   /** Default keymap on the keyboard (settings kept), then reload. */
   async resetDefault() {
-    await this.store.device.request('KEYMAP_RESET', {})
+    const dev = this.store.device
+    const { cfg_crc } = await dev.request('KEYMAP_RESET', {})
+    await this.store.confirmSave(dev, cfg_crc)
     await this.load(true)
   }
 }

@@ -15,8 +15,8 @@ export const DONGLE_FAMILY = 1646171002
 
 /** Writable application ranges for the two AXIS-57 board families. */
 const FAMILY_RANGES: Record<number, { start: number; end: number }> = {
-  [KEYBOARD_FAMILY]: { start: 0x26000, end: 0xf4000 },
-  [DONGLE_FAMILY]: { start: 0x1000, end: 0x74000 },
+  [KEYBOARD_FAMILY]: { start: 0x26000, end: 0xac000 },
+  [DONGLE_FAMILY]: { start: 0x1000, end: 0x6c000 },
 }
 
 export interface Uf2Info {
@@ -31,8 +31,8 @@ export type Uf2Problem = 'empty' | 'size' | 'magic' | 'family' | 'chip' | 'seque
 
 /** Lowest application address of keyboard-half images. */
 export const APP_START = FAMILY_RANGES[KEYBOARD_FAMILY].start
-/** Bootloader start on a keyboard half: application firmware must stay below it. */
-export const BOOTLOADER_START = FAMILY_RANGES[KEYBOARD_FAMILY].end
+/** The factory page immediately follows the application. */
+export const FACTORY_START = FAMILY_RANGES[KEYBOARD_FAMILY].end
 
 /** UF2 family expected for a board, by protocol hardware id. */
 export function familyOfHw(hw: number): number {
@@ -74,7 +74,8 @@ export function parseUf2(
     if (!range || (family !== null && fam !== family)) return { ok: false, problem: 'family' }
     if (expect !== undefined && fam !== expect) return { ok: false, problem: 'chip' }
     family = fam
-    if (size > 476 || addr < range.start || addr + size > range.end) return { ok: false, problem: 'address' }
+    if (!size || size > 476 || addr < range.start || addr + size > range.end)
+      return { ok: false, problem: 'address' }
     start = Math.min(start, addr)
     end = Math.max(end, addr + size)
     bytes += size
@@ -83,7 +84,7 @@ export function parseUf2(
 }
 
 /** A valid UF2 for tests and the demo. */
-export function makeUf2(n: number, start = APP_START, family = KEYBOARD_FAMILY): Uint8Array {
+export function makeUf2(n: number, start = APP_START, family = KEYBOARD_FAMILY): Uint8Array<ArrayBuffer> {
   const out = new Uint8Array(n * UF2_BLOCK)
   const v = new DataView(out.buffer)
   for (let i = 0; i < n; i++) {

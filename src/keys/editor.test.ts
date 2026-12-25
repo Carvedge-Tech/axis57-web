@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DeviceStore } from '@/device/store'
-import { BindingType as T } from '@/protocol/constants'
+import { BindingType as T, StatusFlag } from '@/protocol/constants'
 import { DEFAULT_KEYMAP } from './default-keymap'
 import { dirtyCount, keymapEditor } from './editor'
 
@@ -38,7 +38,7 @@ describe('keymap editor', () => {
     ed.edit(0, 12, ctl)
     mock.log.length = 0
     await ed.save()
-    expect(mock.log.map((l) => l.cmd)).toEqual(['KEYMAP_WRITE', 'KEYMAP_COMMIT'])
+    expect(mock.log.map((l) => l.cmd)).toEqual(['KEYMAP_WRITE', 'KEYMAP_COMMIT', 'GET_STATUS'])
     expect(mock.keymap[0][12]).toEqual(ctl)
     expect(mock.info.cfg_crc).not.toBe(crc0)
     expect(dirtyCount(ed.getSnapshot())).toBe(0)
@@ -61,6 +61,66 @@ describe('keymap editor', () => {
     await ed.resetDefault()
     expect(mock.keymap).toEqual(DEFAULT_KEYMAP)
     expect(ed.getSnapshot().device).toEqual(DEFAULT_KEYMAP)
+  })
+
+  it('recovers a draft after reconnect, keeping other device-side changes', async () => {
+    const { ed, store, mock } = await setup()
+    ed.edit(0, 12, ctl)
+    mock.holdBootloader = true
+    mock.onReboot!(0)
+    mock.keymap[0][13] = ctl
+    await store.demoBoot()
+    await ed.load()
+    expect(ed.getSnapshot().draft![0][12]).toEqual(ctl)
+    expect(ed.getSnapshot().device![0][13]).toEqual(ctl)
+    expect(dirtyCount(ed.getSnapshot())).toBe(1)
+    expect(mock.log.some((e) => e.cmd === 'KEYMAP_WRITE')).toBe(false)
+  })
+
+  it('separates devices and asks before restoring a conflicting key', async () => {
+    const { ed, store, mock } = await setup()
+    const original = mock.halves[0].info!.device_id
+    ed.edit(0, 12, ctl)
+    async function reconnect(id: string) {
+      mock.holdBootloader = true
+      mock.onReboot!(0)
+      mock.halves[0].info!.device_id = id
+      await store.demoBoot()
+      await ed.load()
+    }
+    await reconnect('abcd00000000abce')
+    expect(dirtyCount(ed.getSnapshot())).toBe(0)
+    mock.keymap[0][12] = { ...ctl, p2: 5 }
+    await reconnect(original)
+    expect(ed.getSnapshot().conflict).not.toBeNull()
+    expect(ed.getSnapshot().draft![0][12].p2).toBe(5)
+    ed.resolveConflict(true)
+    expect(ed.getSnapshot().draft![0][12]).toEqual(ctl)
+    ed.discard()
+    await reconnect(original)
+    expect(dirtyCount(ed.getSnapshot())).toBe(0)
+  })
+
+  it('keeps the draft dirty until the flash write is confirmed', async () => {
+    const { ed, mock } = await setup()
+    ed.edit(0, 12, ctl)
+    mock.flags |= StatusFlag.SAVING
+    const saved = ed.save()
+    await new Promise((r) => setTimeout(r, 50))
+    expect(ed.getSnapshot().saving).toBe(true)
+    expect(dirtyCount(ed.getSnapshot())).toBe(1)
+    mock.flags &= ~StatusFlag.SAVING
+    expect(await saved).toBe(true)
+    expect(dirtyCount(ed.getSnapshot())).toBe(0)
+  })
+
+  it('does not report a successful save on a flash error', async () => {
+    const { ed, mock } = await setup()
+    ed.edit(0, 12, ctl)
+    mock.flags |= StatusFlag.SAVE_ERR
+    await expect(ed.save()).rejects.toMatchObject({ status: 'STORAGE' })
+    expect(dirtyCount(ed.getSnapshot())).toBe(1)
+    expect(ed.getSnapshot().saving).toBe(false)
   })
 
   it('is cleared on disconnect', async () => {

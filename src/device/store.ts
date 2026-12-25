@@ -5,7 +5,7 @@
  */
 
 import type { DeviceEvent, Info, StatusMsg } from '@/protocol/codec'
-import { HID_USAGE, HID_USAGE_PAGE, Link, Target, USB_VID } from '@/protocol/constants'
+import { HID_USAGE, HID_USAGE_PAGE, Link, StatusFlag, Target, USB_VID } from '@/protocol/constants'
 import { DeviceClient, DeviceError } from './client'
 import { MockDongle, MockPairDongle, MockTransport, type MockOptions } from './mock'
 import type { PairDongle } from './pair-flow'
@@ -50,6 +50,8 @@ export class DeviceStore {
   private listeners = new Set<() => void>()
   private client: DeviceClient | null = null
   private hidDevice: HIDDevice | null = null
+  private missed = 0
+  private polling: DeviceClient | null = null
   private poll: ReturnType<typeof setInterval> | null = null
   private unsubEvents: (() => void) | null = null
   private eventListeners = new Set<(e: DeviceEvent) => void>()
@@ -155,14 +157,17 @@ export class DeviceStore {
     const picked = await this.hid.requestDevice({ filters: HID_FILTERS })
     const dev = picked.find(isConfigDevice)
     if (!dev) return // dialog cancelled
+    if (this.client) await this.disconnect()
     await this.open(dev)
   }
 
   /** Re-open a device the user granted before (page load, re-plug, after reboot). */
   async autoConnect() {
-    if (!this.hid || this.state.conn === 'connected' || this.state.conn === 'connecting') return
+    if (this.client || !this.hid || this.state.conn === 'connected' || this.state.conn === 'connecting')
+      return
     const devs = (await this.hid.getDevices()).filter(isConfigDevice)
-    if (devs.length === 1) await this.open(devs[0]).catch(() => {})
+    if (!this.client && this.getSnapshot().conn !== 'connecting' && devs.length === 1)
+      await this.open(devs[0]).catch(() => {})
   }
 
   async connectDemo(opts: MockOptions = { live: true }) {
@@ -217,15 +222,24 @@ export class DeviceStore {
     try {
       const dongle = await c.request('GET_INFO', { target: Target.DONGLE })
       const status = await c.request('GET_STATUS', {})
+      if (c !== this.client) return
       this.set({ info: [dongle, null, null], status })
       await Promise.all([this.refreshInfo(Target.LEFT), this.refreshInfo(Target.RIGHT)])
     } catch (e) {
+      if (c !== this.client) return
       await this.drop('idle')
       this.set({ error: e instanceof Error ? e.message : String(e) })
       throw e
     }
+    if (c !== this.client) return
     this.set({ conn: 'connected', connectedAt: Date.now() })
-    this.poll = setInterval(() => void this.refreshStatus(), POLL_MS)
+    this.poll = setInterval(() => {
+      if (this.polling || c !== this.client) return
+      this.polling = c
+      void this.refreshStatus().finally(() => {
+        if (this.polling === c) this.polling = null
+      })
+    }, POLL_MS)
     // the keyboard forgets KEY_EVENTS on a new connection
     if (this.keyUsers > 0) void this.switchKeyEvents(true).catch(() => {})
   }
@@ -233,6 +247,8 @@ export class DeviceStore {
   private async drop(conn: ConnState) {
     if (this.poll) clearInterval(this.poll)
     this.poll = null
+    this.polling = null
+    this.missed = 0
     this.unsubEvents?.()
     this.unsubEvents = null
     const c = this.client
@@ -248,6 +264,7 @@ export class DeviceStore {
     if (this.state.conn === 'idle' || this.state.conn === 'reconnecting') {
       // the browser needs a moment before the re-enumerated device opens
       await new Promise((r) => setTimeout(r, 300))
+      if (this.client || this.getSnapshot().conn === 'connecting') return
       await this.open(dev).catch(() => {})
     }
   }
@@ -294,18 +311,52 @@ export class DeviceStore {
   // ---- data ---------------------------------------------------------------------
 
   async refreshStatus() {
-    if (!this.client) return
+    const client = this.client
+    if (!client) return
     try {
-      const status = await this.client.request('GET_STATUS', {}, { retries: 0 })
-      this.applyStatus(status)
+      const status = await client.request('GET_STATUS', {}, { retries: 0 })
+      if (this.client !== client) return
+      const recovering = this.missed >= 3
+      this.missed = 0
+      if (recovering) {
+        // Re-read identities before remounting editors. The USB relay may have changed its peer.
+        await Promise.all([Target.DONGLE, Target.LEFT, Target.RIGHT].map((t) => this.refreshInfo(t)))
+        if (this.client !== client) return
+        this.set({ status, conn: 'connected', connectedAt: Date.now() })
+        if (this.keyUsers) void this.switchKeyEvents(true).catch(() => {})
+      } else this.applyStatus(status)
     } catch {
-      /* next poll */
+      if (client !== this.client || ++this.missed !== 3) return
+      this.keyOn = null
+      this.setKeys(KEYS_IDLE)
+      // Keep probing the same HID handle; no permission prompt or switch to a different board.
+      this.set({ conn: 'reconnecting', status: null, connectedAt: null, info: [null, null, null] })
     }
   }
 
+  /** A successful write can precede flash persistence by several hundred ms. */
+  async confirmSave(client: DeviceClient, crc?: number) {
+    for (let i = 0; i < 20; i++) {
+      if (this.client !== client || this.state.conn !== 'connected')
+        throw new DeviceError('GET_STATUS', 'CLOSED')
+      const status = await client.request('GET_STATUS', {}, { retries: 0 })
+      if (this.client !== client || this.state.conn !== 'connected')
+        throw new DeviceError('GET_STATUS', 'CLOSED')
+      this.applyStatus(status)
+      if (status.via !== null && status.half[0].link !== Link.UP)
+        throw new DeviceError('GET_STATUS', 'OFFLINE')
+      if (status.flags & StatusFlag.SAVE_ERR) throw new DeviceError('GET_STATUS', 'STORAGE')
+      if (!(status.flags & StatusFlag.SAVING) && (crc === undefined || status.cfg_crc === crc)) return
+      await new Promise((resolve) => setTimeout(resolve, 300))
+    }
+    throw new DeviceError('GET_STATUS', 'TIMEOUT')
+  }
+
   async refreshInfo(target: number) {
-    if (!this.client) return
-    const info = await this.client.request('GET_INFO', { target }).catch(() => null)
+    const client = this.client
+    if (!client) return
+    const info = await client.request('GET_INFO', { target }).catch(() => null)
+    if (client !== this.client) return
     const next = [...this.state.info] as DeviceState['info']
     next[target] = info
     this.set({ info: next })

@@ -6,6 +6,9 @@
   "GET_STATUS": 2,
   "IDENTIFY": 3,
   "BOOTLOADER": 4,
+  "GET_DIAGNOSTICS": 5,
+  "GET_LOCAL": 6,
+  "SET_RADIO_POLICY": 7,
   "GET_SETTINGS": 16,
   "SET_SETTING": 17,
   "RESET_SETTINGS": 18,
@@ -67,6 +70,29 @@
    "seq": 3,
    "args": {},
    "hex": "01030200"
+  },
+  {
+   "name": "get_diagnostics",
+   "cmd": "GET_DIAGNOSTICS",
+   "seq": 31,
+   "args": {},
+   "hex": "011f0500"
+  },
+  {
+   "name": "get_local",
+   "cmd": "GET_LOCAL",
+   "seq": 32,
+   "args": {},
+   "hex": "01200600"
+  },
+  {
+   "name": "set_radio_eco",
+   "cmd": "SET_RADIO_POLICY",
+   "seq": 33,
+   "args": {
+    "policy": 2
+   },
+   "hex": "0121070102"
   },
   {
    "name": "identify_left",
@@ -489,7 +515,7 @@
      },
      {
       "id": 11,
-      "value": 10247
+      "value": 45087
      },
      {
       "id": 12,
@@ -505,7 +531,7 @@
      }
     ]
    },
-   "hex": "010690002b0e01e80302d007039600046b05056c05066d05071e00080c000900000a00000b07280cff070d70170ef401"
+   "hex": "010690002b0e01e80302d007039600046b05056c05066d05071e00080c000900000a00000b1fb00cff070d70170ef401"
   },
   {
    "name": "set_setting_ok",

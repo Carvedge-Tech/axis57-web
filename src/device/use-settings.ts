@@ -39,6 +39,7 @@ export function useSettings(onError: (e: unknown) => void) {
       try {
         const r = await store.device.request('SET_SETTING', { id, value })
         setValues((v) => (v ? { ...v, [id]: r.value } : v))
+        void store.refreshStatus()
       } catch (e) {
         setValues((v) => (v && prev !== undefined ? { ...v, [id]: prev } : v))
         onError(e)
@@ -49,11 +50,16 @@ export function useSettings(onError: (e: unknown) => void) {
 
   const reset = useCallback(async () => {
     try {
-      await store.device.request('RESET_SETTINGS', {})
+      const client = store.device
+      await client.request('RESET_SETTINGS', {})
+      await store.confirmSave(client)
+      return true
     } catch (e) {
       onError(e)
+      return false
+    } finally {
+      await load()
     }
-    await load()
   }, [store, load, onError])
 
   return { values, loadError, set, reset, reload: load }

@@ -8,9 +8,9 @@ import { useSyncExternalStore } from 'react'
 import { useDeviceStore } from '@/device/context'
 import { DeviceError } from '@/device/client'
 import type { DeviceStore } from '@/device/store'
-import { Link, Target } from '@/protocol/constants'
+import { Hw, Link, Target } from '@/protocol/constants'
 import { DriveError, memoryDrive, pickDrive, systemPicker, writeImage, type DirectoryPicker } from './drive'
-import { fetchImage, type FwFile } from './manifest'
+import { fetchImage, sha256Hex, TARGET_OF_ID, type FwFile } from './manifest'
 import { familyOfHw, parseUf2, type Uf2Problem } from './uf2'
 import { compareVersions } from './version'
 
@@ -33,7 +33,7 @@ export interface UpdateState {
   fromVersion: string | null
   step: Step
   image: Image | null
-  imageError: Uf2Problem | 'download' | null
+  imageError: Uf2Problem | 'role' | 'download' | null
   loading: boolean
   progress: number
   boardId: string | null
@@ -65,6 +65,7 @@ export const VERIFY_TIMEOUT_MS = 60_000
 const LEAVE_TIMEOUT_MS = 8_000
 
 export class FirmwareUpdater {
+  private revision = 0
   private state: UpdateState = CLOSED
   private listeners = new Set<() => void>()
   private readonly store: DeviceStore
@@ -100,6 +101,7 @@ export class FirmwareUpdater {
     target: number,
     opts: { connected: boolean; fromVersion: string | null; image?: FwFile; hw?: number },
   ) {
+    this.revision++
     this.unwatch()
     this.set({
       ...CLOSED,
@@ -113,6 +115,7 @@ export class FirmwareUpdater {
   }
 
   close() {
+    this.revision++
     this.unwatch()
     if (this.store.mock) this.store.mock.holdBootloader = false
     this.set(CLOSED)
@@ -127,40 +130,75 @@ export class FirmwareUpdater {
   // ---- step 1: image -----------------------------------------------------------------
 
   async useBundled(f: FwFile) {
+    const revision = ++this.revision
     this.set({ loading: true, imageError: null, image: null })
     try {
+      if (
+        f.target !== TARGET_OF_ID[this.state.target] ||
+        f.hw !== [Hw.DONGLE, Hw.LEFT, Hw.RIGHT][this.state.target]
+      ) {
+        this.set({ imageError: 'role' })
+        return
+      }
       const data = await fetchImage(f)
-      this.setImage({
-        name: f.name,
-        data,
-        version: /-(v[^-].*)\.uf2$/.exec(f.name)?.[1] ?? null,
-        source: 'bundled',
-      })
+      if (revision === this.revision)
+        this.setImage({
+          name: f.name,
+          data,
+          version: /-(v[^-].*)\.uf2$/.exec(f.name)?.[1] ?? null,
+          source: 'bundled',
+        })
     } catch {
-      this.set({ imageError: 'download' })
+      if (revision === this.revision) this.set({ imageError: 'download' })
     } finally {
-      this.set({ loading: false })
+      if (revision === this.revision) this.set({ loading: false })
     }
   }
 
-  async useFile(file: File) {
+  async useFile(file: File, files: FwFile[] = []) {
+    const revision = ++this.revision
     this.set({ loading: true, imageError: null, image: null })
     try {
       const data = new Uint8Array(await file.arrayBuffer())
+      if (revision !== this.revision) return
+      const digest = files.length ? await sha256Hex(data) : null
+      if (revision !== this.revision) return
+      const known = files.find((f) => f.sha256 === digest)
+      if (known && known.target !== TARGET_OF_ID[this.state.target]) {
+        this.set({ imageError: 'role' })
+        return
+      }
+      if (files.some((f) => f.name === file.name && f.sha256 !== digest)) {
+        this.set({ imageError: 'download' })
+        return
+      }
       this.setImage({
         name: file.name,
         data,
-        version: /-(v\d[^/]*?)\.uf2$/i.exec(file.name)?.[1] ?? null,
+        version: /-(v\d[^/]*?)\.uf2$/i.exec(known?.name ?? file.name)?.[1] ?? null,
         source: 'file',
       })
+    } catch {
+      if (revision === this.revision) this.set({ imageError: 'download' })
     } finally {
-      this.set({ loading: false })
+      if (revision === this.revision) this.set({ loading: false })
     }
   }
 
   setImage(img: Image) {
-    const hw = this.state.hw
-    const r = parseUf2(img.data, hw ? familyOfHw(hw) : undefined)
+    const target = this.state.target
+    const roles = img.name
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((word) => TARGET_OF_ID.some((role) => word === role))
+    if (
+      (this.state.hw && this.state.hw !== [Hw.DONGLE, Hw.LEFT, Hw.RIGHT][target]) ||
+      roles.some((role) => role !== TARGET_OF_ID[target])
+    ) {
+      this.set({ image: null, imageError: 'role' })
+      return
+    }
+    const r = parseUf2(img.data, familyOfHw(target === Target.DONGLE ? Hw.DONGLE : Hw.LEFT))
     if (!r.ok) {
       this.set({ image: null, imageError: r.problem })
       return
@@ -169,38 +207,49 @@ export class FirmwareUpdater {
   }
 
   next() {
-    if (this.state.step === 'choose' && this.state.image) this.set({ step: 'bootloader', error: null })
+    if (this.state.step === 'choose' && !this.state.loading && this.state.image)
+      this.set({ step: 'bootloader', error: null })
   }
 
   back() {
     const order: Step[] = ['choose', 'bootloader', 'copy']
     const i = order.indexOf(this.state.step)
-    if (i > 0) this.set({ step: order[i - 1], error: null })
+    if (i > 0) {
+      this.revision++
+      this.unwatch()
+      this.set({ step: order[i - 1], error: null, loading: false })
+    }
   }
 
   // ---- step 2: bootloader ------------------------------------------------------------
 
   /** Ask the dongle to restart the board into its bootloader, then wait until it is gone. */
   async enterBootloader() {
+    const revision = this.revision
     const { target } = this.state
     this.set({ loading: true, error: null })
     if (this.store.mock) this.store.mock.holdBootloader = target === Target.DONGLE
     try {
       await this.store.device.request('BOOTLOADER', { target })
     } catch (e) {
+      if (revision !== this.revision) return
       this.set({
         loading: false,
         error: e instanceof DeviceError && e.status === 'OFFLINE' ? 'offline' : 'bootloader',
       })
       return
     }
+    if (revision !== this.revision) return
     const gone = await this.waitFor(() => !this.boardOnline(), LEAVE_TIMEOUT_MS)
+    if (revision !== this.revision) return
     this.set({ loading: false, step: 'copy', error: gone ? null : 'stillThere' })
   }
 
   /** The user restarted it by hand (ADJ key). */
   skipBootloader() {
-    this.set({ step: 'copy', error: null })
+    this.revision++
+    this.unwatch()
+    this.set({ step: 'copy', error: null, loading: false })
   }
 
   // ---- step 3: copy -------------------------------------------------------------------
@@ -212,14 +261,23 @@ export class FirmwareUpdater {
   async copyToDrive() {
     const picker = this.picker()
     const img = this.state.image
-    if (!picker || !img) return
+    if (!picker || !img || this.state.step !== 'copy') return
+    const revision = ++this.revision
     this.set({ error: null })
     let picked
     try {
       picked = await pickDrive(picker)
     } catch (e) {
+      if (revision !== this.revision) return
       const p = e instanceof DriveError ? e.problem : 'other'
       if (p !== 'cancelled') this.set({ error: p === 'notUf2' ? 'notUf2' : 'pick' })
+      return
+    }
+    if (revision !== this.revision || this.state.step !== 'copy') return
+    const expected = this.state.target === Target.DONGLE ? 'nRF52833-axis57dongle-v1' : 'nRF52840-nicenano'
+    const simulated = this.store.mock && picked.boardId === 'AXIS57-demo'
+    if (!simulated && picked.boardId !== expected) {
+      this.set({ error: 'wrongDrive', boardId: picked.boardId })
       return
     }
     this.set({ step: 'writing', progress: 0, boardId: picked.boardId })
@@ -262,12 +320,14 @@ export class FirmwareUpdater {
       return
     }
     this.set({ step: 'verify' })
+    const revision = this.revision
     const want = this.state.image?.version ?? null
     const back = await this.waitFor(() => {
       if (!this.boardOnline()) return false
       const v = this.boardVersion()
       return !want || (v !== null && compareVersions(v, want) === 0) || v === want
     }, VERIFY_TIMEOUT_MS)
+    if (revision !== this.revision) return
     const v = this.boardVersion()
     if (back) this.set({ step: 'done', result: 'ok', newVersion: v })
     else if (this.boardOnline()) this.set({ step: 'done', result: 'mismatch', newVersion: v })

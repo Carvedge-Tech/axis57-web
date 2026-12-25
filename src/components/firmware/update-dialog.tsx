@@ -78,7 +78,7 @@ function download(name: string, data: Uint8Array) {
 
 const kb = (n: number) => `${Math.round(n / 1024)} KB`
 
-export function UpdateDialog({ bundled }: { bundled: FwFile | null }) {
+export function UpdateDialog({ bundled, files }: { bundled: FwFile | null; files: FwFile[] }) {
   const { t } = useTranslation()
   const [st, up] = useFirmwareUpdater()
   const file = useRef<HTMLInputElement>(null)
@@ -141,20 +141,20 @@ export function UpdateDialog({ bundled }: { bundled: FwFile | null }) {
               onChange={(e) => {
                 const f = e.target.files?.[0]
                 e.target.value = ''
-                if (f) void up.useFile(f)
+                if (f) void up.useFile(f, files)
               }}
             />
             {st.loading && (
               <Note icon={<Loader2 className="animate-spin" />}>{t('firmware.loadingImage')}</Note>
             )}
-            {st.imageError && <Note tone="error">{t(`firmware.imageError.${st.imageError}`)}</Note>}
-            {st.image?.source === 'file' && !/dongle|left|right/i.test(st.image.name) && (
-              <Note>{t('firmware.checkName')}</Note>
+            {st.imageError && (
+              <Note tone="error">
+                {st.imageError === 'role'
+                  ? t('firmware.wrongName', { who })
+                  : t(`firmware.imageError.${st.imageError}`)}
+              </Note>
             )}
-            {st.image?.source === 'file' &&
-              new RegExp(half ? 'dongle' : 'left|right', 'i').test(st.image.name) && (
-                <Note tone="error">{t('firmware.wrongName', { who })}</Note>
-              )}
+            {st.image?.source === 'file' && <Note>{t('firmware.checkName')}</Note>}
             <div className="flex justify-end">
               <Button onClick={() => up.next()} disabled={!st.image || st.loading} data-testid="fw-next">
                 {t('firmware.next')}

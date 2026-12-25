@@ -41,6 +41,9 @@ export type DecodedRequest =
 
 const FIXED_LEN: Partial<Record<CmdName, number>> = {
   GET_STATUS: 0,
+  GET_DIAGNOSTICS: 0,
+  GET_LOCAL: 0,
+  SET_RADIO_POLICY: 1,
   GET_SETTINGS: 0,
   RESET_SETTINGS: 0,
   KEYMAP_COMMIT: 0,
@@ -95,6 +98,8 @@ export function decodeRequest(d: Uint8Array): DecodedRequest {
       const magic = u32(p, 1)
       return magic === BOOT_MAGIC ? ok({ target: p[0], magic }) : fail('BAD_ARG')
     }
+    case 'SET_RADIO_POLICY':
+      return ok({ policy: p[0] })
     case 'SET_SETTING':
       return ok({ id: p[0], value: u16(p, 1) })
     case 'SET_MAC':

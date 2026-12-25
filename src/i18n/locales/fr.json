@@ -4,6 +4,7 @@
     "tagline": "Configurateur de clavier"
   },
   "nav": {
+    "diagnostics": "Diagnostic",
     "overview": "Aperçu",
     "keymap": "Disposition",
     "settings": "Réglages",
@@ -13,7 +14,37 @@
     "guide": "Guide",
     "slots": "Sans fil"
   },
+  "diag": {
+    "pin": "Broche de réinitialisation",
+    "software": "Logiciel",
+    "brownout": "Sous-tension",
+    "power": "Mise sous tension",
+    "wake": "Réveil",
+    "lockup": "Blocage CPU",
+    "wireless": "Connexions radio",
+    "export": "Exporter",
+    "policy": "Mode radio",
+    "balanced": "Équilibré",
+    "fast": "Performance",
+    "eco": "Éco",
+    "input": "Saisie et synchronisation",
+    "wait": "Attente max.",
+    "submit": "Envoi max.",
+    "failed": "Échecs d’envoi",
+    "overflow": "Débordements",
+    "sync": "Échecs de synchro",
+    "links": "Connexions BLE",
+    "interval": "Intervalle",
+    "latency": "Événements ignorables",
+    "uptime": "Durée active",
+    "reset": "Cause du redémarrage",
+    "faults": "Erreurs consécutives",
+    "watchdog": "Chien de garde",
+    "hint": "Les compteurs démarrent avec la moitié gauche. En cas de latence, actualisez et exportez avant de redémarrer. Les durées excluent la radio et l’ordinateur."
+  },
   "connection": {
+    "writing": "Enregistrement en cours. Gardez le clavier allumé.",
+    "retryWrite": "Échec de l’écriture. Nouvelle tentative en cours. Gardez le clavier allumé.",
     "disconnected": "Non connecté",
     "connecting": "Connexion…",
     "connected": "Connecté",
@@ -183,6 +214,9 @@
         "solid": "Couleur fixe",
         "rainbow": "Arc-en-ciel",
         "blink": "Deux couleurs",
+        "white": "Blanc",
+        "normalize": "Supprimer la réduction de luminosité",
+        "colorHint": "Les nouvelles couleurs utilisent toute la plage disponible. Réglez la luminosité séparément.",
         "preview": "Aperçu de l’éclairage du micro sur les deux moitiés",
         "color": "Couleur",
         "colorA": "Première couleur",
@@ -301,6 +335,8 @@
     "unsaved_one": "{{count}} modification non enregistrée",
     "unsaved_other": "{{count}} modifications non enregistrées",
     "unsaved_many": "{{count}} modifications non enregistrées",
+    "conflict": "Les mêmes touches ont changé sur le clavier et dans le brouillon. Vérifiez le brouillon avant de l’enregistrer.",
+    "restoreDraft": "Restaurer le brouillon",
     "discard": "Abandonner",
     "save": "Enregistrer",
     "saving": "Enregistrement…",
@@ -442,6 +478,7 @@
       "offline": "{{who}} n’est pas connectée. Redémarrez-la à la main (voir ci-dessous) et continuez.",
       "bootloader": "Le clavier n’a pas redémarré en bootloader. Redémarrez-le à la main.",
       "stillThere": "« {{who}} » semble encore fonctionner. Si aucun lecteur NICENANO n’apparaît, redémarrez-le à la main.",
+      "wrongDrive": "Lecteur inconnu ou incompatible avec {{who}}. Branchez un seul lecteur de démarrage.",
       "notUf2": "Ce dossier n’est pas le lecteur du bootloader. Choisissez le lecteur nommé NICENANO.",
       "pick": "Impossible d’ouvrir le lecteur. Copiez plutôt le fichier à la main.",
       "readOnly": "Le navigateur ne peut pas écrire sur ce lecteur. Copiez plutôt le fichier à la main.",
@@ -455,7 +492,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "Fonctionne dans votre navigateur",
-      "body": "La page parle au clavier via WebHID et n’envoie rien ailleurs. Les réglages restent sur le clavier ; la page ne garde que votre langue et votre thème."
+      "body": "WebHID enregistre les réglages sur le clavier. Le navigateur conserve la langue et le thème. Cet onglet garde les brouillons par appareil. Les rapports sont téléchargés localement."
     },
     "browsers": {
       "title": "Navigateurs",

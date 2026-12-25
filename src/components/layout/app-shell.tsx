@@ -4,12 +4,34 @@ import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { useDeviceState } from '@/device/context'
+import { StatusFlag } from '@/protocol/constants'
 import { cn } from '@/lib/utils'
 import { ConnectionPill } from './connection-pill'
 import { LanguageMenu } from './language-menu'
 import { Logo } from './logo'
 import { NAV } from './nav'
 import { ThemeMenu } from './theme-menu'
+
+function SaveNotice() {
+  const { t } = useTranslation()
+  const { conn, status } = useDeviceState()
+  const flags = status?.flags ?? 0
+  if (conn !== 'connected' || !(flags & (StatusFlag.SAVING | StatusFlag.SAVE_ERR))) return null
+  const error = !!(flags & StatusFlag.SAVE_ERR)
+  return (
+    <div
+      data-testid="save-status"
+      role={error ? 'alert' : 'status'}
+      className={cn(
+        'sticky top-14 z-10 border-b bg-background px-4 py-2 text-center text-sm',
+        error ? 'text-destructive' : 'text-muted-foreground',
+      )}
+    >
+      {error ? t('connection.retryWrite') : t('connection.writing')}
+    </div>
+  )
+}
 
 function Brand() {
   const { t } = useTranslation()
@@ -84,6 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <ThemeMenu />
         </header>
 
+        <SaveNotice />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-8">{children}</main>
       </div>
     </div>

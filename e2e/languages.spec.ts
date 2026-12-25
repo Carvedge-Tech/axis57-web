@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 
 const CODES = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'de', 'fr', 'es', 'pt-BR', 'ru']
-const PAGES = ['', 'keymap', 'settings', 'microphone', 'firmware', 'about']
+const PAGES = ['', 'keymap', 'settings', 'microphone', 'diagnostics', 'firmware', 'about']
 // an untranslated key shows as e.g. "keymap.title"
 const RAW_KEY =
-  /\b(app|nav|connect|connection|overview|settings|keymap|mic|firmware|about|errors|keys|common|theme)\.[a-zA-Z]+/
+  /\b(app|nav|connect|connection|overview|settings|keymap|mic|diag|firmware|about|errors|keys|common|theme)\.[a-zA-Z]+/
 
 for (const code of CODES) {
   test(`every page in ${code}`, async ({ page }) => {

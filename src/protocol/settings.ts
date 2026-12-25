@@ -24,7 +24,7 @@ export const SETTINGS: SettingMeta[] = [
   { id: Setting.LED_MAX_PCT, name: 'LED_MAX_PCT', min: 1, max: 100, def: 12, kind: 'percent' },
   { id: Setting.MIC_CANCEL_ON_KEY, name: 'MIC_CANCEL_ON_KEY', min: 0, max: 1, def: 0, kind: 'boolean' },
   { id: Setting.MIC_LED_EFFECT, name: 'MIC_LED_EFFECT', min: 0, max: 2, def: 0, kind: 'effect' },
-  { id: Setting.MIC_LED_COLOR_A, name: 'MIC_LED_COLOR_A', min: 0, max: 0xffff, def: 0x2807, kind: 'color' },
+  { id: Setting.MIC_LED_COLOR_A, name: 'MIC_LED_COLOR_A', min: 0, max: 0xffff, def: 0xb01f, kind: 'color' },
   { id: Setting.MIC_LED_COLOR_B, name: 'MIC_LED_COLOR_B', min: 0, max: 0xffff, def: 0x07ff, kind: 'color' },
   {
     id: Setting.MIC_LED_RAINBOW_MS,

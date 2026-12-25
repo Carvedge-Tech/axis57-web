@@ -99,10 +99,11 @@ export class DeviceClient {
         if (this.pending?.seq === seq) this.pending = null
         reject(new DeviceError(cmd, 'TIMEOUT'))
       }, timeoutMs)
-      this.pending = { seq, cmd, resolve, reject, timer }
+      const request = { seq, cmd, resolve, reject, timer }
+      this.pending = request
       this.transport.send(encodeRequest(seq, cmd, args)).catch((err: unknown) => {
         clearTimeout(timer)
-        this.pending = null
+        if (this.pending === request) this.pending = null
         reject(err instanceof Error ? err : new Error(String(err)))
       })
     })
@@ -121,7 +122,7 @@ export class DeviceClient {
       return
     }
     const p = this.pending
-    if (!p || d.seq !== p.seq) return // late answer to a timed-out request
+    if (!p || d.seq !== p.seq || d.cmd !== p.cmd) return // late answer to a timed-out request
     clearTimeout(p.timer)
     this.pending = null
     p.resolve(d as Response)

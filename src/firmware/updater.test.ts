@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { DeviceStore } from '@/device/store'
 import { Hw, Link, Target } from '@/protocol/constants'
+import { sha256Hex } from './manifest'
 import { memoryDrive } from './drive'
 import { makeUf2, DONGLE_FAMILY } from './uf2'
 import { firmwareUpdater } from './updater'
@@ -19,10 +20,74 @@ const img = (version: string | null = 'v0.3.0') => ({
 })
 
 describe('firmware updater', () => {
+  it('rejects swapped halves, including a renamed release, before restart', async () => {
+    const { up } = await setup()
+    up.begin(Target.LEFT, { connected: true, fromVersion: null })
+    const data = makeUf2(4)
+    await up.useFile(new File([data], 'axis57-right-v0.3.6.uf2'))
+    expect(up.getSnapshot().imageError).toBe('role')
+    await up.useFile(new File([data], 'test.uf2'), [
+      {
+        target: 'right',
+        hw: Hw.RIGHT,
+        name: 'axis57-right-v0.3.6.uf2',
+        size: data.length,
+        sha256: await sha256Hex(data),
+      },
+    ])
+    up.next()
+    expect(up.getSnapshot()).toMatchObject({ step: 'choose', image: null, imageError: 'role' })
+  })
+
+  it('ignores an older file read after replacement or close', async () => {
+    const { up } = await setup()
+    up.begin(Target.LEFT, { connected: true, fromVersion: null })
+    let done!: (v: ArrayBuffer) => void
+    const old = up.useFile({
+      name: 'old.uf2',
+      arrayBuffer: () =>
+        new Promise<ArrayBuffer>((r) => {
+          done = r
+        }),
+    } as File)
+    await up.useFile(new File([makeUf2(3)], 'left.uf2'))
+    done(makeUf2(4).buffer as ArrayBuffer)
+    await old
+    expect(up.getSnapshot().image?.name).toBe('left.uf2')
+    const late = up.useFile(new File([makeUf2(3)], 'left.uf2'))
+    up.close()
+    await late
+    expect(up.getSnapshot().image).toBeNull()
+  })
+
+  it('rejects unknown and mismatched drives before writing', async () => {
+    const { up } = await setup()
+    up.begin(Target.LEFT, { connected: false, fromVersion: null })
+    up.setImage(img())
+    up.next()
+    up.skipBootloader()
+    const write = vi.fn()
+    for (const id of ['', 'nRF52833-axis57dongle-v1', 'unknown']) {
+      up.picker = () => async () => memoryDrive(write, 'Board-ID: ' + id)
+      await up.copyToDrive()
+      expect(up.getSnapshot()).toMatchObject({ step: 'copy', error: 'wrongDrive' })
+    }
+    expect(write).not.toHaveBeenCalled()
+    up.picker = () => async () => memoryDrive(write, 'Board-ID: nRF52840-nicenano')
+    await up.copyToDrive()
+    expect(write).toHaveBeenCalledOnce()
+  })
+
+  it('rejects application images containing factory data', async () => {
+    const { up } = await setup()
+    up.begin(Target.RIGHT, { connected: false, fromVersion: null })
+    up.setImage({ ...img(), data: makeUf2(1, 0xac000) })
+    expect(up.getSnapshot().imageError).toBe('address')
+  })
   it('updates the dongle: bootloader, copy, comes back with the new version', async () => {
     const { store, up, mock } = await setup()
     up.begin(Target.DONGLE, { connected: true, fromVersion: 'v0.2.0' })
-    up.setImage(img())
+    up.setImage({ ...img(), data: makeUf2(4, 0x1000, DONGLE_FAMILY) })
     up.next()
     expect(up.getSnapshot().step).toBe('bootloader')
     await up.enterBootloader()
@@ -78,7 +143,7 @@ describe('firmware updater', () => {
   it('flags a folder that is not the bootloader drive', async () => {
     const { up } = await setup()
     up.begin(Target.DONGLE, { connected: false, fromVersion: null })
-    up.setImage(img())
+    up.setImage({ ...img(), data: makeUf2(4, 0x1000, DONGLE_FAMILY) })
     up.next()
     up.skipBootloader()
     up.picker = () => async () => ({
@@ -95,7 +160,7 @@ describe('firmware updater', () => {
     const { up } = await setup()
     let written = 0
     up.begin(Target.DONGLE, { connected: false, fromVersion: null })
-    up.setImage(img())
+    up.setImage({ ...img(), data: makeUf2(4, 0x1000, DONGLE_FAMILY) })
     up.next()
     up.skipBootloader()
     up.picker = () => async () => memoryDrive((d) => (written = d.length))

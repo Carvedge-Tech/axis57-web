@@ -1,4 +1,5 @@
 import {
+  Activity,
   BookOpen,
   Cpu,
   Info,
@@ -22,6 +23,7 @@ export const NAV: NavItem[] = [
   { path: '/slots', key: 'slots', icon: Radio },
   { path: '/settings', key: 'settings', icon: SlidersHorizontal },
   { path: '/microphone', key: 'microphone', icon: Mic },
+  { path: '/diagnostics', key: 'diagnostics', icon: Activity },
   { path: '/firmware', key: 'firmware', icon: Cpu },
   { path: '/guide', key: 'guide', icon: BookOpen },
   { path: '/about', key: 'about', icon: Info },

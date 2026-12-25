@@ -66,3 +66,18 @@ test('firmware: update the board on USB (the dongle) in the demo', async ({ page
   await page.getByTestId('fw-close').click()
   await expect(page.getByTestId('fw-state-0')).toHaveText('up to date')
 })
+
+test('rejects a right-half file in the left-half installer', async ({ page }) => {
+  await page.goto('/?demo#/firmware')
+  await page
+    .getByTestId('fw-file-axis57-left-v0.3.0.uf2')
+    .getByRole('button', { name: /Install/ })
+    .click()
+  const next = page.getByTestId('fw-next')
+  await expect(next).toBeEnabled()
+  await page
+    .getByTestId('fw-file')
+    .setInputFiles({ name: 'axis57-right-v0.3.0.uf2', mimeType: 'application/octet-stream', buffer: uf2(16) })
+  await expect(page.getByRole('alert')).toContainText('Left half')
+  await expect(next).toBeDisabled()
+})

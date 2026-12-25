@@ -55,8 +55,8 @@ export function KeymapPage() {
   const { demo } = useDeviceState()
 
   useEffect(() => {
-    void editor.load()
-  }, [editor])
+    if (st.status === 'idle') void editor.load()
+  }, [editor, st.status])
 
   const dirty = dirtyCount(st)
   const changed = useMemo(() => {
@@ -88,8 +88,7 @@ export function KeymapPage() {
 
   const save = useCallback(async () => {
     try {
-      await editor.save()
-      toast.success(t('keymap.saved'))
+      if (await editor.save()) toast.success(t('keymap.saved'))
     } catch (e) {
       const r = editor.getSnapshot().rejected
       if (r) {
@@ -157,10 +156,29 @@ export function KeymapPage() {
           <p className="text-muted-foreground mb-4 text-sm">
             {t(`errors.${st.loadError?.status}`, { defaultValue: t('errors.generic') })}
           </p>
-          <Button variant="outline" onClick={() => void editor.load(true)}>
+          <Button variant="outline" onClick={() => void editor.load()}>
             {t('common.retry')}
           </Button>
         </div>
+      </div>
+    )
+  }
+
+  if (st.conflict) {
+    return (
+      <div data-testid="keymap-page">
+        <PageHeader title={t('keymap.title')} />
+        <section className="bg-card ring-foreground/10 rounded-2xl p-6 ring-1">
+          <p role="alert" className="text-sm">
+            {t('keymap.conflict')}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button onClick={() => editor.resolveConflict(true)}>{t('keymap.restoreDraft')}</Button>
+            <Button variant="outline" onClick={() => editor.resolveConflict(false)}>
+              {t('keymap.discard')}
+            </Button>
+          </div>
+        </section>
       </div>
     )
   }
@@ -230,7 +248,7 @@ export function KeymapPage() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={() => setConfirmReset(true)}
-                  disabled={!ready}
+                  disabled={!ready || st.saving}
                   data-testid="reset-keymap"
                 >
                   <RotateCcw />

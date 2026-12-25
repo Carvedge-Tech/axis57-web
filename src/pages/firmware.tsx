@@ -246,7 +246,10 @@ export function FirmwarePage() {
         </section>
       </div>
 
-      <UpdateDialog bundled={up.open ? imageForTarget(manifest ?? null, up.target, info) : null} />
+      <UpdateDialog
+        files={files}
+        bundled={up.open ? imageForTarget(manifest ?? null, up.target, info) : null}
+      />
     </div>
   )
 }

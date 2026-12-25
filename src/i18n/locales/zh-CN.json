@@ -4,6 +4,7 @@
     "tagline": "键盘配置"
   },
   "nav": {
+    "diagnostics": "设备诊断",
     "overview": "概览",
     "keymap": "键位",
     "settings": "设置",
@@ -13,7 +14,37 @@
     "guide": "使用说明",
     "slots": "无线档位"
   },
+  "diag": {
+    "pin": "复位键",
+    "software": "软件重启",
+    "brownout": "欠压",
+    "power": "上电",
+    "wake": "深睡唤醒",
+    "lockup": "处理器锁死",
+    "wireless": "无线连接",
+    "export": "导出报告",
+    "policy": "无线策略",
+    "balanced": "均衡",
+    "fast": "性能优先",
+    "eco": "省电",
+    "input": "按键与同步",
+    "wait": "最长排队",
+    "submit": "最长提交",
+    "failed": "发送失败",
+    "overflow": "队列溢出",
+    "sync": "同步失败",
+    "links": "蓝牙连接数",
+    "interval": "连接间隔",
+    "latency": "可跳过事件数",
+    "uptime": "运行时间",
+    "reset": "复位原因",
+    "faults": "连续异常",
+    "watchdog": "看门狗",
+    "hint": "数据从左手本次启动算起。遇到延迟，请在重启前刷新并导出报告。排队和提交时间不含无线传输与电脑处理时间。"
+  },
   "connection": {
+    "writing": "正在写入键盘，请勿断电。",
+    "retryWrite": "键盘写入失败，正在重试。请保持供电。",
     "disconnected": "未连接",
     "connecting": "正在连接…",
     "connected": "已连接",
@@ -182,6 +213,9 @@
         "solid": "单色",
         "rainbow": "彩色流转",
         "blink": "双色闪烁",
+        "white": "白色",
+        "normalize": "保留色相，恢复标准亮度",
+        "colorHint": "这里只选颜色。请在「电源和灯光」中统一调节亮度。",
         "preview": "左右键盘语音灯效预览",
         "color": "颜色",
         "colorA": "第一种颜色",
@@ -299,6 +333,8 @@
     "selectHint": "点击键盘上的一个键来修改它。",
     "unsaved_one": "{{count}} 处未保存的修改",
     "unsaved_other": "{{count}} 处未保存的修改",
+    "conflict": "断开期间，键盘和草稿修改了相同的按键。恢复后可以先检查，点击保存才会写入键盘。",
+    "restoreDraft": "恢复草稿",
     "discard": "放弃",
     "save": "保存",
     "saving": "正在保存…",
@@ -402,10 +438,10 @@
       "family": "这不是 AXIS-57 固件文件。",
       "chip": "这个固件文件属于另一块 AXIS-57 板子。请使用这块板对应的文件。",
       "sequence": "这个 UF2 文件已损坏。",
-      "address": "这个文件会覆盖 bootloader。请使用应用固件（axis57-…uf2）。"
+      "address": "固件写入范围异常。请使用不含出厂数据的应用固件。"
     },
     "checkName": "请确认这个文件对应你要升级的板子：dongle、左手、右手各有自己的文件。",
-    "wrongName": "从文件名看，这个文件不是给{{who}}的，请检查。",
+    "wrongName": "所选固件与{{who}}不匹配，请重新选择。",
     "next": "下一步",
     "back": "上一步",
     "close": "完成",
@@ -437,6 +473,7 @@
       "offline": "{{who}}没有连上。请按下面的方法手动重启，然后继续。",
       "bootloader": "键盘没有重启进 bootloader，请手动重启。",
       "stillThere": "{{who}}好像还在正常运行。如果没有出现 NICENANO 盘，请手动重启。",
+      "wrongDrive": "所选升级盘与{{who}}不匹配或无法识别。请检查设备，只保留一个升级盘。",
       "notUf2": "这个文件夹不是 bootloader 盘，请选择名为 NICENANO 的盘。",
       "pick": "无法打开这个盘，请改为手动拷贝。",
       "readOnly": "浏览器无法写入这个盘，请改为手动拷贝。",
@@ -450,7 +487,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "完全在浏览器里运行",
-      "body": "页面通过 WebHID 和键盘通信，不向任何其他地方发送数据。设置保存在键盘上，页面只记住你的语言和主题。"
+      "body": "配置通过 WebHID 写入键盘。页面在本地记住语言和主题，未保存的键位草稿按设备暂存在当前标签页。诊断报告仅下载到本机。"
     },
     "browsers": {
       "title": "浏览器",
@@ -504,7 +541,7 @@
     },
     "mic": {
       "title": "麦克风",
-      "use": "麦克风在左手上，麦克风键是右手拇指最内侧的键。短按开麦，再短按关麦；按住超过 0.3 秒就是按住说话，松开就关。开麦时灯是暗紫色。",
+      "use": "麦克风在左手上，麦克风键是右手拇指最内侧的键。短按开麦，再短按关麦；按住超过 0.3 秒就是按住说话，松开就关。开麦时指示灯默认亮浅紫色。",
       "names": "声音送到键盘当前输入的通道。在软件里选这个通道对应的麦克风：“axis57 Wired”、“axis57 2.4G” 或 “axis57 Bluetooth”。换了通道，软件里的麦克风也要换。",
       "bluetooth": "蓝牙通道要在电脑上运行 axis57-mic，它把键盘的声音变成 “axis57 Bluetooth” 麦克风。有线和 2.4G 不用装软件。",
       "hotkeysT": "语音输入软件（Typeless 等）",
@@ -533,7 +570,7 @@
       "searchingM": "当前通道没连上；之后灯灭，每按一次键闪一下",
       "connectedL": "常亮 1 秒后熄灭",
       "connectedM": "连上了",
-      "micL": "暗紫色",
+      "micL": "浅紫色",
       "micM": "麦克风开着",
       "holdL": "白色快闪",
       "holdM": "正按住一个要按住才生效的键（Mac 模式 1 秒，蓝牙清除和 bootloader 2 秒）",

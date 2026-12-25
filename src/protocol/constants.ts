@@ -25,6 +25,9 @@ export const Cmd = {
   GET_STATUS: 0x02,
   IDENTIFY: 0x03,
   BOOTLOADER: 0x04,
+  GET_DIAGNOSTICS: 0x05,
+  GET_LOCAL: 0x06,
+  SET_RADIO_POLICY: 0x07,
   GET_SETTINGS: 0x10,
   SET_SETTING: 0x11,
   RESET_SETTINGS: 0x12,
@@ -118,6 +121,8 @@ export const StatusFlag = {
   MIC_TEST: 8,
   KEY_EVENTS: 16,
   KM_DIRTY: 32,
+  SAVING: 64,
+  SAVE_ERR: 128,
 } as const
 export const PowerFlag = { CHARGING: 1, CHARGED: 2, USB: 4, MIC: 8 } as const
 

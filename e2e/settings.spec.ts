@@ -39,3 +39,34 @@ test('settings: change sleep, record a hotkey, set a profile Mac mode', async ({
     'true',
   )
 })
+
+test('brightness pin follows the selected colour and changes intensity independently', async ({ page }) => {
+  await page.goto('/?demo#/settings')
+  const pin = page.getByTestId('brightness-pin')
+  await expect(pin).toHaveCSS('width', '8px')
+  await expect(pin).toHaveCSS('height', '8px')
+  await expect(pin).toHaveCSS('background-color', 'rgb(181, 0, 255)')
+  await page.getByLabel('First colour HEX').fill('#FF0000')
+  await expect(pin).toHaveCSS('background-color', 'rgb(255, 0, 0)')
+  const slider = page.getByTestId('led').locator('input[type=range]')
+  await slider.press('End')
+  await expect(pin).toHaveCSS('opacity', '1')
+  await slider.press('Home')
+  await expect(pin).toHaveCSS('opacity', '0.46')
+  await expect(pin).toHaveCSS('background-color', 'rgb(255, 0, 0)')
+
+  for (const name of ['Rainbow', 'Two colours']) {
+    await page.getByTestId('mic-effect').getByRole('radio', { name }).click()
+    const colors = () =>
+      page
+        .locator('[data-led] i, [data-testid="brightness-pin"]')
+        .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).backgroundColor))
+    const [first] = await colors()
+    await expect
+      .poll(async () => {
+        const current = await colors()
+        return current.length === 3 && current[0] !== first && new Set(current).size === 1
+      })
+      .toBe(true)
+  }
+})

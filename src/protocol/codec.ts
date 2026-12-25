@@ -126,6 +126,9 @@ export interface KeyEvent {
 export interface RequestArgs {
   GET_INFO: { target: number }
   GET_STATUS: Record<string, never>
+  GET_DIAGNOSTICS: Record<string, never>
+  GET_LOCAL: Record<string, never>
+  SET_RADIO_POLICY: { policy: number }
   IDENTIFY: { target: number }
   BOOTLOADER: { target: number; magic?: number }
   GET_SETTINGS: Record<string, never>
@@ -151,6 +154,9 @@ export interface RequestArgs {
 export interface ResponsePayload {
   GET_INFO: Info
   GET_STATUS: StatusMsg
+  GET_DIAGNOSTICS: Uint8Array
+  GET_LOCAL: { role: number; setId: number; version: string }
+  SET_RADIO_POLICY: Record<string, never>
   IDENTIFY: Record<string, never>
   BOOTLOADER: Record<string, never>
   GET_SETTINGS: { settings: SettingValue[] }
@@ -299,6 +305,9 @@ function args<C extends CmdName>(cmd: C, a: RequestArgs[C]): number[] {
     case 'BOOTLOADER':
       w.u8(x.target as number).u32((x.magic as number | undefined) ?? BOOT_MAGIC)
       break
+    case 'SET_RADIO_POLICY':
+      w.u8(x.policy as number)
+      break
     case 'SET_SETTING':
       w.u8(x.id as number).u16(x.value as number)
       break
@@ -412,6 +421,14 @@ function responsePayload(cmd: CmdName, r: Reader): ResponsePayload[CmdName] {
       return info(r)
     case 'GET_STATUS':
       return status(r)
+    case 'GET_DIAGNOSTICS':
+      return r.raw(r.remaining())
+    case 'GET_LOCAL': {
+      const role = r.u8()
+      const setId = r.u32()
+      const version = String.fromCharCode(...r.raw(r.remaining()))
+      return { role, setId, version }
+    }
     case 'GET_SETTINGS': {
       const n = r.u8()
       return { settings: Array.from({ length: n }, () => ({ id: r.u8(), value: r.u16() })) }

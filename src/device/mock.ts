@@ -92,6 +92,8 @@ export class MockDongle {
     device_id: 'a57d0e1e00c0ffee',
   }
   readonly halves: [MockHalf, MockHalf]
+  radioPolicy = 0
+  private started = Date.now()
   flags: number = StatusFlag.HOST_UP
   mac = 0
   /** Where the keyboard types, the left half's 2.4G link, how the page is connected. */
@@ -195,6 +197,34 @@ export class MockDongle {
         return { status: 'OK', payload: encodeInfo(info) }
       },
       GET_STATUS: () => ({ status: 'OK', payload: encodeStatus(this.status()) }),
+      GET_DIAGNOSTICS: () => {
+        if (this.oldSettings) return { status: 'UNKNOWN_CMD' }
+        const d = new DataView(new ArrayBuffer(53))
+        d.setUint8(0, 1)
+        d.setUint8(1, this.flags & (StatusFlag.SAVING | StatusFlag.SAVE_ERR))
+        d.setUint8(3, 1)
+        d.setUint32(4, Math.floor((Date.now() - this.started) / 1000), true)
+        d.setUint32(8, 8, true)
+        d.setUint32(28, 4, true)
+        d.setUint32(32, 1, true)
+        d.setUint16(40, 3890, true)
+        const bt = this.channel <= Channel.BT3
+        if (bt) d.setUint32(42, 10000, true)
+        const right = this.halves[1].link === Link.UP
+        const hub = this.dongleLink === Link.UP
+        d.setUint8(48, Number(right) + Number(hub) + Number(bt))
+        d.setInt8(49, bt ? -55 : -128)
+        d.setInt8(50, right ? -48 : -128)
+        d.setInt8(51, hub ? -63 : -128)
+        d.setUint8(52, this.radioPolicy)
+        return { status: 'OK', payload: Array.from(new Uint8Array(d.buffer)) }
+      },
+      SET_RADIO_POLICY: ({ policy }) => {
+        if (this.oldSettings) return { status: 'UNKNOWN_CMD' }
+        if (Number(policy) > 2) return { status: 'BAD_ARG' }
+        this.radioPolicy = Number(policy)
+        return { status: 'OK' }
+      },
       IDENTIFY: ({ target }) => {
         const t = target as number
         if (t > Target.RIGHT) return { status: 'BAD_ARG' }
