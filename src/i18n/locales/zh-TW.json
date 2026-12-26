@@ -67,6 +67,8 @@
     "label": "語言"
   },
   "connect": {
+    "switched": "鍵盤已切換至其他通道，此頁面已中斷連線。",
+    "retrying": "設定通訊暫時中斷，正在自動重試…",
     "title": "連線你的 AXIS-57",
     "body": "用傳輸線把鍵盤的任一半插到這台電腦上，或插上 2.4G dongle，然後點下面的按鈕，在清單裡選「axis57 Wired」或「axis57 2.4G」。",
     "hintMode": "透過藍牙網頁連不上鍵盤：請用傳輸線或 2.4G dongle。兩種方式都能改到兩半的設定。",
@@ -151,6 +153,7 @@
     "macMode": "Mac 模式（目前通道）",
     "pairing": "配對",
     "pairingOpen": "視窗已開啟",
+    "relayOffline": "USB 接收器已回應，暫時無法透過它連接左手。請喚醒左手並確認目前檔位，網頁會自動重試。",
     "offlineHint": "沒連上的那一半可能關著或睡著了，按它上面的任意鍵喚醒。",
     "channel": "正在輸入到",
     "channelName": {

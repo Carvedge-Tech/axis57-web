@@ -67,6 +67,8 @@
     "label": "Idioma"
   },
   "connect": {
+    "switched": "O teclado mudou de canal. Esta página foi desconectada.",
+    "retrying": "Conexão de configuração interrompida. Tentando novamente…",
     "title": "Conecte seu AXIS-57",
     "body": "Conecte uma metade do teclado (cabo USB) ou o dongle 2.4G a este computador, clique no botão e escolha “axis57 Wired” ou “axis57 2.4G”.",
     "hintMode": "Pelo Bluetooth a página não alcança o teclado: use um cabo USB ou o dongle 2.4G. As configurações chegam às duas metades de qualquer forma.",
@@ -151,6 +153,7 @@
     "macMode": "Modo Mac (canal atual)",
     "pairing": "Pareamento",
     "pairingOpen": "Janela aberta",
+    "relayOffline": "O receptor USB responde, mas a metade esquerda está offline. Ative-a e confira o canal. A página tentará novamente.",
     "offlineHint": "Uma metade não conectada pode estar desligada ou dormindo: pressione uma tecla nela para acordá-la.",
     "channel": "Digitando em",
     "channelName": {

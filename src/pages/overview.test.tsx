@@ -114,10 +114,8 @@ describe('Overview', () => {
     expect(within(screen.getByTestId('dongle-card-3')).getByTestId('dongle-current-3')).toBeInTheDocument()
     expect(within(screen.getByTestId('dongle-card-5')).queryByTestId('dongle-version')).toBeNull()
     store.mock!.selectSlot(5)
-    await waitFor(() =>
-      expect(within(screen.getByTestId('dongle-card-5')).getByTestId('dongle-current-5')).toBeInTheDocument(),
-    )
-    expect(screen.queryByTestId('dongle-current-3')).toBeNull()
+    expect(await screen.findByTestId('connect-page')).toHaveTextContent('Keyboard switched')
+    expect(store.getSnapshot().conn).toBe('idle')
   })
 
   it('has no dongle column without a connected dongle', async () => {

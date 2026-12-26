@@ -67,6 +67,8 @@
     "label": "语言"
   },
   "connect": {
+    "switched": "键盘已切换到其他通道，本页已断开连接。",
+    "retrying": "配置通信暂时中断，正在自动重试…",
     "title": "连接你的 AXIS-57",
     "body": "用数据线把键盘的任意一只手插到这台电脑上，或者插上 2.4G dongle，然后点下面的按钮，在列表里选“axis57 Wired”或“axis57 2.4G”。",
     "hintMode": "通过蓝牙网页连不上键盘：请用数据线或 2.4G dongle。两种方式都能改到两只手的设置。",
@@ -151,6 +153,7 @@
     "macMode": "Mac 模式（当前通道）",
     "pairing": "配对",
     "pairingOpen": "窗口已打开",
+    "relayOffline": "USB 接收器已响应，暂时无法通过它连接左手。请唤醒左手并确认当前档位，网页会自动重试。",
     "offlineHint": "没连上的那只手可能关着或者睡着了，按它上面的任意键唤醒。",
     "channel": "正在输入到",
     "channelName": {

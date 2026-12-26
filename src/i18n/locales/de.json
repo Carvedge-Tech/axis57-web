@@ -67,6 +67,8 @@
     "label": "Sprache"
   },
   "connect": {
+    "switched": "Tastaturkanal gewechselt. Diese Seite wurde getrennt.",
+    "retrying": "Konfigurationsverbindung unterbrochen. Neuer Versuch…",
     "title": "Verbinde deine AXIS-57",
     "body": "Verbinde eine Tastaturhälfte per USB-Kabel oder den 2.4G-Dongle mit diesem Computer, klicke dann auf die Schaltfläche und wähle „axis57 Wired“ oder „axis57 2.4G“.",
     "hintMode": "Über Bluetooth erreicht die Seite die Tastatur nicht: nutze ein USB-Kabel oder den 2.4G-Dongle. Die Einstellungen erreichen so beide Hälften.",
@@ -151,6 +153,7 @@
     "macMode": "Mac-Modus (aktueller Kanal)",
     "pairing": "Kopplung",
     "pairingOpen": "Fenster offen",
+    "relayOffline": "Der USB-Empfänger antwortet, die linke Hälfte ist offline. Bitte aufwecken und den Kanal prüfen. Die Seite versucht es erneut.",
     "offlineHint": "Eine nicht verbundene Hälfte ist vielleicht aus oder schläft: drücke eine Taste darauf, um sie zu wecken.",
     "channel": "Tippt auf",
     "channelName": {

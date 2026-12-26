@@ -59,6 +59,7 @@ export class DeviceStore {
   private listeners = new Set<() => void>()
   private client: DeviceClient | null = null
   private hidDevice: HIDDevice | null = null
+  private dongleSlot: number | null = null
   private missed = 0
   private polling: DeviceClient | null = null
   private poll: ReturnType<typeof setInterval> | null = null
@@ -223,6 +224,22 @@ export class DeviceStore {
     }
   }
 
+  // A USB dongle can answer locally before its wireless configuration relay is ready.
+  private async initialStatus(c: DeviceClient) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const status = await c.request('GET_STATUS', {}, { retries: 0 })
+        if (attempt >= 2 || status.via !== Via.DONGLE || status.half[0].link === Link.UP) return status
+        // Keep standalone dongles accessible for firmware updates.
+      } catch (e) {
+        if (attempt >= 2 || !(e instanceof DeviceError) || !['TIMEOUT', 'BUSY', 'OFFLINE'].includes(e.status))
+          throw e
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)))
+      if (this.client !== c) throw new DeviceError('GET_STATUS', 'CLOSED')
+    }
+  }
+
   private async attach(t: Transport, demo: boolean) {
     this.set({ conn: 'connecting', demo, name: t.name })
     const c = new DeviceClient(t)
@@ -230,7 +247,7 @@ export class DeviceStore {
     this.unsubEvents = c.onEvent((e) => this.onDeviceEvent(e))
     try {
       const dongle = await c.request('GET_INFO', { target: Target.DONGLE })
-      const status = await c.request('GET_STATUS', {})
+      const status = await this.initialStatus(c)
       if (c !== this.client) return
       if (this.leftDongle(status)) return
       this.set({ info: [dongle, null, null], status })
@@ -259,6 +276,7 @@ export class DeviceStore {
     this.poll = null
     this.polling = null
     this.missed = 0
+    this.dongleSlot = null
     this.unsubEvents?.()
     this.unsubEvents = null
     const c = this.client
@@ -333,19 +351,21 @@ export class DeviceStore {
         // Re-read identities before remounting editors. The USB relay may have changed its peer.
         await Promise.all([Target.DONGLE, Target.LEFT, Target.RIGHT].map((t) => this.refreshInfo(t)))
         if (this.client !== client) return
-        this.set({ status, conn: 'connected', connectedAt: Date.now() })
+        this.set({ status, error: null, conn: 'connected', connectedAt: Date.now() })
         if (this.keyUsers) void this.switchKeyEvents(true).catch(() => {})
       } else this.applyStatus(status)
-    } catch {
+    } catch (e) {
       if (client !== this.client || ++this.missed !== 3) return
-      if (this.state.status?.via === Via.DONGLE) {
-        await this.disconnect()
-        return
-      }
       this.keyOn = null
       this.setKeys(KEYS_IDLE)
       // Keep probing the same HID handle; no permission prompt or switch to a different board.
-      this.set({ conn: 'reconnecting', status: null, connectedAt: null, info: [null, null, null] })
+      this.set({
+        conn: 'reconnecting',
+        error: e instanceof Error ? e.message : String(e),
+        status: null,
+        connectedAt: null,
+        info: [null, null, null],
+      })
     }
   }
 
@@ -385,13 +405,19 @@ export class DeviceStore {
       status.channel !== null &&
       (status.channel <= Channel.BT3 ||
         (status.channel === Channel.UNKNOWN && status.slot !== null && status.slot < 10))
-    if (!bt) return false
+    const slot = status.slot
+    let switched = bt || status.channel === Channel.WIRED
+    if (status.channel === Channel.DONGLE && slot !== null && slot < 10) {
+      this.dongleSlot ??= slot
+      switched = this.dongleSlot !== slot
+    }
+    if (!switched) return false
     void this.disconnect()
+    this.set({ error: 'SWITCHED' })
     return true
   }
 
   private applyStatus(status: StatusMsg) {
-    if (this.leftDongle(status)) return
     const prev = this.state.status
     this.set({ status })
     // a half (re)connected: it may run other firmware now
@@ -401,7 +427,10 @@ export class DeviceStore {
   }
 
   private onDeviceEvent(e: DeviceEvent) {
-    if (e.event === 'EVT_STATUS') this.applyStatus(e.payload)
+    if (e.event === 'EVT_STATUS') {
+      if (this.leftDongle(e.payload)) return
+      if (this.state.conn === 'connected') this.applyStatus(e.payload)
+    }
     if (e.event === 'EVT_INFO') {
       const next = [...this.state.info] as DeviceState['info']
       next[e.payload.target] = e.payload

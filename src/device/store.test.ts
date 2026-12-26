@@ -14,6 +14,17 @@ const until = async (f: () => boolean) => {
 }
 
 describe('DeviceStore key events', () => {
+  it('retries a temporarily offline relay during the initial handshake', async () => {
+    const store = new DeviceStore(null)
+    const opening = store.connectDemo({ latency: 30 })
+    await until(() => !!store.mock)
+    store.mock!.failNext = { cmd: 'GET_STATUS', status: 'OFFLINE' }
+    await opening
+    expect(store.mock!.failNext).toBeNull()
+    expect(store.getSnapshot()).toMatchObject({ conn: 'connected', error: null })
+    await store.disconnect()
+  })
+
   it.each([Channel.BT1, Channel.UNKNOWN])('closes the dongle page on Bluetooth %i', async (channel) => {
     const { store, mock } = await demo()
     mock.channel = channel
@@ -23,22 +34,39 @@ describe('DeviceStore key events', () => {
     await store.refreshStatus()
     expect(store.getSnapshot().conn).toBe('idle')
   })
-  it('recovers on the same link after three missed status replies', async () => {
+  it.each([Via.LEFT, Via.DONGLE])(
+    'recovers on the same link after three missed status replies via %i',
+    async (via) => {
+      const { store, mock } = await demo()
+      mock.via = via
+      await store.refreshStatus()
+      const client = store.device
+      for (let i = 0; i < 3; i++) {
+        mock.failNext = { cmd: 'GET_STATUS', status: 'OFFLINE' }
+        await store.refreshStatus()
+        expect(store.getSnapshot().conn).toBe(i === 2 ? 'reconnecting' : 'connected')
+      }
+      expect(store.getSnapshot().status).toBeNull()
+      expect(store.getSnapshot().error).toBe('GET_STATUS: OFFLINE')
+      await store.refreshStatus()
+      expect(store.getSnapshot().conn).toBe('connected')
+      expect(store.getSnapshot().error).toBeNull()
+      expect(store.device).toBe(client)
+      expect(store.getSnapshot().info[1]?.present).toBe(1)
+      await store.disconnect()
+    },
+  )
+
+  it('drops the original dongle when another slot becomes active during an outage', async () => {
     const { store, mock } = await demo()
-    mock.via = Via.LEFT
-    await store.refreshStatus()
-    const client = store.device
     for (let i = 0; i < 3; i++) {
       mock.failNext = { cmd: 'GET_STATUS', status: 'OFFLINE' }
       await store.refreshStatus()
-      expect(store.getSnapshot().conn).toBe(i === 2 ? 'reconnecting' : 'connected')
     }
-    expect(store.getSnapshot().status).toBeNull()
+    mock.slotCur = 5
     await store.refreshStatus()
-    expect(store.getSnapshot().conn).toBe('connected')
-    expect(store.device).toBe(client)
-    expect(store.getSnapshot().info[1]?.present).toBe(1)
-    await store.disconnect()
+    expect(store.getSnapshot()).toMatchObject({ conn: 'idle', error: 'SWITCHED' })
+    expect(() => store.device).toThrow()
   })
 
   it('stays on while anyone uses them and goes off after the last release', async () => {

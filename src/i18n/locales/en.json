@@ -67,6 +67,8 @@
     "label": "Language"
   },
   "connect": {
+    "switched": "Keyboard switched to another channel. This page has disconnected.",
+    "retrying": "Configuration link interrupted. Retrying automatically…",
     "title": "Connect your AXIS-57",
     "body": "Plug a keyboard half (USB cable) or the 2.4G dongle into this computer, then click the button and choose “axis57 Wired” or “axis57 2.4G”.",
     "hintMode": "Over Bluetooth the page can’t reach the keyboard: use a USB cable or the 2.4G dongle. Settings reach both halves either way.",
@@ -151,6 +153,7 @@
     "macMode": "Mac mode (current channel)",
     "pairing": "Pairing",
     "pairingOpen": "Window open",
+    "relayOffline": "The USB dongle is responding, but the left half is offline. Wake it and check the selected slot. The page will keep checking.",
     "offlineHint": "A half that is not connected may be switched off or asleep: press a key on it to wake it.",
     "channel": "Typing to",
     "channelName": {

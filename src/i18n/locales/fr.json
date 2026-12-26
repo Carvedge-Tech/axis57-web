@@ -67,6 +67,8 @@
     "label": "Langue"
   },
   "connect": {
+    "switched": "Le clavier a changé de canal. Cette page est déconnectée.",
+    "retrying": "Connexion de configuration interrompue. Nouvelle tentative…",
     "title": "Connectez votre AXIS-57",
     "body": "Branchez une moitié du clavier (câble USB) ou le dongle 2.4G sur cet ordinateur, cliquez sur le bouton et choisissez « axis57 Wired » ou « axis57 2.4G ».",
     "hintMode": "En Bluetooth, la page ne peut pas joindre le clavier : utilisez un câble USB ou le dongle 2.4G. Les réglages atteignent les deux moitiés dans les deux cas.",
@@ -151,6 +153,7 @@
     "macMode": "Mode Mac (canal actuel)",
     "pairing": "Appairage",
     "pairingOpen": "Fenêtre ouverte",
+    "relayOffline": "Le récepteur USB répond, mais la moitié gauche est hors ligne. Réveillez-la et vérifiez le canal. Nouvel essai automatique.",
     "offlineHint": "Une moitié non connectée est peut-être éteinte ou en veille : appuyez sur une de ses touches pour la réveiller.",
     "channel": "Tape vers",
     "channelName": {

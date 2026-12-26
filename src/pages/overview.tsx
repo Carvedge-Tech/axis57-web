@@ -421,7 +421,11 @@ export function OverviewPage() {
       {status.half.some((h) => h.link !== Link.UP) && (
         <p className="text-muted-foreground mt-6 flex items-start gap-2 text-sm">
           <Plug className="mt-0.5 size-4 shrink-0" />
-          {t('overview.offlineHint')}
+          {t(
+            status.via === Via.DONGLE && status.half[0].link !== Link.UP
+              ? 'overview.relayOffline'
+              : 'overview.offlineHint',
+          )}
         </p>
       )}
     </div>

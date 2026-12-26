@@ -19,6 +19,10 @@ export function ConnectPage() {
   const store = useDeviceStore()
   const { conn, error } = useDeviceState()
   const [showRule, setShowRule] = useState(false)
+  const reason = error?.match(/^([A-Z_]+): ([A-Z_]+)$/)
+  const detail = reason
+    ? t('errors.' + reason[2], { defaultValue: error ?? '' }) + ' (' + reason[1] + ')'
+    : error
   const busy = conn === 'connecting'
   const onConnect = () => void store.connect().catch(() => {})
 
@@ -62,13 +66,19 @@ export function ConnectPage() {
             data-testid="reconnecting"
           >
             <RefreshCw className="size-4 animate-spin" />
-            {t('connect.reconnecting')}
+            {error ? t('connect.retrying') : t('connect.reconnecting')}
           </p>
         )}
-        {error && (
-          <p className="text-destructive mt-6 text-sm" role="alert">
-            {t('connect.failed', { message: error })}
+        {error === 'SWITCHED' ? (
+          <p className="text-muted-foreground mt-6 text-sm" role="status">
+            {t('connect.switched')}
           </p>
+        ) : (
+          error && (
+            <p className="text-destructive mt-6 text-sm" role="alert">
+              {conn === 'reconnecting' ? detail : t('connect.failed', { message: detail })}
+            </p>
+          )
         )}
 
         <div className="text-muted-foreground mx-auto mt-10 flex max-w-md flex-col gap-3 text-left text-sm">
