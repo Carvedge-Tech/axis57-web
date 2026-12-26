@@ -118,6 +118,10 @@ receives a credential that can read the private firmware repository.
 
 ## Deploying
 
+Before every web release, run `npm version patch --no-git-tag-version` or specify the intended version.
+Commit both `package.json` and `package-lock.json` with the release changes.
+Verify the new version on the About page. Firmware-only updates keep the web version unchanged.
+
 Any static host works; the site uses relative asset paths and hash routes.
 For a sub-path set `BASE_URL` at build time (`BASE_URL=/axis57-web/ npm run build`).
 
