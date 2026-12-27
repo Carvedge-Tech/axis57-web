@@ -1,3 +1,4 @@
+import { MicSetup } from '@/components/mic/setup'
 import { AlertCircle, Info, Mic, MicOff, Play, Square, Timer } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -22,7 +23,7 @@ function useSecondsLeft(endsAt: number | null) {
 
 export function MicrophonePage() {
   const { t } = useTranslation()
-  const { status } = useDeviceState()
+  const { status, conn } = useDeviceState()
   const mic = useMicTest()
   const { state } = mic
   const running = state.phase === 'running'
@@ -31,105 +32,111 @@ export function MicrophonePage() {
 
   return (
     <div data-testid="mic-page">
-      <PageHeader title={t('mic.title')} description={t('mic.description')} />
+      <PageHeader
+        title={t('mic.title')}
+        description={conn === 'connected' ? t('mic.description') : 'Bluetooth · USB · 2.4G'}
+      />
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-        <section className="bg-card ring-foreground/10 rounded-2xl p-5 ring-1 md:p-6">
-          <LevelView meter={mic.meter} active={running} />
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            {running ? (
-              <Button variant="outline" size="lg" onClick={() => void mic.stop()} data-testid="mic-stop">
-                <Square className="fill-current" />
-                {t('mic.stop')}
-              </Button>
-            ) : (
-              <Button
-                size="lg"
-                onClick={() => void mic.start()}
-                disabled={state.phase === 'starting' || !leftUp}
-                data-testid="mic-start"
-              >
-                <Mic />
-                {state.phase === 'starting' ? t('mic.starting') : t('mic.start')}
-              </Button>
-            )}
-            {running && (
-              <>
-                <span
-                  className="text-muted-foreground flex items-center gap-1.5 text-sm tabular-nums"
-                  data-testid="mic-left"
-                >
-                  <Timer className="size-4" />
-                  {t('mic.left', { count: left ?? TEST_SECONDS })}
-                </span>
-                <span className="text-muted-foreground truncate text-sm" data-testid="mic-label">
-                  {state.label}
-                </span>
-              </>
-            )}
-          </div>
-          {!leftUp && state.phase !== 'running' && (
-            <p
-              className="text-muted-foreground mt-4 flex items-start gap-2 text-sm"
-              data-testid="mic-offline"
-            >
-              <MicOff className="mt-0.5 size-4 shrink-0" />
-              {t('mic.leftOffline')}
-            </p>
-          )}
-          {state.phase === 'error' && (
-            <p
-              className="text-destructive mt-4 flex items-start gap-2 text-sm"
-              role="alert"
-              data-testid="mic-error"
-            >
-              <AlertCircle className="mt-0.5 size-4 shrink-0" />
-              {t(`mic.error.${state.error}`)}
-            </p>
-          )}
-        </section>
-
-        <section className="bg-card ring-foreground/10 flex flex-col rounded-2xl p-5 ring-1">
-          <h2 className="font-heading text-[15px] font-semibold">{t('mic.record.title')}</h2>
-          <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-            {t('mic.record.description', { seconds: CLIP_MS / 1000 })}
-          </p>
-          <div className="mt-4">
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => void mic.record()}
-              disabled={!running || mic.recording}
-              data-testid="mic-record"
-            >
-              {mic.recording ? (
-                <>
-                  <span className="bg-destructive size-2 animate-pulse rounded-full" />
-                  {t('mic.record.recording')}
-                </>
+      {conn === 'connected' && (
+        <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+          <section className="bg-card ring-foreground/10 rounded-2xl p-5 ring-1 md:p-6">
+            <LevelView meter={mic.meter} active={running} />
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {running ? (
+                <Button variant="outline" size="lg" onClick={() => void mic.stop()} data-testid="mic-stop">
+                  <Square className="fill-current" />
+                  {t('mic.stop')}
+                </Button>
               ) : (
+                <Button
+                  size="lg"
+                  onClick={() => void mic.start()}
+                  disabled={state.phase === 'starting' || !leftUp}
+                  data-testid="mic-start"
+                >
+                  <Mic />
+                  {state.phase === 'starting' ? t('mic.starting') : t('mic.start')}
+                </Button>
+              )}
+              {running && (
                 <>
-                  <Play />
-                  {t('mic.record.start', { seconds: CLIP_MS / 1000 })}
+                  <span
+                    className="text-muted-foreground flex items-center gap-1.5 text-sm tabular-nums"
+                    data-testid="mic-left"
+                  >
+                    <Timer className="size-4" />
+                    {t('mic.left', { count: left ?? TEST_SECONDS })}
+                  </span>
+                  <span className="text-muted-foreground truncate text-sm" data-testid="mic-label">
+                    {state.label}
+                  </span>
                 </>
               )}
-            </Button>
-          </div>
-          {mic.clip && (
-            <audio controls src={mic.clip} className="mt-4 w-full" data-testid="mic-clip" autoPlay />
-          )}
-          <div className="text-muted-foreground mt-auto space-y-2 pt-6 text-xs leading-relaxed">
-            <p className="flex gap-2">
-              <Info className="mt-0.5 size-3.5 shrink-0" />
-              {t('mic.hint.mode')}
+            </div>
+            {!leftUp && state.phase !== 'running' && (
+              <p
+                className="text-muted-foreground mt-4 flex items-start gap-2 text-sm"
+                data-testid="mic-offline"
+              >
+                <MicOff className="mt-0.5 size-4 shrink-0" />
+                {t('mic.leftOffline')}
+              </p>
+            )}
+            {state.phase === 'error' && (
+              <p
+                className="text-destructive mt-4 flex items-start gap-2 text-sm"
+                role="alert"
+                data-testid="mic-error"
+              >
+                <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                {t(`mic.error.${state.error}`)}
+              </p>
+            )}
+          </section>
+
+          <section className="bg-card ring-foreground/10 flex flex-col rounded-2xl p-5 ring-1">
+            <h2 className="font-heading text-[15px] font-semibold">{t('mic.record.title')}</h2>
+            <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+              {t('mic.record.description', { seconds: CLIP_MS / 1000 })}
             </p>
-            <p className="flex gap-2">
-              <Info className="mt-0.5 size-3.5 shrink-0" />
-              {t('mic.hint.apps')}
-            </p>
-          </div>
-        </section>
-      </div>
+            <div className="mt-4">
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => void mic.record()}
+                disabled={!running || mic.recording}
+                data-testid="mic-record"
+              >
+                {mic.recording ? (
+                  <>
+                    <span className="bg-destructive size-2 animate-pulse rounded-full" />
+                    {t('mic.record.recording')}
+                  </>
+                ) : (
+                  <>
+                    <Play />
+                    {t('mic.record.start', { seconds: CLIP_MS / 1000 })}
+                  </>
+                )}
+              </Button>
+            </div>
+            {mic.clip && (
+              <audio controls src={mic.clip} className="mt-4 w-full" data-testid="mic-clip" autoPlay />
+            )}
+            <div className="text-muted-foreground mt-auto space-y-2 pt-6 text-xs leading-relaxed">
+              <p className="flex gap-2">
+                <Info className="mt-0.5 size-3.5 shrink-0" />
+                {t('mic.hint.mode')}
+              </p>
+              <p className="flex gap-2">
+                <Info className="mt-0.5 size-3.5 shrink-0" />
+                {t('mic.hint.apps')}
+              </p>
+            </div>
+          </section>
+        </div>
+      )}
+      <MicSetup />
     </div>
   )
 }

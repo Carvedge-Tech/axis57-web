@@ -1,3 +1,4 @@
+import { MicSetup } from '@/components/mic/setup'
 import { MonitorX } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Logo } from '@/components/layout/logo'
@@ -7,7 +8,10 @@ import type { SupportProblem } from '@/lib/support'
 export function UnsupportedPage({ problem }: { problem: SupportProblem }) {
   const { t } = useTranslation()
   return (
-    <div className="bg-background flex min-h-svh items-center justify-center p-6" data-testid="unsupported">
+    <div
+      className="bg-background flex flex-col min-h-svh items-center justify-center p-6"
+      data-testid="unsupported"
+    >
       <div className="max-w-md text-center">
         <Logo className="mx-auto mb-8 size-12" />
         <div className="bg-muted mx-auto mb-5 flex size-12 items-center justify-center rounded-2xl">
@@ -24,6 +28,9 @@ export function UnsupportedPage({ problem }: { problem: SupportProblem }) {
             {t('unsupported.action')}
           </a>
         )}
+      </div>
+      <div className="w-full max-w-3xl">
+        <MicSetup />
       </div>
     </div>
   )

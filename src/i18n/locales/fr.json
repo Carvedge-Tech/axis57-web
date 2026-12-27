@@ -402,7 +402,7 @@
     },
     "hint": {
       "mode": "Pendant le test, le micro reste allumé sans tenir la touche, une minute au plus. Le son part vers le canal où tape le clavier.",
-      "apps": "Dans votre app de dictée, choisissez le micro du canal utilisé : « axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth » (app axis57-mic)."
+      "apps": "Dans votre app de dictée, choisissez le micro du canal utilisé : « axis57 Wired », « axis57 2.4G » ou « CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux) » (app axis57-mic)."
     }
   },
   "firmware": {
@@ -528,7 +528,7 @@
       "btName": "Bluetooth (emplacements 1–3, 5–10)",
       "btHow": "La moitié gauche s’appaire avec jusqu’à 10 ordinateurs",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
-      "btMic": "« axis57 Bluetooth » (nécessite l’app axis57-mic)",
+      "btMic": "« CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux) » (nécessite l’app axis57-mic)",
       "dongleName": "2.4G",
       "dongleHow": "Le dongle dans l’ordinateur ; un dongle acheté à part s’appaire sur la page Sans fil",
       "dongleSwitch": "#2 + 4 (ou tout emplacement réglé sur un dongle)",
@@ -555,8 +555,8 @@
     "mic": {
       "title": "Micro",
       "use": "Le micro est dans la moitié gauche ; la touche micro est la touche du pouce droit la plus intérieure. Un appui court l’allume, un autre l’éteint. Maintenez-la plus de 0,3 s pour parler tant que vous la tenez. Les voyants sont violet pâle tant que le micro est allumé.",
-      "names": "Le son part vers le canal où tape le clavier. Dans votre app, choisissez le micro portant le nom de ce canal : « axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth ». Si vous changez de canal, changez aussi le micro dans l’app.",
-      "bluetooth": "En Bluetooth, l’ordinateur a besoin de l’app axis57-mic : elle transforme le son du clavier en micro « axis57 Bluetooth ». Le filaire et le 2.4G fonctionnent sans logiciel.",
+      "names": "Le son part vers le canal où tape le clavier. Dans votre app, choisissez le micro portant le nom de ce canal : « axis57 Wired », « axis57 2.4G » ou « CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux) ». Si vous changez de canal, changez aussi le micro dans l’app.",
+      "bluetooth": "En Bluetooth, l’ordinateur a besoin de l’app axis57-mic : elle transforme le son du clavier en micro « CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux) ». Le filaire et le 2.4G fonctionnent sans logiciel.",
       "hotkeysT": "Apps de dictée (Typeless et autres)",
       "hotkeys": "À l’allumage et à l’extinction du micro, le clavier appuie une fois sur un raccourci. Réglez-le dans l’app comme raccourci démarrer/arrêter la dictée (bascule) en appuyant sur la touche micro pendant que l’app enregistre le raccourci.",
       "colPress": "Appui",
@@ -627,7 +627,7 @@
       "q2": "La moitié droite ne tape pas, son voyant clignote lentement",
       "a2": "La gauche est éteinte, en veille ou hors de portée. Allumez-la ou appuyez sur une de ses touches. Si les moitiés ont été appairées avec d’autres, appairez-les à nouveau (Connexion, les deux moitiés).",
       "q3": "L’app de dictée n’entend rien",
-      "a3": "Vérifiez que l’app utilise le micro du canal actuel (« axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth ») et que le voyant micro est violet. En Bluetooth, axis57-mic doit tourner.",
+      "a3": "Vérifiez que l’app utilise le micro du canal actuel (« axis57 Wired », « axis57 2.4G » ou « CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux) ») et que le voyant micro est violet. En Bluetooth, axis57-mic doit tourner.",
       "q4": "L’app n’affiche pas le micro AXIS-57",
       "a4": "Certaines apps ne cherchent les micros qu’au démarrage. Quittez complètement l’app (aussi depuis la barre système) et rouvrez-la après le branchement.",
       "q5": "L’ordinateur voit le clavier mais ne se connecte pas en Bluetooth",
@@ -688,5 +688,14 @@
         "timeout": "Le clavier n'a pas donné de résultat. Réessayez."
       }
     }
+  },
+  "setup": {
+    "receiver": "Branchez le récepteur, passez sur son canal 2.4G et choisissez axis57 2.4G. Aucun pilote ni logiciel à installer.",
+    "download": "Télécharger",
+    "pair": "Passez sur BT1, BT2 ou BT3, associez axis57 en Bluetooth et testez la frappe.",
+    "driver": "Installez le pilote virtuel officiel et redémarrez. Gardez vos haut-parleurs par défaut.",
+    "run": "Décompressez, lancez {{script}}, autorisez le Bluetooth et gardez la fenêtre ouverte. La bêta non signée peut être bloquée.",
+    "linux": "Exécutez dans le dossier de téléchargement. Démarrage automatique à la connexion.",
+    "test": "Choisissez cette entrée et autorisez le micro. Maintenez la touche vocale, parlez, relâchez et écoutez."
   }
 }

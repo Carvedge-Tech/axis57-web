@@ -38,7 +38,7 @@ export function AnimatedRoutes() {
           <Route path="/keymap" element={device(<KeymapPage />)} />
           <Route path="/slots" element={device(<SlotsPage />)} />
           <Route path="/settings" element={device(<SettingsPage />)} />
-          <Route path="/microphone" element={device(<MicrophonePage />)} />
+          <Route path="/microphone" element={<MicrophonePage />} />
           <Route path="/diagnostics" element={device(<DiagnosticsPage />)} />
           <Route path="/firmware" element={<FirmwarePage />} />
           <Route path="/guide" element={<GuidePage />} />

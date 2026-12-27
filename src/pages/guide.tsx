@@ -141,6 +141,9 @@ export function GuidePage() {
           <p>{g('mic.use')}</p>
           <p>{g('mic.names')}</p>
           <p>{g('mic.bluetooth')}</p>
+          <a className="inline-block font-medium underline underline-offset-4" href="#/microphone">
+            {t('setup.download')} · axis57-mic ↗
+          </a>
           <Sub title={g('mic.hotkeysT')}>{g('mic.hotkeys')}</Sub>
           <Table
             head={['colPress', 'colSends', 'colUse'].map((c) => g(`mic.${c}`))}
