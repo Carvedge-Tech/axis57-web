@@ -50,7 +50,8 @@ const BADGE: Record<UpdateState, { icon: typeof CheckCircle2; cls: string }> = {
 }
 
 export function FirmwarePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language.startsWith('zh') ? 'zh' : 'en'
   const store = useDeviceStore()
   const { conn, info, status } = useDeviceState()
   const manifest = useManifest()
@@ -119,6 +120,7 @@ export function FirmwarePage() {
     )
   }
 
+  const [latest, ...history] = manifest?.changes ?? []
   const files = manifest?.files ?? []
   const byTarget = (tg: FwFile['target']) => files.filter((f) => f.target === tg)
 
@@ -138,6 +140,35 @@ export function FirmwarePage() {
                   : t('firmware.noBundle')}
             </span>
           </div>
+          {latest && (
+            <div
+              className="bg-muted/50 mb-4 rounded-xl px-4 py-3 text-sm leading-relaxed"
+              data-testid="fw-changes"
+            >
+              <p lang={lang}>
+                <span className="mr-2 font-semibold tabular-nums">{latest.version}</span>
+                {latest[lang]}
+              </p>
+              {history.length > 0 && (
+                <details className="mt-2">
+                  <summary className="text-muted-foreground hover:text-foreground w-fit cursor-pointer text-xs font-medium">
+                    {t('firmware.history')}
+                  </summary>
+                  <dl
+                    className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t pt-3 text-xs leading-relaxed"
+                    lang={lang}
+                  >
+                    {history.map((change) => (
+                      <div key={change.version} className="contents">
+                        <dt className="font-medium tabular-nums">{change.version}</dt>
+                        <dd className="text-muted-foreground">{change[lang]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+              )}
+            </div>
+          )}
           {connected ? (
             <>
               <div className="bg-card ring-foreground/10 divide-border/70 divide-y rounded-2xl ring-1">

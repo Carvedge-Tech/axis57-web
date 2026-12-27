@@ -408,6 +408,7 @@
   "firmware": {
     "title": "Firmware",
     "description": "Verifique as versões das suas placas e atualize-as.",
+    "history": "Versões anteriores",
     "yours": "Dispositivo conectado",
     "usbOnly": "Só o dispositivo ligado por USB a este computador pode ser atualizado aqui. Para atualizar outra placa (a outra metade ou o dongle), ligue o cabo USB dela a este computador e conecte-se a ela.",
     "latest": "Mais recente: {{version}} ({{date}})",

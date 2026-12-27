@@ -111,7 +111,21 @@ export function buildManifest(dir, options = {}) {
     files.push({ ...metadata, name, size: data.length, sha256: actual })
   }
   files.sort((a, b) => a.name.localeCompare(b.name))
-  return { version, date, files }
+  const metadata = path.join(dir, `firmware-release-${version}.json`)
+  if (!existsSync(metadata)) return { version, date, files }
+  const mirror = JSON.parse(readFileSync(metadata, 'utf8'))
+  if (mirror.version !== version) throw new Error('firmware metadata version mismatch')
+  const changes = mirror.changes
+  if (changes === undefined) return { version, date, files }
+  if (
+    !Array.isArray(changes) ||
+    changes[0]?.version !== version ||
+    changes.some(
+      (c) => !FORMAL_VERSION.test(c?.version) || typeof c?.zh !== 'string' || typeof c?.en !== 'string',
+    )
+  )
+    throw new Error('invalid firmware changelog')
+  return { version, date, files, changes: changes.map(({ version, zh, en }) => ({ version, zh, en })) }
 }
 
 /** Copy only manifest-listed UF2 files into the site's public firmware directory. */

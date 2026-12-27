@@ -112,7 +112,7 @@ still accepts a local `.uf2` file.
 Production firmware comes from this repository's public fixed Release,
 [`firmware-latest`](https://github.com/Carvedge-Tech/axis57-web/releases/tag/firmware-latest).
 The private firmware repository publishes only verified, versioned UF2 assets,
-a reduced checksum file and version/date metadata there. This public Release is
+a reduced checksum file and metadata with version, date and public release summaries there. This public Release is
 also the Firmware page's backup download location. The web repository never
 receives a credential that can read the private firmware repository.
 

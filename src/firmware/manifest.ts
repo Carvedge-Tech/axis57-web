@@ -12,6 +12,7 @@ export interface FwFile {
 export interface FwManifest {
   version: string
   date: string
+  changes?: { version: string; zh: string; en: string }[]
   files: FwFile[]
 }
 
@@ -72,7 +73,18 @@ export async function loadManifest(fetcher: typeof fetch = fetch): Promise<FwMan
     const r = await fetcher(`${BASE}manifest.json`, { cache: 'no-cache' })
     if (!r.ok) return null
     const m = await r.json()
-    return valid(m) ? m : null
+    if (!valid(m)) return null
+    // An unavailable or malformed changelog must never prevent an update.
+    if (
+      m.changes !== undefined &&
+      (!Array.isArray(m.changes) ||
+        m.changes[0]?.version !== m.version ||
+        m.changes.some(
+          (c) => !FORMAL_VERSION.test(c?.version) || typeof c?.zh !== 'string' || typeof c?.en !== 'string',
+        ))
+    )
+      return { version: m.version, date: m.date, files: m.files }
+    return m
   } catch {
     return null
   }

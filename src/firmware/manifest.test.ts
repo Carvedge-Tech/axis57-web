@@ -38,6 +38,19 @@ function release(version = 'v0.3.3', extra: Record<string, string | Buffer> = {}
 }
 
 describe('firmware manifest build', () => {
+  it('bundles the public summary only for the matching release', () => {
+    const changes = [{ version: 'v0.3.8', zh: '更新左右手', en: 'Update both halves' }]
+    const dir = release('v0.3.8', {
+      'firmware-release-v0.3.8.json': JSON.stringify({ version: 'v0.3.8', changes }),
+    })
+    expect(buildManifest(dir).changes).toEqual(changes)
+    writeFileSync(
+      path.join(dir, 'firmware-release-v0.3.8.json'),
+      JSON.stringify({ version: 'v0.3.7', changes }),
+    )
+    expect(() => buildManifest(dir)).toThrow(/version mismatch/)
+  })
+
   it('strictly verifies and deterministically lists a formal release', () => {
     const dir = release('v0.3.3', {
       'retired-right-v0.3.3.uf2': 'retired right',

@@ -18,7 +18,7 @@ const env = {
 const HALF_IMG = makeUf2(8)
 const DONGLE_IMG = makeUf2(8, 0x1000, DONGLE_FAMILY)
 
-async function serve(version = 'v0.3.0') {
+async function serve(version = 'v0.3.0', changes?: FwManifest['changes']) {
   const halfSha = await sha256Hex(HALF_IMG)
   const dongleSha = await sha256Hex(DONGLE_IMG)
   const files = [
@@ -44,7 +44,7 @@ async function serve(version = 'v0.3.0') {
       sha256: halfSha,
     },
   ]
-  const m: FwManifest = { version, date: '2026-11-28', files: files as FwManifest['files'] }
+  const m: FwManifest = { version, changes, date: '2026-11-28', files: files as FwManifest['files'] }
   vi.stubGlobal('fetch', async (url: string) => {
     if (url.endsWith('manifest.json')) return { ok: true, json: async () => m } as Response
     if (url.endsWith('.uf2')) {
@@ -69,6 +69,21 @@ async function open(connect = true, via?: number) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('Firmware page', () => {
+  it('shows the current fix before connection and expands older notes on demand', async () => {
+    await serve('v0.3.8', [
+      { version: 'v0.3.8', en: 'Update both halves', zh: '升级左右手' },
+      { version: 'v0.3.7', en: 'Mac layouts', zh: 'Mac 键位' },
+    ])
+    await open(false)
+    const box = await screen.findByTestId('fw-changes')
+    expect(box).toHaveTextContent('Update both halves')
+    const history = box.querySelector('details')!
+    expect(history.open).toBe(false)
+    await userEvent.click(within(box).getByText('Previous releases'))
+    expect(history.open).toBe(true)
+    expect(history).toHaveTextContent('Mac layouts')
+  })
+
   it('shows installed versions against the bundled release', async () => {
     await serve()
     await open()

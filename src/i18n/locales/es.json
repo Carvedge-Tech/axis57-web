@@ -408,6 +408,7 @@
   "firmware": {
     "title": "Firmware",
     "description": "Comprueba las versiones de tus placas y actualízalas.",
+    "history": "Versiones anteriores",
     "yours": "Dispositivo conectado",
     "usbOnly": "Aquí solo se puede actualizar el dispositivo conectado por USB a este ordenador. Para actualizar otra placa (la otra mitad o el dongle), conecta su cable USB a este ordenador y conéctate a ella.",
     "latest": "Última: {{version}} ({{date}})",
