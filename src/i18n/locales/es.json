@@ -696,6 +696,10 @@
     "driver": "Instala el controlador virtual oficial y reinicia. Conserva los altavoces predeterminados.",
     "run": "Descomprime, abre {{script}}, permite Bluetooth y deja la ventana abierta. La beta sin firma puede bloquearse.",
     "linux": "Ejecuta en la carpeta de descargas. El servicio arranca al iniciar sesión.",
-    "test": "Elige esta entrada y permite el micrófono. Mantén la tecla de voz pulsada, habla, suelta y escucha."
+    "test": "Elige esta entrada y permite el micrófono. Mantén la tecla de voz pulsada, habla, suelta y escucha.",
+    "winUpdate": "Cierra la versión anterior y extrae en otra carpeta. Si ya instalaste VB-CABLE y reiniciaste, omite la instalación.",
+    "winReady": "Se usa CABLE Input automáticamente. Ignora CABLE In 16ch. Espera a ver “waiting for the mic key” para probar la tecla y el LED.",
+    "winBusy": "Dispositivo ocupado",
+    "winFix": "Cierra las aplicaciones que usan CABLE Input en exclusiva. Hay hasta 10 reintentos cada 3 segundos al iniciar. Si persiste, abre Win + R → mmsys.cpl → Reproducción → CABLE Input → Propiedades → Opciones avanzadas. Desactiva el control exclusivo, aplica y vuelve a ejecutar Start.cmd."
   }
 }

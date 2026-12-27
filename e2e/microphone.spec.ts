@@ -22,15 +22,23 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
   await page.goto('/#/microphone')
   const setup = page.getByTestId('mic-setup')
   for (const [os, input, file] of [
-    ['Windows', 'CABLE Output', 'axis57-mic-windows.zip'],
+    ['Windows', 'CABLE Output', 'axis57-mic-windows-v0.1.2.zip'],
     ['macOS', 'BlackHole 2ch', 'axis57-mic-macos.zip'],
     ['Linux', 'axis57 Bluetooth', 'axis57-mic_0.1.1_amd64.deb'],
   ]) {
     await setup.getByRole('button', { name: os }).click()
     await expect(setup.locator('strong')).toHaveText(input)
-    await expect(setup.locator('a').first()).toHaveAttribute(
-      'href',
-      'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v0.1.1/' + file,
-    )
+    const version = os === 'Windows' ? '0.1.2' : '0.1.1'
+    const base = 'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v' + version + '/'
+    await expect(setup).toContainText('v' + version + ' Beta')
+    await expect(setup.getByText('SHA-256')).toHaveAttribute('href', base + 'SHA256SUMS')
+    if (os === 'Windows') {
+      await expect(setup).toContainText('waiting for the mic key')
+      await setup.getByText(/-2004287478/).click()
+      await expect(setup.getByText(/mmsys.cpl/)).toBeVisible()
+    } else {
+      await expect(setup.locator('details')).toHaveCount(0)
+    }
+    await expect(setup.locator('a').first()).toHaveAttribute('href', base + file)
   }
 })

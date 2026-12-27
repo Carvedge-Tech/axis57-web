@@ -696,6 +696,10 @@
     "driver": "Installez le pilote virtuel officiel et redémarrez. Gardez vos haut-parleurs par défaut.",
     "run": "Décompressez, lancez {{script}}, autorisez le Bluetooth et gardez la fenêtre ouverte. La bêta non signée peut être bloquée.",
     "linux": "Exécutez dans le dossier de téléchargement. Démarrage automatique à la connexion.",
-    "test": "Choisissez cette entrée et autorisez le micro. Maintenez la touche vocale, parlez, relâchez et écoutez."
+    "test": "Choisissez cette entrée et autorisez le micro. Maintenez la touche vocale, parlez, relâchez et écoutez.",
+    "winUpdate": "Fermez l’ancienne version et extrayez dans un nouveau dossier. Si VB-CABLE est installé et le PC redémarré, ignorez son installation.",
+    "winReady": "CABLE Input est choisi automatiquement. Ignorez CABLE In 16ch. Attendez « waiting for the mic key » pour tester la touche et la LED.",
+    "winBusy": "Périphérique occupé",
+    "winFix": "Fermez les applications utilisant CABLE Input en exclusivité. Au démarrage, 10 nouvelles tentatives maximum à 3 s d’intervalle. Si nécessaire, Win + R → mmsys.cpl → Lecture → CABLE Input → Propriétés → Avancé. Désactivez le contrôle exclusif, appliquez et relancez Start.cmd."
   }
 }

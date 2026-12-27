@@ -3,17 +3,18 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { buttonVariants } from '@/components/ui/button'
 
-const base = 'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v0.1.1/'
 const systems = {
   Windows: {
+    version: '0.1.2',
     arch: 'x64 · ZIP',
-    file: 'axis57-mic-windows.zip',
+    file: 'axis57-mic-windows-v0.1.2.zip',
     driver: 'VB-CABLE',
     url: 'https://vb-audio.com/Cable/',
     start: 'Start.cmd',
     input: 'CABLE Output',
   },
   macOS: {
+    version: '0.1.1',
     arch: 'Apple Silicon · ZIP',
     file: 'axis57-mic-macos.zip',
     driver: 'BlackHole 2ch',
@@ -22,6 +23,7 @@ const systems = {
     input: 'BlackHole 2ch',
   },
   Linux: {
+    version: '0.1.1',
     arch: 'amd64 · Ubuntu 24.04+ / Debian 13+ · PipeWire',
     file: 'axis57-mic_0.1.1_amd64.deb',
     input: 'axis57 Bluetooth',
@@ -36,6 +38,7 @@ export function MicSetup() {
   const { t } = useTranslation()
   const [os, choose] = useState<Platform>(detect)
   const app = systems[os]
+  const base = `https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v${app.version}/`
   return (
     <section
       className="bg-card ring-foreground/10 mt-5 rounded-2xl p-5 ring-1 md:p-6 text-sm leading-relaxed"
@@ -51,7 +54,7 @@ export function MicSetup() {
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-semibold">
           <Bluetooth className="size-4" />
-          Bluetooth · axis57-mic <span className="text-muted-foreground text-xs">v0.1.1 Beta</span>
+          Bluetooth · axis57-mic <span className="text-muted-foreground text-xs">v{app.version} Beta</span>
         </h2>
         <div className="bg-muted flex rounded-xl p-1">
           {(Object.keys(systems) as Platform[]).map((s) => (
@@ -79,6 +82,7 @@ export function MicSetup() {
       </div>
       <ol className="my-4 list-decimal space-y-2 pl-5 marker:text-muted-foreground">
         <li>{t('setup.pair')}</li>
+        {os === 'Windows' && <li>{t('setup.winUpdate')}</li>}
         {'driver' in app ? (
           <>
             <li>
@@ -93,6 +97,7 @@ export function MicSetup() {
               · {t('setup.driver')}
             </li>
             <li>{t('setup.run', { script: app.start })}</li>
+            {os === 'Windows' && <li>{t('setup.winReady')}</li>}
           </>
         ) : (
           <li>
@@ -106,6 +111,14 @@ export function MicSetup() {
           <strong>{app.input}</strong> · {t('setup.test')}
         </li>
       </ol>
+      {os === 'Windows' && (
+        <details className="bg-muted mb-4 rounded-xl px-4 py-3">
+          <summary className="cursor-pointer font-medium">
+            {t('setup.winBusy')} · -2004287478 (0x8889000A)
+          </summary>
+          <p className="text-muted-foreground mt-2">{t('setup.winFix')}</p>
+        </details>
+      )}
       <p className="text-muted-foreground text-xs">{t('guide.mic.use')}</p>
     </section>
   )

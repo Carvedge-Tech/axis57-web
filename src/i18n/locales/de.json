@@ -691,6 +691,10 @@
     "driver": "Virtuellen Audiotreiber von der offiziellen Seite installieren und neu starten. Standardlautsprecher beibehalten.",
     "run": "Entpacken, {{script}} öffnen, Bluetooth erlauben und Fenster offen lassen. Die unsignierte Beta kann blockiert werden.",
     "linux": "Im Downloadordner ausführen. Automatischer Start bei Anmeldung.",
-    "test": "Diesen Eingang wählen und Mikrofonzugriff erlauben. Sprechtaste halten, sprechen, loslassen und Aufnahme abspielen."
+    "test": "Diesen Eingang wählen und Mikrofonzugriff erlauben. Sprechtaste halten, sprechen, loslassen und Aufnahme abspielen.",
+    "winUpdate": "Alte Version schließen und in einen neuen Ordner entpacken. Nach Installation von VB-CABLE und Neustart ist keine erneute Installation nötig.",
+    "winReady": "CABLE Input wird automatisch verwendet. CABLE In 16ch ignorieren. Nach „waiting for the mic key“ Taste und LED testen.",
+    "winBusy": "Audiogerät belegt",
+    "winFix": "Programme schließen, die CABLE Input exklusiv verwenden. Beim Start bis zu 10 Wiederholungen alle 3 Sekunden. Falls nötig unter Win + R → mmsys.cpl → Wiedergabe → CABLE Input → Eigenschaften → Erweitert den exklusiven Zugriff deaktivieren, übernehmen und Start.cmd erneut starten."
   }
 }
