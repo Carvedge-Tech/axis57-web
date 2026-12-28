@@ -693,7 +693,7 @@
     "receiver": "Branchez le récepteur, passez sur son canal 2.4G et choisissez axis57 2.4G. Aucun pilote ni logiciel à installer.",
     "download": "Télécharger",
     "pair": "Passez sur BT1, BT2 ou BT3, associez axis57 en Bluetooth et testez la frappe.",
-    "linux": "Les deux moitiés nécessitent v0.4.0 ou plus. Pour l’aperçu des touches, passez uniquement la gauche à v0.4.1. Quittez l’assistant et exécutez dans Téléchargements.",
+    "linux": "Les deux moitiés nécessitent au moins v0.4.0. À gauche, aperçu dès v0.4.1 et touche vocale intelligente dès v0.4.2. Ajoutez les applis et raccourcis dans les réglages, installez l’extension, reconnectez-vous et activez Carvedge Voice Key dans GNOME 46. Installation utilisateur : mise à jour dans l’appli. Pour DEB, fermez l’appli et exécutez dans Téléchargements.",
     "test": "Choisissez cette entrée et autorisez le micro. Maintenez la touche vocale, parlez, relâchez et écoutez.",
     "winBusy": "Périphérique occupé",
     "winFix": "Fermez les applications utilisant CABLE Input en exclusivité. Au démarrage, 10 nouvelles tentatives maximum à 3 s d’intervalle. Si nécessaire, Win + R → mmsys.cpl → Lecture → CABLE Input → Propriétés → Avancé. Désactivez le contrôle exclusif, appliquez et relancez axis57 蓝牙麦克风.",

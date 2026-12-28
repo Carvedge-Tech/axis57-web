@@ -688,7 +688,7 @@
     "receiver": "Empfänger einstecken, passenden 2.4G-Kanal und axis57 2.4G auswählen. Keine Treiberinstallation oder App nötig.",
     "download": "Download",
     "pair": "BT1, BT2 oder BT3 wählen, axis57 über Bluetooth koppeln und tippen.",
-    "linux": "Beide Hälften benötigen v0.4.0 oder höher. Für die Tastenvorschau nur links auf v0.4.1 aktualisieren. Assistent beenden und im Downloadordner ausführen.",
+    "linux": "Beide Hälften ab v0.4.0, Tastenvorschau links ab v0.4.1, intelligente Sprachtaste links ab v0.4.2. Apps und Kürzel in den Einstellungen hinzufügen, Erweiterung installieren, neu anmelden und Carvedge Voice Key in GNOME 46 aktivieren. Benutzerinstallation in der App aktualisieren. Für DEB die App beenden und in Downloads ausführen.",
     "test": "Diesen Eingang wählen und Mikrofonzugriff erlauben. Sprechtaste halten, sprechen, loslassen und Aufnahme abspielen.",
     "winBusy": "Audiogerät belegt",
     "winFix": "Programme schließen, die CABLE Input exklusiv verwenden. Beim Start bis zu 10 Wiederholungen alle 3 Sekunden. Falls nötig unter Win + R → mmsys.cpl → Wiedergabe → CABLE Input → Eigenschaften → Erweitert den exklusiven Zugriff deaktivieren, übernehmen und axis57 蓝牙麦克风 erneut starten.",

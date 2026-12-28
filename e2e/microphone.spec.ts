@@ -24,11 +24,11 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
   for (const [os, input, file] of [
     ['Windows', 'CABLE Output', 'axis57-mic-Setup.exe'],
     ['macOS', 'BlackHole 2ch', 'axis57-mic-macos-universal.pkg'],
-    ['Linux', 'axis57 Bluetooth', 'axis57-mic_0.2.2-1_amd64.deb'],
+    ['Linux', 'axis57 Bluetooth', 'axis57-mic_0.2.3-1_amd64.deb'],
   ]) {
     await setup.getByRole('button', { name: os }).click()
     await expect(setup.locator('strong')).toHaveText(input)
-    const version = os === 'Linux' ? '0.2.2' : '0.1.3-beta.1'
+    const version = os === 'Linux' ? '0.2.3' : '0.1.3-beta.1'
     const base = 'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v' + version + '/'
     await expect(setup).toContainText('v' + version)
     await expect(setup.getByText('SHA-256')).toHaveAttribute('href', base + 'SHA256SUMS')
@@ -41,6 +41,7 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
     }
     if (os === 'macOS') await expect(setup).toContainText('Applications')
     if (os === 'Linux') {
+      await expect(setup).toContainText('v0.4.2')
       await expect(setup.locator('pre')).toContainText('sudo apt install ./' + file)
       await expect(setup.locator('pre')).toContainText('axis57-mic-tray')
     }
