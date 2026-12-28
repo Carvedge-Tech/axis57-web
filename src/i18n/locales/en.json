@@ -688,7 +688,7 @@
     "receiver": "Plug in the receiver, switch to its 2.4G slot and select axis57 2.4G in your recorder. No driver or app needed.",
     "download": "Download",
     "pair": "Switch to BT1, BT2 or BT3. Pair axis57 in Bluetooth settings and check that you can type.",
-    "linux": "Run these commands in your download folder. The service starts automatically at login.",
+    "linux": "Both halves require v0.4.0 or later. For live key preview, update only the left half to v0.4.1. Quit the old assistant and run in Downloads. For per-user installs, keep using the original installer.",
     "test": "Select this input in your recorder and allow microphone access. Hold the voice key to talk, release and play back the recording.",
     "winBusy": "Audio device in use",
     "winFix": "Close apps using CABLE Input exclusively. Startup retries every 3 seconds up to 10 times. If still busy, press Win + R, enter mmsys.cpl and disable exclusive control under Playback → CABLE Input → Properties → Advanced. Apply and run axis57 蓝牙麦克风 again.",

@@ -68,7 +68,13 @@ export function FirmwarePage() {
     const online =
       target === onUsb ||
       (onUsb === null && (target === Target.DONGLE ? connected : status?.half[target - 1].link === Link.UP))
-    const state: UpdateState = reported ? updateState(i.version, manifest?.version) : 'unknown'
+    const latestState = reported ? updateState(i.version, manifest?.version) : 'unknown'
+    const state: UpdateState =
+      latestState === 'update' &&
+      image?.recommended &&
+      updateState(i?.version, image.recommended) === 'current'
+        ? 'current'
+        : latestState
     const b = BADGE[state]
     const Icon = b.icon
     return (

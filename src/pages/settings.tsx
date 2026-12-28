@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton'
 import { Slider } from '@/components/ui/slider'
 import { parseDiagnostics } from '@/device/diagnostics'
+import { MicGrille } from '@/components/device/mic-grille'
 import { KEYS, KEY_BY_POS, MIC_POS, halfOutline } from '@/data/layout'
 import { DeviceError } from '@/device/client'
 import { useDeviceState, useDeviceStore } from '@/device/context'
@@ -224,6 +225,11 @@ const previewHalves = (['L', 'R'] as const).map((hand) => {
           rx="8"
           className="fill-muted/60 stroke-foreground/15"
         />
+        {hand === 'L' && (
+          <g className="fill-foreground/40">
+            <MicGrille />
+          </g>
+        )}
         {KEYS.filter((k) => k.hand === hand).map((k) => (
           <rect
             key={k.pos}
@@ -597,7 +603,10 @@ export function SettingsPage() {
                   label={t('diag.policy')}
                   testId="radio-policy"
                   className="grid max-w-full grid-cols-3 self-start [&_button]:break-words [&_button]:px-2"
-                  options={['balanced', 'fast', 'eco'].map((k, value) => ({ value, label: t('diag.' + k) }))}
+                  options={[1, 0, 2].map((value) => ({
+                    value,
+                    label: t('diag.' + ['balanced', 'fast', 'eco'][value]),
+                  }))}
                 />
                 <p className="text-sm text-muted-foreground">
                   {t('diag.' + ['balanced', 'fast', 'eco'][policy] + 'Hint')}

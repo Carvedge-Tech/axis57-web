@@ -51,7 +51,8 @@ export function MicSetup() {
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-semibold">
           <Bluetooth className="size-4" />
-          Bluetooth · axis57-mic <span className="text-muted-foreground text-xs">v{version}</span>
+          Bluetooth · {os === 'Linux' ? 'axis57 Assistant' : 'axis57-mic'}{' '}
+          <span className="text-muted-foreground text-xs">v{version}</span>
         </h2>
         <div className="bg-muted flex rounded-xl p-1">
           {(Object.keys(systems) as Platform[]).map((s) => (
@@ -98,9 +99,7 @@ export function MicSetup() {
           <li>
             {t('setup.linux')}
             <pre className="bg-muted mt-2 rounded-lg p-3 whitespace-pre-wrap break-all text-xs">
-              {'sudo apt install ./' +
-                app.file +
-                '\nsystemctl --user daemon-reload\nsystemctl --user restart axis57-mic'}
+              {'sudo apt install ./' + app.file + '\nsystemctl --user daemon-reload\naxis57-mic-tray'}
             </pre>
           </li>
         )}

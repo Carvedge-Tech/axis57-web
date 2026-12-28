@@ -6,6 +6,7 @@ export interface FwFile {
   hw: number
   name: string
   size: number
+  recommended?: string
   sha256: string
 }
 
@@ -55,6 +56,8 @@ function valid(m: unknown): m is FwManifest {
       !f.name.endsWith(`-${o.version}.uf2`) ||
       !Number.isSafeInteger(f.size) ||
       f.size <= 0 ||
+      (f.recommended !== undefined &&
+        (typeof f.recommended !== 'string' || !FORMAL_VERSION.test(f.recommended))) ||
       !/^[0-9a-f]{64}$/.test(f.sha256) ||
       names.has(f.name) ||
       hardware.has(f.hw)

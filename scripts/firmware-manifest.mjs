@@ -108,7 +108,9 @@ export function buildManifest(dir, options = {}) {
     if (!data.length) throw new Error(`firmware image is empty: ${name}`)
     const actual = createHash('sha256').update(data).digest('hex')
     if (actual !== expected) throw new Error(`checksum mismatch for ${name}`)
-    files.push({ ...metadata, name, size: data.length, sha256: actual })
+    // Only the left controller changed in v0.4.1. Keep all release images flashable.
+    const recommendation = version === 'v0.4.1' && metadata.target !== 'left' ? { recommended: 'v0.4.0' } : {}
+    files.push({ ...metadata, ...recommendation, name, size: data.length, sha256: actual })
   }
   files.sort((a, b) => a.name.localeCompare(b.name))
   const metadata = path.join(dir, `firmware-release-${version}.json`)

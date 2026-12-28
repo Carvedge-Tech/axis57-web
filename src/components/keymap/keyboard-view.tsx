@@ -7,6 +7,7 @@ import { capLabel } from '@/keys/labels'
 import { isEditable, LAYER } from '@/keys/rules'
 import { sweepDelay } from '@/lib/motion'
 import { cn } from '@/lib/utils'
+import { MicGrille } from '../device/mic-grille'
 import { CapContent, LockBadge } from './keycap'
 
 const MARGIN = 5
@@ -79,6 +80,13 @@ export function KeyboardView({
               }}
             />
           ))}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full fill-foreground/40"
+            viewBox={`${B.x0} ${B.y0} ${W} ${H}`}
+          >
+            <MicGrille />
+          </svg>
           {KEYS.map((k) => {
             const b = map[layer][k.pos]
             const l = capLabel(b)

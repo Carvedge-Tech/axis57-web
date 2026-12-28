@@ -74,8 +74,12 @@ describe('Settings', () => {
     const { mock } = await open()
     expect(screen.queryByTestId('mac-ble-2')).toBeNull()
     const group = await screen.findByTestId('radio-policy')
-    await userEvent.click(within(group).getAllByRole('radio')[1])
-    await waitFor(() => expect(mock.radioPolicy).toBe(1))
+    const buttons = within(group).getAllByRole('radio')
+    expect(buttons.map((b) => b.textContent)).toEqual(['Performance', 'Balanced', 'Eco'])
+    for (const [index, value] of [1, 0, 2].entries()) {
+      await userEvent.click(buttons[index])
+      await waitFor(() => expect(mock.radioPolicy).toBe(value))
+    }
   })
 
   it('configures tap exit without swallowing the triggering key contract', async () => {

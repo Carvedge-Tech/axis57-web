@@ -1,5 +1,6 @@
+import { MicGrille, micX } from './mic-grille'
 import { motion, useReducedMotion } from 'framer-motion'
-import { CAP, KEYS, KEY_BY_POS, MIC_POS, halfOutline } from '@/data/layout'
+import { CAP, KEYS, halfOutline } from '@/data/layout'
 import { SWEEP_CAP_S, SWEEP_PAUSE_S, SWEEP_S, sweepDelay } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -16,18 +17,6 @@ const GREET_DELAY_S = 0.5
 
 // The layer keys carry only a coloured dot on the printed caps (keycaps/keymap.json).
 const LAYER_DOTS: Record<string, string> = { 'L,4,2': 'fill-sys', 'R,4,2': 'fill-fn' }
-
-/**
- * Microphone opening on the left half: the mirror image of the right half's
- * mic key (inner thumb), where the left half has no key. 10 x 1.5 mm.
- */
-function micSlot() {
-  const mic = KEY_BY_POS.get(MIC_POS)!
-  const l = halfOutline('L', MARGIN)
-  const r = halfOutline('R', MARGIN)
-  const cx = l.x0 + (r.x1 - mic.x) // both outlines are the same size, mirrored
-  return { x: cx - 5, y: mic.y - 0.75, width: 10, height: 1.5 }
-}
 
 /** x range (mm) the light crosses; default: the half itself. */
 export interface SweepRange {
@@ -69,7 +58,7 @@ export function HalfArt({
   const w = b.x1 - b.x0
   const h = b.y1 - b.y0
   const r = range ?? { x0: b.x0, span: w }
-  const mic = hand === 'L' ? micSlot() : null
+  const mic = hand === 'L'
 
   const total = sweep === 'fast' ? SWEEP_S / 2 : SWEEP_S
   const cap = sweep === 'fast' ? SWEEP_CAP_S / 2 : SWEEP_CAP_S
@@ -113,17 +102,18 @@ export function HalfArt({
         strokeWidth="0.6"
       />
       {mic && (
-        <motion.rect
+        <motion.g
           // remount on a speed change so the loop restarts with the new timing
           key={`mic-${sweep ?? 'none'}`}
-          {...mic}
-          rx="0.75"
+
           className="fill-foreground"
           data-testid="mic-slot"
           initial={{ opacity: active ? 0.4 : 0.2 }}
           animate={looping ? IDLE_MIC : { opacity: active ? 0.4 : 0.2 }}
-          transition={looping ? loop(mic.x + mic.width / 2) : { duration: 0.2 }}
-        />
+          transition={looping ? loop(micX) : { duration: 0.2 }}
+        >
+          <MicGrille />
+        </motion.g>
       )}
       {ks.map((k) => {
         const id = `${k.hand},${k.row},${k.col}`
@@ -183,14 +173,14 @@ export function HalfArt({
             />
           ))}
           {mic && (
-            <motion.rect
-              {...mic}
-              rx="0.75"
+            <motion.g
               className="fill-ok"
               initial={{ opacity: 0 }}
               animate={FLASH_MIC}
-              transition={once(mic.x + mic.width / 2)}
-            />
+              transition={once(micX)}
+            >
+              <MicGrille />
+            </motion.g>
           )}
         </g>
       )}

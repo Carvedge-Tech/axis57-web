@@ -688,7 +688,7 @@
     "receiver": "Empfänger einstecken, passenden 2.4G-Kanal und axis57 2.4G auswählen. Keine Treiberinstallation oder App nötig.",
     "download": "Download",
     "pair": "BT1, BT2 oder BT3 wählen, axis57 über Bluetooth koppeln und tippen.",
-    "linux": "Im Downloadordner ausführen. Automatischer Start bei Anmeldung.",
+    "linux": "Beide Hälften benötigen v0.4.0 oder höher. Für die Tastenvorschau nur links auf v0.4.1 aktualisieren. Assistent beenden und im Downloadordner ausführen.",
     "test": "Diesen Eingang wählen und Mikrofonzugriff erlauben. Sprechtaste halten, sprechen, loslassen und Aufnahme abspielen.",
     "winBusy": "Audiogerät belegt",
     "winFix": "Programme schließen, die CABLE Input exklusiv verwenden. Beim Start bis zu 10 Wiederholungen alle 3 Sekunden. Falls nötig unter Win + R → mmsys.cpl → Wiedergabe → CABLE Input → Eigenschaften → Erweitert den exklusiven Zugriff deaktivieren, übernehmen und axis57 蓝牙麦克风 erneut starten.",

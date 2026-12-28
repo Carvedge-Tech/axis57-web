@@ -8,7 +8,7 @@ const caps = (hand: 'L' | 'R') => (hand === 'L' ? 28 : 29)
 describe('HalfArt', () => {
   it('draws the mic opening on the left half only', () => {
     const { unmount } = render(<HalfArt hand="L" />)
-    expect(screen.getByTestId('mic-slot')).toBeInTheDocument()
+    expect(screen.getByTestId('mic-slot').querySelectorAll('circle')).toHaveLength(19)
     unmount()
     render(<HalfArt hand="R" />)
     expect(screen.queryByTestId('mic-slot')).toBeNull()
