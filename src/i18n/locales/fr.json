@@ -693,13 +693,14 @@
     "receiver": "Branchez le récepteur, passez sur son canal 2.4G et choisissez axis57 2.4G. Aucun pilote ni logiciel à installer.",
     "download": "Télécharger",
     "pair": "Passez sur BT1, BT2 ou BT3, associez axis57 en Bluetooth et testez la frappe.",
-    "driver": "Installez le pilote virtuel officiel et redémarrez. Gardez vos haut-parleurs par défaut.",
-    "run": "Décompressez, lancez {{script}}, autorisez le Bluetooth et gardez la fenêtre ouverte. La bêta non signée peut être bloquée.",
     "linux": "Exécutez dans le dossier de téléchargement. Démarrage automatique à la connexion.",
     "test": "Choisissez cette entrée et autorisez le micro. Maintenez la touche vocale, parlez, relâchez et écoutez.",
-    "winUpdate": "Fermez l’ancienne version et extrayez dans un nouveau dossier. Si VB-CABLE est installé et le PC redémarré, ignorez son installation.",
-    "winReady": "CABLE Input est choisi automatiquement. Ignorez CABLE In 16ch. Attendez « waiting for the mic key » pour tester la touche et la LED.",
     "winBusy": "Périphérique occupé",
-    "winFix": "Fermez les applications utilisant CABLE Input en exclusivité. Au démarrage, 10 nouvelles tentatives maximum à 3 s d’intervalle. Si nécessaire, Win + R → mmsys.cpl → Lecture → CABLE Input → Propriétés → Avancé. Désactivez le contrôle exclusif, appliquez et relancez Start.cmd."
+    "winFix": "Fermez les applications utilisant CABLE Input en exclusivité. Au démarrage, 10 nouvelles tentatives maximum à 3 s d’intervalle. Si nécessaire, Win + R → mmsys.cpl → Lecture → CABLE Input → Propriétés → Avancé. Désactivez le contrôle exclusif, appliquez et relancez axis57 蓝牙麦克风.",
+    "winInstall": "Quittez l’ancienne version et lancez l’EXE. Si VB-CABLE est proposé à la fin, vérifiez l’éditeur, cliquez sur Install Driver et redémarrez.",
+    "winStart": "Ouvrez « axis57 蓝牙麦克风 » depuis Démarrer. Attendez « 就绪 » dans la zone de notification. Clic droit pour reconnecter, démarrer à la connexion ou exporter les journaux.",
+    "macInstall": "Quittez l’ancienne version, installez le PKG, puis ouvrez axis57 Mic depuis Applications et autorisez le Bluetooth.",
+    "macStart": "Installez BlackHole 2ch si demandé et redémarrez si nécessaire. Attendez que le micro soit prêt dans la barre des menus. Son menu permet de reconnecter et de gérer le démarrage.",
+    "beta": "Conservez vos haut-parleurs. Le programme bêta sans signature de distribution peut être bloqué. Quittez-le si la frappe est perturbée."
   }
 }

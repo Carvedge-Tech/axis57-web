@@ -693,13 +693,14 @@
     "receiver": "Conecta el receptor, cambia a su canal 2.4G y elige axis57 2.4G. No requiere instalar controladores ni aplicaciones.",
     "download": "Descargar",
     "pair": "Elige BT1, BT2 o BT3, vincula axis57 por Bluetooth y prueba a escribir.",
-    "driver": "Instala el controlador virtual oficial y reinicia. Conserva los altavoces predeterminados.",
-    "run": "Descomprime, abre {{script}}, permite Bluetooth y deja la ventana abierta. La beta sin firma puede bloquearse.",
     "linux": "Ejecuta en la carpeta de descargas. El servicio arranca al iniciar sesión.",
     "test": "Elige esta entrada y permite el micrófono. Mantén la tecla de voz pulsada, habla, suelta y escucha.",
-    "winUpdate": "Cierra la versión anterior y extrae en otra carpeta. Si ya instalaste VB-CABLE y reiniciaste, omite la instalación.",
-    "winReady": "Se usa CABLE Input automáticamente. Ignora CABLE In 16ch. Espera a ver “waiting for the mic key” para probar la tecla y el LED.",
     "winBusy": "Dispositivo ocupado",
-    "winFix": "Cierra las aplicaciones que usan CABLE Input en exclusiva. Hay hasta 10 reintentos cada 3 segundos al iniciar. Si persiste, abre Win + R → mmsys.cpl → Reproducción → CABLE Input → Propiedades → Opciones avanzadas. Desactiva el control exclusivo, aplica y vuelve a ejecutar Start.cmd."
+    "winFix": "Cierra las aplicaciones que usan CABLE Input en exclusiva. Hay hasta 10 reintentos cada 3 segundos al iniciar. Si persiste, abre Win + R → mmsys.cpl → Reproducción → CABLE Input → Propiedades → Opciones avanzadas. Desactiva el control exclusivo, aplica y vuelve a ejecutar axis57 蓝牙麦克风.",
+    "winInstall": "Cierra la versión anterior y ejecuta el EXE. Si al final se ofrece VB-CABLE, verifica el editor, pulsa Install Driver y reinicia.",
+    "winStart": "Abre «axis57 蓝牙麦克风» desde Inicio. Espera a ver «就绪» en la bandeja. Haz clic derecho para reconectar, iniciar al entrar o exportar registros.",
+    "macInstall": "Cierra la versión anterior e instala el PKG. Abre axis57 Mic en Aplicaciones y permite Bluetooth.",
+    "macStart": "Si se solicita, instala BlackHole 2ch y reinicia si hace falta. Espera a que esté listo en la barra de menús. Ahí puedes reconectar y configurar el inicio.",
+    "beta": "Conserva los altavoces habituales. El instalador beta sin firma de distribución puede bloquearse. Sal si afecta a la escritura."
   }
 }

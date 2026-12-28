@@ -688,13 +688,14 @@
     "receiver": "Plug in the receiver, switch to its 2.4G slot and select axis57 2.4G in your recorder. No driver or app needed.",
     "download": "Download",
     "pair": "Switch to BT1, BT2 or BT3. Pair axis57 in Bluetooth settings and check that you can type.",
-    "driver": "Install the virtual audio driver from the official site and reboot. Keep your usual speakers as default.",
-    "run": "Extract the archive, open {{script}}, allow Bluetooth access if prompted and keep the window open. The unsigned beta may be blocked.",
     "linux": "Run these commands in your download folder. The service starts automatically at login.",
     "test": "Select this input in your recorder and allow microphone access. Hold the voice key to talk, release and play back the recording.",
-    "winUpdate": "Close the old version and extract to a new folder. Skip driver installation if you already installed VB-CABLE and rebooted.",
-    "winReady": "The app uses CABLE Input automatically. Leave CABLE In 16ch alone. Wait for “waiting for the mic key” before testing the key and LED.",
     "winBusy": "Audio device in use",
-    "winFix": "Close apps using CABLE Input exclusively. Startup retries every 3 seconds up to 10 times. If still busy, press Win + R, enter mmsys.cpl and disable exclusive control under Playback → CABLE Input → Properties → Advanced. Apply and run Start.cmd again."
+    "winFix": "Close apps using CABLE Input exclusively. Startup retries every 3 seconds up to 10 times. If still busy, press Win + R, enter mmsys.cpl and disable exclusive control under Playback → CABLE Input → Properties → Advanced. Apply and run axis57 蓝牙麦克风 again.",
+    "winInstall": "Exit the old version and run the EXE. If offered, install VB-CABLE on the last screen. Check the publisher, choose Install Driver and reboot. Existing drivers are skipped.",
+    "winStart": "Open “axis57 蓝牙麦克风” from Start. Wait for the tray status to show ready (就绪). Right-click to reconnect, start at login or export redacted logs.",
+    "macInstall": "Quit the old version and install the PKG. Open axis57 Mic in Applications and allow Bluetooth access.",
+    "macStart": "If prompted, download and install BlackHole 2ch. Restart if needed. Wait for ready in the menu bar. Use its menu to reconnect, start at login or export logs.",
+    "beta": "Keep your usual speakers. The beta installer lacks a distribution signature and may be blocked. Quit immediately if typing is affected."
   }
 }
