@@ -3,25 +3,25 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { buttonVariants } from '@/components/ui/button'
 
-const version = '0.1.3-beta.1'
+import releases from '@/data/assistant.json'
 const systems = {
   Windows: {
     arch: 'x64 · EXE',
-    file: 'axis57-mic-Setup.exe',
+    ...releases['windows-x64'],
     driver: 'VB-CABLE',
     url: 'https://vb-audio.com/Cable/',
     input: 'CABLE Output',
   },
   macOS: {
     arch: 'macOS 13+ · Intel / Apple Silicon · PKG',
-    file: 'axis57-mic-macos-universal.pkg',
+    ...releases['macos-universal'],
     driver: 'BlackHole 2ch',
     url: 'https://existential.audio/blackhole/',
     input: 'BlackHole 2ch',
   },
   Linux: {
     arch: 'DEB · amd64 · Ubuntu 24.04+ / Debian 13+ · PipeWire',
-    file: `axis57-mic_${version}_amd64.deb`,
+    ...releases['linux-amd64'],
     input: 'axis57 Bluetooth',
   },
 }
@@ -34,6 +34,7 @@ export function MicSetup() {
   const { t } = useTranslation()
   const [os, choose] = useState<Platform>(detect)
   const app = systems[os]
+  const { version } = app
   const base = `https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v${version}/`
   return (
     <section

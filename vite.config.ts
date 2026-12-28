@@ -5,12 +5,22 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // base: GitHub Pages serves the site under /<repo>/; override with BASE_URL.
+import assistant from './src/data/assistant.json' with { type: 'json' }
 import pkg from './package.json' with { type: 'json' }
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   base: process.env.BASE_URL ?? '/',
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'assistant-release',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'assistant.json', source: JSON.stringify(assistant) })
+      },
+    },
+  ],
   build: {
     rolldownOptions: {
       output: {

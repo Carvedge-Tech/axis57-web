@@ -57,6 +57,15 @@ describe('DeviceStore key events', () => {
     },
   )
 
+  it('closes on a redacted inactive status without knowing the new slot', async () => {
+    const { store, mock } = await demo()
+    mock.channel = 0xfe
+    mock.slotCur = 0xff
+    await store.refreshStatus()
+    expect(store.getSnapshot()).toMatchObject({ conn: 'idle', error: 'SWITCHED', status: null })
+    expect(() => store.device).toThrow()
+  })
+
   it('drops the original dongle when another slot becomes active during an outage', async () => {
     const { store, mock } = await demo()
     for (let i = 0; i < 3; i++) {

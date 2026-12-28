@@ -406,7 +406,8 @@ export class DeviceStore {
       (status.channel <= Channel.BT3 ||
         (status.channel === Channel.UNKNOWN && status.slot !== null && status.slot < 10))
     const slot = status.slot
-    let switched = bt || status.channel === Channel.WIRED
+    // Explicit inactive marker from v0.4. Older firmware exposes the destination instead.
+    let switched = status.channel === 0xfe || bt || status.channel === Channel.WIRED
     if (status.channel === Channel.DONGLE && slot !== null && slot < 10) {
       this.dongleSlot ??= slot
       switched = this.dongleSlot !== slot
