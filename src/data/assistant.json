@@ -1,12 +1,12 @@
 {
   "linux-amd64": {
-    "version": "0.2.3",
-    "file": "axis57-mic_0.2.3-1_amd64.deb",
+    "version": "0.2.4",
+    "file": "axis57-mic_0.2.4-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3448546,
-    "sha256": "6b73dee6272db82baa0361f46fd767746f9f0e33bdd46bf6c6faf3f5c8fd9a5b",
+    "size": 3472548,
+    "sha256": "62168fca268fc2ae6b61d5ab4e116038ffe13a08d05329f61c467f0b616e283c",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "新增智能语音键和设备诊断。自动切换需要左手 v0.4.2 及 GNOME 46 扩展。"
+    "notes": "修复拖拽卡住和收起闪烁，增加供电闪电。点击麦克风直达语音键设置，匹配应用时显示其图标。GNOME 46 扩展自动安装与更新。"
   },
   "windows-x64": {
     "version": "0.1.3-beta.1",
