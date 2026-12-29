@@ -81,7 +81,7 @@
   },
   "unsupported": {
     "title": "这个浏览器无法连接键盘",
-    "no-webhid": "配置工具使用 WebHID，只有电脑版的 Chrome、Edge 等 Chromium 内核浏览器支持，Safari 和 Firefox 不支持。",
+    "no-webhid": "配置工具使用 WebHID，只有电脑版的 Chrome、Edge 等 Chromium 内核浏览器支持，Safari 和 Firefox 不支持。无需连接键盘，可直接在下方下载桌面助手。",
     "mobile": "手机和平板无法配置键盘。请在 Windows、macOS 或 Linux 电脑上用 Chrome 或 Edge 打开本页。",
     "insecure": "WebHID 只能在安全页面上使用，请通过 https:// 或 localhost 打开本页。",
     "action": "下载 Google Chrome"
@@ -692,11 +692,14 @@
     "linuxVoice": "智能语音键需左手 v0.4.2 或更高。点击状态条的麦克风，打开智能语音键，添加应用并录入快捷键。匹配前台应用后会显示可用的应用图标。在 GNOME 46 上，助手会自动安装、更新并启用 Carvedge Voice Key 扩展。如果扩展尚未连接，请注销后重新登录。",
     "test": "在录音软件中选择这个输入，允许麦克风权限，按住语音键说话，松开后回放检查。",
     "winBusy": "声卡被占用",
-    "winFix": "关闭独占 CABLE Input 的程序。启动时每 3 秒重试一次，最多 10 次。仍失败可按 Win + R，输入 mmsys.cpl，在「播放 → CABLE Input → 属性 → 高级」取消「允许应用程序独占控制该设备」，应用后重新运行 axis57 蓝牙麦克风。",
+    "winFix": "关闭独占 CABLE Input 的程序。启动时每 3 秒重试一次，最多 10 次。仍失败可按 Win + R，输入 mmsys.cpl，在「播放 → CABLE Input → 属性 → 高级」取消「允许应用程序独占控制该设备」，应用后重新运行 AXIS-57 Assistant。",
     "winInstall": "退出旧版，双击 EXE 安装。若完成页提供 VB-CABLE，选择安装，核对管理员提示中的发布者，点击 Install Driver 后重启电脑。已装驱动会自动跳过。",
-    "winStart": "从开始菜单启动「axis57 蓝牙麦克风」。将鼠标移到托盘图标，看到「就绪」后再测试。右键可重连、设置登录启动或导出脱敏日志。",
-    "macInstall": "退出旧版，双击 PKG 安装。在「应用程序」中打开 axis57 Mic，允许蓝牙访问。",
-    "macStart": "如提示缺少 BlackHole 2ch，按提示下载并安装，必要时重启。菜单栏显示「就绪」后再测试。菜单可重连、设置登录启动或导出脱敏日志。",
-    "beta": "保留原来的默认扬声器。内测安装包未做发行签名，系统可能拦截。若影响打字，请立即退出应用。"
+    "winStart": "从开始菜单打开 AXIS-57 Assistant。蓝牙收音使用 CABLE Input 播放端，避开 16ch 端点。若未就绪，从系统托盘重连。",
+    "macInstall": "退出旧版，双击 PKG 安装。在「应用程序」中打开 AXIS-57 Assistant（文件名为 axis57 Mic），允许蓝牙访问。",
+    "macStart": "蓝牙收音需要 BlackHole 2ch。未安装时，从菜单栏的助手图标选择「BlackHole 2ch…」安装。完成后重连麦克风，必要时重启电脑。",
+    "beta": "保留原来的默认扬声器。内测安装包未做发行签名，系统可能拦截。若影响打字，请立即退出应用。",
+    "compatible": "首次连接请打开左右手。左右手及使用中的接收器需 v0.4.0 以上，实时按键预览需左手 v0.4.1 以上。",
+    "voiceKey": "智能语音键需要左手 v0.4.2 或更高。点击状态条的麦克风图标，启用智能语音键，添加应用并录入语音快捷键。切换到其他应用时使用你设置的默认快捷键。",
+    "preview": "内测版"
   }
 }

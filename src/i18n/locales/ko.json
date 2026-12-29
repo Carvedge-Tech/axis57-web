@@ -81,7 +81,7 @@
   },
   "unsupported": {
     "title": "이 브라우저는 키보드와 통신할 수 없습니다",
-    "no-webhid": "이 설정 도구는 WebHID를 사용합니다. WebHID는 데스크톱용 Chrome, Edge 등 Chromium 기반 브라우저만 지원하며 Safari와 Firefox는 지원하지 않습니다.",
+    "no-webhid": "이 설정 도구는 WebHID를 사용합니다. WebHID는 데스크톱용 Chrome, Edge 등 Chromium 기반 브라우저만 지원하며 Safari와 Firefox는 지원하지 않습니다. 키보드를 연결하지 않아도 아래에서 데스크톱 도우미를 다운로드할 수 있습니다.",
     "mobile": "휴대폰과 태블릿에서는 키보드를 설정할 수 없습니다. Windows, macOS 또는 Linux 컴퓨터의 Chrome이나 Edge에서 이 페이지를 여세요.",
     "insecure": "WebHID는 보안 페이지에서만 작동합니다. https:// 또는 localhost로 이 페이지를 여세요.",
     "action": "Google Chrome 받기"
@@ -692,11 +692,14 @@
     "linuxVoice": "스마트 음성 키는 왼쪽 v0.4.2 이상이 필요합니다. 상태 표시줄의 마이크를 클릭하고 스마트 음성 키를 켠 뒤 앱과 단축키를 추가하세요. 규칙이 일치하면 사용 가능한 앱 아이콘이 표시됩니다. GNOME 46에서는 Carvedge Voice Key 확장 기능을 자동으로 설치, 업데이트하고 활성화합니다. 연결되지 않으면 로그아웃한 후 다시 로그인하세요.",
     "test": "녹음 앱에서 이 입력을 선택하고 마이크를 허용하세요. 음성 키를 누르고 말한 뒤 놓고 재생하세요.",
     "winBusy": "오디오 장치 사용 중",
-    "winFix": "CABLE Input을 독점하는 앱을 닫으세요. 시작 시 3초 간격으로 최대 10회 재시도합니다. 계속 실패하면 Win + R에서 mmsys.cpl을 열고 재생 → CABLE Input → 속성 → 고급에서 독점 제어를 끈 후 적용하고 axis57 蓝牙麦克风를 다시 실행하세요.",
+    "winFix": "CABLE Input을 독점하는 앱을 닫으세요. 시작 시 3초 간격으로 최대 10회 재시도합니다. 계속 실패하면 Win + R에서 mmsys.cpl을 열고 재생 → CABLE Input → 속성 → 고급에서 독점 제어를 끈 후 적용하고 AXIS-57 Assistant를 다시 실행하세요.",
     "winInstall": "이전 버전을 종료하고 EXE를 실행하세요. 마지막에 VB-CABLE이 표시되면 게시자를 확인하고 Install Driver를 선택한 후 재부팅하세요. 이미 설치된 경우 건너뜁니다.",
-    "winStart": "시작 메뉴에서 ‘axis57 蓝牙麦克风’을 열고 트레이에 就绪가 표시될 때까지 기다리세요. 우클릭으로 재연결, 자동 시작 및 로그 내보내기가 가능합니다.",
-    "macInstall": "이전 버전을 종료하고 PKG를 설치하세요. 응용 프로그램에서 axis57 Mic을 열고 Bluetooth를 허용하세요.",
-    "macStart": "안내에 따라 필요한 경우 BlackHole 2ch를 설치하고 재시동하세요. 메뉴 막대에서 준비 상태를 확인하고 재연결 및 자동 시작을 설정하세요.",
-    "beta": "기존 스피커를 유지하세요. 배포 서명이 없는 베타는 차단될 수 있습니다. 입력에 문제가 생기면 즉시 종료하세요."
+    "winStart": "시작 메뉴에서 AXIS-57 Assistant를 여세요. Bluetooth 오디오는 CABLE Input을 사용합니다. 16ch는 피하고 필요하면 트레이에서 다시 연결하세요.",
+    "macInstall": "이전 앱을 종료하고 PKG를 설치하세요. 응용 프로그램에서 AXIS-57 Assistant(파일 이름 axis57 Mic)를 열고 Bluetooth를 허용하세요.",
+    "macStart": "Bluetooth 오디오에는 BlackHole 2ch가 필요합니다. 메뉴 막대 아이콘에서 “BlackHole 2ch…”를 선택해 설치하고 마이크를 다시 연결하세요. 필요하면 Mac을 재시동하세요.",
+    "beta": "기존 스피커를 유지하세요. 배포 서명이 없는 베타는 차단될 수 있습니다. 입력에 문제가 생기면 즉시 종료하세요.",
+    "compatible": "처음 연결할 때 양쪽 키보드를 켜세요. 양쪽 키보드와 사용 중인 수신기는 v0.4.0 이상, 키 미리보기는 왼쪽 v0.4.1 이상이 필요합니다.",
+    "voiceKey": "스마트 음성 키는 왼쪽 v0.4.2 이상이 필요합니다. 상태 표시줄의 마이크를 눌러 기능을 켜고 앱과 단축키를 등록하세요. 다른 앱은 기본 단축키를 사용합니다.",
+    "preview": "테스트 버전"
   }
 }

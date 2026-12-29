@@ -81,7 +81,7 @@
   },
   "unsupported": {
     "title": "Este navegador no puede comunicarse con el teclado",
-    "no-webhid": "El configurador usa WebHID, que solo admiten Chrome, Edge y otros navegadores basados en Chromium para ordenador. Safari y Firefox no lo admiten.",
+    "no-webhid": "El configurador usa WebHID, que solo admiten Chrome, Edge y otros navegadores basados en Chromium para ordenador. Safari y Firefox no lo admiten. Puedes descargar el asistente de escritorio a continuación sin conectar el teclado.",
     "mobile": "No se puede configurar el teclado desde un móvil o una tableta. Abre esta página en un ordenador con Windows, macOS o Linux en Chrome o Edge.",
     "insecure": "WebHID solo funciona en páginas seguras. Abre esta página mediante https:// o en localhost.",
     "action": "Descargar Google Chrome"
@@ -697,11 +697,14 @@
     "linuxVoice": "La tecla de voz inteligente requiere v0.4.2 o superior en la izquierda. Pulsa el micrófono de la barra, activa la tecla de voz inteligente y añade la aplicación y su atajo. Si la regla coincide, se muestra el icono disponible. En GNOME 46 el asistente instala, actualiza y activa Carvedge Voice Key automáticamente. Si no se conecta, cierra la sesión y vuelve a entrar.",
     "test": "Elige esta entrada y permite el micrófono. Mantén la tecla de voz pulsada, habla, suelta y escucha.",
     "winBusy": "Dispositivo ocupado",
-    "winFix": "Cierra las aplicaciones que usan CABLE Input en exclusiva. Hay hasta 10 reintentos cada 3 segundos al iniciar. Si persiste, abre Win + R → mmsys.cpl → Reproducción → CABLE Input → Propiedades → Opciones avanzadas. Desactiva el control exclusivo, aplica y vuelve a ejecutar axis57 蓝牙麦克风.",
+    "winFix": "Cierra las aplicaciones que usan CABLE Input en exclusiva. Hay hasta 10 reintentos cada 3 segundos al iniciar. Si persiste, abre Win + R → mmsys.cpl → Reproducción → CABLE Input → Propiedades → Opciones avanzadas. Desactiva el control exclusivo, aplica y vuelve a ejecutar AXIS-57 Assistant.",
     "winInstall": "Cierra la versión anterior y ejecuta el EXE. Si al final se ofrece VB-CABLE, verifica el editor, pulsa Install Driver y reinicia.",
-    "winStart": "Abre «axis57 蓝牙麦克风» desde Inicio. Espera a ver «就绪» en la bandeja. Haz clic derecho para reconectar, iniciar al entrar o exportar registros.",
-    "macInstall": "Cierra la versión anterior e instala el PKG. Abre axis57 Mic en Aplicaciones y permite Bluetooth.",
-    "macStart": "Si se solicita, instala BlackHole 2ch y reinicia si hace falta. Espera a que esté listo en la barra de menús. Ahí puedes reconectar y configurar el inicio.",
-    "beta": "Conserva los altavoces habituales. El instalador beta sin firma de distribución puede bloquearse. Sal si afecta a la escritura."
+    "winStart": "Abre AXIS-57 Assistant desde Inicio. Bluetooth usa CABLE Input. Evita el dispositivo 16ch. Si hace falta, vuelve a conectar desde la bandeja.",
+    "macInstall": "Cierra la versión anterior e instala el PKG. Abre AXIS-57 Assistant (archivo axis57 Mic) en Aplicaciones y permite el acceso a Bluetooth.",
+    "macStart": "Para el audio Bluetooth, selecciona «BlackHole 2ch…» en el icono del asistente en la barra de menús e instálalo. Vuelve a conectar el micrófono y reinicia el Mac si es necesario.",
+    "beta": "Conserva los altavoces habituales. El instalador beta sin firma de distribución puede bloquearse. Sal si afecta a la escritura.",
+    "compatible": "Enciende ambas mitades la primera vez. Las dos mitades y el receptor en uso requieren v0.4.0+. La vista de teclas requiere v0.4.1+ en la izquierda.",
+    "voiceKey": "La tecla de voz inteligente requiere v0.4.2+ en la izquierda. Pulsa el micrófono de la barra, activa la función, añade una app y graba su atajo. Las demás apps usan el atajo predeterminado.",
+    "preview": "Versión de prueba"
   }
 }

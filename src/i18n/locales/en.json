@@ -81,7 +81,7 @@
   },
   "unsupported": {
     "title": "This browser can’t talk to the keyboard",
-    "no-webhid": "The configurator uses WebHID, which only desktop Chrome, Edge and other Chromium-based browsers support. Safari and Firefox do not.",
+    "no-webhid": "The configurator uses WebHID, which only desktop Chrome, Edge and other Chromium-based browsers support. Safari and Firefox do not. You can download the desktop assistant below without connecting a keyboard.",
     "mobile": "Phones and tablets can’t configure the keyboard. Open this page on a Windows, macOS or Linux computer in Chrome or Edge.",
     "insecure": "WebHID only works on secure pages. Open this page over https:// or on localhost.",
     "action": "Get Google Chrome"
@@ -692,11 +692,14 @@
     "linuxVoice": "Smart voice shortcuts require left v0.4.2+. Click the microphone in the status bar, turn on Smart voice key and add an app and its shortcut. The app icon appears when a rule matches, if available. On GNOME 46 the assistant installs, updates and enables Carvedge Voice Key automatically. If the extension is still disconnected, sign out and back in.",
     "test": "Select this input in your recorder and allow microphone access. Hold the voice key to talk, release and play back the recording.",
     "winBusy": "Audio device in use",
-    "winFix": "Close apps using CABLE Input exclusively. Startup retries every 3 seconds up to 10 times. If still busy, press Win + R, enter mmsys.cpl and disable exclusive control under Playback → CABLE Input → Properties → Advanced. Apply and run axis57 蓝牙麦克风 again.",
+    "winFix": "Close apps using CABLE Input exclusively. Startup retries every 3 seconds up to 10 times. If still busy, press Win + R, enter mmsys.cpl and disable exclusive control under Playback → CABLE Input → Properties → Advanced. Apply and run AXIS-57 Assistant again.",
     "winInstall": "Exit the old version and run the EXE. If offered, install VB-CABLE on the last screen. Check the publisher, choose Install Driver and reboot. Existing drivers are skipped.",
-    "winStart": "Open “axis57 蓝牙麦克风” from Start. Wait for the tray status to show ready (就绪). Right-click to reconnect, start at login or export redacted logs.",
-    "macInstall": "Quit the old version and install the PKG. Open axis57 Mic in Applications and allow Bluetooth access.",
-    "macStart": "If prompted, download and install BlackHole 2ch. Restart if needed. Wait for ready in the menu bar. Use its menu to reconnect, start at login or export logs.",
-    "beta": "Keep your usual speakers. The beta installer lacks a distribution signature and may be blocked. Quit immediately if typing is affected."
+    "winStart": "Open AXIS-57 Assistant from Start. The Bluetooth audio bridge uses CABLE Input, not the 16ch endpoint. Reconnect from the system tray if needed.",
+    "macInstall": "Quit the old app and run the PKG. Open AXIS-57 Assistant (filename axis57 Mic) in Applications and allow Bluetooth access.",
+    "macStart": "Bluetooth audio requires BlackHole 2ch. To install it, select “BlackHole 2ch…” from the assistant’s menu bar icon. Reconnect the microphone, then restart your Mac if needed.",
+    "beta": "Keep your usual speakers. The beta installer lacks a distribution signature and may be blocked. Quit immediately if typing is affected.",
+    "compatible": "Turn on both halves for the first connection. Both halves and any receiver in use require v0.4.0+. Live key preview requires left v0.4.1+.",
+    "voiceKey": "Smart voice key requires left v0.4.2+. Click the microphone in the status bar, enable Smart voice key, add an app and record its shortcut. Other apps use the default shortcut you choose.",
+    "preview": "Preview"
   }
 }

@@ -81,7 +81,7 @@
   },
   "unsupported": {
     "title": "Ce navigateur ne peut pas communiquer avec le clavier",
-    "no-webhid": "Le configurateur utilise WebHID, pris en charge uniquement par Chrome, Edge et les autres navigateurs Chromium sur ordinateur. Safari et Firefox ne le prennent pas en charge.",
+    "no-webhid": "Le configurateur utilise WebHID, pris en charge uniquement par Chrome, Edge et les autres navigateurs Chromium sur ordinateur. Safari et Firefox ne le prennent pas en charge. Vous pouvez télécharger l’assistant ci-dessous sans connecter votre clavier.",
     "mobile": "On ne peut pas configurer le clavier depuis un téléphone ou une tablette. Ouvrez cette page sur un ordinateur Windows, macOS ou Linux dans Chrome ou Edge.",
     "insecure": "WebHID ne fonctionne que sur des pages sécurisées. Ouvrez cette page en https:// ou sur localhost.",
     "action": "Télécharger Google Chrome"
@@ -697,11 +697,14 @@
     "linuxVoice": "La touche vocale intelligente nécessite au moins la v0.4.2 à gauche. Cliquez sur le micro de la barre, activez la touche vocale et ajoutez l’application et son raccourci. Si la règle correspond, l’icône de l’application apparaît si disponible. Sous GNOME 46, l’assistant installe, met à jour et active automatiquement Carvedge Voice Key. Si l’extension reste déconnectée, fermez puis rouvrez la session.",
     "test": "Choisissez cette entrée et autorisez le micro. Maintenez la touche vocale, parlez, relâchez et écoutez.",
     "winBusy": "Périphérique occupé",
-    "winFix": "Fermez les applications utilisant CABLE Input en exclusivité. Au démarrage, 10 nouvelles tentatives maximum à 3 s d’intervalle. Si nécessaire, Win + R → mmsys.cpl → Lecture → CABLE Input → Propriétés → Avancé. Désactivez le contrôle exclusif, appliquez et relancez axis57 蓝牙麦克风.",
+    "winFix": "Fermez les applications utilisant CABLE Input en exclusivité. Au démarrage, 10 nouvelles tentatives maximum à 3 s d’intervalle. Si nécessaire, Win + R → mmsys.cpl → Lecture → CABLE Input → Propriétés → Avancé. Désactivez le contrôle exclusif, appliquez et relancez AXIS-57 Assistant.",
     "winInstall": "Quittez l’ancienne version et lancez l’EXE. Si VB-CABLE est proposé à la fin, vérifiez l’éditeur, cliquez sur Install Driver et redémarrez.",
-    "winStart": "Ouvrez « axis57 蓝牙麦克风 » depuis Démarrer. Attendez « 就绪 » dans la zone de notification. Clic droit pour reconnecter, démarrer à la connexion ou exporter les journaux.",
-    "macInstall": "Quittez l’ancienne version, installez le PKG, puis ouvrez axis57 Mic depuis Applications et autorisez le Bluetooth.",
-    "macStart": "Installez BlackHole 2ch si demandé et redémarrez si nécessaire. Attendez que le micro soit prêt dans la barre des menus. Son menu permet de reconnecter et de gérer le démarrage.",
-    "beta": "Conservez vos haut-parleurs. Le programme bêta sans signature de distribution peut être bloqué. Quittez-le si la frappe est perturbée."
+    "winStart": "Ouvrez AXIS-57 Assistant depuis Démarrer. Le son Bluetooth utilise CABLE Input. Évitez le périphérique 16ch. Au besoin, reconnectez le micro depuis la zone de notification.",
+    "macInstall": "Quittez l’ancienne version et installez le PKG. Ouvrez AXIS-57 Assistant (fichier axis57 Mic) dans Applications et autorisez le Bluetooth.",
+    "macStart": "Pour le son Bluetooth, choisissez « BlackHole 2ch… » via l’icône de l’assistant dans la barre des menus et installez-le. Reconnectez le micro et redémarrez le Mac au besoin.",
+    "beta": "Conservez vos haut-parleurs. Le programme bêta sans signature de distribution peut être bloqué. Quittez-le si la frappe est perturbée.",
+    "compatible": "Allumez les deux moitiés à la première connexion. Les deux moitiés et le récepteur utilisé nécessitent v0.4.0+. L’aperçu des touches nécessite v0.4.1+ à gauche.",
+    "voiceKey": "La touche vocale intelligente nécessite v0.4.2+ à gauche. Cliquez sur le micro de la barre, activez la fonction, ajoutez une app et enregistrez son raccourci. Les autres apps utilisent le raccourci par défaut.",
+    "preview": "Version de test"
   }
 }

@@ -28,10 +28,17 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
   ]) {
     await setup.getByRole('button', { name: os }).click()
     await expect(setup.locator('strong')).toHaveText(input)
-    const version = os === 'Linux' ? '0.2.4' : '0.1.3-beta.1'
+    const version = os === 'Linux' ? '0.2.4' : '0.2.5'
     const base = 'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v' + version + '/'
     await expect(setup).toContainText('v' + version)
     await expect(setup.getByText('SHA-256')).toHaveAttribute('href', base + 'SHA256SUMS')
+    await expect(setup).toContainText('AXIS-57 Assistant')
+    if (os !== 'Linux') {
+      await expect(setup).toContainText('v0.4.0')
+      await expect(setup.getByTestId('voice-guide')).toContainText('v0.4.2')
+      await expect(setup).toContainText('Preview')
+      await expect(setup).not.toContainText('GNOME')
+    }
     if (os === 'Windows') {
       await expect(setup).toContainText('Install Driver')
       await setup.getByText(/-2004287478/).click()
@@ -41,7 +48,6 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
     }
     if (os === 'macOS') await expect(setup).toContainText('Applications')
     if (os === 'Linux') {
-      await expect(setup).toContainText('AXIS-57 Assistant')
       await expect(setup).toContainText('v0.4.2')
       await expect(setup).toContainText('GNOME 46')
       await expect(setup).toContainText('automatically')
@@ -51,4 +57,23 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
     await expect(setup).not.toContainText(/Start\.(cmd|command)/)
     await expect(setup.locator('a').first()).toHaveAttribute('href', base + file)
   }
+})
+
+test('a Mac without WebHID still gets the universal PKG by default', async ({ page }) => {
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(Navigator.prototype, 'hid')
+    Object.defineProperty(navigator, 'userAgent', {
+      value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15',
+    })
+  })
+  await page.goto('/#/microphone')
+  const unsupported = page.getByTestId('unsupported')
+  await expect(unsupported).toContainText('download the desktop assistant')
+  const setup = unsupported.getByTestId('mic-setup')
+  await expect(setup.getByRole('button', { name: 'macOS' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(setup.getByRole('link', { name: /Download.*macOS/ })).toHaveAttribute(
+    'href',
+    /mic-v0\.2\.5\/axis57-mic-macos-universal\.pkg$/,
+  )
+  await expect(setup).toContainText('BlackHole 2ch')
 })

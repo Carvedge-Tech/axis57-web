@@ -6,7 +6,7 @@ import { buttonVariants } from '@/components/ui/button'
 import releases from '@/data/assistant.json'
 const systems = {
   Windows: {
-    arch: 'x64 · EXE',
+    arch: 'Windows x64 · WebView2 · EXE',
     ...releases['windows-x64'],
     driver: 'VB-CABLE',
     url: 'https://vb-audio.com/Cable/',
@@ -49,10 +49,15 @@ export function MicSetup() {
         </div>
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-semibold">
+        <h2 className="flex flex-wrap items-center gap-2 font-semibold">
           <Bluetooth className="size-4" />
-          Bluetooth · {os === 'Linux' ? 'AXIS-57 Assistant' : 'axis57-mic'}{' '}
+          AXIS-57 Assistant
           <span className="text-muted-foreground text-xs">v{version}</span>
+          {os !== 'Linux' && (
+            <span className="bg-muted text-muted-foreground rounded-md px-2 py-0.5 text-xs">
+              {t('setup.preview')}
+            </span>
+          )}
         </h2>
         <div className="bg-muted flex rounded-xl p-1">
           {(Object.keys(systems) as Platform[]).map((s) => (
@@ -79,6 +84,7 @@ export function MicSetup() {
         </a>
       </div>
       <ol className="my-4 list-decimal space-y-2 pl-5 marker:text-muted-foreground">
+        {os !== 'Linux' && <li>{t('setup.compatible')}</li>}
         <li>{t('setup.pair')}</li>
         {'driver' in app ? (
           <>
@@ -110,6 +116,11 @@ export function MicSetup() {
           <strong>{app.input}</strong> · {t('setup.test')}
         </li>
       </ol>
+      {os !== 'Linux' && (
+        <p className="bg-muted mb-4 rounded-xl px-4 py-3" data-testid="voice-guide">
+          {t('setup.voiceKey')}
+        </p>
+      )}
       {os !== 'Linux' && <p className="text-muted-foreground mb-4 text-xs">{t('setup.beta')}</p>}
       {os === 'Windows' && (
         <details className="bg-muted mb-4 rounded-xl px-4 py-3">

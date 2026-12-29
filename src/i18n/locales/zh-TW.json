@@ -81,7 +81,7 @@
   },
   "unsupported": {
     "title": "這個瀏覽器無法連線鍵盤",
-    "no-webhid": "設定工具使用 WebHID，只有電腦版的 Chrome、Edge 等 Chromium 核心瀏覽器支援，Safari 和 Firefox 不支援。",
+    "no-webhid": "設定工具使用 WebHID，只有電腦版的 Chrome、Edge 等 Chromium 核心瀏覽器支援，Safari 和 Firefox 不支援。無需連接鍵盤，可直接在下方下載桌面助手。",
     "mobile": "手機和平板無法設定鍵盤。請在 Windows、macOS 或 Linux 電腦上用 Chrome 或 Edge 開啟本頁。",
     "insecure": "WebHID 只能在安全頁面上使用，請通過 https:// 或 localhost 開啟本頁。",
     "action": "下載 Google Chrome"
@@ -692,11 +692,14 @@
     "linuxVoice": "智慧語音鍵需左手 v0.4.2 以上。按一下狀態列的麥克風，開啟智慧語音鍵並新增應用程式和快捷鍵。符合規則時會顯示可用的應用程式圖示。助手會在 GNOME 46 自動安裝、更新並啟用 Carvedge Voice Key 擴充套件。若尚未連線，請登出再登入。",
     "test": "在錄音軟體中選擇此輸入，允許麥克風權限，按住語音鍵說話，放開後回放檢查。",
     "winBusy": "音效裝置使用中",
-    "winFix": "關閉獨佔 CABLE Input 的程式。啟動時每 3 秒重試一次，最多 10 次。仍失敗請按 Win + R，輸入 mmsys.cpl，在「播放 → CABLE Input → 內容 → 進階」取消獨佔控制，套用後重新執行 axis57 蓝牙麦克风。",
+    "winFix": "關閉獨佔 CABLE Input 的程式。啟動時每 3 秒重試一次，最多 10 次。仍失敗請按 Win + R，輸入 mmsys.cpl，在「播放 → CABLE Input → 內容 → 進階」取消獨佔控制，套用後重新執行 AXIS-57 Assistant。",
     "winInstall": "退出舊版，執行 EXE。若完成頁提供 VB-CABLE，確認發行者後按 Install Driver 並重新開機。已有驅動程式會自動跳過。",
-    "winStart": "從開始功能表啟動「axis57 蓝牙麦克风」，等系統匣顯示就緒。右鍵可重新連線、設定登入啟動或匯出匿名日誌。",
-    "macInstall": "退出舊版，安裝 PKG，在「應用程式」開啟 axis57 Mic，允許藍牙存取。",
-    "macStart": "依提示安裝 BlackHole 2ch，必要時重新開機。等選單列顯示就緒，可在選單重新連線、設定登入啟動或匯出日誌。",
-    "beta": "保留原本的預設喇叭。測試安裝包未做發行簽署，系統可能封鎖。若影響打字，請立即退出。"
+    "winStart": "從開始功能表開啟 AXIS-57 Assistant。藍牙收音使用 CABLE Input 播放端，請避開 16ch。未就緒時從系統匣重新連線。",
+    "macInstall": "結束舊版，按兩下 PKG 安裝。從「應用程式」開啟 AXIS-57 Assistant（檔名為 axis57 Mic），允許藍牙存取。",
+    "macStart": "藍牙收音需要 BlackHole 2ch。從選單列的助手圖示選擇「BlackHole 2ch…」安裝，再重新連線，必要時重新啟動電腦。",
+    "beta": "保留原本的預設喇叭。測試安裝包未做發行簽署，系統可能封鎖。若影響打字，請立即退出。",
+    "compatible": "首次連線時請開啟左右手。左右手與使用中的接收器需 v0.4.0 以上，即時按鍵預覽需左手 v0.4.1 以上。",
+    "voiceKey": "智慧語音鍵需左手 v0.4.2 以上。點選狀態列的麥克風，啟用後加入應用程式並設定語音快速鍵。其他程式使用預設快速鍵。",
+    "preview": "測試版"
   }
 }
