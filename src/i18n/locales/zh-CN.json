@@ -370,7 +370,10 @@
       "hintDemo": "演示：按这台电脑键盘上的键来模拟 AXIS-57。",
       "count": "已测 {{seen}} / {{total}} 个键",
       "reset": "重新开始"
-    }
+    },
+    "read": "从键盘读取",
+    "readBody": "重新读取 {{system}} 的四层键位？读取成功后将丢弃这套键位的未保存修改，键盘上的配置不变。",
+    "readDone": "已读取键盘上的键位"
   },
   "mic": {
     "title": "麦克风",
@@ -397,7 +400,7 @@
     },
     "hint": {
       "mode": "测试期间不用按麦克风键也会一直开着，最长一分钟。声音送到键盘当前输入的通道。",
-      "apps": "在语音输入软件里选当前通道对应的麦克风：“axis57 Wired”、“axis57 2.4G”或“CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)”（需要 axis57-mic）。"
+      "apps": "在语音输入软件里选当前通道对应的麦克风：“axis57 Wired”、“axis57 2.4G”或“axis57 Bluetooth”（需要 axis57-mic）。"
     }
   },
   "firmware": {
@@ -523,7 +526,7 @@
       "btName": "蓝牙（档位 1–3、5–10）",
       "btHow": "左手和最多 10 台电脑配对",
       "btSwitch": "#2 + 1 2 3，#2 + 6 7 8 9 0 `",
-      "btMic": "“CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)”（需要 axis57-mic）",
+      "btMic": "“axis57 Bluetooth”（需要 axis57-mic）",
       "dongleName": "2.4G",
       "dongleHow": "dongle 插电脑；另买的 dongle 在“无线档位”页配对",
       "dongleSwitch": "#2 + 4（或任何设成 dongle 的档位）",
@@ -550,8 +553,8 @@
     "mic": {
       "title": "麦克风",
       "use": "麦克风在左手上，麦克风键是右手拇指最内侧的键。短按开麦，再短按关麦；按住超过 0.3 秒就是按住说话，松开就关。开麦时指示灯默认亮浅紫色。",
-      "names": "声音送到键盘当前输入的通道。在软件里选这个通道对应的麦克风：“axis57 Wired”、“axis57 2.4G” 或 “CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)”。换了通道，软件里的麦克风也要换。",
-      "bluetooth": "蓝牙通道要在电脑上运行 axis57-mic，它把键盘的声音变成 “CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)” 麦克风。有线和 2.4G 不用装软件。",
+      "names": "声音送到键盘当前输入的通道。在软件里选这个通道对应的麦克风：“axis57 Wired”、“axis57 2.4G” 或 “axis57 Bluetooth”。换了通道，软件里的麦克风也要换。",
+      "bluetooth": "蓝牙通道要在电脑上运行 axis57-mic，它把键盘的声音变成 “axis57 Bluetooth” 麦克风。有线和 2.4G 不用装软件。",
       "hotkeysT": "语音输入软件（Typeless 等）",
       "hotkeys": "开麦和关麦时，键盘各按一次快捷键。在软件里把它设成“开始 / 停止听写”（切换）快捷键：软件录制快捷键时按一下麦克风键即可。",
       "colPress": "按法",
@@ -622,7 +625,7 @@
       "q2": "右手打不出字，灯慢闪",
       "a2": "左手关着、睡着或离得太远。打开左手或按一下左手的键。如果两只手和别的手配过，按“连接 → 左右手”重新配对。",
       "q3": "语音输入软件收不到声音",
-      "a3": "确认软件用的是当前通道的麦克风（“axis57 Wired”、“axis57 2.4G” 或 “CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)”），并且开麦时灯是紫色。蓝牙通道还要确认 axis57-mic 在运行。",
+      "a3": "确认软件用的是当前通道的麦克风（“axis57 Wired”、“axis57 2.4G” 或 “axis57 Bluetooth”），并且开麦时灯是紫色。蓝牙通道还要确认 axis57-mic 在运行。",
       "q4": "软件的麦克风列表里没有 AXIS-57",
       "a4": "有些软件只在启动时查找麦克风。插上之后把软件彻底退出（包括托盘）再打开。",
       "q5": "电脑能搜到键盘，但蓝牙连不上",
@@ -700,6 +703,8 @@
     "beta": "保留原来的默认扬声器。内测安装包未做发行签名，系统可能拦截。若影响打字，请立即退出应用。",
     "compatible": "首次连接请打开左右手。左右手及使用中的接收器需 v0.4.0 以上，实时按键预览需左手 v0.4.1 以上。",
     "voiceKey": "智能语音键需要左手 v0.4.2 或更高。点击状态条的麦克风图标，启用智能语音键，添加应用并录入语音快捷键。切换到其他应用时使用你设置的默认快捷键。",
-    "preview": "内测版"
+    "preview": "内测版",
+    "name": "打开助手设置 → 常规，启用 axis57 Bluetooth。未启用或改名失败时，仍可选择 {{device}}。",
+    "layers": "左手升级到 v0.4.3 后，展开状态条可切换查看四层键位。托盘可开启透明模式，鼠标点击会穿透状态条，不透明度在常规设置里调整。"
   }
 }

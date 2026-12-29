@@ -10,14 +10,14 @@ const systems = {
     ...releases['windows-x64'],
     driver: 'VB-CABLE',
     url: 'https://vb-audio.com/Cable/',
-    input: 'CABLE Output',
+    input: 'axis57 Bluetooth',
   },
   macOS: {
     arch: 'macOS 13+ · Intel / Apple Silicon · PKG',
     ...releases['macos-universal'],
     driver: 'BlackHole 2ch',
     url: 'https://existential.audio/blackhole/',
-    input: 'BlackHole 2ch',
+    input: 'axis57 Bluetooth',
   },
   Linux: {
     arch: 'DEB · amd64 · Ubuntu 24.04+ / Debian 13+ · PipeWire',
@@ -100,6 +100,7 @@ export function MicSetup() {
               </a>
             </li>
             <li>{os === 'Windows' ? t('setup.winStart') : t('setup.macStart')}</li>
+            <li>{t('setup.name', { device: os === 'Windows' ? 'CABLE Output' : 'BlackHole 2ch' })}</li>
           </>
         ) : (
           <>
@@ -116,6 +117,7 @@ export function MicSetup() {
           <strong>{app.input}</strong> · {t('setup.test')}
         </li>
       </ol>
+      <p className="text-muted-foreground mb-4 text-sm">{t('setup.layers')}</p>
       {os !== 'Linux' && (
         <p className="bg-muted mb-4 rounded-xl px-4 py-3" data-testid="voice-guide">
           {t('setup.voiceKey')}

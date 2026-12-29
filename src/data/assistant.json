@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.2.4",
-    "file": "axis57-mic_0.2.4-1_amd64.deb",
+    "version": "0.2.6",
+    "file": "axis57-mic_0.2.6-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3472548,
-    "sha256": "62168fca268fc2ae6b61d5ab4e116038ffe13a08d05329f61c467f0b616e283c",
+    "size": 3487908,
+    "sha256": "59fba7b1ebdc776e0edf7fd59a37bb99b8ca7d484056a67e83ab86db01f421cb",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "修复拖拽卡住和收起闪烁，增加供电闪电。点击麦克风直达语音键设置，匹配应用时显示其图标。GNOME 46 扩展自动安装与更新。"
+    "notes": "增加点击穿透和分层键位预览（左手需 v0.4.3），加快收音和换机状态刷新。"
   },
   "windows-x64": {
-    "version": "0.2.5",
+    "version": "0.2.6",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "内测版新增状态条、电量提醒、实时按键预览和按应用切换的智能语音键。",
-    "sha256": "bb3fa384fb00ecf8d1a2d847817a1dae2779a135bfa827fdc2630ced4d1afae7",
-    "size": 5219602
+    "notes": "增加点击穿透和分层键位预览（左手需 v0.4.3），加快收音和换机状态刷新。可在常规设置中启用 axis57 Bluetooth。",
+    "sha256": "94297384461b016d90339a0fa1393c95c56e28571249a7e28907273e75339e73",
+    "size": 5261946
   },
   "macos-universal": {
-    "version": "0.2.5",
+    "version": "0.2.6",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "内测版新增状态条、电量提醒、实时按键预览和按应用切换的智能语音键。",
-    "sha256": "63bbd2f57b9fd64b1d690774d453f73f5ad6e7954602581b23174eb5c6486342",
-    "size": 8164477
+    "notes": "增加点击穿透和分层键位预览（左手需 v0.4.3），加快收音和换机状态刷新。可在常规设置中启用 axis57 Bluetooth。",
+    "sha256": "218904c6afbf4df9047f0b483d8f24c6f0136ac8a87aad96cf3f542bff79b5b2",
+    "size": 8086912
   }
 }

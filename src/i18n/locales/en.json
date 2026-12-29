@@ -370,7 +370,10 @@
       "hintDemo": "Demo: press keys on this computer's keyboard to play the AXIS-57.",
       "count": "{{seen}} of {{total}} keys tested",
       "reset": "Start over"
-    }
+    },
+    "read": "Read from keyboard",
+    "readBody": "Reload all four {{system}} layers? A successful read discards unsaved edits to this layout. Nothing is written to the keyboard.",
+    "readDone": "Keymap read from keyboard"
   },
   "mic": {
     "title": "Microphone",
@@ -397,7 +400,7 @@
     },
     "hint": {
       "mode": "During the test the microphone stays on without holding the mic key, for one minute at most. The sound goes to the channel the keyboard types to.",
-      "apps": "In your dictation app, choose the microphone of the channel you use: “axis57 Wired”, “axis57 2.4G” or “CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)” (axis57-mic app)."
+      "apps": "In your dictation app, choose the microphone of the channel you use: “axis57 Wired”, “axis57 2.4G” or “axis57 Bluetooth” (axis57-mic app)."
     }
   },
   "firmware": {
@@ -523,7 +526,7 @@
       "btName": "Bluetooth (slots 1–3, 5–10)",
       "btHow": "The left half pairs with up to 10 computers",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
-      "btMic": "“CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)” (needs the axis57-mic app)",
+      "btMic": "“axis57 Bluetooth” (needs the axis57-mic app)",
       "dongleName": "2.4G",
       "dongleHow": "The dongle in the computer; a dongle bought separately is paired on the Wireless page",
       "dongleSwitch": "#2 + 4 (or any slot set to a dongle)",
@@ -550,8 +553,8 @@
     "mic": {
       "title": "Microphone",
       "use": "The microphone is in the left half; the mic key is the innermost right thumb key. Tap it to turn the microphone on, tap again to turn it off. Hold it for more than 0.3 s to talk while you hold it. The lights turn light purple by default while the microphone is on.",
-      "names": "The sound goes to the channel the keyboard types to. In your app choose the microphone with that channel's name: “axis57 Wired”, “axis57 2.4G” or “CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)”. When you change the channel, change the microphone in the app too.",
-      "bluetooth": "Bluetooth needs the axis57-mic app on the computer: it turns the keyboard's audio into the “CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)” microphone. Wired and 2.4G work without any software.",
+      "names": "The sound goes to the channel the keyboard types to. In your app choose the microphone with that channel's name: “axis57 Wired”, “axis57 2.4G” or “axis57 Bluetooth”. When you change the channel, change the microphone in the app too.",
+      "bluetooth": "Bluetooth needs the axis57-mic app on the computer: it turns the keyboard's audio into the “axis57 Bluetooth” microphone. Wired and 2.4G work without any software.",
       "hotkeysT": "Dictation apps (Typeless and others)",
       "hotkeys": "When the microphone turns on and when it turns off, the keyboard presses a hotkey once. Set it in the app as the start / stop (toggle) dictation hotkey by pressing the mic key while the app records the shortcut.",
       "colPress": "Press",
@@ -622,7 +625,7 @@
       "q2": "The right half doesn't type, its light blinks slowly",
       "a2": "The left half is off, asleep or out of reach. Switch it on or press one of its keys. If the halves were paired with other halves, pair them again (Connecting, the two halves).",
       "q3": "The dictation app hears nothing",
-      "a3": "Check that the app uses the microphone of the current channel (“axis57 Wired”, “axis57 2.4G” or “CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)”) and that the mic light is purple. For Bluetooth, axis57-mic must be running.",
+      "a3": "Check that the app uses the microphone of the current channel (“axis57 Wired”, “axis57 2.4G” or “axis57 Bluetooth”) and that the mic light is purple. For Bluetooth, axis57-mic must be running.",
       "q4": "The app doesn't list the AXIS-57 microphone",
       "a4": "Some apps only look for microphones when they start. Quit the app completely (also from the tray) and open it again after plugging in.",
       "q5": "The computer lists the keyboard but can't connect over Bluetooth",
@@ -700,6 +703,8 @@
     "beta": "Keep your usual speakers. The beta installer lacks a distribution signature and may be blocked. Quit immediately if typing is affected.",
     "compatible": "Turn on both halves for the first connection. Both halves and any receiver in use require v0.4.0+. Live key preview requires left v0.4.1+.",
     "voiceKey": "Smart voice key requires left v0.4.2+. Click the microphone in the status bar, enable Smart voice key, add an app and record its shortcut. Other apps use the default shortcut you choose.",
-    "preview": "Preview"
+    "preview": "Preview",
+    "name": "In Assistant settings → General, enable axis57 Bluetooth. If disabled or unavailable, select {{device}} instead.",
+    "layers": "With left firmware v0.4.3, expand the bar to view one of four layers. Toggle click-through mode in the tray and adjust opacity in General."
   }
 }

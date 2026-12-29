@@ -22,13 +22,15 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
   await page.goto('/#/microphone')
   const setup = page.getByTestId('mic-setup')
   for (const [os, input, file] of [
-    ['Windows', 'CABLE Output', 'axis57-mic-Setup.exe'],
-    ['macOS', 'BlackHole 2ch', 'axis57-mic-macos-universal.pkg'],
-    ['Linux', 'axis57 Bluetooth', 'axis57-mic_0.2.4-1_amd64.deb'],
+    ['Windows', 'axis57 Bluetooth', 'axis57-mic-Setup.exe'],
+    ['macOS', 'axis57 Bluetooth', 'axis57-mic-macos-universal.pkg'],
+    ['Linux', 'axis57 Bluetooth', 'axis57-mic_0.2.6-1_amd64.deb'],
   ]) {
     await setup.getByRole('button', { name: os }).click()
     await expect(setup.locator('strong')).toHaveText(input)
-    const version = os === 'Linux' ? '0.2.4' : '0.2.5'
+    const version = '0.2.6'
+    await expect(setup).toContainText('v0.4.3')
+    if (os === 'Windows') await expect(setup).toContainText('CABLE Output')
     const base = 'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v' + version + '/'
     await expect(setup).toContainText('v' + version)
     await expect(setup.getByText('SHA-256')).toHaveAttribute('href', base + 'SHA256SUMS')
@@ -73,7 +75,7 @@ test('a Mac without WebHID still gets the universal PKG by default', async ({ pa
   await expect(setup.getByRole('button', { name: 'macOS' })).toHaveAttribute('aria-pressed', 'true')
   await expect(setup.getByRole('link', { name: /Download.*macOS/ })).toHaveAttribute(
     'href',
-    /mic-v0\.2\.5\/axis57-mic-macos-universal\.pkg$/,
+    /mic-v0\.2\.6\/axis57-mic-macos-universal\.pkg$/,
   )
   await expect(setup).toContainText('BlackHole 2ch')
 })

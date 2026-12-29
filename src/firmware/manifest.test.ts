@@ -38,7 +38,7 @@ function release(version = 'v0.3.3', extra: Record<string, string | Buffer> = {}
 }
 
 describe('firmware manifest build', () => {
-  it.each(['v0.4.1', 'v0.4.2'])('recommends only the left update from v0.4.0 to %s', (v) => {
+  it.each(['v0.4.1', 'v0.4.2', 'v0.4.3'])('recommends only the left update from v0.4.0 to %s', (v) => {
     const m: FwManifest = buildManifest(release(v))
     expect(m.files.map((f) => f.recommended ?? m.version)).toEqual(['v0.4.0', v, 'v0.4.0'])
   })

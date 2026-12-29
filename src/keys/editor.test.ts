@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DeviceStore } from '@/device/store'
 import { BindingType as T, StatusFlag } from '@/protocol/constants'
 import { DEFAULT_KEYMAP } from './default-keymap'
@@ -15,6 +15,31 @@ async function setup() {
 const ctl = { type: T.KEY, p1: 0, p2: 0xe0 }
 
 describe('keymap editor', () => {
+  it('rereads all layers of only the current bank without writing or replaying the draft', async () => {
+    const { store, ed, mock } = await setup()
+    const mac = keymapEditor(store, true)
+    await mac.load()
+    mac.edit(0, 12, ctl)
+    ed.edit(0, 12, ctl)
+    mock.keymap[2][45] = ctl
+    const request = vi.spyOn(store.device, 'request')
+    expect(await ed.reread()).toBe(true)
+    expect(request.mock.calls.every(([name]) => name === 'KEYMAP_READ')).toBe(true)
+    expect(ed.getSnapshot().draft).toEqual(mock.keymap)
+    expect(ed.getSnapshot().undo).toHaveLength(0)
+    expect(dirtyCount(ed.getSnapshot())).toBe(0)
+    expect(dirtyCount(mac.getSnapshot())).toBe(1)
+    await store.disconnect()
+  })
+  it('keeps the draft and undo history if reading a chunk fails', async () => {
+    const { store, ed } = await setup()
+    ed.edit(0, 12, ctl)
+    const before = ed.getSnapshot()
+    vi.spyOn(store.device, 'request').mockRejectedValueOnce(new Error('interrupted'))
+    await expect(ed.reread()).rejects.toMatchObject({ status: 'TIMEOUT' })
+    expect(ed.getSnapshot()).toMatchObject({ status: 'ready', draft: before.draft, undo: before.undo })
+    await store.disconnect()
+  })
   it('saves and resets the Mac bank without touching the PC bank or its draft', async () => {
     const { ed, store, mock } = await setup()
     const mac = keymapEditor(store, true)

@@ -370,7 +370,10 @@
       "hintDemo": "Demo: Drücke Tasten auf der Tastatur dieses Computers, um die AXIS-57 zu spielen.",
       "count": "{{seen}} von {{total}} Tasten getestet",
       "reset": "Neu beginnen"
-    }
+    },
+    "read": "Tastatur auslesen",
+    "readBody": "Alle vier Ebenen für {{system}} neu laden? Bei Erfolg gehen ungespeicherte Änderungen an dieser Belegung verloren. Die Tastatur bleibt unverändert.",
+    "readDone": "Belegung eingelesen"
   },
   "mic": {
     "title": "Mikrofon",
@@ -397,7 +400,7 @@
     },
     "hint": {
       "mode": "Während des Tests bleibt das Mikrofon ohne gedrückte Mikrofontaste an, höchstens eine Minute. Der Ton geht an den Kanal, auf dem die Tastatur tippt.",
-      "apps": "Wähle in deiner Diktier-App das Mikrofon des Kanals, den du nutzt: „axis57 Wired“, „axis57 2.4G“ oder „CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)“ (App axis57-mic)."
+      "apps": "Wähle in deiner Diktier-App das Mikrofon des Kanals, den du nutzt: „axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“ (App axis57-mic)."
     }
   },
   "firmware": {
@@ -523,7 +526,7 @@
       "btName": "Bluetooth (Plätze 1–3, 5–10)",
       "btHow": "Die linke Hälfte koppelt sich mit bis zu 10 Computern",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
-      "btMic": "„CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)“ (braucht die App axis57-mic)",
+      "btMic": "„axis57 Bluetooth“ (braucht die App axis57-mic)",
       "dongleName": "2.4G",
       "dongleHow": "Dongle im Computer; ein separat gekaufter Dongle wird auf der Seite „Drahtlos“ gekoppelt",
       "dongleSwitch": "#2 + 4 (oder jeder Platz mit Dongle)",
@@ -550,8 +553,8 @@
     "mic": {
       "title": "Mikrofon",
       "use": "Das Mikrofon sitzt in der linken Hälfte; die Mikrofontaste ist die innerste rechte Daumentaste. Kurz drücken schaltet das Mikrofon ein, nochmals kurz drücken aus. Länger als 0,3 s halten: Sprechen, solange du hältst. Die Leuchten sind helllila, solange das Mikrofon an ist.",
-      "names": "Der Ton geht an den Kanal, auf dem die Tastatur tippt. Wähle in deiner App das Mikrofon mit dem Namen dieses Kanals: „axis57 Wired“, „axis57 2.4G“ oder „CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)“. Wechselst du den Kanal, wechsle auch das Mikrofon in der App.",
-      "bluetooth": "Für Bluetooth braucht der Computer die App axis57-mic: Sie macht aus dem Ton der Tastatur das Mikrofon „CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)“. Kabel und 2.4G funktionieren ohne Software.",
+      "names": "Der Ton geht an den Kanal, auf dem die Tastatur tippt. Wähle in deiner App das Mikrofon mit dem Namen dieses Kanals: „axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“. Wechselst du den Kanal, wechsle auch das Mikrofon in der App.",
+      "bluetooth": "Für Bluetooth braucht der Computer die App axis57-mic: Sie macht aus dem Ton der Tastatur das Mikrofon „axis57 Bluetooth“. Kabel und 2.4G funktionieren ohne Software.",
       "hotkeysT": "Diktier-Apps (Typeless und andere)",
       "hotkeys": "Beim Ein- und beim Ausschalten des Mikrofons drückt die Tastatur je einmal ein Tastenkürzel. Lege es in der App als Start/Stopp-Kürzel (Umschalten) fest, indem du die Mikrofontaste drückst, während die App das Kürzel aufnimmt.",
       "colPress": "Drücken",
@@ -622,7 +625,7 @@
       "q2": "Die rechte Hälfte tippt nicht, ihre Leuchte blinkt langsam",
       "a2": "Die linke Hälfte ist aus, schläft oder ist außer Reichweite. Schalte sie ein oder drücke eine ihrer Tasten. Waren die Hälften mit anderen Hälften gekoppelt, koppele sie neu (Verbinden, die beiden Hälften).",
       "q3": "Die Diktier-App hört nichts",
-      "a3": "Prüfe, ob die App das Mikrofon des aktuellen Kanals nutzt („axis57 Wired“, „axis57 2.4G“ oder „CABLE Output (Windows) / BlackHole 2ch (macOS) / axis57 Bluetooth (Linux)“) und die Mikrofonleuchte lila ist. Für Bluetooth muss axis57-mic laufen.",
+      "a3": "Prüfe, ob die App das Mikrofon des aktuellen Kanals nutzt („axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“) und die Mikrofonleuchte lila ist. Für Bluetooth muss axis57-mic laufen.",
       "q4": "Die App zeigt das AXIS-57-Mikrofon nicht an",
       "a4": "Manche Apps suchen Mikrofone nur beim Start. Beende die App vollständig (auch im Infobereich) und öffne sie nach dem Einstecken neu.",
       "q5": "Der Computer zeigt die Tastatur, verbindet sich aber nicht per Bluetooth",
@@ -700,6 +703,8 @@
     "beta": "Standardlautsprecher beibehalten. Die Beta ohne Vertriebssignatur kann blockiert werden. Bei Tippstörungen sofort beenden.",
     "compatible": "Beim ersten Verbinden beide Hälften einschalten. Beide Hälften und der verwendete Empfänger benötigen v0.4.0+, die Tastenvorschau links v0.4.1+.",
     "voiceKey": "Die intelligente Sprachtaste benötigt links v0.4.2+. Auf das Mikrofon in der Statusleiste klicken, die Funktion aktivieren, eine App hinzufügen und das Kürzel aufzeichnen. Andere Apps nutzen das Standardkürzel.",
-    "preview": "Testversion"
+    "preview": "Testversion",
+    "name": "Aktiviere axis57 Bluetooth unter Assistent → Einstellungen → Allgemein. Falls deaktiviert oder nicht verfügbar, wähle {{device}}.",
+    "layers": "Mit der linken Firmware v0.4.3 zeigt die ausgeklappte Leiste vier Ebenen zur Auswahl. Aktiviere die Klickdurchleitung im Infobereich und passe die Deckkraft unter Allgemein an."
   }
 }

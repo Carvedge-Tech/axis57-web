@@ -7,6 +7,7 @@ import {
   MousePointerClick,
   Redo2,
   RotateCcw,
+  RefreshCw,
   Undo2,
   Upload,
 } from 'lucide-react'
@@ -76,6 +77,7 @@ export function KeymapPage() {
   const [st, editor] = useKeymapEditor(editingMac)
   const [layer, setLayer] = useState<number>(LAYER.BASE)
   const [selected, setSelected] = useState<number | null>(null)
+  const [confirmRead, setConfirmRead] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const { demo } = useDeviceState()
@@ -106,6 +108,17 @@ export function KeymapPage() {
   )
 
   const tester = useKeyTester(fail)
+  const readDevice = async () => {
+    if (tester.on) return
+    try {
+      if (await editor.reread()) {
+        setSelected(null)
+        toast.success(t('keymap.readDone'))
+      }
+    } catch (e) {
+      fail(e)
+    }
+  }
   // while testing, show the layer the keyboard is on
   const shownLayer = tester.on && tester.layers > 1 ? 31 - Math.clz32(tester.layers) : layer
 
@@ -128,6 +141,7 @@ export function KeymapPage() {
   // Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl/Cmd+S
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (editor.getSnapshot().status !== 'ready' || editor.getSnapshot().saving) return
       if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement)?.tagName === 'INPUT') return
       const k = e.key.toLowerCase()
       if (k === 'z') {
@@ -249,7 +263,7 @@ export function KeymapPage() {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => editor.undoEdit()}
-                disabled={!st.undo.length}
+                disabled={!ready || !st.undo.length}
                 aria-label={t('keymap.undo')}
                 title={t('keymap.undo')}
                 data-testid="undo"
@@ -260,7 +274,7 @@ export function KeymapPage() {
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => editor.redoEdit()}
-                disabled={!st.redo.length}
+                disabled={!ready || !st.redo.length}
                 aria-label={t('keymap.redo')}
                 title={t('keymap.redo')}
               >
@@ -315,37 +329,45 @@ export function KeymapPage() {
           }
         />
 
-        <div
-          className="mb-4 flex flex-wrap items-center gap-2"
-          role="tablist"
-          aria-label={t('keymap.layers')}
-        >
-          {LAYERS.map((l) => (
-            <button
-              key={l.id}
-              role="tab"
-              aria-selected={shownLayer === l.id}
-              data-testid={`layer-${l.key}`}
-              onClick={() => setLayer(l.id)}
-              className={cn(
-                'relative flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
-                shownLayer === l.id
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'hover:bg-muted text-muted-foreground',
-                tester.on &&
-                  tester.layers & (1 << l.id) &&
-                  shownLayer !== l.id &&
-                  'border-fn text-foreground',
-              )}
-            >
-              <span className={cn('size-2 rounded-full', l.dot)} />
-              {t(`keymap.layer.${l.key}`)}
-              {l.id === LAYER.ADJ && <Lock className="size-3 opacity-70" />}
-              {layerDirty.has(l.id) && (
-                <span className="bg-warn absolute -top-0.5 -right-0.5 size-2 rounded-full" />
-              )}
-            </button>
-          ))}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t('keymap.layers')}>
+            {LAYERS.map((l) => (
+              <button
+                key={l.id}
+                role="tab"
+                aria-selected={shownLayer === l.id}
+                data-testid={`layer-${l.key}`}
+                onClick={() => setLayer(l.id)}
+                className={cn(
+                  'relative flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+                  shownLayer === l.id
+                    ? 'border-foreground bg-foreground text-background'
+                    : 'hover:bg-muted text-muted-foreground',
+                  tester.on &&
+                    tester.layers & (1 << l.id) &&
+                    shownLayer !== l.id &&
+                    'border-fn text-foreground',
+                )}
+              >
+                <span className={cn('size-2 rounded-full', l.dot)} />
+                {t(`keymap.layer.${l.key}`)}
+                {l.id === LAYER.ADJ && <Lock className="size-3 opacity-70" />}
+                {layerDirty.has(l.id) && (
+                  <span className="bg-warn absolute -top-0.5 -right-0.5 size-2 rounded-full" />
+                )}
+              </button>
+            ))}
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            data-testid="read-keymap"
+            disabled={!ready || tester.on || st.saving}
+            onClick={() => (dirty ? setConfirmRead(true) : void readDevice())}
+          >
+            <RefreshCw className="size-4" />
+            {t('keymap.read')}
+          </Button>
         </div>
         {tester.on ? (
           <div
@@ -399,7 +421,7 @@ export function KeymapPage() {
         )}
 
         <AnimatePresence>
-          {dirty > 0 && (
+          {ready && dirty > 0 && (
             <motion.div
               initial={{ y: 80, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -434,6 +456,15 @@ export function KeymapPage() {
           )}
         </AnimatePresence>
 
+        <ConfirmDialog
+          open={confirmRead}
+          onOpenChange={setConfirmRead}
+          title={t('keymap.read')}
+          description={t('keymap.readBody', { system: editingMac ? 'Mac' : 'PC' })}
+          confirm={t('keymap.read')}
+          destructive
+          onConfirm={() => void readDevice()}
+        />
         <ConfirmDialog
           open={confirmReset}
           onOpenChange={setConfirmReset}

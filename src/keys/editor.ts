@@ -88,8 +88,8 @@ export class KeymapEditor {
     return id && this.bank ? id + ':mac' : id
   }
 
-  async load(force = false) {
-    if (this.state.status === 'loading') return
+  async load(force = false, keepDraftOnFailure = false) {
+    if (this.state.status === 'loading' || this.state.saving) return
     if (this.state.status === 'ready' && !force) return
     const generation = ++this.generation
     this.set({ status: 'loading', loadError: null })
@@ -106,6 +106,13 @@ export class KeymapEditor {
             count: Math.min(KM_MAX, 60 - start),
           })
           if (generation !== this.generation) return
+          if (
+            r.layer !== (layer | this.bank) ||
+            r.start !== start ||
+            r.count !== Math.min(KM_MAX, 60 - start) ||
+            r.bindings.length !== r.count
+          )
+            throw new DeviceError('KEYMAP_READ', 'BAD_ARG')
           l.push(...r.bindings)
         }
         map.push(l)
@@ -125,10 +132,18 @@ export class KeymapEditor {
     } catch (e) {
       if (generation !== this.generation) return
       this.set({
-        status: 'error',
+        status: keepDraftOnFailure && this.state.draft && this.key === this.owner() ? 'ready' : 'error',
         loadError: e instanceof DeviceError ? e : new DeviceError('KEYMAP_READ', 'TIMEOUT'),
       })
     }
+  }
+
+  /** Replace the current bank only after all four layers have arrived. */
+  async reread() {
+    if (this.state.status !== 'ready' || this.state.saving || this.state.conflict) return false
+    await this.load(true, true)
+    if (this.state.loadError) throw this.state.loadError
+    return this.state.status === 'ready'
   }
 
   resolveConflict(restore: boolean) {
@@ -175,7 +190,8 @@ export class KeymapEditor {
   /** Write the changes and commit. Throws DeviceError (rejected binding in state). */
   async save() {
     const { device, draft } = this.state
-    if (!device || !draft || this.state.saving || this.state.conflict) return false
+    if (this.state.status !== 'ready' || !device || !draft || this.state.saving || this.state.conflict)
+      return false
     const plan = writePlan(device, draft)
     if (!plan.length) return false
     const generation = this.generation
