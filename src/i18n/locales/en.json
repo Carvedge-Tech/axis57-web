@@ -705,6 +705,6 @@
     "voiceKey": "Smart voice key requires left v0.4.2+. Click the microphone in the status bar, enable Smart voice key, add an app and record its shortcut. Other apps use the default shortcut you choose.",
     "preview": "Preview",
     "name": "In Assistant settings → General, enable axis57 Bluetooth. If disabled or unavailable, select {{device}} instead.",
-    "layers": "With left firmware v0.4.3, expand the bar to view one of four layers. Toggle click-through mode in the tray and adjust opacity in General."
+    "layers": "With left firmware v0.4.3, expand the bar to view one of four layers. Toggle click-through mode in the tray and adjust opacity in General. Click the selected layer again to clear the legends. Click-through mode keeps the keyboard expanded and the layer selected."
   }
 }

@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.2.6",
-    "file": "axis57-mic_0.2.6-1_amd64.deb",
+    "version": "0.2.7",
+    "file": "axis57-mic_0.2.7-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3487908,
-    "sha256": "59fba7b1ebdc776e0edf7fd59a37bb99b8ca7d484056a67e83ab86db01f421cb",
+    "size": 3495550,
+    "sha256": "94a0aec87fa63eff5e25f3499298ab93d382c0c52438f02a95bcb8b91d9cc89f",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "增加点击穿透和分层键位预览（左手需 v0.4.3），加快收音和换机状态刷新。"
+    "notes": "默认空白键帽，点选 Base、L1、L2 或 L3 查看键位，再点取消。双符号键帽和图标与网页统一，透明模式保留展开状态。"
   },
   "windows-x64": {
-    "version": "0.2.6",
+    "version": "0.2.7",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "增加点击穿透和分层键位预览（左手需 v0.4.3），加快收音和换机状态刷新。可在常规设置中启用 axis57 Bluetooth。",
-    "sha256": "94297384461b016d90339a0fa1393c95c56e28571249a7e28907273e75339e73",
-    "size": 5261946
+    "notes": "默认空白键帽，点选 Base、L1、L2 或 L3 查看键位，再点取消。双符号键帽和图标与网页统一，透明模式保留展开状态。",
+    "sha256": "0d8e56d2bf5ce8738400f36d8f9189fa25104f4dd5a7fe92ed0f322b8fd8baf6",
+    "size": 5269067
   },
   "macos-universal": {
-    "version": "0.2.6",
+    "version": "0.2.7",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "增加点击穿透和分层键位预览（左手需 v0.4.3），加快收音和换机状态刷新。可在常规设置中启用 axis57 Bluetooth。",
-    "sha256": "218904c6afbf4df9047f0b483d8f24c6f0136ac8a87aad96cf3f542bff79b5b2",
-    "size": 8086912
+    "notes": "默认空白键帽，点选 Base、L1、L2 或 L3 查看键位，再点取消。双符号键帽和图标与网页统一，透明模式保留展开状态。",
+    "sha256": "1d4d4fb63e6d2501ae7fb2efeec886ec99bd5466f9695d73af9503fe047e0309",
+    "size": 8097853
   }
 }

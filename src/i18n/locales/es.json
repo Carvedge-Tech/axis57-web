@@ -710,6 +710,6 @@
     "voiceKey": "La tecla de voz inteligente requiere v0.4.2+ en la izquierda. Pulsa el micrófono de la barra, activa la función, añade una app y graba su atajo. Las demás apps usan el atajo predeterminado.",
     "preview": "Versión de prueba",
     "name": "Activa axis57 Bluetooth en Ajustes del asistente → General. Si está desactivado o no está disponible, elige {{device}}.",
-    "layers": "Con el firmware izquierdo v0.4.3, despliega la barra para consultar las cuatro capas. Activa el paso de clics desde la bandeja y ajusta la opacidad en General."
+    "layers": "Con el firmware izquierdo v0.4.3, despliega la barra para consultar las cuatro capas. Activa el paso de clics desde la bandeja y ajusta la opacidad en General. Pulsa de nuevo la capa seleccionada para ocultar las etiquetas. El paso de clics mantiene el teclado desplegado y la capa seleccionada."
   }
 }

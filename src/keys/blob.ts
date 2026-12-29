@@ -38,8 +38,10 @@ export function serialize(settings: SettingValues, map: Binding[][]): Uint8Array
   out.set([current ? 2 : 1, map.length, 60, meta.length], 4)
   meta.forEach((s, i) => v.setUint16(8 + 2 * i, settings[s.id], true))
   let o = 8 + 2 * meta.length
-  for (const layer of map) {
-    for (const b of layer) {
+  for (const [layer, row] of map.entries()) {
+    for (const [pos, binding] of row.entries()) {
+      // Locked former dongle boot position keeps its v1/v2 wire bytes for older right halves.
+      const b = layer === 3 && pos === 31 && binding.type === 0 ? { type: 10, p1: 3, p2: 1 } : binding
       out[o] = b.type
       out[o + 1] = b.p1
       v.setUint16(o + 2, b.p2, true)

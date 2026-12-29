@@ -118,6 +118,9 @@ export class KeymapEditor {
         map.push(l)
       }
       if (owner !== this.owner()) throw new DeviceError('KEYMAP_READ', 'CLOSED')
+      // Older controllers still report the inert dongle Boot binding on L3.
+      const retired = map[3][31]
+      if (retired.type === 10 && retired.p1 === 3 && retired.p2 === 1) map[3][31] = { type: 0, p1: 0, p2: 0 }
       this.key = owner
       const restored = force ? null : this.cache.restore(owner, map)
       this.set({

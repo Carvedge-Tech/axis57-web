@@ -247,7 +247,7 @@ export const DEFAULT_KEYMAP: Binding[][] = [
     HOLD(Action.BOOTLOADER, 0),
     ...t(5),
     ...t(4),
-    HOLD(Action.BOOTLOADER, 1),
+    XXX, // Block the old dongle boot key, including SYS slot 9 underneath.
     HOLD(Action.BOOTLOADER, 0),
     ...t(36),
     ...t(9),

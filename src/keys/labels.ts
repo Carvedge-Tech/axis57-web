@@ -52,11 +52,7 @@ export function capLabel(b: Binding): CapLabel {
         case Action.MAC_TOGGLE:
           return { kind: 'action', id: 'mac', text: 'Mac' }
         case Action.BOOTLOADER:
-          return {
-            kind: 'action',
-            id: b.p2 === 1 ? 'bootDongle' : 'boot',
-            text: b.p2 === 1 ? 'Boot ⌁' : 'Boot',
-          }
+          return b.p2 === 1 ? { kind: 'none' } : { kind: 'action', id: 'boot', text: 'Boot' }
         default:
           return { kind: 'action', id: 'other', text: '?' }
       }

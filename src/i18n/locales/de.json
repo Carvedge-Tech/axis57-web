@@ -705,6 +705,6 @@
     "voiceKey": "Die intelligente Sprachtaste benötigt links v0.4.2+. Auf das Mikrofon in der Statusleiste klicken, die Funktion aktivieren, eine App hinzufügen und das Kürzel aufzeichnen. Andere Apps nutzen das Standardkürzel.",
     "preview": "Testversion",
     "name": "Aktiviere axis57 Bluetooth unter Assistent → Einstellungen → Allgemein. Falls deaktiviert oder nicht verfügbar, wähle {{device}}.",
-    "layers": "Mit der linken Firmware v0.4.3 zeigt die ausgeklappte Leiste vier Ebenen zur Auswahl. Aktiviere die Klickdurchleitung im Infobereich und passe die Deckkraft unter Allgemein an."
+    "layers": "Mit der linken Firmware v0.4.3 zeigt die ausgeklappte Leiste vier Ebenen zur Auswahl. Aktiviere die Klickdurchleitung im Infobereich und passe die Deckkraft unter Allgemein an. Erneutes Anklicken der gewählten Ebene blendet die Beschriftungen aus. Bei Klickdurchleitung bleiben Tastatur und Ebene sichtbar."
   }
 }

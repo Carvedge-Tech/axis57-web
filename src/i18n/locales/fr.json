@@ -710,6 +710,6 @@
     "voiceKey": "La touche vocale intelligente nécessite v0.4.2+ à gauche. Cliquez sur le micro de la barre, activez la fonction, ajoutez une app et enregistrez son raccourci. Les autres apps utilisent le raccourci par défaut.",
     "preview": "Version de test",
     "name": "Dans Réglages de l’assistant → Général, activez axis57 Bluetooth. Si cette option est désactivée ou indisponible, choisissez {{device}}.",
-    "layers": "Avec le micrologiciel gauche v0.4.3, dépliez la barre pour consulter les quatre couches. Activez le passage des clics dans la zone de notification et réglez l’opacité dans Général."
+    "layers": "Avec le micrologiciel gauche v0.4.3, dépliez la barre pour consulter les quatre couches. Activez le passage des clics dans la zone de notification et réglez l’opacité dans Général. Cliquez à nouveau sur la couche choisie pour masquer les légendes. Le passage des clics conserve le clavier déplié et la couche sélectionnée."
   }
 }

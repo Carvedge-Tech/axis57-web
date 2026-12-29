@@ -15,6 +15,15 @@ async function setup() {
 const ctl = { type: T.KEY, p1: 0, p2: 0xe0 }
 
 describe('keymap editor', () => {
+  it('masks only the obsolete dongle boot key on legacy firmware', async () => {
+    const { store, ed, mock } = await setup()
+    mock.keymap[3][31] = { type: T.HOLD_ACT, p1: 3, p2: 1 }
+    await ed.reread()
+    expect(ed.getSnapshot().draft?.[3][31].type).toBe(T.NONE)
+    expect(ed.getSnapshot().draft?.[3].filter((b) => b.type === T.HOLD_ACT && b.p1 === 3)).toHaveLength(2)
+    expect(dirtyCount(ed.getSnapshot())).toBe(0)
+    await store.disconnect()
+  })
   it('rereads all layers of only the current bank without writing or replaying the draft', async () => {
     const { store, ed, mock } = await setup()
     const mac = keymapEditor(store, true)
