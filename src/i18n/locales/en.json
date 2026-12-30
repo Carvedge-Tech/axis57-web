@@ -720,6 +720,6 @@
     "preview": "Preview",
     "name": "In Assistant settings → General, enable axis57 Bluetooth. If disabled or unavailable, select {{device}} instead.",
     "health": "Open Settings → Health in the assistant for three minutes of signal history, audio frame timing, the latest issue and JSON export. Update the left half and receiver to v0.4.6. Bluetooth alone only needs the left update.",
-    "layers": "With left firmware v0.4.3 or later, expand the bar and hold FN, SYS or both to preview L1, L2 or L3. Click a layer to pin it and click again to resume automatic switching. Left firmware v0.4.5 identifies Bluetooth, receiver and empty slots. Click-through mode in the tray keeps the keyboard expanded. Adjust opacity in General."
+    "layers": "With left firmware v0.4.3 or later, expand the bar and hold FN, SYS or both to preview L1, L2 or L3. In Settings → General, you can turn off “Show legends while holding layer keys”. Click a layer to pin it and click again to unpin it. Expanding the keyboard preloads layers to reduce the initial delay. Left firmware v0.4.5 identifies Bluetooth, receiver and empty slots. Click-through mode in the tray keeps the keyboard expanded. Adjust opacity in General."
   }
 }

@@ -720,6 +720,6 @@
     "preview": "Testversion",
     "name": "Aktiviere axis57 Bluetooth unter Assistent → Einstellungen → Allgemein. Falls deaktiviert oder nicht verfügbar, wähle {{device}}.",
     "health": "Unter Settings → Health zeigt der Assistent den Signalverlauf der letzten 3 Minuten, Audiozeitabstände und die letzte Störung. Ein JSON-Export ist möglich. Aktualisiere die linke Hälfte und den Empfänger auf v0.4.6. Für Bluetooth allein genügt die linke Hälfte.",
-    "layers": "Ab linker Firmware v0.4.3 zeigt die ausgeklappte Leiste mit FN, SYS oder beiden Tasten L1, L2 oder L3. Ein Klick fixiert die Ebene, ein weiterer löst sie. Links ab v0.4.5 werden Bluetooth, Empfänger und freie Plätze unterschieden. Der Durchklickmodus im Infobereich lässt die Tastatur geöffnet. Die Deckkraft ist unter Allgemein einstellbar."
+    "layers": "Ab linker Firmware v0.4.3 zeigt die ausgeklappte Leiste mit FN, SYS oder beiden Tasten L1, L2 oder L3. Unter Settings → General lässt sich die automatische Anzeige abschalten. Ein Klick fixiert die Ebene, ein weiterer löst sie. Beim Ausklappen werden die Ebenen vorgeladen. Links ab v0.4.5 werden Bluetooth, Empfänger und freie Plätze unterschieden. Der Durchklickmodus im Infobereich lässt die Tastatur geöffnet. Die Deckkraft ist unter Allgemein einstellbar."
   }
 }

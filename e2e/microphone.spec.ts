@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test.use({ locale: 'en-US' })
-const version = '0.2.9'
+const version = '0.2.10'
 
 test('mic test in the demo: level moves, record and play back', async ({ page }) => {
   await page.goto('/?demo#/microphone')
@@ -30,6 +30,7 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
     await setup.getByRole('button', { name: os }).click()
     await expect(setup.locator('strong')).toHaveText(input)
     await expect(setup).toContainText('v0.4.3')
+    await expect(setup).toContainText('Show legends while holding layer keys')
     await expect(setup).toContainText('v0.4.5')
     await expect(setup).toContainText('v0.4.6')
     await expect(setup).toContainText('Settings → Health')

@@ -725,6 +725,6 @@
     "preview": "Versión de prueba",
     "name": "Activa axis57 Bluetooth en Ajustes del asistente → General. Si está desactivado o no está disponible, elige {{device}}.",
     "health": "En Settings → Health puedes ver la señal de los últimos 3 minutos, los intervalos entre tramas de audio y el último problema, y exportar un informe JSON. Actualiza la mitad izquierda y el receptor a v0.4.6. Si solo usas Bluetooth, basta con la mitad izquierda.",
-    "layers": "Desde la versión izquierda v0.4.3, expande la barra y mantén FN, SYS o ambas para ver L1, L2 o L3. Pulsa una capa para fijarla y vuelve a pulsar para soltarla. La versión izquierda v0.4.5 distingue Bluetooth, receptor y espacios vacíos. El modo de clic a través mantiene abierto el teclado. Ajusta la opacidad en General."
+    "layers": "Desde la versión izquierda v0.4.3, expande la barra y mantén FN, SYS o ambas para ver L1, L2 o L3. Puedes desactivar la vista automática en Settings → General. Pulsa una capa para fijarla y vuelve a pulsar para soltarla. Al expandir el teclado se precargan las capas. La versión izquierda v0.4.5 distingue Bluetooth, receptor y espacios vacíos. El modo de clic a través mantiene abierto el teclado. Ajusta la opacidad en General."
   }
 }
