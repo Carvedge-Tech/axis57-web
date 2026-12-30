@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.2.8",
-    "file": "axis57-mic_0.2.8-1_amd64.deb",
+    "version": "0.2.9",
+    "file": "axis57-mic_0.2.9-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3500372,
-    "sha256": "ffc942fcacfe91534864dc1bfba1fb499fe7d23c1b8611abc13b3832ebe655d4",
+    "size": 3514120,
+    "sha256": "03f5eabff451b6df841a3eec7a84b816cbbf36ec9ef3733746e8c8f25df02c2f",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "按住 FN、SYS 或两键可自动预览对应层，点击层按钮可固定。预览支持缓存和超时重试。左手固件 v0.4.5 可显示实际无线档位类型。"
+    "notes": "设置中的诊断页新增近 3 分钟的无线信号、音频帧间隔、输入排队和最近异常，可导出 JSON 报告。请升级左手和使用中的接收器至 v0.4.6。"
   },
   "windows-x64": {
-    "version": "0.2.8",
+    "version": "0.2.9",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "按住 FN、SYS 或两键可自动预览对应层，点击层按钮可固定。预览支持缓存和超时重试。左手固件 v0.4.5 可显示实际无线档位类型。",
-    "sha256": "79523f797c1a62bde2bff6fb7ee24e607f8241642daa15ded538dd056175e448",
-    "size": 5268239
+    "notes": "设置中的诊断页新增近 3 分钟的无线信号、音频帧间隔、输入排队和最近异常，可导出 JSON 报告。请升级左手和使用中的接收器至 v0.4.6。",
+    "sha256": "9a522381765e6236949e0dd06a7ced7c3ddc013a0c98c433c8c516257a347999",
+    "size": 5278871
   },
   "macos-universal": {
-    "version": "0.2.8",
+    "version": "0.2.9",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "按住 FN、SYS 或两键可自动预览对应层，点击层按钮可固定。预览支持缓存和超时重试。左手固件 v0.4.5 可显示实际无线档位类型。",
-    "sha256": "e5b136deae042b45c3b9c771c3bb5f6158862cf1615b4584abe5b0dae147a498",
-    "size": 8100774
+    "notes": "设置中的诊断页新增近 3 分钟的无线信号、音频帧间隔、输入排队和最近异常，可导出 JSON 报告。请升级左手和使用中的接收器至 v0.4.6。",
+    "sha256": "bd026a64c97c7c68f032949c7ec429a80feda6d593d29d20807c496bc28c387f",
+    "size": 8131610
   }
 }

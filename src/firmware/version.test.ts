@@ -23,6 +23,16 @@ describe('firmware versions', () => {
     expect(compareVersions('v0.2.0-3-gabcdef0', 'v0.2.0')).toBeGreaterThan(0)
     expect(compareVersions('dev', 'v0.2.0')).toBeNull()
   })
+  it('treats the per-board recommendation as a minimum and preserves newer firmware', () => {
+    const state = (v: string) => updateState(v, 'v0.4.6', 'v0.4.0')
+    expect(state('v0.3.9')).toBe('update')
+    expect(state('v0.4.0')).toBe('current')
+    expect(state('v0.4.5')).toBe('current')
+    expect(state('v0.4.6')).toBe('current')
+    expect(state('v0.4.7')).toBe('newer')
+    expect(state('dev')).toBe('unknown')
+    expect(updateState('v0.4.5', 'v0.4.6')).toBe('update')
+  })
   it('says whether to update', () => {
     expect(updateState('v0.1.0', 'v0.2.0')).toBe('update')
     expect(updateState('v0.2.0', 'v0.2.0')).toBe('current')

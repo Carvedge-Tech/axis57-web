@@ -90,10 +90,23 @@ describe('keymap editor', () => {
     ed.edit(0, 12, ctl)
     mock.log.length = 0
     await ed.save()
-    expect(mock.log.map((l) => l.cmd)).toEqual(['KEYMAP_WRITE', 'KEYMAP_COMMIT', 'GET_STATUS'])
+    expect(mock.log.map((l) => l.cmd)).toEqual(['GET_STATUS', 'KEYMAP_WRITE', 'KEYMAP_COMMIT', 'GET_STATUS'])
     expect(mock.keymap[0][12]).toEqual(ctl)
     expect(mock.info.cfg_crc).not.toBe(crc0)
     expect(dirtyCount(ed.getSnapshot())).toBe(0)
+  })
+
+  it('does not commit or discard an interrupted write from another session', async () => {
+    const { store, ed, mock } = await setup()
+    await store.device.request('KEYMAP_WRITE', { layer: 0, start: 13, bindings: [ctl] })
+    ed.edit(0, 12, ctl)
+    mock.log.length = 0
+    await expect(ed.save()).rejects.toMatchObject({ status: 'BUSY' })
+    expect(mock.log.map((l) => l.cmd)).toEqual(['GET_STATUS'])
+    expect(mock.staging?.[0][13]).toEqual(ctl)
+    expect(mock.keymap[0][13]).toEqual(DEFAULT_KEYMAP[0][13])
+    expect(dirtyCount(ed.getSnapshot())).toBe(1)
+    await store.disconnect()
   })
 
   it('reports a binding the keyboard refuses and discards on the dongle', async () => {

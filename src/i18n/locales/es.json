@@ -356,7 +356,7 @@
     "restore": "Restaurar copia…",
     "restoreBody": "PC {{pc}} teclas · Mac {{mac}} teclas · {{settings}} ajustes. Se descargará la configuración actual antes de escribir. Se conservan los enlaces y las ranuras.",
     "pending": "Guarda o descarta los cambios de PC y Mac.",
-    "partial": "Restauración incompleta. Vuelve a leer el teclado para comprobar los cambios aplicados.",
+    "partial": "Restauración incompleta. Puede que se hayan guardado algunos cambios. Continúa o vuelve al original en esta pestaña. Se leerá el teclado de nuevo antes de confirmar.",
     "verified": "Configuración restaurada y verificada.",
     "exportAction": "Exportar a archivo",
     "resetAction": "Restablecer la distribución predeterminada",
@@ -383,7 +383,13 @@
     },
     "read": "Leer del teclado",
     "readBody": "¿Volver a leer las cuatro capas de {{system}}? Si se leen correctamente, se perderán los cambios sin guardar de esta distribución. El teclado no se modificará.",
-    "readDone": "Distribución leída del teclado"
+    "readDone": "Distribución leída del teclado",
+    "resume": "Continuar restauración",
+    "revert": "Volver al original",
+    "downloadOriginal": "Descargar original",
+    "keepCurrent": "Conservar ajustes actuales",
+    "changed": "Cambió el estado o la configuración del teclado. No se escribió nada. Vuelve a leer el teclado.",
+    "staged": "Hay una escritura de teclas pendiente. Cierra las demás páginas de configuración, desconecta aquí y vuelve a conectar tras 6 segundos."
   },
   "mic": {
     "title": "Micrófono",
@@ -397,7 +403,7 @@
     "leftOffline": "El micrófono está en la mitad izquierda. Conéctala para probarlo.",
     "error": {
       "denied": "El navegador no tiene permiso para usar el micrófono. Permítelo en la barra de direcciones (icono del micrófono) e inténtalo de nuevo.",
-      "notFound": "No se encontró ningún micrófono AXIS-57 («axis57 Wired» o «axis57 2.4G»). Vuelve a conectar el cable o el dongle e inténtalo de nuevo.",
+      "notFound": "No se encontró «{{device}}» para este canal. Revisa las entradas de audio del sistema. Para Bluetooth, abre el asistente.",
       "unsupported": "Este navegador no puede grabar audio.",
       "offline": "La mitad izquierda no está conectada.",
       "device": "El teclado no encendió el micrófono.",
@@ -411,7 +417,7 @@
     },
     "hint": {
       "mode": "Durante la prueba el micrófono sigue encendido sin mantener la tecla, como máximo un minuto. El sonido va al canal en el que escribe el teclado.",
-      "apps": "En tu app de dictado, elige el micrófono del canal que usas: «axis57 Wired», «axis57 2.4G» o «axis57 Bluetooth» (app axis57-mic)."
+      "apps": "En tu app de dictado, elige el micrófono del canal que usas: «axis57 Wired», «axis57 2.4G» o «axis57 Bluetooth» (app AXIS-57 Assistant)."
     }
   },
   "firmware": {
@@ -509,7 +515,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "Funciona en tu navegador",
-      "body": "WebHID guarda los ajustes en el teclado. El navegador conserva el idioma y el tema. Esta pestaña guarda los borradores por dispositivo. Los informes se descargan localmente."
+      "body": "WebHID guarda los ajustes en el teclado. El navegador conserva el idioma y el tema. Esta pestaña guarda los borradores por dispositivo. Los informes se descargan localmente. Esta pestaña también guarda temporalmente las restauraciones pendientes de cada teclado."
     },
     "browsers": {
       "title": "Navegadores",
@@ -537,13 +543,13 @@
       "btName": "Bluetooth (ranuras 1–3, 5–10)",
       "btHow": "La mitad izquierda se empareja con hasta 10 ordenadores",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
-      "btMic": "«axis57 Bluetooth» (necesita la app axis57-mic)",
+      "btMic": "«axis57 Bluetooth» (necesita la app AXIS-57 Assistant)",
       "dongleName": "2.4G",
       "dongleHow": "El dongle en el ordenador; un dongle comprado aparte se empareja en la página Inalámbrico",
       "dongleSwitch": "#2 + 4 (o cualquier ranura con dongle)",
       "dongleMic": "«axis57 2.4G»",
       "wiredName": "Cable",
-      "wiredHow": "Un cable USB a cualquiera de las mitades",
+      "wiredHow": "Cable USB en la mitad izquierda",
       "wiredSwitch": "Al enchufar cambia solo; #2 + Esc vuelve",
       "wiredMic": "«axis57 Wired»",
       "note": "#2 es la tecla del pulgar izquierdo con el punto azul. Cada una de las 10 ranuras puede ser Bluetooth, un dongle o estar vacía (página Inalámbrico). El teclado recuerda el canal al apagarse."
@@ -551,7 +557,7 @@
     "connect": {
       "title": "Conexión",
       "wiredT": "Cable USB",
-      "wired": "Conecta la mitad izquierda o la derecha al ordenador: el teclado pasa a cable por sí solo y el ordenador ve un teclado y un micrófono, sin software. Al desconectarlo vuelve al canal inalámbrico anterior. Con las dos mitades conectadas se usa la izquierda y la derecha solo carga.",
+      "wired": "Conecta la mitad izquierda para escribir y usar el micrófono por cable sin instalar controladores. Al desconectarla se recupera el canal inalámbrico anterior. El USB derecho solo permite cargar, configurar desde la web y actualizar el firmware.",
       "btT": "Bluetooth",
       "bt": "Pulsa #2 + 1, 2 o 3 para elegir un canal y añade «axis57 BT1» (BT2, BT3) en los ajustes Bluetooth del ordenador. Solo el canal elegido aparece en la lista. Un canal sin emparejar queda abierto 2 minutos; cualquier tecla lo vuelve a abrir. Para dar un canal a otro ordenador, mantén #2 + 5 durante 2 segundos (borrar Bluetooth) y quita el teclado también en el ordenador anterior.",
       "dongleT": "Dongle 2.4G",
@@ -565,9 +571,9 @@
       "title": "Micrófono",
       "use": "El micrófono está en la mitad izquierda; la tecla del micrófono es la tecla del pulgar derecho más interior. Una pulsación corta lo enciende y otra lo apaga. Mantenla más de 0,3 s para hablar mientras la sostienes. Las luces se ponen moradas claras mientras el micrófono está encendido.",
       "names": "El sonido va al canal en el que escribe el teclado. En tu app elige el micrófono con el nombre de ese canal: «axis57 Wired», «axis57 2.4G» o «axis57 Bluetooth». Si cambias de canal, cambia también el micrófono en la app.",
-      "bluetooth": "Por Bluetooth el ordenador necesita la app axis57-mic: convierte el audio del teclado en el micrófono «axis57 Bluetooth». Cable y 2.4G funcionan sin software.",
+      "bluetooth": "Por Bluetooth el ordenador necesita la app AXIS-57 Assistant: convierte el audio del teclado en el micrófono «axis57 Bluetooth». Cable y 2.4G funcionan sin software.",
       "hotkeysT": "Apps de dictado (Typeless y otras)",
-      "hotkeys": "Al encender y al apagar el micrófono, el teclado pulsa un atajo una vez. Configúralo en la app como atajo de iniciar/detener dictado (alternar) pulsando la tecla del micrófono mientras la app graba el atajo.",
+      "hotkeys": "Estos son los atajos de fábrica. Puedes cambiarlos en Ajustes. En el modo de alternancia, el mismo atajo inicia y detiene el dictado.",
       "colPress": "Pulsar",
       "colSends": "Envía",
       "colUse": "Uso sugerido",
@@ -577,7 +583,9 @@
       "useBase": "Dictado",
       "useFn": "Traducir",
       "useSys": "Preguntar",
-      "apps": "No pongas el micrófono del teclado como predeterminado del sistema: otras apps (videollamadas) lo usarían, y solo tiene sonido mientras está encendido."
+      "apps": "No pongas el micrófono del teclado como predeterminado del sistema: otras apps (videollamadas) lo usarían, y solo tiene sonido mientras está encendido.",
+      "smartT": "Tecla de voz inteligente",
+      "smart": "Requiere firmware v0.4.2 o posterior en la mitad izquierda. Pulsa el micrófono del asistente, activa la tecla inteligente, añade una aplicación y graba su atajo de voz. Elige mantener pulsado o alternar. Tiene prioridad la regla de la aplicación en primer plano. Si no coincide, se usa la entrada predeterminada o el atajo del teclado si el campo está vacío."
     },
     "lights": {
       "title": "Luces",
@@ -636,7 +644,7 @@
       "q2": "La mitad derecha no escribe y su luz parpadea lento",
       "a2": "La izquierda está apagada, en reposo o fuera de alcance. Enciéndela o pulsa una de sus teclas. Si las mitades se emparejaron con otras, vuelve a emparejarlas (Conexión, las dos mitades).",
       "q3": "La app de dictado no oye nada",
-      "a3": "Comprueba que la app usa el micrófono del canal actual («axis57 Wired», «axis57 2.4G» o «axis57 Bluetooth») y que la luz del micrófono está morada. Por Bluetooth, axis57-mic debe estar en marcha.",
+      "a3": "Comprueba que el micrófono esté encendido y que la aplicación use el del canal activo. Con Bluetooth, AXIS-57 Assistant debe estar abierto.",
       "q4": "La app no muestra el micrófono AXIS-57",
       "a4": "Algunas apps solo buscan micrófonos al arrancar. Cierra la app del todo (también desde la bandeja) y ábrela de nuevo tras conectar.",
       "q5": "El ordenador muestra el teclado pero no se conecta por Bluetooth",
@@ -716,6 +724,7 @@
     "voiceKey": "La tecla de voz inteligente requiere v0.4.2+ en la izquierda. Pulsa el micrófono de la barra, activa la función, añade una app y graba su atajo. Las demás apps usan el atajo predeterminado.",
     "preview": "Versión de prueba",
     "name": "Activa axis57 Bluetooth en Ajustes del asistente → General. Si está desactivado o no está disponible, elige {{device}}.",
+    "health": "En Settings → Health puedes ver la señal de los últimos 3 minutos, los intervalos entre tramas de audio y el último problema, y exportar un informe JSON. Actualiza la mitad izquierda y el receptor a v0.4.6. Si solo usas Bluetooth, basta con la mitad izquierda.",
     "layers": "Desde la versión izquierda v0.4.3, expande la barra y mantén FN, SYS o ambas para ver L1, L2 o L3. Pulsa una capa para fijarla y vuelve a pulsar para soltarla. La versión izquierda v0.4.5 distingue Bluetooth, receptor y espacios vacíos. El modo de clic a través mantiene abierto el teclado. Ajusta la opacidad en General."
   }
 }

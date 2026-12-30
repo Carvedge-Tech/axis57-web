@@ -17,6 +17,11 @@ describe('Guide', () => {
     for (const id of ['channels', 'connect', 'mic', 'lights', 'keys', 'power', 'faq'])
       expect(screen.getByTestId(`guide-${id}`)).toBeInTheDocument()
     expect(screen.getByText('“axis57 Wired”')).toBeInTheDocument()
+    expect(screen.getByTestId('guide-connect')).toHaveTextContent(
+      'The right USB port supports charging, web configuration and firmware updates only.',
+    )
+    expect(screen.getByTestId('guide-mic')).toHaveTextContent('Smart voice key')
+    expect(screen.getByTestId('guide-mic')).toHaveTextContent('factory shortcuts')
     // FAQ answers open on click
     const faq = screen.getByTestId('faq-3')
     expect(faq).not.toHaveAttribute('open')

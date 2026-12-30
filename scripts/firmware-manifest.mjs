@@ -108,8 +108,11 @@ export function buildManifest(dir, options = {}) {
     if (!data.length) throw new Error(`firmware image is empty: ${name}`)
     const actual = createHash('sha256').update(data).digest('hex')
     if (actual !== expected) throw new Error(`checksum mismatch for ${name}`)
-    // Only the left controller needs updating from v0.4.1 through v0.4.5. Keep all release images flashable.
-    const recommendation = ['v0.4.1', 'v0.4.2', 'v0.4.3', 'v0.4.4', 'v0.4.5'].includes(version) && metadata.target !== 'left' ? { recommended: 'v0.4.0' } : {}
+    // Keep all images flashable even when a board does not need an upgrade.
+    const leftOnly = ['v0.4.1', 'v0.4.2', 'v0.4.3', 'v0.4.4', 'v0.4.5'].includes(version)
+    const unchanged =
+      (leftOnly && metadata.target !== 'left') || (version === 'v0.4.6' && metadata.target === 'right')
+    const recommendation = unchanged ? { recommended: 'v0.4.0' } : {}
     files.push({ ...metadata, ...recommendation, name, size: data.length, sha256: actual })
   }
   files.sort((a, b) => a.name.localeCompare(b.name))

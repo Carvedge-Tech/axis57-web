@@ -47,9 +47,12 @@ export type UpdateState = 'current' | 'newer' | 'update' | 'unknown'
 export function updateState(
   installed: string | null | undefined,
   latest: string | null | undefined,
+  recommended?: string,
 ): UpdateState {
   if (!installed || !latest) return 'unknown'
   const c = compareVersions(installed, latest)
   if (c === null) return 'unknown'
+  // A board may already meet its recommended version while the other boards advance.
+  if (c < 0 && recommended && (compareVersions(installed, recommended) ?? -1) >= 0) return 'current'
   return c < 0 ? 'update' : c > 0 ? 'newer' : 'current'
 }

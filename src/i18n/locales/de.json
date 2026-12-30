@@ -354,7 +354,7 @@
     "restore": "Sicherung wiederherstellen…",
     "restoreBody": "PC {{pc}} Tasten · Mac {{mac}} Tasten · {{settings}} Einstellungen. Die aktuelle Konfiguration wird vor dem Schreiben heruntergeladen. Kopplungen und Steckplatzbelegung bleiben erhalten.",
     "pending": "Änderungen für PC und Mac zuerst speichern oder verwerfen.",
-    "partial": "Unvollständig. Einige Änderungen wurden eventuell übernommen. Tastatur erneut auslesen.",
+    "partial": "Die Wiederherstellung ist unvollständig. Einige Änderungen wurden eventuell gespeichert. Du kannst in diesem Tab fortfahren oder sie zurücknehmen. Die Tastatur wird vor der Bestätigung erneut ausgelesen.",
     "verified": "Konfiguration wiederhergestellt und geprüft.",
     "exportAction": "In Datei exportieren",
     "resetAction": "Standardbelegung wiederherstellen",
@@ -379,7 +379,13 @@
     },
     "read": "Tastatur auslesen",
     "readBody": "Alle vier Ebenen für {{system}} neu laden? Bei Erfolg gehen ungespeicherte Änderungen an dieser Belegung verloren. Die Tastatur bleibt unverändert.",
-    "readDone": "Belegung eingelesen"
+    "readDone": "Belegung eingelesen",
+    "resume": "Wiederherstellung fortsetzen",
+    "revert": "Original wiederherstellen",
+    "downloadOriginal": "Original herunterladen",
+    "keepCurrent": "Aktuelle Einstellungen behalten",
+    "changed": "Der Tastaturstatus oder die Konfiguration hat sich geändert. Nichts wurde geschrieben. Lies die Tastatur erneut aus.",
+    "staged": "Ein Schreibvorgang ist noch offen. Schließe andere Konfigurationsseiten, trenne hier die Verbindung und verbinde die Tastatur nach 6 Sekunden erneut."
   },
   "mic": {
     "title": "Mikrofon",
@@ -392,7 +398,7 @@
     "leftOffline": "Das Mikrofon sitzt in der linken Hälfte. Verbinde sie, um es zu testen.",
     "error": {
       "denied": "Der Browser darf das Mikrofon nicht nutzen. Erlaube es in der Adressleiste (Mikrofon-Symbol) und versuche es erneut.",
-      "notFound": "Kein AXIS-57-Mikrofon („axis57 Wired“ oder „axis57 2.4G“) gefunden. Stecke Kabel oder Dongle neu ein und versuche es erneut.",
+      "notFound": "„{{device}}“ wurde für diesen Kanal nicht gefunden. Prüfe die Audioeingänge und starte bei Bluetooth den Assistenten.",
       "unsupported": "Dieser Browser kann keinen Ton aufnehmen.",
       "offline": "Die linke Hälfte ist nicht verbunden.",
       "device": "Die Tastatur hat das Mikrofon nicht eingeschaltet.",
@@ -406,7 +412,7 @@
     },
     "hint": {
       "mode": "Während des Tests bleibt das Mikrofon ohne gedrückte Mikrofontaste an, höchstens eine Minute. Der Ton geht an den Kanal, auf dem die Tastatur tippt.",
-      "apps": "Wähle in deiner Diktier-App das Mikrofon des Kanals, den du nutzt: „axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“ (App axis57-mic)."
+      "apps": "Wähle in deiner Diktier-App das Mikrofon des Kanals, den du nutzt: „axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“ (App AXIS-57 Assistant)."
     }
   },
   "firmware": {
@@ -504,7 +510,7 @@
     "dongle": "Dongle {{version}}",
     "privacy": {
       "title": "Läuft in deinem Browser",
-      "body": "WebHID speichert Einstellungen auf der Tastatur. Sprache und Design bleiben im Browser. Dieser Tab speichert Entwürfe je Gerät. Diagnoseberichte werden lokal heruntergeladen."
+      "body": "WebHID speichert Einstellungen auf der Tastatur. Sprache und Design bleiben im Browser. Dieser Tab speichert Entwürfe je Gerät. Diagnoseberichte werden lokal heruntergeladen. Dieser Tab speichert auch unvollständige Wiederherstellungen vorübergehend pro Tastatur."
     },
     "browsers": {
       "title": "Browser",
@@ -532,13 +538,13 @@
       "btName": "Bluetooth (Plätze 1–3, 5–10)",
       "btHow": "Die linke Hälfte koppelt sich mit bis zu 10 Computern",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
-      "btMic": "„axis57 Bluetooth“ (braucht die App axis57-mic)",
+      "btMic": "„axis57 Bluetooth“ (braucht die App AXIS-57 Assistant)",
       "dongleName": "2.4G",
       "dongleHow": "Dongle im Computer; ein separat gekaufter Dongle wird auf der Seite „Drahtlos“ gekoppelt",
       "dongleSwitch": "#2 + 4 (oder jeder Platz mit Dongle)",
       "dongleMic": "„axis57 2.4G“",
       "wiredName": "Kabel",
-      "wiredHow": "USB-Kabel an eine der Hälften",
+      "wiredHow": "USB-Kabel an der linken Hälfte",
       "wiredSwitch": "Einstecken wechselt von selbst; #2 + Esc wechselt zurück",
       "wiredMic": "„axis57 Wired“",
       "note": "#2 ist die linke Daumentaste mit dem blauen Punkt. Jeder der 10 Plätze kann Bluetooth, ein Dongle oder leer sein (Seite „Drahtlos“). Die Tastatur merkt sich den Kanal auch ausgeschaltet."
@@ -546,7 +552,7 @@
     "connect": {
       "title": "Verbinden",
       "wiredT": "USB-Kabel",
-      "wired": "Stecke die linke oder rechte Hälfte am Computer ein: Die Tastatur wechselt von selbst auf Kabel, der Computer sieht eine Tastatur und ein Mikrofon, ohne Software. Ziehst du das Kabel, geht sie zurück auf den vorherigen Funkkanal. Sind beide Hälften eingesteckt, wird die linke benutzt und die rechte lädt nur.",
+      "wired": "Schließe die linke Hälfte für die kabelgebundene Eingabe und Audioübertragung ohne Treiber an. Nach dem Abziehen ist der vorherige Funkkanal aktiv. Der rechte USB-Anschluss dient nur zum Laden, zur Webkonfiguration und für Firmware-Updates.",
       "btT": "Bluetooth",
       "bt": "Wähle mit #2 + 1, 2 oder 3 einen Kanal und füge dann „axis57 BT1“ (BT2, BT3) in den Bluetooth-Einstellungen des Computers hinzu. Nur der gewählte Kanal erscheint in der Liste. Ein ungekoppelter Kanal ist 2 Minuten offen; jede Taste öffnet ihn erneut. Um einen Kanal einem anderen Computer zu geben, halte #2 + 5 für 2 Sekunden (Bluetooth löschen) und entferne die Tastatur auch am alten Computer.",
       "dongleT": "2.4G-Dongle",
@@ -560,9 +566,9 @@
       "title": "Mikrofon",
       "use": "Das Mikrofon sitzt in der linken Hälfte; die Mikrofontaste ist die innerste rechte Daumentaste. Kurz drücken schaltet das Mikrofon ein, nochmals kurz drücken aus. Länger als 0,3 s halten: Sprechen, solange du hältst. Die Leuchten sind helllila, solange das Mikrofon an ist.",
       "names": "Der Ton geht an den Kanal, auf dem die Tastatur tippt. Wähle in deiner App das Mikrofon mit dem Namen dieses Kanals: „axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“. Wechselst du den Kanal, wechsle auch das Mikrofon in der App.",
-      "bluetooth": "Für Bluetooth braucht der Computer die App axis57-mic: Sie macht aus dem Ton der Tastatur das Mikrofon „axis57 Bluetooth“. Kabel und 2.4G funktionieren ohne Software.",
+      "bluetooth": "Für Bluetooth braucht der Computer die App AXIS-57 Assistant: Sie macht aus dem Ton der Tastatur das Mikrofon „axis57 Bluetooth“. Kabel und 2.4G funktionieren ohne Software.",
       "hotkeysT": "Diktier-Apps (Typeless und andere)",
-      "hotkeys": "Beim Ein- und beim Ausschalten des Mikrofons drückt die Tastatur je einmal ein Tastenkürzel. Lege es in der App als Start/Stopp-Kürzel (Umschalten) fest, indem du die Mikrofontaste drückst, während die App das Kürzel aufnimmt.",
+      "hotkeys": "Die Tabelle zeigt die Werkseinstellungen. Du kannst sie unter Einstellungen ändern. Im Umschaltmodus startet und beendet dieselbe Tastenkombination das Diktat.",
       "colPress": "Drücken",
       "colSends": "Sendet",
       "colUse": "Vorschlag",
@@ -572,7 +578,9 @@
       "useBase": "Diktieren",
       "useFn": "Übersetzen",
       "useSys": "Fragen",
-      "apps": "Mach das Tastaturmikrofon nicht zum Systemstandard: Sonst nutzen es auch andere Apps (Videoanrufe), und es liefert nur Ton, solange es an ist."
+      "apps": "Mach das Tastaturmikrofon nicht zum Systemstandard: Sonst nutzen es auch andere Apps (Videoanrufe), und es liefert nur Ton, solange es an ist.",
+      "smartT": "Intelligente Sprachtaste",
+      "smart": "Ab Firmware v0.4.2 der linken Hälfte. Klicke im Assistenten auf das Mikrofonsymbol, aktiviere die Sprachtaste, füge eine App hinzu und erfasse ihren Sprachkurzbefehl. Wähle Halten oder Umschalten. Die Regel der aktiven App hat Vorrang. Sonst gilt die Standard-Spracheingabe oder bei leerem Feld der Kurzbefehl der Tastatur."
     },
     "lights": {
       "title": "Leuchten",
@@ -631,7 +639,7 @@
       "q2": "Die rechte Hälfte tippt nicht, ihre Leuchte blinkt langsam",
       "a2": "Die linke Hälfte ist aus, schläft oder ist außer Reichweite. Schalte sie ein oder drücke eine ihrer Tasten. Waren die Hälften mit anderen Hälften gekoppelt, koppele sie neu (Verbinden, die beiden Hälften).",
       "q3": "Die Diktier-App hört nichts",
-      "a3": "Prüfe, ob die App das Mikrofon des aktuellen Kanals nutzt („axis57 Wired“, „axis57 2.4G“ oder „axis57 Bluetooth“) und die Mikrofonleuchte lila ist. Für Bluetooth muss axis57-mic laufen.",
+      "a3": "Prüfe, ob das Mikrofon aktiv und in der App der richtige Kanal ausgewählt ist. Bei Bluetooth muss AXIS-57 Assistant laufen.",
       "q4": "Die App zeigt das AXIS-57-Mikrofon nicht an",
       "a4": "Manche Apps suchen Mikrofone nur beim Start. Beende die App vollständig (auch im Infobereich) und öffne sie nach dem Einstecken neu.",
       "q5": "Der Computer zeigt die Tastatur, verbindet sich aber nicht per Bluetooth",
@@ -711,6 +719,7 @@
     "voiceKey": "Die intelligente Sprachtaste benötigt links v0.4.2+. Auf das Mikrofon in der Statusleiste klicken, die Funktion aktivieren, eine App hinzufügen und das Kürzel aufzeichnen. Andere Apps nutzen das Standardkürzel.",
     "preview": "Testversion",
     "name": "Aktiviere axis57 Bluetooth unter Assistent → Einstellungen → Allgemein. Falls deaktiviert oder nicht verfügbar, wähle {{device}}.",
+    "health": "Unter Settings → Health zeigt der Assistent den Signalverlauf der letzten 3 Minuten, Audiozeitabstände und die letzte Störung. Ein JSON-Export ist möglich. Aktualisiere die linke Hälfte und den Empfänger auf v0.4.6. Für Bluetooth allein genügt die linke Hälfte.",
     "layers": "Ab linker Firmware v0.4.3 zeigt die ausgeklappte Leiste mit FN, SYS oder beiden Tasten L1, L2 oder L3. Ein Klick fixiert die Ebene, ein weiterer löst sie. Links ab v0.4.5 werden Bluetooth, Empfänger und freie Plätze unterschieden. Der Durchklickmodus im Infobereich lässt die Tastatur geöffnet. Die Deckkraft ist unter Allgemein einstellbar."
   }
 }

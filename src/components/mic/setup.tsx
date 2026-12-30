@@ -117,6 +117,7 @@ export function MicSetup() {
           <strong>{app.input}</strong> · {t('setup.test')}
         </li>
       </ol>
+      <p className="text-muted-foreground mb-4 text-sm">{t('setup.health')}</p>
       <p className="text-muted-foreground mb-4 text-sm">{t('setup.layers')}</p>
       {os !== 'Linux' && (
         <p className="bg-muted mb-4 rounded-xl px-4 py-3" data-testid="voice-guide">

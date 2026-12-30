@@ -3,16 +3,33 @@
  * browser processing, measure its level, record a short clip.
  */
 
-export const AXIS57_MIC = /axis57/i
+import type { StatusMsg } from '@/protocol/codec'
+import { Channel } from '@/protocol/constants'
 
-/**
- * The keyboard's input among @p devices (labels need microphone permission).
- * There is one per channel ("axis57 Wired", "axis57 2.4G", "axis57
- * Bluetooth"); @p prefer picks the one of the way the page is connected.
- */
-export function findAxisMic(devices: MediaDeviceInfo[], prefer?: RegExp): MediaDeviceInfo | undefined {
-  const mics = devices.filter((d) => d.kind === 'audioinput' && AXIS57_MIC.test(d.label))
-  return (prefer && mics.find((d) => prefer.test(d.label))) || mics[0]
+// MIC_TEST follows the active output, which may differ from the WebHID interface.
+export function micTarget(status: Pick<StatusMsg, 'channel' | 'slot'> | null) {
+  if (!status) return null
+  const { channel, slot } = status
+  if (channel === null) return 'axis57 Keyboard' // legacy ESB
+  if (channel === Channel.WIRED) return 'axis57 Wired'
+  if (channel === Channel.DONGLE) return 'axis57 2.4G'
+  if (channel <= Channel.BT3 || (channel === Channel.UNKNOWN && slot !== null && slot < 10))
+    return 'axis57 Bluetooth'
+  return null
+}
+
+export type MicTarget = NonNullable<ReturnType<typeof micTarget>>
+
+/** Skip OS aliases that can silently follow a changed default input. */
+export function findAxisMic(devices: MediaDeviceInfo[], target: MicTarget) {
+  const name = new RegExp('\\b' + target.replace('.', '\\.').replace(' ', '\\s+') + '\\b', 'i')
+  return devices.find(
+    (d) =>
+      d.kind === 'audioinput' &&
+      d.deviceId &&
+      !['default', 'communications'].includes(d.deviceId) &&
+      name.test(d.label),
+  )
 }
 
 /** RMS of float samples in -1..1. */

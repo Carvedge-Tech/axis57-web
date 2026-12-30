@@ -356,7 +356,7 @@
     "restore": "Restaurer une sauvegarde…",
     "restoreBody": "PC {{pc}} touches · Mac {{mac}} touches · {{settings}} réglages. La configuration actuelle sera téléchargée avant écriture. Les associations et emplacements sont conservés.",
     "pending": "Enregistrez ou annulez les modifications PC et Mac.",
-    "partial": "Restauration incomplète. Relisez le clavier pour vérifier les changements déjà appliqués.",
+    "partial": "Restauration incomplète. Des modifications ont pu être enregistrées. Reprenez ou revenez à la configuration initiale dans cet onglet. Le clavier sera relu avant confirmation.",
     "verified": "Configuration restaurée et vérifiée.",
     "exportAction": "Exporter vers un fichier",
     "resetAction": "Rétablir la disposition par défaut",
@@ -383,7 +383,13 @@
     },
     "read": "Lire le clavier",
     "readBody": "Relire les quatre couches {{system}} ? En cas de succès, les modifications non enregistrées de cette disposition seront perdues. Le clavier restera inchangé.",
-    "readDone": "Disposition lue sur le clavier"
+    "readDone": "Disposition lue sur le clavier",
+    "resume": "Reprendre la restauration",
+    "revert": "Revenir à l’original",
+    "downloadOriginal": "Télécharger l’original",
+    "keepCurrent": "Garder les réglages actuels",
+    "changed": "L’état ou la configuration du clavier a changé. Rien n’a été écrit. Relisez le clavier.",
+    "staged": "Une écriture de touches est en attente. Fermez les autres pages de configuration, déconnectez le clavier ici et reconnectez-le après 6 secondes."
   },
   "mic": {
     "title": "Micro",
@@ -397,7 +403,7 @@
     "leftOffline": "Le micro est dans la moitié gauche. Connectez-la pour le tester.",
     "error": {
       "denied": "Le navigateur n’est pas autorisé à utiliser le micro. Autorisez-le dans la barre d’adresse (icône du micro) et réessayez.",
-      "notFound": "Aucun micro AXIS-57 (« axis57 Wired » ou « axis57 2.4G ») trouvé. Rebranchez le câble ou le dongle, puis réessayez.",
+      "notFound": "« {{device}} » est introuvable pour ce canal. Vérifiez les entrées audio du système. En Bluetooth, ouvrez l’assistant.",
       "unsupported": "Ce navigateur ne peut pas enregistrer de son.",
       "offline": "La moitié gauche n’est pas connectée.",
       "device": "Le clavier n’a pas allumé le micro.",
@@ -411,7 +417,7 @@
     },
     "hint": {
       "mode": "Pendant le test, le micro reste allumé sans tenir la touche, une minute au plus. Le son part vers le canal où tape le clavier.",
-      "apps": "Dans votre app de dictée, choisissez le micro du canal utilisé : « axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth » (app axis57-mic)."
+      "apps": "Dans votre app de dictée, choisissez le micro du canal utilisé : « axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth » (app AXIS-57 Assistant)."
     }
   },
   "firmware": {
@@ -509,7 +515,7 @@
     "dongle": "dongle {{version}}",
     "privacy": {
       "title": "Fonctionne dans votre navigateur",
-      "body": "WebHID enregistre les réglages sur le clavier. Le navigateur conserve la langue et le thème. Cet onglet garde les brouillons par appareil. Les rapports sont téléchargés localement."
+      "body": "WebHID enregistre les réglages sur le clavier. Le navigateur conserve la langue et le thème. Cet onglet garde les brouillons par appareil. Les rapports sont téléchargés localement. Cet onglet conserve aussi temporairement les restaurations inachevées de chaque clavier."
     },
     "browsers": {
       "title": "Navigateurs",
@@ -537,13 +543,13 @@
       "btName": "Bluetooth (emplacements 1–3, 5–10)",
       "btHow": "La moitié gauche s’appaire avec jusqu’à 10 ordinateurs",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
-      "btMic": "« axis57 Bluetooth » (nécessite l’app axis57-mic)",
+      "btMic": "« axis57 Bluetooth » (nécessite l’app AXIS-57 Assistant)",
       "dongleName": "2.4G",
       "dongleHow": "Le dongle dans l’ordinateur ; un dongle acheté à part s’appaire sur la page Sans fil",
       "dongleSwitch": "#2 + 4 (ou tout emplacement réglé sur un dongle)",
       "dongleMic": "« axis57 2.4G »",
       "wiredName": "Filaire",
-      "wiredHow": "Un câble USB sur l’une des moitiés",
+      "wiredHow": "Câble USB sur la moitié gauche",
       "wiredSwitch": "Le branchement bascule tout seul ; #2 + Esc revient",
       "wiredMic": "« axis57 Wired »",
       "note": "#2 est la touche du pouce gauche avec le point bleu. Chacun des 10 emplacements peut être Bluetooth, un dongle ou vide (page Sans fil). Le clavier garde le canal en mémoire une fois éteint."
@@ -551,7 +557,7 @@
     "connect": {
       "title": "Connexion",
       "wiredT": "Câble USB",
-      "wired": "Branchez la moitié gauche ou droite sur l’ordinateur : le clavier passe en filaire tout seul et l’ordinateur voit un clavier et un micro, sans logiciel. Débranchez-le et il revient au canal sans fil précédent. Si les deux moitiés sont branchées, la gauche est utilisée et la droite ne fait que charger.",
+      "wired": "Branchez la moitié gauche pour la frappe et le micro filaires sans pilote. Débranchez-la pour retrouver le canal sans fil précédent. Le port USB droit sert uniquement à la recharge, à la configuration web et à la mise à jour du firmware.",
       "btT": "Bluetooth",
       "bt": "Appuyez sur #2 + 1, 2 ou 3 pour choisir un canal, puis ajoutez « axis57 BT1 » (BT2, BT3) dans les réglages Bluetooth de l’ordinateur. Seul le canal choisi apparaît dans la liste. Un canal non appairé reste ouvert 2 minutes ; n’importe quelle touche le rouvre. Pour donner un canal à un autre ordinateur, maintenez #2 + 5 pendant 2 secondes (effacer le Bluetooth) et supprimez aussi le clavier sur l’ancien ordinateur.",
       "dongleT": "Dongle 2.4G",
@@ -565,9 +571,9 @@
       "title": "Micro",
       "use": "Le micro est dans la moitié gauche ; la touche micro est la touche du pouce droit la plus intérieure. Un appui court l’allume, un autre l’éteint. Maintenez-la plus de 0,3 s pour parler tant que vous la tenez. Les voyants sont violet pâle tant que le micro est allumé.",
       "names": "Le son part vers le canal où tape le clavier. Dans votre app, choisissez le micro portant le nom de ce canal : « axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth ». Si vous changez de canal, changez aussi le micro dans l’app.",
-      "bluetooth": "En Bluetooth, l’ordinateur a besoin de l’app axis57-mic : elle transforme le son du clavier en micro « axis57 Bluetooth ». Le filaire et le 2.4G fonctionnent sans logiciel.",
+      "bluetooth": "En Bluetooth, l’ordinateur a besoin de l’app AXIS-57 Assistant : elle transforme le son du clavier en micro « axis57 Bluetooth ». Le filaire et le 2.4G fonctionnent sans logiciel.",
       "hotkeysT": "Apps de dictée (Typeless et autres)",
-      "hotkeys": "À l’allumage et à l’extinction du micro, le clavier appuie une fois sur un raccourci. Réglez-le dans l’app comme raccourci démarrer/arrêter la dictée (bascule) en appuyant sur la touche micro pendant que l’app enregistre le raccourci.",
+      "hotkeys": "Ces raccourcis d’usine sont modifiables dans les réglages. En mode bascule, le même raccourci démarre et arrête la dictée.",
       "colPress": "Appui",
       "colSends": "Envoie",
       "colUse": "Usage conseillé",
@@ -577,7 +583,9 @@
       "useBase": "Dictée",
       "useFn": "Traduire",
       "useSys": "Demander",
-      "apps": "Ne faites pas du micro du clavier le micro par défaut du système : d’autres apps (visioconférence) l’utiliseraient, et il n’a du son que lorsqu’il est allumé."
+      "apps": "Ne faites pas du micro du clavier le micro par défaut du système : d’autres apps (visioconférence) l’utiliseraient, et il n’a du son que lorsqu’il est allumé.",
+      "smartT": "Touche vocale intelligente",
+      "smart": "Nécessite le firmware v0.4.2 ou ultérieur à gauche. Cliquez sur le micro de l’assistant, activez la touche intelligente, ajoutez une application et enregistrez son raccourci vocal. Choisissez le maintien ou la bascule. La règle de l’application au premier plan est prioritaire. Sinon, la saisie par défaut est utilisée, ou le raccourci du clavier si le champ est vide."
     },
     "lights": {
       "title": "Voyants",
@@ -636,7 +644,7 @@
       "q2": "La moitié droite ne tape pas, son voyant clignote lentement",
       "a2": "La gauche est éteinte, en veille ou hors de portée. Allumez-la ou appuyez sur une de ses touches. Si les moitiés ont été appairées avec d’autres, appairez-les à nouveau (Connexion, les deux moitiés).",
       "q3": "L’app de dictée n’entend rien",
-      "a3": "Vérifiez que l’app utilise le micro du canal actuel (« axis57 Wired », « axis57 2.4G » ou « axis57 Bluetooth ») et que le voyant micro est violet. En Bluetooth, axis57-mic doit tourner.",
+      "a3": "Vérifiez que le micro est actif et que l’application utilise celui du canal actuel. En Bluetooth, AXIS-57 Assistant doit être ouvert.",
       "q4": "L’app n’affiche pas le micro AXIS-57",
       "a4": "Certaines apps ne cherchent les micros qu’au démarrage. Quittez complètement l’app (aussi depuis la barre système) et rouvrez-la après le branchement.",
       "q5": "L’ordinateur voit le clavier mais ne se connecte pas en Bluetooth",
@@ -716,6 +724,7 @@
     "voiceKey": "La touche vocale intelligente nécessite v0.4.2+ à gauche. Cliquez sur le micro de la barre, activez la fonction, ajoutez une app et enregistrez son raccourci. Les autres apps utilisent le raccourci par défaut.",
     "preview": "Version de test",
     "name": "Dans Réglages de l’assistant → Général, activez axis57 Bluetooth. Si cette option est désactivée ou indisponible, choisissez {{device}}.",
+    "health": "Dans Settings → Health, consultez le signal des 3 dernières minutes, les intervalles entre trames audio et le dernier incident, ou exportez un rapport JSON. Installez la v0.4.6 sur la moitié gauche et le récepteur. Pour le Bluetooth seul, la moitié gauche suffit.",
     "layers": "Avec le micrologiciel gauche v0.4.3 ou ultérieur, dépliez la barre et maintenez FN, SYS ou les deux pour voir L1, L2 ou L3. Cliquez pour épingler une couche, puis à nouveau pour la libérer. La version gauche v0.4.5 distingue Bluetooth, récepteur et emplacements libres. Le mode clic traversant conserve le clavier ouvert. Réglez l’opacité dans Général."
   }
 }

@@ -7,7 +7,7 @@ import { useDeviceStore } from '@/device/context'
 import { DeviceError } from '@/device/client'
 import type { DeviceStore } from '@/device/store'
 import type { Binding } from '@/protocol/codec'
-import { KM_MAX } from '@/protocol/constants'
+import { KM_MAX, StatusFlag } from '@/protocol/constants'
 import { changes, cloneKeymap, setBinding, writePlan, type KeyRef, type Keymap } from './keymap-model'
 import { DraftCache, draftKey } from './drafts'
 import { LAYERS } from '@/data/layout'
@@ -38,6 +38,14 @@ const IDLE: EditorState = {
 }
 
 const UNDO_MAX = 100
+
+// Firmware has one shared keymap staging area. Never commit or discard a batch
+// that another page (or a previous connection) started.
+export class StagedKeymap extends DeviceError {
+  constructor() {
+    super('KEYMAP_WRITE', 'BUSY')
+  }
+}
 
 export class KeymapEditor {
   private readonly cache = new DraftCache()
@@ -191,29 +199,38 @@ export class KeymapEditor {
   }
 
   /** Write the changes and commit. Throws DeviceError (rejected binding in state). */
-  async save() {
-    const { device, draft } = this.state
+  async save(replacement?: Keymap) {
+    // A restore must never put partial imports in the user's persisted edit history.
+    if (replacement && dirtyCount(this.state)) return false
+    const { device } = this.state
+    const draft = replacement ?? this.state.draft
     if (this.state.status !== 'ready' || !device || !draft || this.state.saving || this.state.conflict)
       return false
     const plan = writePlan(device, draft)
     if (!plan.length) return false
     const generation = this.generation
     if (this.key !== this.owner()) throw new DeviceError('KEYMAP_WRITE', 'CLOSED')
-    let committed = false
+    let writing = false
     this.set({ saving: true, rejected: null })
     const dev = this.store.device
     try {
-      for (const c of plan) await dev.request('KEYMAP_WRITE', { ...c, layer: c.layer | this.bank })
+      const status = await dev.request('GET_STATUS', {})
+      if (status.flags & StatusFlag.KM_DIRTY) throw new StagedKeymap()
+      for (const c of plan) {
+        if (generation !== this.generation) throw new DeviceError('KEYMAP_WRITE', 'CLOSED')
+        writing = true
+        await dev.request('KEYMAP_WRITE', { ...c, layer: c.layer | this.bank })
+      }
+      if (generation !== this.generation) throw new DeviceError('KEYMAP_COMMIT', 'CLOSED')
       const { cfg_crc } = await dev.request('KEYMAP_COMMIT', {})
-      committed = true
+      writing = false
       await this.store.confirmSave(dev, cfg_crc)
       if (generation !== this.generation) return false
-      this.set({ device: cloneKeymap(draft), undo: [], redo: [] })
+      this.set({ device: cloneKeymap(draft), ...(replacement && { draft: replacement }), undo: [], redo: [] })
       return true
     } catch (e) {
       // drop the dongle's staging copy: nothing half-written stays
-      if (!committed && generation === this.generation)
-        await dev.request('KEYMAP_DISCARD', {}).catch(() => {})
+      if (writing && generation === this.generation) await dev.request('KEYMAP_DISCARD', {}).catch(() => {})
       if (generation !== this.generation) throw e
       if (e instanceof DeviceError && e.location && (e.status === 'LOCKED' || e.status === 'BAD_ARG'))
         this.set({ rejected: { ...e.location, reason: e.status } })

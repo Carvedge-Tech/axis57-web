@@ -1,9 +1,10 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
+import { readBackup } from '@/keys/backup'
 import { DEFAULT_KEYMAP } from '@/keys/default-keymap'
 import { exportKeymap, setBinding } from '@/keys/keymap-model'
 import { BindingType as T } from '@/protocol/constants'
@@ -116,6 +117,41 @@ describe('Keymap editor', () => {
     expect(mock.keymap[0][12]).toEqual(DEFAULT_KEYMAP[0][12]) // not yet
     await userEvent.click(screen.getByTestId('save'))
     await waitFor(() => expect(mock.keymap[0][12].p2).toBe(0x29))
+  })
+
+  it('offers a confirmed rollback after an interrupted restore without changing the draft', async () => {
+    const { store, mock } = await open()
+    const original = await readBackup(store)
+    const target = JSON.parse(original.text)
+    target.pc.layers[0][12] = [2, 0, 4]
+    target.settings[8] = 43
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    vi.stubGlobal(
+      'URL',
+      Object.assign(class extends URL {}, { createObjectURL: () => 'blob:test', revokeObjectURL: () => {} }),
+    )
+    try {
+      const file = new File([JSON.stringify(target)], 'backup.json')
+      fireEvent.change(screen.getByTestId('restore-file'), { target: { files: [file] } })
+      await screen.findByTestId('confirm-ok')
+      mock.failNext = { cmd: 'SET_SETTING', status: 'BAD_ARG' }
+      await userEvent.click(screen.getByTestId('confirm-ok'))
+      await screen.findByTestId('recovery', {}, { timeout: 3000 })
+      expect(mock.keymap[0][12].p2).toBe(4)
+      expect(screen.queryByTestId('unsaved-bar')).not.toBeInTheDocument()
+      await userEvent.click(screen.getByTestId('recover-original'))
+      await screen.findByTestId('confirm-ok')
+      expect(mock.keymap[0][12].p2).toBe(4)
+      await userEvent.click(screen.getByTestId('confirm-ok'))
+      await screen.findByText('Configuration restored and verified.', {}, { timeout: 3000 })
+      expect(screen.queryByTestId('recovery')).not.toBeInTheDocument()
+      expect(mock.keymap[0][12]).toEqual(DEFAULT_KEYMAP[0][12])
+      expect(click).toHaveBeenCalledTimes(2)
+    } finally {
+      click.mockRestore()
+      vi.unstubAllGlobals()
+      await store.disconnect()
+    }
   })
 
   it('keeps the draft when leaving the page', async () => {

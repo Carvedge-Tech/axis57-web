@@ -14,7 +14,8 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { DraftPending, readBackup } from '@/keys/backup'
+import { DraftPending, readBackup, RestoreChanged } from '@/keys/backup'
+import { recoveryFor, type Recovery } from '@/keys/recovery'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { KeyboardView } from '@/components/keymap/keyboard-view'
@@ -40,7 +41,7 @@ import { useKeyTester } from '@/keys/use-key-tester'
 import { useDemoKeys } from '@/keys/use-live-keys'
 import { KEYS, KEY_BY_POS } from '@/data/layout'
 import { DeviceError } from '@/device/client'
-import { dirtyCount, useKeymapEditor } from '@/keys/editor'
+import { dirtyCount, StagedKeymap, useKeymapEditor } from '@/keys/editor'
 import { changes, exportKeymap, importKeymap } from '@/keys/keymap-model'
 import { LAYER } from '@/keys/rules'
 import type { Binding } from '@/protocol/codec'
@@ -85,11 +86,22 @@ export function KeymapPage() {
   const [confirmRead, setConfirmRead] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const backupFile = useRef<HTMLInputElement>(null)
-  const [busy, setBusy] = useState(false)
+  const [operation, setOperation] = useState<'read' | 'saving' | null>(null)
+  const busy = operation !== null
+  const [, refreshRecovery] = useState(0)
+  const recovery = recoveryFor(store)
   const [restore, setRestore] = useState<{
     original: string
+    action?: keyof Recovery
     plan: ReturnType<Awaited<ReturnType<typeof readBackup>>['plan']>
   } | null>(null)
+  const restoreLabel = t(
+    restore?.action === 'original'
+      ? 'keymap.revert'
+      : restore?.action === 'target'
+        ? 'keymap.resume'
+        : 'keymap.restore',
+  )
   const fileRef = useRef<HTMLInputElement>(null)
   const { demo } = useDeviceState()
 
@@ -112,6 +124,10 @@ export function KeymapPage() {
 
   const fail = useCallback(
     (e: unknown) => {
+      if (e instanceof StagedKeymap) {
+        toast.error(t('keymap.staged'), { duration: 10000 })
+        return
+      }
       const status = e instanceof DeviceError ? e.status : 'UNKNOWN'
       toast.error(t(`errors.${status}`, { defaultValue: t('errors.generic') }))
     },
@@ -203,12 +219,15 @@ export function KeymapPage() {
     if (st.draft)
       download(editingMac ? 'axis57-mac-keymap.json' : 'axis57-keymap.json', exportKeymap(st.draft))
   }
-  async function backup(file?: File) {
+  async function backup(file?: File, action?: keyof Recovery) {
     if (busy || tester.on) return
-    setBusy(true)
+    setOperation('read')
     try {
       const b = await readBackup(store)
-      if (!file) download('axis57-backup.json', b.text)
+      if (action) {
+        if (!recovery?.pending || recoveryFor(store)?.pending !== recovery.pending) throw new RestoreChanged()
+        setRestore({ original: b.text, action, plan: b.plan(recovery.pending[action]) })
+      } else if (!file) download('axis57-backup.json', b.text)
       else {
         try {
           if (file.size > 128 * 1024) throw Error('File too large')
@@ -219,22 +238,25 @@ export function KeymapPage() {
       }
     } catch (e) {
       if (e instanceof DraftPending) toast.error(t('keymap.pending'))
+      else if (e instanceof RestoreChanged) toast.error(t('keymap.changed'))
       else fail(e)
     } finally {
-      setBusy(false)
+      setOperation(null)
     }
   }
   async function applyBackup() {
     if (!restore || busy) return
-    setBusy(true)
+    setOperation('saving')
     try {
       download('axis57-before-restore.json', restore.original)
       await restore.plan.apply()
       toast.success(t('keymap.verified'))
-    } catch {
-      toast.error(t('keymap.partial'))
+    } catch (error) {
+      if (error instanceof DraftPending) toast.error(t('keymap.pending'))
+      else if (error instanceof RestoreChanged) toast.error(t('keymap.changed'))
+      else fail(error)
     } finally {
-      setBusy(false)
+      setOperation(null)
       setRestore(null)
     }
   }
@@ -366,7 +388,7 @@ export function KeymapPage() {
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         data-testid="restore"
-                        disabled={!ready || st.saving || tester.on || busy}
+                        disabled={!ready || st.saving || tester.on || busy || !!recovery?.pending}
                         onClick={() => backupFile.current?.click()}
                       >
                         <Upload />
@@ -413,6 +435,45 @@ export function KeymapPage() {
           }
         />
 
+        {recovery?.pending && !busy && (
+          <section className="bg-card ring-foreground/10 mb-4 rounded-2xl p-4 ring-1" data-testid="recovery">
+            <p role="alert" className="mb-3 text-sm">
+              {t('keymap.partial')}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {(['target', 'original'] as const).map((action) => (
+                <Button
+                  key={action}
+                  variant={action === 'target' ? 'default' : 'outline'}
+                  size="sm"
+                  disabled={!online || !ready || tester.on || st.saving}
+                  data-testid={'recover-' + action}
+                  onClick={() => void backup(undefined, action)}
+                >
+                  {t(action === 'target' ? 'keymap.resume' : 'keymap.revert')}
+                </Button>
+              ))}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => download('axis57-before-restore.json', recovery.pending!.original)}
+              >
+                <Download />
+                {t('keymap.downloadOriginal')}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  recovery.save(null)
+                  refreshRecovery((n) => n + 1)
+                }}
+              >
+                {t('keymap.keepCurrent')}
+              </Button>
+            </div>
+          </section>
+        )}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t('keymap.layers')}>
             {LAYERS.map((l) => (
@@ -544,7 +605,7 @@ export function KeymapPage() {
 
         <Dialog open={busy}>
           <DialogContent showCloseButton={false} aria-describedby={undefined}>
-            <DialogTitle>{restore ? t('keymap.saving') : t('keymap.read')} …</DialogTitle>
+            <DialogTitle>{operation === 'saving' ? t('keymap.saving') : t('keymap.read')} …</DialogTitle>
           </DialogContent>
         </Dialog>
         <ConfirmDialog
@@ -552,9 +613,9 @@ export function KeymapPage() {
           onOpenChange={(open) => {
             if (!open) setRestore(null)
           }}
-          title={t('keymap.restore')}
+          title={restoreLabel}
           description={restore ? t('keymap.restoreBody', restore.plan.counts) : ''}
-          confirm={t('keymap.restore')}
+          confirm={restoreLabel}
           destructive
           onConfirm={() => void applyBackup()}
         />

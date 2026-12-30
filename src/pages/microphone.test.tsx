@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
-import { Link, StatusFlag } from '@/protocol/constants'
+import { Channel, Link, StatusFlag, Via } from '@/protocol/constants'
 
 // a plain function, not vi.fn: a spy that rejects is reported as a failure
 const open = vi.hoisted(() => ({ impl: (async () => undefined) as (demo: boolean) => Promise<unknown> }))
@@ -23,7 +23,7 @@ const env = {
 
 const fakeMic = () => ({
   label: 'axis57 Keyboard Analog Mono',
-  source: { stream: {} as MediaStream, close: vi.fn() },
+  source: { stream: { getAudioTracks: () => [] } as unknown as MediaStream, close: vi.fn() },
   meter: { level: () => -30, waveform: () => new Float32Array(8), disconnect: vi.fn() },
   close: vi.fn(),
 })
@@ -56,14 +56,67 @@ describe('Microphone test', () => {
     expect(m.close).toHaveBeenCalled()
   })
 
-  it('explains a denied permission and turns the keyboard mic off again', async () => {
+  it('explains a denied permission without opening the keyboard mic', async () => {
     open.impl = async () => {
       throw new MicOpenError('denied')
     }
     const { mock } = await openPage()
     await userEvent.click(screen.getByTestId('mic-start'))
     expect(await screen.findByTestId('mic-error')).toHaveTextContent('not allowed to use the microphone')
+    expect(lastMicTest(mock.log)).toBeUndefined()
+  })
+
+  it('names the missing active microphone and never starts another channel', async () => {
+    open.impl = async () => {
+      throw new MicOpenError('notFound')
+    }
+    const { mock } = await openPage({ via: Via.RIGHT })
+    expect(screen.getByTestId('mic-target')).toHaveTextContent('axis57 2.4G')
+    await userEvent.click(screen.getByTestId('mic-start'))
+    expect(await screen.findByTestId('mic-error')).toHaveTextContent('axis57 2.4G')
+    expect(lastMicTest(mock.log)).toBeUndefined()
+  })
+
+  it('cancels a pending permission request when the output changes', async () => {
+    const m = fakeMic()
+    let resolve!: (m: unknown) => void
+    open.impl = () =>
+      new Promise((r) => {
+        resolve = r
+      })
+    const { mock } = await openPage({ via: Via.LEFT })
+    await userEvent.click(screen.getByTestId('mic-start'))
+    mock.selectSlot(1)
+    await waitFor(() => expect(screen.getByTestId('mic-target')).toHaveTextContent('axis57 Bluetooth'))
+    resolve(m)
+    await waitFor(() => expect(m.close).toHaveBeenCalledOnce())
+    expect(lastMicTest(mock.log)).toBeUndefined()
+  })
+
+  it('rechecks the keyboard even if a channel change event was missed', async () => {
+    const m = fakeMic()
+    const { mock } = await openPage({ via: Via.LEFT })
+    open.impl = async () => {
+      mock.channel = Channel.WIRED
+      return m
+    }
+    await userEvent.click(screen.getByTestId('mic-start'))
+    await waitFor(() => expect(screen.getByTestId('mic-target')).toHaveTextContent('axis57 Wired'))
+    expect(m.close).toHaveBeenCalledOnce()
+    expect(lastMicTest(mock.log)).toBeUndefined()
+  })
+
+  it('stops a live test on a slot change even when the device name is unchanged', async () => {
+    const m = fakeMic()
+    open.impl = async () => m
+    const { mock } = await openPage({ via: Via.LEFT })
+    mock.selectSlot(0)
+    await waitFor(() => expect(screen.getByTestId('mic-target')).toHaveTextContent('axis57 Bluetooth'))
+    await userEvent.click(screen.getByTestId('mic-start'))
+    await screen.findByTestId('mic-label')
+    mock.selectSlot(2)
     await waitFor(() => expect(lastMicTest(mock.log)).toEqual({ on: 0, seconds: 0 }))
+    expect(m.close).toHaveBeenCalledOnce()
   })
 
   it('stops the test on the dongle when leaving the page', async () => {
