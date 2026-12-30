@@ -352,6 +352,12 @@
     "undo": "Desfazer",
     "redo": "Refazer",
     "importAction": "Importar de arquivo…",
+    "backup": "Salvar teclas e ajustes",
+    "restore": "Restaurar backup…",
+    "restoreBody": "PC {{pc}} teclas · Mac {{mac}} teclas · {{settings}} ajustes. A configuração atual será baixada antes da gravação. Pareamentos e slots serão mantidos.",
+    "pending": "Salve ou descarte as alterações de PC e Mac.",
+    "partial": "Restauração incompleta. Leia o teclado novamente para verificar as alterações já aplicadas.",
+    "verified": "Configuração restaurada e verificada.",
     "exportAction": "Exportar para arquivo",
     "resetAction": "Restaurar mapa de teclas padrão",
     "resetTitle": "Restaurar o mapa de teclas?",
@@ -710,6 +716,6 @@
     "voiceKey": "A tecla de voz inteligente exige v0.4.2+ à esquerda. Clique no microfone da barra, ative a função, adicione um app e grave o atalho. Outros apps usam o atalho padrão.",
     "preview": "Versão de teste",
     "name": "Em Configurações do assistente → Geral, ative axis57 Bluetooth. Se estiver desativado ou indisponível, selecione {{device}}.",
-    "layers": "Com o firmware esquerdo v0.4.3, expanda a barra para consultar as quatro camadas. Ative a passagem de cliques na bandeja e ajuste a opacidade em Geral. Clique novamente na camada ativa para ocultar as legendas. A passagem de cliques mantém o teclado expandido e a camada selecionada."
+    "layers": "A partir da versão esquerda v0.4.3, expanda a barra e segure FN, SYS ou ambas para ver L1, L2 ou L3. Clique para fixar a camada e clique de novo para soltar. A versão esquerda v0.4.5 distingue Bluetooth, receptor e slots vazios. O modo de passagem de cliques mantém o teclado aberto. Ajuste a opacidade em Geral."
   }
 }

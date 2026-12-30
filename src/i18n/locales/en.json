@@ -350,6 +350,12 @@
     "undo": "Undo",
     "redo": "Redo",
     "importAction": "Import from file…",
+    "backup": "Back up layouts and settings",
+    "restore": "Restore backup…",
+    "restoreBody": "PC keys {{pc}} · Mac keys {{mac}} · Settings {{settings}}. This downloads the current configuration, then writes to the keyboard. Pairings and slot assignments stay unchanged.",
+    "pending": "Save or discard pending PC and Mac edits first.",
+    "partial": "Restore incomplete. Some changes may have applied. Read the keyboard again to check.",
+    "verified": "Configuration restored and verified.",
     "exportAction": "Export to file",
     "resetAction": "Reset to default keymap",
     "resetTitle": "Reset the keymap?",
@@ -705,6 +711,6 @@
     "voiceKey": "Smart voice key requires left v0.4.2+. Click the microphone in the status bar, enable Smart voice key, add an app and record its shortcut. Other apps use the default shortcut you choose.",
     "preview": "Preview",
     "name": "In Assistant settings → General, enable axis57 Bluetooth. If disabled or unavailable, select {{device}} instead.",
-    "layers": "With left firmware v0.4.3, expand the bar to view one of four layers. Toggle click-through mode in the tray and adjust opacity in General. Click the selected layer again to clear the legends. Click-through mode keeps the keyboard expanded and the layer selected."
+    "layers": "With left firmware v0.4.3 or later, expand the bar and hold FN, SYS or both to preview L1, L2 or L3. Click a layer to pin it and click again to resume automatic switching. Left firmware v0.4.5 identifies Bluetooth, receiver and empty slots. Click-through mode in the tray keeps the keyboard expanded. Adjust opacity in General."
   }
 }

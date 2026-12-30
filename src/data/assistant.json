@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.2.7",
-    "file": "axis57-mic_0.2.7-1_amd64.deb",
+    "version": "0.2.8",
+    "file": "axis57-mic_0.2.8-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3495550,
-    "sha256": "94a0aec87fa63eff5e25f3499298ab93d382c0c52438f02a95bcb8b91d9cc89f",
+    "size": 3500372,
+    "sha256": "ffc942fcacfe91534864dc1bfba1fb499fe7d23c1b8611abc13b3832ebe655d4",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "默认空白键帽，点选 Base、L1、L2 或 L3 查看键位，再点取消。双符号键帽和图标与网页统一，透明模式保留展开状态。"
+    "notes": "按住 FN、SYS 或两键可自动预览对应层，点击层按钮可固定。预览支持缓存和超时重试。左手固件 v0.4.5 可显示实际无线档位类型。"
   },
   "windows-x64": {
-    "version": "0.2.7",
+    "version": "0.2.8",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "默认空白键帽，点选 Base、L1、L2 或 L3 查看键位，再点取消。双符号键帽和图标与网页统一，透明模式保留展开状态。",
-    "sha256": "0d8e56d2bf5ce8738400f36d8f9189fa25104f4dd5a7fe92ed0f322b8fd8baf6",
-    "size": 5269067
+    "notes": "按住 FN、SYS 或两键可自动预览对应层，点击层按钮可固定。预览支持缓存和超时重试。左手固件 v0.4.5 可显示实际无线档位类型。",
+    "sha256": "79523f797c1a62bde2bff6fb7ee24e607f8241642daa15ded538dd056175e448",
+    "size": 5268239
   },
   "macos-universal": {
-    "version": "0.2.7",
+    "version": "0.2.8",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "默认空白键帽，点选 Base、L1、L2 或 L3 查看键位，再点取消。双符号键帽和图标与网页统一，透明模式保留展开状态。",
-    "sha256": "1d4d4fb63e6d2501ae7fb2efeec886ec99bd5466f9695d73af9503fe047e0309",
-    "size": 8097853
+    "notes": "按住 FN、SYS 或两键可自动预览对应层，点击层按钮可固定。预览支持缓存和超时重试。左手固件 v0.4.5 可显示实际无线档位类型。",
+    "sha256": "e5b136deae042b45c3b9c771c3bb5f6158862cf1615b4584abe5b0dae147a498",
+    "size": 8100774
   }
 }

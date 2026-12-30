@@ -1,6 +1,6 @@
 /** What a binding looks like on a key cap and in lists. */
 import type { Binding } from '@/protocol/codec'
-import { BindingType as T } from '@/protocol/constants'
+import { BindingType as T, SlotType } from '@/protocol/constants'
 import { Action } from './default-keymap'
 import { comboParts, consumerLabel, KEY_BY_USAGE, CONSUMER_BY_USAGE, modLabels } from './hid'
 
@@ -13,7 +13,20 @@ export type CapLabel =
   | { kind: 'trans' }
   | { kind: 'none' }
 
-export function capLabel(b: Binding): CapLabel {
+export function slotLabel(index: number, types?: number[]) {
+  const n = index + 1
+  switch (types?.[index]) {
+    case SlotType.BT:
+      return { id: 'bt', text: 'BT' + n }
+    case SlotType.DONGLE:
+      return { id: 'dongle', text: 'RF' + n }
+    case SlotType.EMPTY:
+      return { id: 'empty', text: '–' + n }
+    default:
+      return { id: 'slot', text: '#' + n }
+  }
+}
+export function capLabel(b: Binding, types?: number[]): CapLabel {
   switch (b.type) {
     case T.KEY: {
       const k = KEY_BY_USAGE.get(b.p2)
@@ -38,9 +51,7 @@ export function capLabel(b: Binding): CapLabel {
     case T.ACTION:
       switch (b.p1) {
         case Action.SLOT:
-          // slot 4 = the 2.4G dongle, the others Bluetooth (BT1-3, BT5-10)
-          if (b.p2 === 3) return { kind: 'action', id: 'dongle', text: '2.4G' }
-          return { kind: 'action', id: 'bt', text: `BT${b.p2 + 1}` }
+          return { kind: 'action', ...slotLabel(b.p2, types) }
         case Action.BT_SELECT:
           return { kind: 'action', id: 'bt', text: `BT${b.p2 + 1}` }
         case Action.MODE_DONGLE:

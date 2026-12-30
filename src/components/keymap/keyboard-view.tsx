@@ -34,6 +34,7 @@ function inheritedBinding(map: Binding[][], layer: number, pos: number): Binding
 
 export function KeyboardView({
   map,
+  slotTypes,
   layer,
   selected,
   onSelect,
@@ -43,6 +44,7 @@ export function KeyboardView({
   rejected,
 }: {
   map: Binding[][]
+  slotTypes?: number[]
   layer: number
   selected?: number | null
   onSelect?: (pos: number) => void
@@ -89,7 +91,7 @@ export function KeyboardView({
           </svg>
           {KEYS.map((k) => {
             const b = map[layer][k.pos]
-            const l = capLabel(b)
+            const l = capLabel(b, slotTypes)
             const inh = b.type === BindingType.TRANS ? inheritedBinding(map, layer, k.pos) : null
             const locked = !isEditable(layer, k.pos)
             const sel = selected === k.pos
@@ -134,7 +136,11 @@ export function KeyboardView({
                     delay: sweepDelay(k.x, B.x0, W, LAYER_WAVE_S),
                   }}
                 >
-                  <CapContent base={layer === LAYER.BASE} label={l} inherited={inh ? capLabel(inh) : null} />
+                  <CapContent
+                    base={layer === LAYER.BASE}
+                    label={l}
+                    inherited={inh ? capLabel(inh, slotTypes) : null}
+                  />
                 </motion.span>
                 {locked && <LockBadge />}
                 {tested?.has(k.pos) && !down && (

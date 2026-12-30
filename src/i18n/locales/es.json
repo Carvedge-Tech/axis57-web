@@ -352,6 +352,12 @@
     "undo": "Deshacer",
     "redo": "Rehacer",
     "importAction": "Importar desde archivo…",
+    "backup": "Guardar teclas y ajustes",
+    "restore": "Restaurar copia…",
+    "restoreBody": "PC {{pc}} teclas · Mac {{mac}} teclas · {{settings}} ajustes. Se descargará la configuración actual antes de escribir. Se conservan los enlaces y las ranuras.",
+    "pending": "Guarda o descarta los cambios de PC y Mac.",
+    "partial": "Restauración incompleta. Vuelve a leer el teclado para comprobar los cambios aplicados.",
+    "verified": "Configuración restaurada y verificada.",
     "exportAction": "Exportar a archivo",
     "resetAction": "Restablecer la distribución predeterminada",
     "resetTitle": "¿Restablecer la distribución?",
@@ -710,6 +716,6 @@
     "voiceKey": "La tecla de voz inteligente requiere v0.4.2+ en la izquierda. Pulsa el micrófono de la barra, activa la función, añade una app y graba su atajo. Las demás apps usan el atajo predeterminado.",
     "preview": "Versión de prueba",
     "name": "Activa axis57 Bluetooth en Ajustes del asistente → General. Si está desactivado o no está disponible, elige {{device}}.",
-    "layers": "Con el firmware izquierdo v0.4.3, despliega la barra para consultar las cuatro capas. Activa el paso de clics desde la bandeja y ajusta la opacidad en General. Pulsa de nuevo la capa seleccionada para ocultar las etiquetas. El paso de clics mantiene el teclado desplegado y la capa seleccionada."
+    "layers": "Desde la versión izquierda v0.4.3, expande la barra y mantén FN, SYS o ambas para ver L1, L2 o L3. Pulsa una capa para fijarla y vuelve a pulsar para soltarla. La versión izquierda v0.4.5 distingue Bluetooth, receptor y espacios vacíos. El modo de clic a través mantiene abierto el teclado. Ajusta la opacidad en General."
   }
 }

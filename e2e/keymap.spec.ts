@@ -128,3 +128,28 @@ test('reread keeps edits on cancel, then restores saved keys without writing', a
   await page.getByTestId('key-tester').click()
   await expect(read).toBeDisabled()
 })
+
+test('backup restore confirms the changes, downloads the previous layout and reads back the result', async ({
+  page,
+}) => {
+  await page.goto('/?demo#/keymap')
+  await expect(page.getByTestId('layout-system')).toBeVisible()
+  await page.getByTestId('keymap-menu').click()
+  const downloaded = page.waitForEvent('download')
+  await page.getByTestId('backup').click()
+  const backup = await downloaded
+  expect(backup.suggestedFilename()).toBe('axis57-backup.json')
+  await page.getByTestId('key-12').click()
+  await page.getByTestId('capture').click()
+  await page.keyboard.press('z')
+  await page.getByTestId('save').click()
+  await expect(page.getByTestId('unsaved-bar')).toHaveCount(0)
+  await expect(page.getByTestId('key-12')).toContainText('Z')
+  await page.getByTestId('restore-file').setInputFiles(await backup.path())
+  await expect(page.getByTestId('confirm-dialog')).toContainText('PC keys 1')
+  const old = page.waitForEvent('download')
+  await page.getByTestId('confirm-ok').click()
+  expect((await old).suggestedFilename()).toBe('axis57-before-restore.json')
+  await expect(page.getByText('Configuration restored and verified.')).toBeVisible({ timeout: 15000 })
+  await expect(page.getByTestId('key-12')).not.toContainText('Z')
+})

@@ -350,6 +350,12 @@
     "undo": "Rückgängig",
     "redo": "Wiederholen",
     "importAction": "Aus Datei importieren…",
+    "backup": "Belegungen und Einstellungen sichern",
+    "restore": "Sicherung wiederherstellen…",
+    "restoreBody": "PC {{pc}} Tasten · Mac {{mac}} Tasten · {{settings}} Einstellungen. Die aktuelle Konfiguration wird vor dem Schreiben heruntergeladen. Kopplungen und Steckplatzbelegung bleiben erhalten.",
+    "pending": "Änderungen für PC und Mac zuerst speichern oder verwerfen.",
+    "partial": "Unvollständig. Einige Änderungen wurden eventuell übernommen. Tastatur erneut auslesen.",
+    "verified": "Konfiguration wiederhergestellt und geprüft.",
     "exportAction": "In Datei exportieren",
     "resetAction": "Standardbelegung wiederherstellen",
     "resetTitle": "Belegung zurücksetzen?",
@@ -705,6 +711,6 @@
     "voiceKey": "Die intelligente Sprachtaste benötigt links v0.4.2+. Auf das Mikrofon in der Statusleiste klicken, die Funktion aktivieren, eine App hinzufügen und das Kürzel aufzeichnen. Andere Apps nutzen das Standardkürzel.",
     "preview": "Testversion",
     "name": "Aktiviere axis57 Bluetooth unter Assistent → Einstellungen → Allgemein. Falls deaktiviert oder nicht verfügbar, wähle {{device}}.",
-    "layers": "Mit der linken Firmware v0.4.3 zeigt die ausgeklappte Leiste vier Ebenen zur Auswahl. Aktiviere die Klickdurchleitung im Infobereich und passe die Deckkraft unter Allgemein an. Erneutes Anklicken der gewählten Ebene blendet die Beschriftungen aus. Bei Klickdurchleitung bleiben Tastatur und Ebene sichtbar."
+    "layers": "Ab linker Firmware v0.4.3 zeigt die ausgeklappte Leiste mit FN, SYS oder beiden Tasten L1, L2 oder L3. Ein Klick fixiert die Ebene, ein weiterer löst sie. Links ab v0.4.5 werden Bluetooth, Empfänger und freie Plätze unterschieden. Der Durchklickmodus im Infobereich lässt die Tastatur geöffnet. Die Deckkraft ist unter Allgemein einstellbar."
   }
 }

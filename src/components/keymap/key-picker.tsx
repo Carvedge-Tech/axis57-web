@@ -8,7 +8,7 @@ import type { KeyGeom } from '@/data/layout'
 import type { Binding } from '@/protocol/codec'
 import { BindingType as T, SLOTS_MAX } from '@/protocol/constants'
 import { CONSUMER_USAGES, KEY_BY_CODE, KEY_USAGES, Mod, type KeyGroup } from '@/keys/hid'
-import { capLabel, sameBinding } from '@/keys/labels'
+import { capLabel, sameBinding, slotLabel } from '@/keys/labels'
 import { Action } from '@/keys/default-keymap'
 import { LAYER, lockReason } from '@/keys/rules'
 import { cn } from '@/lib/utils'
@@ -67,12 +67,14 @@ interface Option {
 
 export function KeyPicker({
   geom,
+  slotTypes,
   layer,
   binding,
   original,
   onChange,
 }: {
   geom: KeyGeom
+  slotTypes?: number[]
   layer: number
   binding: Binding
   original: Binding
@@ -132,11 +134,13 @@ export function KeyPicker({
     row: geom.row + 1,
     col: geom.col + 1,
   })
-  const cur = capLabel(binding)
+  const cur = capLabel(binding, slotTypes)
   const curName =
     cur.kind === 'key' || cur.kind === 'consumer'
       ? cur.name
-      : t(`keymap.kind.${cur.kind}`, { layer: cur.kind === 'layer' ? cur.layer : 0 })
+      : cur.kind === 'action'
+        ? cur.text
+        : t(`keymap.kind.${cur.kind}`, { layer: cur.kind === 'layer' ? cur.layer : 0 })
 
   return (
     <motion.div
@@ -287,7 +291,7 @@ export function KeyPicker({
                           on && 'border-foreground bg-foreground text-background',
                         )}
                       >
-                        {n + 1}
+                        {slotLabel(n, slotTypes).text}
                       </button>
                     )
                   })}

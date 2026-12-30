@@ -60,7 +60,7 @@ export function checkBinding(layer: number, pos: number, b: Binding, fixed: Bind
     case T.TRANS:
       return layer !== LAYER.BASE && b.p1 === 0 && b.p2 === 0 ? 'ok' : 'invalid'
     case T.KEY:
-      if (b.p2 === 0) return b.p1 !== 0 ? 'ok' : 'invalid'
+      if (b.p2 === 0) return b.p1 > 0 && b.p1 <= 0xff ? 'ok' : 'invalid'
       return b.p2 >= 0x04 && b.p2 <= 0xe7 && b.p1 <= 0xff ? 'ok' : 'invalid'
     case T.CONSUMER:
       return b.p1 === 0 && b.p2 >= 1 && b.p2 <= 0x3ff ? 'ok' : 'invalid'

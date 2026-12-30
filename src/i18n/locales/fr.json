@@ -352,6 +352,12 @@
     "undo": "Annuler",
     "redo": "Rétablir",
     "importAction": "Importer depuis un fichier…",
+    "backup": "Sauvegarder les touches et réglages",
+    "restore": "Restaurer une sauvegarde…",
+    "restoreBody": "PC {{pc}} touches · Mac {{mac}} touches · {{settings}} réglages. La configuration actuelle sera téléchargée avant écriture. Les associations et emplacements sont conservés.",
+    "pending": "Enregistrez ou annulez les modifications PC et Mac.",
+    "partial": "Restauration incomplète. Relisez le clavier pour vérifier les changements déjà appliqués.",
+    "verified": "Configuration restaurée et vérifiée.",
     "exportAction": "Exporter vers un fichier",
     "resetAction": "Rétablir la disposition par défaut",
     "resetTitle": "Réinitialiser la disposition ?",
@@ -710,6 +716,6 @@
     "voiceKey": "La touche vocale intelligente nécessite v0.4.2+ à gauche. Cliquez sur le micro de la barre, activez la fonction, ajoutez une app et enregistrez son raccourci. Les autres apps utilisent le raccourci par défaut.",
     "preview": "Version de test",
     "name": "Dans Réglages de l’assistant → Général, activez axis57 Bluetooth. Si cette option est désactivée ou indisponible, choisissez {{device}}.",
-    "layers": "Avec le micrologiciel gauche v0.4.3, dépliez la barre pour consulter les quatre couches. Activez le passage des clics dans la zone de notification et réglez l’opacité dans Général. Cliquez à nouveau sur la couche choisie pour masquer les légendes. Le passage des clics conserve le clavier déplié et la couche sélectionnée."
+    "layers": "Avec le micrologiciel gauche v0.4.3 ou ultérieur, dépliez la barre et maintenez FN, SYS ou les deux pour voir L1, L2 ou L3. Cliquez pour épingler une couche, puis à nouveau pour la libérer. La version gauche v0.4.5 distingue Bluetooth, récepteur et emplacements libres. Le mode clic traversant conserve le clavier ouvert. Réglez l’opacité dans Général."
   }
 }

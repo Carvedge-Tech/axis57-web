@@ -14,6 +14,8 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { DraftPending, readBackup } from '@/keys/backup'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { KeyboardView } from '@/components/keymap/keyboard-view'
 import { KeyPicker } from '@/components/keymap/key-picker'
@@ -33,6 +35,7 @@ import { Segmented } from '@/components/segmented'
 import { SystemLabel } from '@/components/system-label'
 import { MacLayout } from '@/components/keymap/layout-context'
 import { useDeviceStore, useDeviceState } from '@/device/context'
+import { useSlots } from '@/device/use-slots'
 import { useKeyTester } from '@/keys/use-key-tester'
 import { useDemoKeys } from '@/keys/use-live-keys'
 import { KEYS, KEY_BY_POS } from '@/data/layout'
@@ -54,6 +57,8 @@ export function KeymapPage() {
   const { t } = useTranslation()
   const store = useDeviceStore()
   const { status, info } = useDeviceState()
+  const { state: slotState } = useSlots()
+  const slotTypes = slotState.kind === 'ok' ? slotState.slots.slots.map((s) => s.type) : undefined
   const owner = info[1]?.device_id
   const online = status?.half[0].link === Link.UP
   const [supported, setSupported] = useState(false)
@@ -79,6 +84,12 @@ export function KeymapPage() {
   const [selected, setSelected] = useState<number | null>(null)
   const [confirmRead, setConfirmRead] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
+  const backupFile = useRef<HTMLInputElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [restore, setRestore] = useState<{
+    original: string
+    plan: ReturnType<Awaited<ReturnType<typeof readBackup>>['plan']>
+  } | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const { demo } = useDeviceState()
 
@@ -141,6 +152,7 @@ export function KeymapPage() {
   // Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl/Cmd+S
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (busy || restore) return
       if (editor.getSnapshot().status !== 'ready' || editor.getSnapshot().saving) return
       if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement)?.tagName === 'INPUT') return
       const k = e.key.toLowerCase()
@@ -155,15 +167,15 @@ export function KeymapPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [editor, dirty, save])
+  }, [editor, dirty, save, busy, restore])
 
   // leaving the page keeps the draft; closing the tab asks
   useEffect(() => {
-    if (!dirty) return
+    if (!dirty && !busy) return
     const h = (e: BeforeUnloadEvent) => e.preventDefault()
     window.addEventListener('beforeunload', h)
     return () => window.removeEventListener('beforeunload', h)
-  }, [dirty])
+  }, [dirty, busy])
 
   const onImport = async (f: File) => {
     if (!st.draft) return
@@ -178,17 +190,56 @@ export function KeymapPage() {
     })
   }
 
-  const onExport = () => {
-    if (!st.draft) return
-    const url = URL.createObjectURL(new Blob([exportKeymap(st.draft)], { type: 'application/json' }))
+  const download = (name: string, text: string) => {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
     const a = document.createElement('a')
     a.href = url
-    a.download = editingMac ? 'axis57-mac-keymap.json' : 'axis57-keymap.json'
+    a.download = name
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  if (st.status === 'error') {
+  const onExport = () => {
+    if (st.draft)
+      download(editingMac ? 'axis57-mac-keymap.json' : 'axis57-keymap.json', exportKeymap(st.draft))
+  }
+  async function backup(file?: File) {
+    if (busy || tester.on) return
+    setBusy(true)
+    try {
+      const b = await readBackup(store)
+      if (!file) download('axis57-backup.json', b.text)
+      else {
+        try {
+          if (file.size > 128 * 1024) throw Error('File too large')
+          setRestore({ original: b.text, plan: b.plan(await file.text()) })
+        } catch {
+          toast.error(t('keymap.import.shape'))
+        }
+      }
+    } catch (e) {
+      if (e instanceof DraftPending) toast.error(t('keymap.pending'))
+      else fail(e)
+    } finally {
+      setBusy(false)
+    }
+  }
+  async function applyBackup() {
+    if (!restore || busy) return
+    setBusy(true)
+    try {
+      download('axis57-before-restore.json', restore.original)
+      await restore.plan.apply()
+      toast.success(t('keymap.verified'))
+    } catch {
+      toast.error(t('keymap.partial'))
+    } finally {
+      setBusy(false)
+      setRestore(null)
+    }
+  }
+
+  if (st.status === 'error' && !busy) {
     return (
       <div>
         <PageHeader title={t('keymap.title')} />
@@ -204,7 +255,7 @@ export function KeymapPage() {
     )
   }
 
-  if (st.conflict) {
+  if (st.conflict && !busy) {
     return (
       <div data-testid="keymap-page">
         <PageHeader title={t('keymap.title')} />
@@ -302,6 +353,27 @@ export function KeymapPage() {
                     <Download />
                     {t('keymap.exportAction')}
                   </DropdownMenuItem>
+                  {supported && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        data-testid="backup"
+                        disabled={!ready || st.saving || tester.on || busy}
+                        onClick={() => void backup()}
+                      >
+                        <Download />
+                        {t('keymap.backup')}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        data-testid="restore"
+                        disabled={!ready || st.saving || tester.on || busy}
+                        onClick={() => backupFile.current?.click()}
+                      >
+                        <Upload />
+                        {t('keymap.restore')}
+                      </DropdownMenuItem>
+                    </>
+                  )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={() => setConfirmReset(true)}
@@ -313,6 +385,18 @@ export function KeymapPage() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+              <input
+                ref={backupFile}
+                type="file"
+                accept=".json,application/json"
+                hidden
+                data-testid="restore-file"
+                onChange={(e) => {
+                  const f = e.target.files?.[0]
+                  e.target.value = ''
+                  if (f) void backup(f)
+                }}
+              />
               <input
                 ref={fileRef}
                 type="file"
@@ -391,6 +475,7 @@ export function KeymapPage() {
         <div className="bg-card ring-foreground/10 mb-6 rounded-2xl p-4 ring-1 md:p-6">
           {ready ? (
             <KeyboardView
+              slotTypes={slotTypes}
               map={st.draft!}
               layer={shownLayer}
               selected={selected}
@@ -407,6 +492,7 @@ export function KeymapPage() {
 
         {ready && geom ? (
           <KeyPicker
+            slotTypes={slotTypes}
             geom={geom}
             layer={shownLayer}
             binding={st.draft![shownLayer][geom.pos]}
@@ -456,6 +542,22 @@ export function KeymapPage() {
           )}
         </AnimatePresence>
 
+        <Dialog open={busy}>
+          <DialogContent showCloseButton={false} aria-describedby={undefined}>
+            <DialogTitle>{restore ? t('keymap.saving') : t('keymap.read')} …</DialogTitle>
+          </DialogContent>
+        </Dialog>
+        <ConfirmDialog
+          open={!!restore && !busy}
+          onOpenChange={(open) => {
+            if (!open) setRestore(null)
+          }}
+          title={t('keymap.restore')}
+          description={restore ? t('keymap.restoreBody', restore.plan.counts) : ''}
+          confirm={t('keymap.restore')}
+          destructive
+          onConfirm={() => void applyBackup()}
+        />
         <ConfirmDialog
           open={confirmRead}
           onOpenChange={setConfirmRead}

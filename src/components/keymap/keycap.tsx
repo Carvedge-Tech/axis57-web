@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowRightToLine,
   ArrowUp,
+  Radio,
   Bluetooth,
   BluetoothOff,
   CornerDownLeft,
@@ -215,9 +216,11 @@ export function CapContent({
           ? Usb
           : label.id === 'bt'
             ? Bluetooth
-            : label.id === 'btClear'
-              ? BluetoothOff
-              : null
+            : label.id === 'dongle'
+              ? Radio
+              : label.id === 'btClear'
+                ? BluetoothOff
+                : null
       return (
         <span className="text-sys font-semibold">
           {Icon ? <NamedGlyph glyph={<Icon size="1em" />} name={label.text} /> : label.text}

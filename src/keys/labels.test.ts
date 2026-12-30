@@ -4,13 +4,20 @@ import { DEFAULT_KEYMAP } from './default-keymap'
 import { checkBinding, isEditable } from './rules'
 
 describe('cap labels', () => {
+  it('uses the actual slot types and never guesses on older devices', () => {
+    const b = { ...DEFAULT_KEYMAP[2][1], p2: 3 }
+    expect(capLabel(b)).toMatchObject({ text: '#4' })
+    expect(capLabel(b, [1, 1, 1, 1])).toMatchObject({ text: 'BT4' })
+    expect(capLabel({ ...b, p2: 4 }, [1, 1, 1, 1, 2])).toMatchObject({ text: 'RF5' })
+    expect(capLabel(b, [1, 1, 1, 0])).toMatchObject({ text: '–4' })
+  })
   it('labels the default keys', () => {
     expect(capLabel(DEFAULT_KEYMAP[0][0])).toMatchObject({ kind: 'key', parts: ['Esc'] })
     expect(capLabel(DEFAULT_KEYMAP[1][47])).toMatchObject({ kind: 'key', parts: ['Shift', '['] })
     expect(capLabel(DEFAULT_KEYMAP[1][44])).toMatchObject({ kind: 'key', parts: ['→'] })
     expect(capLabel(DEFAULT_KEYMAP[0][56])).toEqual({ kind: 'layer', layer: 1 })
     expect(capLabel(DEFAULT_KEYMAP[0][59])).toEqual({ kind: 'mic', parts: ['Ctrl', 'Alt', 'F16'] })
-    expect(capLabel(DEFAULT_KEYMAP[2][1])).toMatchObject({ kind: 'action', text: 'BT1' })
+    expect(capLabel(DEFAULT_KEYMAP[2][1], [1])).toMatchObject({ kind: 'action', text: 'BT1' })
     expect(capLabel(DEFAULT_KEYMAP[2][18])).toMatchObject({ kind: 'consumer', text: '⏮' })
     expect(capLabel(DEFAULT_KEYMAP[1][0])).toEqual({ kind: 'trans' })
   })
