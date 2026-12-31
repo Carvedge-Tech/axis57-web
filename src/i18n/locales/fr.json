@@ -719,13 +719,14 @@
     "winStart": "Ouvrez AXIS-57 Assistant depuis Démarrer. Le son Bluetooth utilise CABLE Input. Évitez le périphérique 16ch. Au besoin, reconnectez le micro depuis la zone de notification.",
     "macInstall": "Quittez l’ancienne version et installez le PKG. Ouvrez AXIS-57 Assistant (fichier axis57 Mic) dans Applications et autorisez le Bluetooth.",
     "macStart": "Pour le son Bluetooth, choisissez « BlackHole 2ch… » via l’icône de l’assistant dans la barre des menus et installez-le. Reconnectez le micro et redémarrez le Mac au besoin.",
-    "beta": "Conservez vos haut-parleurs. Le programme bêta sans signature de distribution peut être bloqué. Quittez-le si la frappe est perturbée.",
+    "releaseNotes": "Notes de version",
+    "beta": "Téléchargez la version bêta ici et installez-la manuellement. Conservez vos haut-parleurs. Le programme bêta sans signature de distribution peut être bloqué. Quittez-le si la frappe est perturbée.",
     "compatible": "Allumez les deux moitiés à la première connexion. Les deux moitiés et le récepteur utilisé nécessitent v0.4.0+. L’aperçu des touches nécessite v0.4.1+ à gauche.",
     "voiceKey": "La touche vocale intelligente nécessite v0.4.2+ à gauche. Cliquez sur le micro de la barre, activez la fonction, ajoutez une app et enregistrez son raccourci. Les autres apps utilisent le raccourci par défaut.",
     "preview": "Version de test",
     "name": "Dans Réglages de l’assistant → Général, activez axis57 Bluetooth. Si cette option est désactivée ou indisponible, choisissez {{device}}.",
     "health": "Dans Settings → Health, consultez le signal des 3 dernières minutes, les intervalles entre trames audio et le dernier incident, ou exportez un rapport JSON. Installez la v0.4.6 sur la moitié gauche et le récepteur. Pour le Bluetooth seul, la moitié gauche suffit.",
-    "usage": "Avec l’assistant v0.3.0 et le micrologiciel gauche v0.5.0, cliquez sur la batterie pour consulter les sept derniers jours et l’autonomie estimée. Activez les statistiques de saisie dans les réglages pour voir la carte des touches et l’usage vocal. Le clavier conserve des totaux que l’ordinateur actif peut copier, sans texte ni enregistrement audio.",
+    "usage": "Avec l’assistant v{{version}} et le micrologiciel gauche v0.5.0, cliquez sur la batterie pour consulter les sept derniers jours et l’autonomie estimée. Activez les statistiques de saisie dans les réglages pour voir la carte des touches et l’usage vocal. Le clavier conserve des totaux que l’ordinateur actif peut copier, sans texte ni enregistrement audio.",
     "layers": "Avec le micrologiciel gauche v0.4.3 ou ultérieur, dépliez la barre et maintenez FN, SYS ou les deux pour voir L1, L2 ou L3. Désactivez l’affichage automatique dans Settings → General si besoin. Cliquez pour épingler une couche, puis à nouveau pour la libérer. Les couches sont préchargées à l’ouverture du clavier. La version gauche v0.4.5 distingue Bluetooth, récepteur et emplacements libres. Le mode clic traversant conserve le clavier ouvert. Réglez l’opacité dans Général."
   }
 }

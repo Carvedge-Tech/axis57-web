@@ -35,7 +35,8 @@ export function MicSetup() {
   const [os, choose] = useState<Platform>(detect)
   const app = systems[os]
   const { version } = app
-  const base = `https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v${version}/`
+  const releasesUrl = 'https://github.com/Carvedge-Tech/axis57-web/releases'
+  const base = `${releasesUrl}/download/mic-v${version}/`
   return (
     <section
       className="bg-card ring-foreground/10 mt-5 rounded-2xl p-5 ring-1 md:p-6 text-sm leading-relaxed"
@@ -82,6 +83,14 @@ export function MicSetup() {
         <a href={base + 'SHA256SUMS'} className="text-xs underline underline-offset-4">
           SHA-256
         </a>
+        <a
+          className="text-xs underline underline-offset-4"
+          href={`${releasesUrl}/tag/mic-v${version}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t('setup.releaseNotes')} ↗
+        </a>
       </div>
       <ol className="my-4 list-decimal space-y-2 pl-5 marker:text-muted-foreground">
         {os !== 'Linux' && <li>{t('setup.compatible')}</li>}
@@ -118,7 +127,7 @@ export function MicSetup() {
         </li>
       </ol>
       <p className="text-muted-foreground mb-4 text-sm">{t('setup.health')}</p>
-      <p className="text-muted-foreground mb-4 text-sm">{t('setup.usage')}</p>
+      <p className="text-muted-foreground mb-4 text-sm">{t('setup.usage', { version })}</p>
       <p className="text-muted-foreground mb-4 text-sm">{t('setup.layers')}</p>
       {os !== 'Linux' && (
         <p className="bg-muted mb-4 rounded-xl px-4 py-3" data-testid="voice-guide">

@@ -719,13 +719,14 @@
     "winStart": "Abra o AXIS-57 Assistant pelo menu Iniciar. O áudio Bluetooth usa CABLE Input. Evite a opção 16ch. Se necessário, reconecte pela bandeja do sistema.",
     "macInstall": "Feche a versão anterior e instale o PKG. Abra o AXIS-57 Assistant (arquivo axis57 Mic) em Aplicativos e permita o acesso ao Bluetooth.",
     "macStart": "Para o áudio Bluetooth, selecione “BlackHole 2ch…” no ícone da barra de menus e instale o driver. Reconecte o microfone e reinicie o Mac se necessário.",
-    "beta": "Mantenha os alto-falantes habituais. O instalador beta sem assinatura de distribuição pode ser bloqueado. Encerre se afetar a digitação.",
+    "releaseNotes": "Notas da versão",
+    "beta": "Baixe aqui a versão de teste e instale-a manualmente. Mantenha os alto-falantes habituais. O instalador beta sem assinatura de distribuição pode ser bloqueado. Encerre se afetar a digitação.",
     "compatible": "Ligue as duas metades na primeira conexão. Ambas e o receptor em uso precisam da v0.4.0+. A visualização de teclas exige v0.4.1+ à esquerda.",
     "voiceKey": "A tecla de voz inteligente exige v0.4.2+ à esquerda. Clique no microfone da barra, ative a função, adicione um app e grave o atalho. Outros apps usam o atalho padrão.",
     "preview": "Versão de teste",
     "name": "Em Configurações do assistente → Geral, ative axis57 Bluetooth. Se estiver desativado ou indisponível, selecione {{device}}.",
     "health": "Em Settings → Health, consulte o sinal dos últimos 3 minutos, os intervalos entre quadros de áudio e a última falha, ou exporte um relatório JSON. Atualize a metade esquerda e o receptor para v0.4.6. Para usar apenas Bluetooth, basta atualizar a metade esquerda.",
-    "usage": "Com o assistente v0.3.0 e o firmware esquerdo v0.5.0, clique na bateria para ver sete dias de histórico e a autonomia estimada. Ative as estatísticas de entrada nas configurações para ver o mapa de teclas e o uso de voz. O computador ativo pode salvar os totais do teclado, sem texto ou gravações.",
+    "usage": "Com o assistente v{{version}} e o firmware esquerdo v0.5.0, clique na bateria para ver sete dias de histórico e a autonomia estimada. Ative as estatísticas de entrada nas configurações para ver o mapa de teclas e o uso de voz. O computador ativo pode salvar os totais do teclado, sem texto ou gravações.",
     "layers": "A partir da versão esquerda v0.4.3, expanda a barra e segure FN, SYS ou ambas para ver L1, L2 ou L3. Você pode desativar a exibição automática em Settings → General. Clique para fixar a camada e clique de novo para soltar. Ao expandir o teclado, as camadas são pré-carregadas. A versão esquerda v0.4.5 distingue Bluetooth, receptor e slots vazios. O modo de passagem de cliques mantém o teclado aberto. Ajuste a opacidade em Geral."
   }
 }

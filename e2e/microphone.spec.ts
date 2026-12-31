@@ -36,7 +36,11 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
     await expect(setup).toContainText('v0.4.5')
     await expect(setup).toContainText('v0.4.6')
     await expect(setup).toContainText('v0.5.0')
-    await expect(setup).toContainText('v0.3.0')
+    await expect(setup).toContainText(`With Assistant v${version} and left firmware v0.5.0`)
+    await expect(setup.getByRole('link', { name: /Release notes/ })).toHaveAttribute(
+      'href',
+      `https://github.com/Carvedge-Tech/axis57-web/releases/tag/mic-v${version}`,
+    )
     await expect(setup).toContainText('Settings → Health')
     if (os === 'Windows') await expect(setup).toContainText('CABLE Output')
     const base = 'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v' + version + '/'

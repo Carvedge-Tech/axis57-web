@@ -714,13 +714,14 @@
     "winStart": "AXIS-57 Assistant im Startmenü öffnen. Bluetooth nutzt CABLE Input. Den 16ch-Anschluss vermeiden. Bei Bedarf im Infobereich neu verbinden.",
     "macInstall": "Alte App beenden und PKG installieren. AXIS-57 Assistant (Dateiname axis57 Mic) unter Programme öffnen und Bluetooth erlauben.",
     "macStart": "Für Bluetooth-Audio im Menüleistensymbol „BlackHole 2ch…“ wählen und installieren. Mikrofon neu verbinden und bei Bedarf den Mac neu starten.",
-    "beta": "Standardlautsprecher beibehalten. Die Beta ohne Vertriebssignatur kann blockiert werden. Bei Tippstörungen sofort beenden.",
+    "releaseNotes": "Versionshinweise",
+    "beta": "Lade die Vorschau hier herunter und installiere sie manuell. Standardlautsprecher beibehalten. Die Beta ohne Vertriebssignatur kann blockiert werden. Bei Tippstörungen sofort beenden.",
     "compatible": "Beim ersten Verbinden beide Hälften einschalten. Beide Hälften und der verwendete Empfänger benötigen v0.4.0+, die Tastenvorschau links v0.4.1+.",
     "voiceKey": "Die intelligente Sprachtaste benötigt links v0.4.2+. Auf das Mikrofon in der Statusleiste klicken, die Funktion aktivieren, eine App hinzufügen und das Kürzel aufzeichnen. Andere Apps nutzen das Standardkürzel.",
     "preview": "Testversion",
     "name": "Aktiviere axis57 Bluetooth unter Assistent → Einstellungen → Allgemein. Falls deaktiviert oder nicht verfügbar, wähle {{device}}.",
     "health": "Unter Settings → Health zeigt der Assistent den Signalverlauf der letzten 3 Minuten, Audiozeitabstände und die letzte Störung. Ein JSON-Export ist möglich. Aktualisiere die linke Hälfte und den Empfänger auf v0.4.6. Für Bluetooth allein genügt die linke Hälfte.",
-    "usage": "Mit Assistent v0.3.0 und linker Firmware v0.5.0 zeigt ein Klick auf den Akku sieben Tage Verlauf und die geschätzte Laufzeit. Aktivieren Sie in den Einstellungen die Eingabestatistik für Tasten-Heatmap und Sprachnutzung. Der aktive Computer kann die Summen der Tastatur lokal speichern. Texte und Tonaufnahmen werden nicht gespeichert.",
+    "usage": "Mit Assistent v{{version}} und linker Firmware v0.5.0 zeigt ein Klick auf den Akku sieben Tage Verlauf und die geschätzte Laufzeit. Aktivieren Sie in den Einstellungen die Eingabestatistik für Tasten-Heatmap und Sprachnutzung. Der aktive Computer kann die Summen der Tastatur lokal speichern. Texte und Tonaufnahmen werden nicht gespeichert.",
     "layers": "Ab linker Firmware v0.4.3 zeigt die ausgeklappte Leiste mit FN, SYS oder beiden Tasten L1, L2 oder L3. Unter Settings → General lässt sich die automatische Anzeige abschalten. Ein Klick fixiert die Ebene, ein weiterer löst sie. Beim Ausklappen werden die Ebenen vorgeladen. Links ab v0.4.5 werden Bluetooth, Empfänger und freie Plätze unterschieden. Der Durchklickmodus im Infobereich lässt die Tastatur geöffnet. Die Deckkraft ist unter Allgemein einstellbar."
   }
 }

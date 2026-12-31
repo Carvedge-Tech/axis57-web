@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.2.10",
-    "file": "axis57-mic_0.2.10-1_amd64.deb",
+    "version": "0.3.1",
+    "file": "axis57-mic_0.3.1-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3526206,
-    "sha256": "d4dfb9bcfd362baba3a64dfa25ec967e8afe7bb48b01e75328698fffb0d7f8a4",
+    "size": 3580096,
+    "sha256": "0615cb5f925fddba15903e1632788c007755eb377c15d33b3cec479602477d53",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "新增「按住层键时显示键位符号」开关，关闭后仍可手动选层。展开键盘时预读各层，同一连接下复用缓存，减少首次切层等待。已使用左手固件 v0.4.3 及以上无需重刷。"
+    "notes": "优化设置展开、收起和切页，导航保持原位。新增七天电池历史和可选的按键热力图、语音使用趋势，统计默认关闭。新功能需要左手固件 v0.5.0。"
   },
   "windows-x64": {
-    "version": "0.2.10",
+    "version": "0.3.1",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "新增「按住层键时显示键位符号」开关，关闭后仍可手动选层。展开键盘时预读各层，同一连接下复用缓存，减少首次切层等待。已使用左手固件 v0.4.3 及以上无需重刷。",
-    "sha256": "85e4b06d5d4828b3ae0101d43380212816dc3769166440fae975f6f54570c5fe",
-    "size": 5281550
+    "notes": "优化设置展开、收起和切页，导航保持原位。新增七天电池历史和可选的按键热力图、语音使用趋势，统计默认关闭。新功能需要左手固件 v0.5.0。",
+    "sha256": "84d2131542c5f6b5761cb2affb259848aa857e0a34f42755e6467316249eac8b",
+    "size": 5324685
   },
   "macos-universal": {
-    "version": "0.2.10",
+    "version": "0.3.1",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "新增「按住层键时显示键位符号」开关，关闭后仍可手动选层。展开键盘时预读各层，同一连接下复用缓存，减少首次切层等待。已使用左手固件 v0.4.3 及以上无需重刷。",
-    "sha256": "bb8111f402cf9d32b376234744fb2c75ff6dd6a0a292af684e68fc8dc86d2d6c",
-    "size": 8131292
+    "notes": "优化设置展开、收起和切页，导航保持原位。新增七天电池历史和可选的按键热力图、语音使用趋势，统计默认关闭。新功能需要左手固件 v0.5.0。",
+    "sha256": "73346eaf32005af9233d6da68c80519321df293d5c5941fdad491d90bd3b24ed",
+    "size": 8262961
   }
 }
