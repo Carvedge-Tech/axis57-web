@@ -130,8 +130,10 @@ every push to `master` and on `workflow_dispatch`. Before the final build it
 downloads `firmware-latest` from this public repository and verifies its formal
 version, metadata, required targets, sizes and SHA-256 values. A dispatched run
 may provide `firmware_version`; a mismatch fails instead of deploying the wrong
-release. The deploy job depends on the complete build job, so a failed download,
-verification, test or build leaves the previous Pages deployment running.
+release. Lint and unit tests run in parallel with the production build and
+Chromium tests. Four browser workers share a single preview of the same
+`dist` uploaded to Pages. Deployment requires both jobs to pass. A failed
+download, verification, test or build leaves the previous deployment running.
 
 Repository setup:
 
