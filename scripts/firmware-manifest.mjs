@@ -17,6 +17,7 @@ import {
 } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import recommendations from './firmware-recommendations.json' with { type: 'json' }
 
 // Image name prefix -> target and hardware id (docs/CONFIG_PROTOCOL.md).
 export const IMAGES = {
@@ -41,14 +42,16 @@ function validDate(date) {
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date
 }
 
+function compare(a, b) {
+  const x = versionParts(a)
+  const y = versionParts(b)
+  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]
+}
+
 function newestRelease(dist) {
   if (!existsSync(dist)) return null
   const releases = readdirSync(dist).filter((entry) => FORMAL_VERSION.test(entry))
-  releases.sort((a, b) => {
-    const x = versionParts(a)
-    const y = versionParts(b)
-    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]
-  })
+  releases.sort(compare)
   return releases.length ? path.join(dist, releases.at(-1)) : null
 }
 
@@ -109,16 +112,10 @@ export function buildManifest(dir, options = {}) {
     const actual = createHash('sha256').update(data).digest('hex')
     if (actual !== expected) throw new Error(`checksum mismatch for ${name}`)
     // Keep all images flashable even when a board does not need an upgrade.
-    const leftOnly = ['v0.4.1', 'v0.4.2', 'v0.4.3', 'v0.4.4', 'v0.4.5'].includes(version)
-    const leftDiagnostics = ['v0.5.0', 'v0.5.1'].includes(version)
-    const unchanged =
-      (leftOnly && metadata.target !== 'left') ||
-      ((version === 'v0.4.6' || leftDiagnostics) && metadata.target === 'right')
-    const recommendation = unchanged
-      ? { recommended: 'v0.4.0' }
-      : (leftDiagnostics || version === 'v0.5.2') && metadata.target === 'dongle'
-        ? { recommended: 'v0.4.6' }
-        : {}
+    const minimum = recommendations[version]?.[metadata.target]
+    if (minimum !== undefined && (!FORMAL_VERSION.test(minimum) || compare(minimum, version) > 0))
+      throw new Error('invalid recommended firmware version')
+    const recommendation = minimum ? { recommended: minimum } : {}
     files.push({ ...metadata, ...recommendation, name, size: data.length, sha256: actual })
   }
   files.sort((a, b) => a.name.localeCompare(b.name))
