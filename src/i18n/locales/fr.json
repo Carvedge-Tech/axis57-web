@@ -725,6 +725,7 @@
     "preview": "Version de test",
     "name": "Dans Réglages de l’assistant → Général, activez axis57 Bluetooth. Si cette option est désactivée ou indisponible, choisissez {{device}}.",
     "health": "Dans Settings → Health, consultez le signal des 3 dernières minutes, les intervalles entre trames audio et le dernier incident, ou exportez un rapport JSON. Installez la v0.4.6 sur la moitié gauche et le récepteur. Pour le Bluetooth seul, la moitié gauche suffit.",
+    "usage": "Avec l’assistant v0.3.0 et le micrologiciel gauche v0.5.0, cliquez sur la batterie pour consulter les sept derniers jours et l’autonomie estimée. Activez les statistiques de saisie dans les réglages pour voir la carte des touches et l’usage vocal. Le clavier conserve des totaux que l’ordinateur actif peut copier, sans texte ni enregistrement audio.",
     "layers": "Avec le micrologiciel gauche v0.4.3 ou ultérieur, dépliez la barre et maintenez FN, SYS ou les deux pour voir L1, L2 ou L3. Désactivez l’affichage automatique dans Settings → General si besoin. Cliquez pour épingler une couche, puis à nouveau pour la libérer. Les couches sont préchargées à l’ouverture du clavier. La version gauche v0.4.5 distingue Bluetooth, récepteur et emplacements libres. Le mode clic traversant conserve le clavier ouvert. Réglez l’opacité dans Général."
   }
 }

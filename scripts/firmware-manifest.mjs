@@ -111,8 +111,13 @@ export function buildManifest(dir, options = {}) {
     // Keep all images flashable even when a board does not need an upgrade.
     const leftOnly = ['v0.4.1', 'v0.4.2', 'v0.4.3', 'v0.4.4', 'v0.4.5'].includes(version)
     const unchanged =
-      (leftOnly && metadata.target !== 'left') || (version === 'v0.4.6' && metadata.target === 'right')
-    const recommendation = unchanged ? { recommended: 'v0.4.0' } : {}
+      (leftOnly && metadata.target !== 'left') ||
+      (['v0.4.6', 'v0.5.0'].includes(version) && metadata.target === 'right')
+    const recommendation = unchanged
+      ? { recommended: 'v0.4.0' }
+      : version === 'v0.5.0' && metadata.target === 'dongle'
+        ? { recommended: 'v0.4.6' }
+        : {}
     files.push({ ...metadata, ...recommendation, name, size: data.length, sha256: actual })
   }
   files.sort((a, b) => a.name.localeCompare(b.name))

@@ -17,3 +17,16 @@ the default keymap.
 `layout.ts` turns `keys.json` into firmware positions
 (`half * 30 + row * 6 + col`) and places the two halves side by side like
 `tools/keycaps/render.py` does.
+
+## Assistant downloads
+
+After building all three v0.3.0 packages, put them and their release SHA256SUMS
+in the same directory. Generate the download and update metadata together.
+
+```sh
+node scripts/assistant-manifest.mjs DIR 0.3.0 '新增电池管理和可选的输入统计，支持按键热力图、语音使用趋势和离线查看。新功能需要左手固件 v0.5.0。'
+```
+
+The command leaves assistant.json unchanged if verification fails. Verify the
+files on the mic-v0.3.0 release before deploying the site. The minimum version
+applies to basic assistant support. History requires left firmware v0.5.0.

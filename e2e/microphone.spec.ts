@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
 
+import assistant from '../src/data/assistant.json' with { type: 'json' }
+
 test.use({ locale: 'en-US' })
-const version = '0.2.10'
+const version = assistant['linux-amd64'].version
 
 test('mic test in the demo: level moves, record and play back', async ({ page }) => {
   await page.goto('/?demo#/microphone')
@@ -33,6 +35,8 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
     await expect(setup).toContainText('Show legends while holding layer keys')
     await expect(setup).toContainText('v0.4.5')
     await expect(setup).toContainText('v0.4.6')
+    await expect(setup).toContainText('v0.5.0')
+    await expect(setup).toContainText('v0.3.0')
     await expect(setup).toContainText('Settings → Health')
     if (os === 'Windows') await expect(setup).toContainText('CABLE Output')
     const base = 'https://github.com/Carvedge-Tech/axis57-web/releases/download/mic-v' + version + '/'

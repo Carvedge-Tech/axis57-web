@@ -53,6 +53,14 @@ describe('firmware manifest build', () => {
       right: 'v0.4.0',
     })
   })
+  it('needs just the left upgrade for usage history after wireless diagnostics', () => {
+    const m: FwManifest = buildManifest(release('v0.5.0'))
+    expect(Object.fromEntries(m.files.map((f) => [f.target, f.recommended ?? m.version]))).toEqual({
+      dongle: 'v0.4.6',
+      left: 'v0.5.0',
+      right: 'v0.4.0',
+    })
+  })
   it('bundles the public summary only for the matching release', () => {
     const changes = [{ version: 'v0.3.8', zh: '更新左右手', en: 'Update both halves' }]
     const dir = release('v0.3.8', {
