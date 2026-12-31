@@ -61,6 +61,14 @@ describe('firmware manifest build', () => {
       right: 'v0.4.0',
     })
   })
+  it('recommends both halves for battery sampling without a receiver update', () => {
+    const m: FwManifest = buildManifest(release('v0.5.2'))
+    expect(Object.fromEntries(m.files.map((f) => [f.target, f.recommended ?? m.version]))).toEqual({
+      dongle: 'v0.4.6',
+      left: 'v0.5.2',
+      right: 'v0.5.2',
+    })
+  })
   it('bundles the public summary only for the matching release', () => {
     const changes = [{ version: 'v0.3.8', zh: '更新左右手', en: 'Update both halves' }]
     const dir = release('v0.3.8', {

@@ -1,5 +1,10 @@
 # AXIS-57 网页更新日志
 
+## v0.4.3
+
+- 更新 Windows、macOS 和 Linux 助手下载和更新清单至 [v0.3.3](https://github.com/Carvedge-Tech/axis57-web/releases/tag/mic-v0.3.3)。再次点击当前状态栏按钮即可收起，减少展开和切换时的边缘闪烁。
+- 固件 v0.5.2 改善开机和拔线后的电量估算，修复电压回升后电量长期偏低。请分别更新左右手，接收器 v0.4.6 及以上无需更新。
+
 ## v0.4.2
 
 - 更新 Windows、macOS 和 Linux 助手下载与更新清单至 [v0.3.2](https://github.com/Carvedge-Tech/axis57-web/releases/tag/mic-v0.3.2)。状态栏可分别打开连接诊断、电池管理和键盘预览，修复跨越屏幕中线后收起方向突变和层按钮闪动。

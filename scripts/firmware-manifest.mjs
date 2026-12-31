@@ -116,7 +116,7 @@ export function buildManifest(dir, options = {}) {
       ((version === 'v0.4.6' || leftDiagnostics) && metadata.target === 'right')
     const recommendation = unchanged
       ? { recommended: 'v0.4.0' }
-      : leftDiagnostics && metadata.target === 'dongle'
+      : (leftDiagnostics || version === 'v0.5.2') && metadata.target === 'dongle'
         ? { recommended: 'v0.4.6' }
         : {}
     files.push({ ...metadata, ...recommendation, name, size: data.length, sha256: actual })
