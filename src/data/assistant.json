@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.3.3",
-    "file": "axis57-mic_0.3.3-1_amd64.deb",
+    "version": "0.3.4",
+    "file": "axis57-mic_0.3.4-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3575818,
-    "sha256": "e71896afee5e96ae0ed0d9e221a9385137179fe7659455f21ca5443748d5aab5",
+    "size": 3576080,
+    "sha256": "b4730a22cd244c469cb28f2d619fe82f27ed2127629388d3c7978fd8c32de38d",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "再次点击当前状态栏按钮即可收起，减少展开和切换时的边缘闪烁。电量估算改进需要左右手固件 v0.5.2。"
+    "notes": "切到其他电脑或键盘离线后，电池按钮与其他图标保持一致，隐藏旧电量和充电标记。切回后自动恢复显示。"
   },
   "windows-x64": {
-    "version": "0.3.3",
+    "version": "0.3.4",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "再次点击当前状态栏按钮即可收起，减少展开和切换时的边缘闪烁。电量估算改进需要左右手固件 v0.5.2。",
-    "sha256": "9ea17b0d8283c8060603247352def522bd4f7d6192da0095832c10d4a0052daa",
-    "size": 5322603
+    "notes": "切到其他电脑或键盘离线后，电池按钮与其他图标保持一致，隐藏旧电量和充电标记。切回后自动恢复显示。",
+    "sha256": "429dcccd3e2a64e235ab98dcd5269e98b6de711540ff3f4f3d129b7a614b1fcf",
+    "size": 5321695
   },
   "macos-universal": {
-    "version": "0.3.3",
+    "version": "0.3.4",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "再次点击当前状态栏按钮即可收起，减少展开和切换时的边缘闪烁。电量估算改进需要左右手固件 v0.5.2。",
-    "sha256": "f7860a749e2b175dbbe7a0e4b1f0378a2fdb7e241e6160d8dbbb81ce6c43eaae",
-    "size": 8261803
+    "notes": "切到其他电脑或键盘离线后，电池按钮与其他图标保持一致，隐藏旧电量和充电标记。切回后自动恢复显示。",
+    "sha256": "d5567469a7d9051daee82eec1ec5ab8ce4f38d214a92049af092ff5336df48b3",
+    "size": 8261806
   }
 }
