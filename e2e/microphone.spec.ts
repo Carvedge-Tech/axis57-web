@@ -35,6 +35,7 @@ test('microphone software is accessible without HID pairing', async ({ page }) =
     await expect(setup).toContainText('Show legends while holding layer keys')
     await expect(setup).toContainText('v0.4.5')
     await expect(setup).toContainText('v0.4.6')
+    await expect(setup).toContainText('v0.5.1')
     await expect(setup).toContainText('v0.5.0')
     await expect(setup).toContainText(`With Assistant v${version} and left firmware v0.5.0`)
     await expect(setup.getByRole('link', { name: /Release notes/ })).toHaveAttribute(

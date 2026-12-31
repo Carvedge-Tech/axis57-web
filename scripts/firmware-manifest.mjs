@@ -110,12 +110,13 @@ export function buildManifest(dir, options = {}) {
     if (actual !== expected) throw new Error(`checksum mismatch for ${name}`)
     // Keep all images flashable even when a board does not need an upgrade.
     const leftOnly = ['v0.4.1', 'v0.4.2', 'v0.4.3', 'v0.4.4', 'v0.4.5'].includes(version)
+    const leftDiagnostics = ['v0.5.0', 'v0.5.1'].includes(version)
     const unchanged =
       (leftOnly && metadata.target !== 'left') ||
-      (['v0.4.6', 'v0.5.0'].includes(version) && metadata.target === 'right')
+      ((version === 'v0.4.6' || leftDiagnostics) && metadata.target === 'right')
     const recommendation = unchanged
       ? { recommended: 'v0.4.0' }
-      : version === 'v0.5.0' && metadata.target === 'dongle'
+      : leftDiagnostics && metadata.target === 'dongle'
         ? { recommended: 'v0.4.6' }
         : {}
     files.push({ ...metadata, ...recommendation, name, size: data.length, sha256: actual })

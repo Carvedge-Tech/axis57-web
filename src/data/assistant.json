@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.3.1",
-    "file": "axis57-mic_0.3.1-1_amd64.deb",
+    "version": "0.3.2",
+    "file": "axis57-mic_0.3.2-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3580096,
-    "sha256": "0615cb5f925fddba15903e1632788c007755eb377c15d33b3cec479602477d53",
+    "size": 3575070,
+    "sha256": "22fc854f64d6bfb3b349198a3c9865e25d9c2c04fab3757aeb87945f51fc1d81",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "优化设置展开、收起和切页，导航保持原位。新增七天电池历史和可选的按键热力图、语音使用趋势，统计默认关闭。新功能需要左手固件 v0.5.0。"
+    "notes": "状态栏可分别打开诊断、电池管理与键盘预览。修复跨越屏幕中线收起时的跳动和层按钮闪动。蓝牙直连与左右手信号曲线需要左手固件 v0.5.1。"
   },
   "windows-x64": {
-    "version": "0.3.1",
+    "version": "0.3.2",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "优化设置展开、收起和切页，导航保持原位。新增七天电池历史和可选的按键热力图、语音使用趋势，统计默认关闭。新功能需要左手固件 v0.5.0。",
-    "sha256": "84d2131542c5f6b5761cb2affb259848aa857e0a34f42755e6467316249eac8b",
-    "size": 5324685
+    "notes": "状态栏可分别打开诊断、电池管理与键盘预览。修复跨越屏幕中线收起时的跳动和层按钮闪动。蓝牙直连与左右手信号曲线需要左手固件 v0.5.1。",
+    "sha256": "d024e7b11417ec0266c96d0fc60d56a9a494d29b4794c3fb3fa2e1753fad59b7",
+    "size": 5321861
   },
   "macos-universal": {
-    "version": "0.3.1",
+    "version": "0.3.2",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "优化设置展开、收起和切页，导航保持原位。新增七天电池历史和可选的按键热力图、语音使用趋势，统计默认关闭。新功能需要左手固件 v0.5.0。",
-    "sha256": "73346eaf32005af9233d6da68c80519321df293d5c5941fdad491d90bd3b24ed",
-    "size": 8262961
+    "notes": "状态栏可分别打开诊断、电池管理与键盘预览。修复跨越屏幕中线收起时的跳动和层按钮闪动。蓝牙直连与左右手信号曲线需要左手固件 v0.5.1。",
+    "sha256": "e95594731c8213b34185284a183346c5169e50dd3c24040713d8c715ac4eb419",
+    "size": 8261774
   }
 }

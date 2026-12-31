@@ -725,7 +725,7 @@
     "voiceKey": "A tecla de voz inteligente exige v0.4.2+ à esquerda. Clique no microfone da barra, ative a função, adicione um app e grave o atalho. Outros apps usam o atalho padrão.",
     "preview": "Versão de teste",
     "name": "Em Configurações do assistente → Geral, ative axis57 Bluetooth. Se estiver desativado ou indisponível, selecione {{device}}.",
-    "health": "Em Settings → Health, consulte o sinal dos últimos 3 minutos, os intervalos entre quadros de áudio e a última falha, ou exporte um relatório JSON. Atualize a metade esquerda e o receptor para v0.4.6. Para usar apenas Bluetooth, basta atualizar a metade esquerda.",
+    "health": "Clique na conexão (como BT1) ou abra Settings → Health para ver 3 minutos de sinal, intervalos de áudio e a última falha ou exportar um relatório JSON. Bluetooth e a conexão entre metades exigem v0.5.1 na esquerda. O receptor exige v0.4.6 ou mais recente. A bateria mostra a carga média. Clique no teclado para ver as teclas.",
     "usage": "Com o assistente v{{version}} e o firmware esquerdo v0.5.0, clique na bateria para ver sete dias de histórico e a autonomia estimada. Ative as estatísticas de entrada nas configurações para ver o mapa de teclas e o uso de voz. O computador ativo pode salvar os totais do teclado, sem texto ou gravações.",
     "layers": "A partir da versão esquerda v0.4.3, expanda a barra e segure FN, SYS ou ambas para ver L1, L2 ou L3. Você pode desativar a exibição automática em Settings → General. Clique para fixar a camada e clique de novo para soltar. Ao expandir o teclado, as camadas são pré-carregadas. A versão esquerda v0.4.5 distingue Bluetooth, receptor e slots vazios. O modo de passagem de cliques mantém o teclado aberto. Ajuste a opacidade em Geral."
   }

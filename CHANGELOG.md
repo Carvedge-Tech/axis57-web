@@ -1,5 +1,10 @@
 # AXIS-57 网页更新日志
 
+## v0.4.2
+
+- 更新 Windows、macOS 和 Linux 助手下载与更新清单至 [v0.3.2](https://github.com/Carvedge-Tech/axis57-web/releases/tag/mic-v0.3.2)。状态栏可分别打开连接诊断、电池管理和键盘预览，修复跨越屏幕中线后收起方向突变和层按钮闪动。
+- 固件 v0.5.1 修复蓝牙直连及左右手信号曲线缺失。从 v0.5.0 升级只需刷左手，右手 v0.4.0 和接收器 v0.4.6 可继续使用。
+
 ## v0.4.1
 
 - 更新三平台助手下载和更新清单至 [v0.3.1](https://github.com/Carvedge-Tech/axis57-web/releases/tag/mic-v0.3.1)。优化设置展开和切换，固定导航位置，减少重复渲染。
