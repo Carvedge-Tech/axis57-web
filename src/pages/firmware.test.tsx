@@ -143,7 +143,9 @@ describe('Firmware page', () => {
     await serve()
     const { store } = await open(false)
     expect(await screen.findByTestId('fw-file-axis57-left-v0.3.0.uf2')).toBeInTheDocument()
-    expect(screen.getByText(/Connect the keyboard to see/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Connect the device to update via USB.*grant access in the browser/),
+    ).toBeInTheDocument()
     expect(firmwareUpdater(store).getSnapshot().open).toBe(false)
   })
 

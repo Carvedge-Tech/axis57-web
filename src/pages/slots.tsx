@@ -91,7 +91,7 @@ export function SlotsPage() {
           {t('slots.wired')}
         </p>
       )}
-      <div className="bg-card ring-foreground/10 divide-border/70 divide-y rounded-2xl ring-1">
+      <div className="@container bg-card divide-border divide-y rounded-xl border">
         {m.slots.map((s, i) => {
           const Icon = TYPE_ICON[s.type as keyof typeof TYPE_ICON] ?? CircleSlash
           const canBt = (m.bt_mask & (1 << i)) !== 0
@@ -105,21 +105,21 @@ export function SlotsPage() {
           return (
             <div
               key={i}
-              className="flex flex-col gap-3 px-5 py-4 xl:flex-row xl:items-center xl:gap-4"
+              className="grid grid-cols-1 items-center gap-x-3 gap-y-2.5 px-4 py-3 @min-[485px]:grid-cols-2 @min-[790px]:flex"
               data-testid={`slot-${i + 1}`}
               data-active={active || undefined}
             >
-              <div className="flex min-w-0 flex-1 items-center gap-3">
+              <div className="flex min-w-0 flex-1 items-center gap-3 @min-[485px]:col-span-2">
                 <span
                   className={cn(
-                    'flex size-9 shrink-0 items-center justify-center rounded-lg border',
-                    active ? 'border-foreground bg-foreground text-background' : 'text-muted-foreground',
+                    'flex size-8 shrink-0 items-center justify-center rounded-lg border',
+                    active ? 'border-sys/25 bg-sys/10 text-sys' : 'text-muted-foreground',
                   )}
                 >
                   <Icon className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-medium">
+                  <div className="flex items-center gap-2 text-sm font-medium">
                     {t('slots.slot', { n: i + 1 })}
                     {active && (
                       <span className="bg-ok/15 text-ok rounded px-1.5 py-0.5 text-[11px] font-medium">
@@ -130,22 +130,19 @@ export function SlotsPage() {
                   <div className="text-muted-foreground text-xs">
                     <kbd className="font-mono">#2 + {SLOT_KEYS[i]}</kbd>
                     {s.type !== SlotType.EMPTY && (
-                      <>
-                        {' · '}
-                        <span data-testid={`slot-${i + 1}-link`}>
-                          <span
-                            className={cn(
-                              'mr-1 inline-block size-1.5 rounded-full align-middle',
-                              s.link === Link.UP
-                                ? 'bg-ok'
-                                : s.link === Link.OFFLINE
-                                  ? 'bg-warn'
-                                  : 'bg-muted-foreground/40',
-                            )}
-                          />
-                          {t(`slots.link.${s.link}`, { defaultValue: '–' })}
-                        </span>
-                      </>
+                      <span data-testid={`slot-${i + 1}-link`}>
+                        <span
+                          className={cn(
+                            'mr-1.5 ml-2.5 inline-block size-1.5 rounded-full align-middle',
+                            s.link === Link.UP
+                              ? 'bg-ok'
+                              : s.link === Link.OFFLINE
+                                ? 'bg-warn'
+                                : 'bg-muted-foreground/40',
+                          )}
+                        />
+                        {t(`slots.link.${s.link}`, { defaultValue: '–' })}
+                      </span>
                     )}
                     {s.type === SlotType.DONGLE && (
                       <>
@@ -158,6 +155,7 @@ export function SlotsPage() {
               </div>
               {s.type === SlotType.DONGLE && (
                 <Button
+                  className="@min-[485px]:col-span-2 @min-[485px]:justify-self-start"
                   variant="outline"
                   size="sm"
                   onClick={() => setPairSlot(i)}
@@ -169,6 +167,7 @@ export function SlotsPage() {
               )}
               {s.type !== SlotType.EMPTY && s.mac <= MacState.PC && (
                 <Segmented
+                  className="w-full @min-[790px]:w-auto [&_button]:flex-1 [&_button]:justify-center [&_button]:text-[13px] [&_button]:whitespace-nowrap"
                   label={t('slots.mac', { n: i + 1 })}
                   value={s.mac <= MacState.PC ? s.mac : null}
                   onChange={(x) => void setMac(i, x).catch(fail)}
@@ -187,7 +186,7 @@ export function SlotsPage() {
                 value={s.type}
                 onChange={(x) => change(i, s, x)}
                 options={items}
-                className="max-w-full [&_button]:px-2"
+                className="w-full max-w-full @min-[790px]:w-auto [&_button]:flex-auto [&_button]:px-2 [&_button]:text-[13px] [&_button]:whitespace-nowrap"
               />
             </div>
           )

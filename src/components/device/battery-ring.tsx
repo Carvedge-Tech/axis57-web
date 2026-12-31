@@ -24,13 +24,13 @@ export function BatteryRing({
   return (
     <div className="relative" style={{ width: size, height: size }} role="img" aria-label={label}>
       <svg viewBox="0 0 100 100" className="size-full -rotate-90">
-        <circle cx="50" cy="50" r={r} className="stroke-muted fill-none" strokeWidth="7" />
+        <circle cx="50" cy="50" r={r} className="stroke-muted fill-none" strokeWidth="5" />
         <motion.circle
           cx="50"
           cy="50"
           r={r}
           className={cn('fill-none stroke-current', batteryTone(pct))}
-          strokeWidth="7"
+          strokeWidth="5"
           strokeLinecap="round"
           strokeDasharray={c}
           initial={{ strokeDashoffset: still ? c * (1 - frac) : c }}
@@ -39,9 +39,9 @@ export function BatteryRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-heading text-2xl font-semibold tabular-nums tracking-tight">
+        <span className="font-heading text-xl font-semibold tabular-nums tracking-tight">
           {pct === null ? '–' : pct}
-          {pct !== null && <span className="text-muted-foreground ml-0.5 text-sm font-medium">%</span>}
+          {pct !== null && <span className="text-muted-foreground ml-0.5 text-xs font-medium">%</span>}
         </span>
         {charging && (
           <motion.span

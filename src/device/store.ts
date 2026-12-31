@@ -22,7 +22,26 @@ import { HID_FILTERS, WebHidTransport, isConfigDevice, type Transport } from './
 
 export type ConnState = 'idle' | 'connecting' | 'connected' | 'reconnecting'
 
+export interface UsbIdentity {
+  target: number
+  setId: number
+  version: string
+}
+
+// GET_LOCAL uses factory roles (left, right, dongle), not protocol target numbers.
+function roleTarget(role: number | null | undefined) {
+  if (role === Via.LEFT) return Target.LEFT
+  if (role === Via.RIGHT) return Target.RIGHT
+  if (role === Via.DONGLE) return Target.DONGLE
+  return null
+}
+
+export function usbTarget(s: DeviceState) {
+  return s.local?.target ?? roleTarget(s.status?.via)
+}
+
 export interface DeviceState {
+  local: UsbIdentity | null
   conn: ConnState
   demo: boolean
   name: string | null
@@ -34,6 +53,7 @@ export interface DeviceState {
 }
 
 const INITIAL: DeviceState = {
+  local: null,
   conn: 'idle',
   demo: false,
   name: null,
@@ -53,12 +73,20 @@ const KEYS_IDLE: KeyState = { down: new Set(), layers: 1 }
 const POLL_MS = 2000
 /** "axis57 2.4G": the BLE dongle. */
 const DONGLE_PID = 0x5704
+const WIRED_PID = 0x5702
+const USB_RETRY_MS = [300, 700, 1500]
 
 export class DeviceStore {
   private state: DeviceState = INITIAL
   private listeners = new Set<() => void>()
   private client: DeviceClient | null = null
   private hidDevice: HIDDevice | null = null
+  private readonly unplugged = new WeakSet<DeviceClient>()
+  private watchingUsb = false
+  private scanRevision = 0
+  private scanTimer: ReturnType<typeof setTimeout> | null = null
+  private picking = false
+  private update: { pid: number; target: number; setId: number } | null = null
   private dongleSlot: number | null = null
   private missed = 0
   private polling: DeviceClient | null = null
@@ -160,23 +188,135 @@ export class DeviceStore {
 
   // ---- connecting ------------------------------------------------------------------
 
-  /** Ask the user to pick the dongle (needs a user gesture). */
+  /** A physical WebHID removal is distinct from a missed status or a host switch. */
+  wasUnplugged(client: DeviceClient) {
+    return this.unplugged.has(client)
+  }
+
+  /** Recover a missing HID disconnect event without treating a failed enumeration as removal. */
+  async checkUsbRemoval(client: DeviceClient) {
+    const device = this.hidDevice
+    if (this.hid && device && this.client === client) {
+      const devices = await this.hid.getDevices().catch(() => null)
+      if (devices && !devices.includes(device) && this.client === client) this.onHidDisconnect(device)
+    }
+    return this.wasUnplugged(client)
+  }
+
+  /** Keep the updater on the selected USB board until its dialog closes. */
+  pinUsb(target: number) {
+    if (!this.hidDevice) return
+    this.cancelScan()
+    const pin = { pid: this.hidDevice.productId, target, setId: this.state.local?.setId ?? 0 }
+    this.update = pin
+    return () => {
+      if (this.update !== pin) return
+      this.update = null
+      this.cancelScan()
+      if (this.watchingUsb && !this.client) this.scheduleScan()
+    }
+  }
+
+  /** Only the firmware screen may prefer a wired half to an open receiver. */
+  watchFirmwareUsb() {
+    this.watchingUsb = true
+    this.scheduleScan(0)
+    return () => {
+      this.watchingUsb = false
+      if (!this.update) this.cancelScan()
+    }
+  }
+
+  private cancelScan() {
+    this.scanRevision++
+    if (this.scanTimer) clearTimeout(this.scanTimer)
+    this.scanTimer = null
+  }
+
+  // Allow time for USB enumeration and for the firmware's HID service to start.
+  private scheduleScan(delay = 300, arrival?: HIDDevice) {
+    const hid = this.hid
+    if (!hid || this.state.demo || this.picking) return
+    this.cancelScan()
+    const id = this.scanRevision
+    const run = async (attempt: number) => {
+      const current = () => id === this.scanRevision && !this.picking && !this.state.demo
+      const retry = () => {
+        if (current() && attempt < USB_RETRY_MS.length)
+          this.scanTimer = setTimeout(() => void run(attempt + 1), USB_RETRY_MS[attempt])
+      }
+      if (!current()) return
+      const all = await hid.getDevices().catch(() => null)
+      if (!all) return retry()
+      if (!current()) return
+      if (this.state.conn === 'connecting') return retry()
+      const devices = all.filter(isConfigDevice)
+      const wired = devices.filter((d) => d.productId === WIRED_PID)
+      const pin = this.update
+      let next: HIDDevice | undefined
+      if (pin) {
+        if (this.client) return
+        const matches = devices.filter((d) => d.productId === pin.pid)
+        next = matches.find((d) => d === arrival) ?? (matches.length === 1 ? matches[0] : undefined)
+      } else if (
+        this.watchingUsb &&
+        wired.length === 1 &&
+        (this.state.error !== 'SWITCHED' || arrival === wired[0])
+      ) {
+        next = wired[0]
+      } else if (!this.client && this.state.error !== 'SWITCHED') {
+        if (devices.length === 1) next = devices[0]
+        else if (!this.watchingUsb && arrival && devices.includes(arrival)) next = arrival
+      }
+      if (arrival && !devices.includes(arrival) && attempt < USB_RETRY_MS.length) return retry()
+      if (!next || next === this.hidDevice) return
+      if (this.client) {
+        if (!this.watchingUsb || this.hidDevice?.productId === WIRED_PID) return
+        await this.drop('connecting')
+        if (!current()) {
+          if (!this.client && this.getSnapshot().conn === 'connecting') this.set({ conn: 'idle' })
+          return
+        }
+      }
+      try {
+        await this.open(next)
+      } catch {
+        retry()
+      }
+    }
+    this.scanTimer = setTimeout(() => void run(0), delay)
+  }
+
+  /** Always leave the current board connected if the picker is cancelled. */
   async connect() {
     if (!this.hid) throw new Error('WebHID not available')
-    this.set({ error: null })
-    const picked = await this.hid.requestDevice({ filters: HID_FILTERS })
-    const dev = picked.find(isConfigDevice)
-    if (!dev) return // dialog cancelled
-    if (this.client) await this.disconnect()
-    await this.open(dev)
+    if (this.picking || this.update || this.state.conn === 'connecting') return
+    this.cancelScan()
+    this.picking = true
+    try {
+      const picked = await this.hid.requestDevice({ filters: HID_FILTERS })
+      const dev = picked.find(isConfigDevice)
+      if (!dev) return
+      if (this.client) await this.disconnect()
+      await this.open(dev)
+    } finally {
+      this.picking = false
+    }
   }
 
   /** Re-open a device the user granted before (page load, re-plug, after reboot). */
   async autoConnect() {
     if (this.client || !this.hid || this.state.conn === 'connected' || this.state.conn === 'connecting')
       return
-    const devs = (await this.hid.getDevices()).filter(isConfigDevice)
-    if (!this.client && this.getSnapshot().conn !== 'connecting' && devs.length === 1)
+    const devs = (await this.hid.getDevices().catch(() => [])).filter(isConfigDevice)
+    if (
+      !this.client &&
+      !this.picking &&
+      !this.watchingUsb &&
+      !this.update &&
+      this.getSnapshot().conn !== 'connecting' &&
+      devs.length === 1
+    )
       await this.open(devs[0]).catch(() => {})
   }
 
@@ -205,7 +345,7 @@ export class DeviceStore {
   }
 
   async disconnect() {
-    this.hidDevice = null
+    this.cancelScan()
     await this.drop('idle')
     this.mock = null
   }
@@ -213,13 +353,17 @@ export class DeviceStore {
   private async open(dev: HIDDevice) {
     this.set({ conn: 'connecting', error: null })
     const t = new WebHidTransport(dev)
+    this.hidDevice = dev
     try {
       await t.open()
-      this.hidDevice = dev
+      if (this.hidDevice !== dev) return await t.close()
       await this.attach(t, false)
     } catch (e) {
-      await t.close()
-      this.set({ conn: 'idle', error: e instanceof Error ? e.message : String(e) })
+      if (this.hidDevice === dev) {
+        this.hidDevice = null
+        await t.close()
+        this.set({ conn: 'idle', error: e instanceof Error ? e.message : String(e) })
+      }
       throw e
     }
   }
@@ -246,11 +390,31 @@ export class DeviceStore {
     this.client = c
     this.unsubEvents = c.onEvent((e) => this.onDeviceEvent(e))
     try {
-      const dongle = await c.request('GET_INFO', { target: Target.DONGLE })
+      // Unlike GET_INFO, this is answered by the actual USB board before BLE relay.
+      // Older releases do not implement it and still identify themselves via GET_STATUS.
+      const pid = this.hidDevice?.productId
+      const identity =
+        pid === WIRED_PID || pid === DONGLE_PID
+          ? await c.request('GET_LOCAL', {}, { timeoutMs: 750, retries: 0 }).catch(() => null)
+          : null
+      if (c !== this.client) return
+      const target = roleTarget(identity?.role)
+      const local =
+        identity && target !== null ? { target, setId: identity.setId, version: identity.version } : null
+      const dongle =
+        local && local.target !== Target.DONGLE
+          ? null
+          : await c.request('GET_INFO', { target: Target.DONGLE })
       const status = await this.initialStatus(c)
       if (c !== this.client) return
+      const pin = this.update
+      const actual = local?.target ?? roleTarget(status.via)
+      if (pin && ((actual !== null && actual !== pin.target) || (pin.setId && pin.setId !== local?.setId))) {
+        await this.drop('reconnecting')
+        return
+      }
       if (this.leftDongle(status)) return
-      this.set({ info: [dongle, null, null], status })
+      this.set({ local, status, info: [dongle, null, null] })
       await Promise.all([this.refreshInfo(Target.LEFT), this.refreshInfo(Target.RIGHT)])
     } catch (e) {
       if (c !== this.client) return
@@ -272,6 +436,7 @@ export class DeviceStore {
   }
 
   private async drop(conn: ConnState) {
+    this.hidDevice = null
     if (this.poll) clearInterval(this.poll)
     this.poll = null
     this.polling = null
@@ -287,21 +452,18 @@ export class DeviceStore {
     await c?.close()
   }
 
-  private async onHidConnect(dev: HIDDevice) {
-    if (!isConfigDevice(dev)) return
-    if (this.state.conn === 'idle' || this.state.conn === 'reconnecting') {
-      // the browser needs a moment before the re-enumerated device opens
-      await new Promise((r) => setTimeout(r, 300))
-      if (this.client || this.getSnapshot().conn === 'connecting') return
-      await this.open(dev).catch(() => {})
-    }
+  private onHidConnect(dev: HIDDevice) {
+    if (!isConfigDevice(dev) || this.state.demo) return
+    if (this.update && (dev.productId !== this.update.pid || this.client)) return
+    if (this.watchingUsb || !this.client) this.scheduleScan(300, dev)
   }
 
   private onHidDisconnect(dev: HIDDevice) {
     if (dev === this.hidDevice) {
-      this.hidDevice = null
+      if (this.client) this.unplugged.add(this.client)
       void this.drop('reconnecting')
     }
+    if (this.watchingUsb && !this.update && isConfigDevice(dev)) this.scheduleScan()
   }
 
   // ---- a second device: the dongle being bound --------------------------------------
@@ -413,7 +575,10 @@ export class DeviceStore {
       switched = this.dongleSlot !== slot
     }
     if (!switched) return false
-    void this.disconnect()
+    // Inserting the left cable can deactivate the receiver while its HID
+    // arrival is still settling. Keep that scan, but never reopen the receiver.
+    if (this.watchingUsb && !this.state.demo && !this.update) void this.drop('idle')
+    else void this.disconnect()
     this.set({ error: 'SWITCHED' })
     return true
   }

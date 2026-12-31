@@ -16,16 +16,17 @@ export function ConnectionPill() {
         : t(`connection.${conn}`)
   return (
     <div
+      role="status"
       data-testid="connection-pill"
       data-state={conn}
-      className="text-muted-foreground flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
+      className="text-muted-foreground flex items-center gap-2 px-1 py-1 text-[13px]"
     >
       <span
         className={cn(
-          'size-2 rounded-full',
+          'size-[7px] rounded-full',
           conn === 'connected' && (demo ? 'bg-warn' : 'bg-ok'),
           (conn === 'connecting' || conn === 'reconnecting') && 'bg-warn animate-pulse',
-          conn === 'idle' && 'bg-muted-foreground/40',
+          conn === 'idle' && 'bg-muted-foreground/65',
         )}
       />
       {label}

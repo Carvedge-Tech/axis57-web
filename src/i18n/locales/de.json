@@ -1,7 +1,11 @@
 {
   "app": {
     "name": "AXIS-57",
-    "tagline": "Tastatur-Konfigurator"
+    "tagline": "Tastatur-Konfigurator",
+    "keyboard": "Tastatur",
+    "tools": "Werkzeuge",
+    "help": "Hilfe",
+    "menu": "Seitenleiste umschalten"
   },
   "nav": {
     "diagnostics": "Diagnose",
@@ -70,14 +74,15 @@
     "switched": "Tastaturkanal gewechselt. Diese Seite wurde getrennt.",
     "retrying": "Konfigurationsverbindung unterbrochen. Neuer Versuch…",
     "title": "Verbinde deine AXIS-57",
-    "body": "Verbinde eine Tastaturhälfte per USB-Kabel oder den 2.4G-Dongle mit diesem Computer, klicke dann auf die Schaltfläche und wähle „axis57 Wired“ oder „axis57 2.4G“.",
-    "hintMode": "Über Bluetooth erreicht die Seite die Tastatur nicht: nutze ein USB-Kabel oder den 2.4G-Dongle. Die Einstellungen erreichen so beide Hälften.",
-    "hintLinux": "Unter Linux zuerst eine udev-Regel anlegen, damit der Browser das Gerät öffnen darf.",
-    "linuxRule": "udev-Regel anzeigen",
+    "body": "Stecke den 2.4G-Empfänger ein oder verbinde eine Hälfte per USB-Datenkabel.",
+    "hintMode": "Wähle „axis57 Wired“ für USB oder „axis57 2.4G“ für den Empfänger. Beides konfiguriert beide Hälften. Per Bluetooth ist keine Webkonfiguration möglich.",
+    "hintLinux": "Füge vor der ersten Verbindung diese udev-Regel hinzu und stecke das Gerät erneut ein.",
+    "linuxRule": "Linux-Berechtigungen",
     "demo": "Demo ausprobieren",
     "demoHint": "Keine Tastatur zur Hand? Erkunde alle Seiten mit einer simulierten.",
     "failed": "Die Tastatur ließ sich nicht öffnen: {{message}}",
-    "reconnecting": "Die Tastatur startet neu oder wurde getrennt. Sie verbindet sich von selbst wieder, sobald sie zurück ist."
+    "reconnecting": "Die Tastatur startet neu oder wurde getrennt. Sie verbindet sich von selbst wieder, sobald sie zurück ist.",
+    "help": "Verbindungshilfe"
   },
   "unsupported": {
     "title": "Dieser Browser kann nicht mit der Tastatur sprechen",
@@ -110,7 +115,7 @@
   },
   "overview": {
     "title": "Übersicht",
-    "description": "Akkus, Verbindungen und Firmware beider Hälften und des 2.4G-Dongles.",
+    "description": "Akkustand, Verbindungen und Firmwareversionen prüfen.",
     "target": {
       "0": "2.4G-Dongle",
       "1": "Linke Hälfte",
@@ -170,11 +175,12 @@
     },
     "dongleSlot": "2.4G · Platz {{n}}",
     "currentChannel": "Aktueller Kanal",
-    "macModeShort": "Mac-Modus"
+    "macModeShort": "Mac-Modus",
+    "standby": "Bereit"
   },
   "settings": {
     "title": "Einstellungen",
-    "description": "Auf der Tastatur gespeichert. Beide Hälften erhalten sie automatisch.",
+    "description": "Die Tastatur speichert Einstellungen und synchronisiert beide Hälften automatisch.",
     "resetAll": "Auf Standard zurücksetzen",
     "resetOne": "Standard",
     "resetTitle": "Alle Einstellungen zurücksetzen?",
@@ -420,11 +426,11 @@
     "description": "Prüfe die Versionen deiner Platinen und aktualisiere sie.",
     "history": "Frühere Versionen",
     "yours": "Verbundenes Gerät",
-    "usbOnly": "Hier lässt sich nur das Gerät aktualisieren, das per USB an diesem Computer hängt. Für eine andere Platine (die andere Hälfte oder den Dongle) deren USB-Kabel hier einstecken und mit ihr verbinden.",
+    "usbOnly": "Eine einzelne autorisierte USB-Hälfte hat Vorrang. Fehlt das Gerät, wähle es manuell aus. Beide Hälften heißen „axis57 Wired“.",
     "latest": "Aktuell: {{version}} ({{date}})",
     "noBundle": "Dieser Seite liegt keine Firmware bei",
     "noBundleHint": "Diese Kopie des Konfigurators wurde ohne Firmware-Dateien gebaut. Lade sie aus den Firmware-Releases.",
-    "connectFirst": "Verbinde die Tastatur, um die Firmware deiner Boards zu sehen. Unten kannst du trotzdem Firmware installieren.",
+    "connectFirst": "Schließe das Gerät per USB an. Klicke beim ersten Mal auf Verbinden und erlaube dem Browser den Zugriff.",
     "notReported": "nicht gemeldet",
     "state": {
       "current": "aktuell",
@@ -474,9 +480,9 @@
     "restart": "Im Bootloader neu starten",
     "alreadyInBoot": "Ist schon im Bootloader",
     "manualTitle": "Von Hand",
-    "manualDongle": "Halte #1 + #2 und halte die Taste 0 zwei Sekunden.",
+    "dongleRecovery": "Falls das Laufwerk NICENANO fehlt, verbinde dich mit „axis57 2.4G“ und starte das Update über den Dongle oben auf der Firmware-Seite.",
     "manualHalf": "Halte #1 + #2 und halte die äußerste Taste der Reihe 1 (links Esc, rechts `) zwei Sekunden.",
-    "copyIntro": "Auf diesem Computer ist jetzt ein Laufwerk namens NICENANO. Kopiere die Firmware darauf.",
+    "copyIntro": "Warte auf das Laufwerk NICENANO. Stelle sicher, dass nur das gewünschte Gerät im Bootloader ist. Wähle dann das Laufwerk zum Kopieren der Firmware.",
     "pickDrive": "Laufwerk NICENANO wählen",
     "pickHint": "Wähle im Ordnerdialog das Laufwerk selbst: „NICENANO“ unter Geräte (Windows: Dieser PC; macOS: Orte; Linux: meist /media/<du>/NICENANO). Es darf immer nur eine Platine im Bootloader sein.",
     "byHand": "Oder selbst kopieren",
@@ -500,8 +506,10 @@
       "notUf2": "Dieser Ordner ist nicht das Bootloader-Laufwerk. Wähle das Laufwerk namens NICENANO.",
       "pick": "Das Laufwerk ließ sich nicht öffnen. Kopiere die Datei stattdessen von Hand.",
       "readOnly": "Der Browser darf auf dieses Laufwerk nicht schreiben. Kopiere die Datei stattdessen von Hand.",
-      "write": "Kopieren fehlgeschlagen. Prüfe, ob die Platine noch im Bootloader ist, und versuche es erneut, oder kopiere die Datei von Hand."
-    }
+      "write": "Kopieren fehlgeschlagen. Prüfe, ob die Platine noch im Bootloader ist, und versuche es erneut, oder kopiere die Datei von Hand.",
+      "noAck": "Keine Bestätigung des Neustarts. Wenn NICENANO sichtbar ist, fahre fort. Versuche es sonst erneut."
+    },
+    "switchUsb": "USB-Gerät wählen"
   },
   "about": {
     "title": "Info",

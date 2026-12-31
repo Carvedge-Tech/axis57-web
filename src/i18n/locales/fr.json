@@ -1,7 +1,11 @@
 {
   "app": {
     "name": "AXIS-57",
-    "tagline": "Configurateur de clavier"
+    "tagline": "Configurateur de clavier",
+    "keyboard": "Clavier",
+    "tools": "Outils",
+    "help": "Aide",
+    "menu": "Afficher ou masquer le panneau"
   },
   "nav": {
     "diagnostics": "Diagnostic",
@@ -70,14 +74,15 @@
     "switched": "Le clavier a changé de canal. Cette page est déconnectée.",
     "retrying": "Connexion de configuration interrompue. Nouvelle tentative…",
     "title": "Connectez votre AXIS-57",
-    "body": "Branchez une moitié du clavier (câble USB) ou le dongle 2.4G sur cet ordinateur, cliquez sur le bouton et choisissez « axis57 Wired » ou « axis57 2.4G ».",
-    "hintMode": "En Bluetooth, la page ne peut pas joindre le clavier : utilisez un câble USB ou le dongle 2.4G. Les réglages atteignent les deux moitiés dans les deux cas.",
-    "hintLinux": "Sous Linux, ajoutez d’abord une règle udev pour que le navigateur puisse ouvrir l’appareil.",
-    "linuxRule": "Afficher la règle udev",
+    "body": "Branchez le récepteur 2.4G ou reliez un côté du clavier avec un câble de données USB.",
+    "hintMode": "Choisissez « axis57 Wired » pour le câble ou « axis57 2.4G » pour le récepteur. Les deux méthodes configurent les deux côtés. Le Bluetooth ne permet pas la configuration web.",
+    "hintLinux": "Avant la première connexion, ajoutez cette règle udev et rebranchez le périphérique.",
+    "linuxRule": "Autorisations Linux",
     "demo": "Essayer la démo",
     "demoHint": "Pas de clavier sous la main ? Parcourez toutes les pages avec un clavier simulé.",
     "failed": "Impossible d’ouvrir le clavier : {{message}}",
-    "reconnecting": "Le clavier redémarre ou a été débranché. Il se reconnecte tout seul à son retour."
+    "reconnecting": "Le clavier redémarre ou a été débranché. Il se reconnecte tout seul à son retour.",
+    "help": "Aide à la connexion"
   },
   "unsupported": {
     "title": "Ce navigateur ne peut pas communiquer avec le clavier",
@@ -110,7 +115,7 @@
   },
   "overview": {
     "title": "Aperçu",
-    "description": "Batteries, liaisons et firmware des deux moitiés et du dongle 2.4G.",
+    "description": "Vérifiez les batteries, les connexions et les versions du firmware.",
     "target": {
       "0": "Dongle 2.4G",
       "1": "Moitié gauche",
@@ -170,11 +175,12 @@
     },
     "dongleSlot": "2.4G · Emplacement {{n}}",
     "currentChannel": "Canal actuel",
-    "macModeShort": "Mode Mac"
+    "macModeShort": "Mode Mac",
+    "standby": "En attente"
   },
   "settings": {
     "title": "Réglages",
-    "description": "Enregistrés sur le clavier. Les deux moitiés les reçoivent automatiquement.",
+    "description": "Les réglages sont enregistrés sur le clavier et synchronisés entre les deux côtés.",
     "resetAll": "Rétablir les valeurs par défaut",
     "resetOne": "Valeur par défaut",
     "resetTitle": "Réinitialiser tous les réglages ?",
@@ -425,11 +431,11 @@
     "description": "Vérifiez les versions de vos cartes et mettez-les à jour.",
     "history": "Versions précédentes",
     "yours": "Appareil connecté",
-    "usbOnly": "Seul l’appareil branché en USB sur cet ordinateur peut être mis à jour ici. Pour une autre carte (l’autre moitié ou le dongle), branchez son câble USB sur cet ordinateur et connectez-vous à elle.",
+    "usbOnly": "Une seule moitié USB autorisée est prioritaire. Si le périphérique manque, sélectionnez-le manuellement. Les deux moitiés apparaissent sous « axis57 Wired ».",
     "latest": "Dernière : {{version}} ({{date}})",
     "noBundle": "Aucun firmware joint à ce site",
     "noBundleHint": "Cette copie du configurateur a été construite sans fichiers de firmware. Récupérez-les dans les versions publiées du firmware.",
-    "connectFirst": "Connectez le clavier pour voir le firmware de vos cartes. Vous pouvez quand même installer un firmware ci-dessous.",
+    "connectFirst": "Branchez le périphérique à mettre à jour en USB. La première fois, cliquez sur le bouton de connexion et autorisez l’accès dans le navigateur.",
     "notReported": "non communiquée",
     "state": {
       "current": "à jour",
@@ -479,9 +485,9 @@
     "restart": "Redémarrer en bootloader",
     "alreadyInBoot": "Déjà en bootloader",
     "manualTitle": "À la main",
-    "manualDongle": "Maintenez #1 + #2 sur le clavier et maintenez la touche 0 pendant 2 secondes.",
+    "dongleRecovery": "Si le lecteur NICENANO n’apparaît pas, connectez-vous à « axis57 2.4G » et lancez la mise à jour depuis le récepteur en haut de la page Firmware.",
     "manualHalf": "Maintenez #1 + #2 et maintenez la touche la plus extérieure de la rangée 1 (Esc à gauche, ` à droite) pendant 2 secondes.",
-    "copyIntro": "Un lecteur nommé NICENANO est maintenant présent sur cet ordinateur. Copiez-y le firmware.",
+    "copyIntro": "Attendez le lecteur NICENANO. Vérifiez que seul le périphérique à mettre à jour est en mode bootloader, puis sélectionnez le lecteur pour copier le firmware.",
     "pickDrive": "Choisir le lecteur NICENANO",
     "pickHint": "Dans la fenêtre de choix de dossier, sélectionnez le lecteur lui-même : « NICENANO » dans les périphériques (Windows : Ce PC ; macOS : Emplacements ; Linux : souvent /media/<vous>/NICENANO). Une seule carte à la fois peut être en bootloader.",
     "byHand": "Ou copiez-le vous-même",
@@ -505,8 +511,10 @@
       "notUf2": "Ce dossier n’est pas le lecteur du bootloader. Choisissez le lecteur nommé NICENANO.",
       "pick": "Impossible d’ouvrir le lecteur. Copiez plutôt le fichier à la main.",
       "readOnly": "Le navigateur ne peut pas écrire sur ce lecteur. Copiez plutôt le fichier à la main.",
-      "write": "La copie a échoué. Vérifiez que la carte est toujours en bootloader et réessayez, ou copiez le fichier à la main."
-    }
+      "write": "La copie a échoué. Vérifiez que la carte est toujours en bootloader et réessayez, ou copiez le fichier à la main.",
+      "noAck": "Redémarrage non confirmé. Si le lecteur NICENANO apparaît, continuez. Sinon, réessayez."
+    },
+    "switchUsb": "Choisir le périphérique USB"
   },
   "about": {
     "title": "À propos",

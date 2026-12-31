@@ -484,9 +484,9 @@ export function KeymapPage() {
                 data-testid={`layer-${l.key}`}
                 onClick={() => setLayer(l.id)}
                 className={cn(
-                  'relative flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors',
+                  'relative flex items-center gap-2 rounded-md border px-3 py-1.5 text-[13px] font-medium transition-colors',
                   shownLayer === l.id
-                    ? 'border-foreground bg-foreground text-background'
+                    ? 'border-sys/30 bg-sys/10 text-sys'
                     : 'hover:bg-muted text-muted-foreground',
                   tester.on &&
                     tester.layers & (1 << l.id) &&
@@ -561,7 +561,7 @@ export function KeymapPage() {
             onChange={(b: Binding) => editor.edit(shownLayer, geom.pos, b)}
           />
         ) : (
-          <div className="text-muted-foreground flex items-center justify-center gap-2 rounded-2xl border border-dashed py-10 text-sm">
+          <div className="text-muted-foreground flex items-center justify-center gap-2 rounded-2xl border border-dashed py-6 text-sm">
             <MousePointerClick className="size-4" />
             {t('keymap.selectHint')}
           </div>

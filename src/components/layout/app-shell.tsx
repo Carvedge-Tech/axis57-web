@@ -1,7 +1,7 @@
-import { Menu } from 'lucide-react'
+import { Menu, PanelLeft, ChevronRight, Keyboard } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { useDeviceState } from '@/device/context'
@@ -33,81 +33,125 @@ function SaveNotice() {
   )
 }
 
-function Brand() {
+function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation()
   return (
-    <div className="flex items-center gap-2.5 px-2">
-      <Logo />
-      <div className="leading-tight">
-        <div className="font-heading text-[15px] font-semibold tracking-tight">{t('app.name')}</div>
-        <div className="text-muted-foreground text-xs">{t('app.tagline')}</div>
-      </div>
-    </div>
-  )
-}
-
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
-  const { t } = useTranslation()
-  return (
-    <nav className="flex flex-col gap-0.5" aria-label="Main">
-      {NAV.map(({ path, key, icon: Icon }) => (
-        <NavLink
-          key={path}
-          to={path}
-          end={path === '/'}
-          onClick={onNavigate}
-          data-testid={`nav-${key}`}
-          className={({ isActive }) =>
-            cn(
-              'group text-muted-foreground hover:text-foreground hover:bg-muted/70 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-              isActive && 'bg-muted text-foreground',
-            )
-          }
-        >
-          <Icon className="size-4 shrink-0 opacity-80 group-[.active]:opacity-100" />
-          {t(`nav.${key}`)}
-        </NavLink>
-      ))}
-    </nav>
+    <>
+      <NavLink
+        to="/"
+        aria-label={t('app.tagline')}
+        onClick={onNavigate}
+        className="flex h-[54px] shrink-0 items-center gap-2.5 px-3"
+      >
+        <Logo className="size-6" />
+        <span className="text-[17px] font-semibold tracking-[-0.04em]">Carvedge</span>
+      </NavLink>
+      <nav className="flex flex-1 flex-col gap-6 overflow-y-auto pt-5 pb-3" aria-label={t('app.tagline')}>
+        {(['keyboard', 'tools', 'help'] as const).map((group) => (
+          <div key={group} className={cn('space-y-0.5', group === 'help' && 'mt-auto')}>
+            <div className="text-muted-foreground mb-2 px-3 text-xs font-medium">{t('app.' + group)}</div>
+            {NAV.filter((item) => item.group === group).map(({ path, key, icon: Icon }) => (
+              <NavLink
+                key={path}
+                to={path}
+                end={path === '/'}
+                onClick={onNavigate}
+                data-testid={`nav-${key}`}
+                className={({ isActive }) =>
+                  cn(
+                    'group flex min-h-[35px] items-center gap-2.5 rounded-md px-3 py-1.5 text-[13.5px] font-medium transition-colors',
+                    isActive
+                      ? 'bg-sidebar-accent text-foreground'
+                      : 'text-sidebar-foreground hover:text-foreground hover:bg-accent/70',
+                  )
+                }
+              >
+                <Icon className="text-muted-foreground group-aria-[current=page]:text-sys size-4 shrink-0" />
+                {t(`nav.${key}`)}
+                {key === 'about' && (
+                  <span
+                    aria-hidden="true"
+                    className="text-muted-foreground ml-auto text-xs font-normal tabular-nums"
+                  >
+                    v{__APP_VERSION__}
+                  </span>
+                )}
+              </NavLink>
+            ))}
+          </div>
+        ))}
+      </nav>
+    </>
   )
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState(false)
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const active = NAV.find(({ path }) => path === pathname)
 
   return (
-    <div className="bg-background flex min-h-svh">
-      <aside className="bg-sidebar/60 border-sidebar-border sticky top-0 hidden h-svh w-60 shrink-0 flex-col gap-6 border-r px-3 py-5 md:flex">
-        <Brand />
-        <NavList />
+    <div className="bg-sidebar flex min-h-svh">
+      <aside
+        id="sidebar"
+        className={cn(
+          'sticky top-0 hidden h-svh w-[214px] shrink-0 flex-col px-3 lg:w-[224px]',
+          !collapsed && 'md:flex',
+        )}
+      >
+        <Navigation />
       </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="bg-background/80 sticky top-0 z-20 flex h-14 items-center gap-2 border-b px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:px-6">
+      <div
+        className={cn(
+          'bg-background min-w-0 flex-1',
+          !collapsed && 'md:border-sidebar-border md:rounded-tl-xl md:border-t md:border-l md:mt-1.5',
+        )}
+      >
+        <header className="bg-background sticky top-0 z-20 flex h-12 items-center gap-1.5 border-b px-3 md:rounded-tl-xl md:px-5">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Menu" />}
+              render={<Button variant="ghost" size="icon" className="md:hidden" aria-label={t('app.menu')} />}
             >
-              <Menu className="size-5" />
+              <Menu />
             </SheetTrigger>
-            <SheetContent side="left" className="w-64 gap-6 px-3 py-5">
+            <SheetContent side="left" className="bg-sidebar w-64 gap-0 px-3">
               <SheetTitle className="sr-only">{t('app.name')}</SheetTitle>
-              <Brand />
-              <NavList onNavigate={() => setOpen(false)} />
+              <Navigation onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Sheet>
-          <div className="md:hidden">
-            <Logo className="size-6" />
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="text-muted-foreground hidden md:inline-flex aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:bg-muted"
+            aria-label={t('app.menu')}
+            aria-controls="sidebar"
+            aria-expanded={!collapsed}
+            onClick={() => setCollapsed(!collapsed)}
+          >
+            <PanelLeft className="size-4" />
+          </Button>
+          <div className="flex min-w-0 flex-1 items-center gap-2 text-[13px] font-medium">
+            <div className="bg-border mx-2 hidden h-4 w-px md:block" />
+            <Keyboard className="text-muted-foreground hidden size-4 sm:block" />
+            <span className="shrink-0 tracking-tight">{t('app.name')}</span>
+            {active && (
+              <>
+                <ChevronRight className="text-muted-foreground/60 hidden size-3.5 sm:block" />
+                <span className="text-muted-foreground hidden truncate font-normal sm:block">
+                  {t('nav.' + active.key)}
+                </span>
+              </>
+            )}
           </div>
-          <div className="flex-1" />
           <ConnectionPill />
+          <div className="bg-border mx-1 h-4 w-px sm:mx-2" />
           <LanguageMenu />
           <ThemeMenu />
         </header>
-
         <SaveNotice />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 lg:px-9 lg:py-9">{children}</main>
       </div>
     </div>
   )

@@ -85,6 +85,11 @@ export function UpdateDialog({ bundled, files }: { bundled: FwFile | null; files
   const who = t(`overview.target.${st.target}`)
   const half = st.target !== Target.DONGLE
 
+  const errorMessage =
+    !half && (st.error === 'bootloader' || st.error === 'stillThere')
+      ? t('firmware.dongleRecovery')
+      : st.error && t(`firmware.errors.${st.error}`, { who })
+
   const body = () => {
     switch (st.step) {
       case 'choose':
@@ -172,11 +177,14 @@ export function UpdateDialog({ bundled, files }: { bundled: FwFile | null; files
               </div>
             )}
             <p className="text-sm leading-relaxed">{t(half ? 'firmware.bootHalf' : 'firmware.bootDongle')}</p>
-            {st.error && <Note tone="error">{t(`firmware.errors.${st.error}`, { who })}</Note>}
-            <div className="text-muted-foreground bg-muted/30 rounded-xl p-4 text-xs leading-relaxed">
-              <div className="text-foreground mb-1 font-medium">{t('firmware.manualTitle')}</div>
-              {t(half ? 'firmware.manualHalf' : 'firmware.manualDongle')}
-            </div>
+            {errorMessage && <Note tone={st.error === 'noAck' ? undefined : 'error'}>{errorMessage}</Note>}
+            {half && (
+              <div className="text-muted-foreground bg-muted/30 rounded-xl p-4 text-xs leading-relaxed">
+                <div className="text-foreground mb-1 font-medium">{t('firmware.manualTitle')}</div>
+                {t('firmware.manualHalf')}
+              </div>
+            )}
+            {!half && !st.connected && !st.error && <Note>{t('firmware.dongleRecovery')}</Note>}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Button variant="ghost" onClick={() => up.back()}>
                 {t('firmware.back')}
@@ -215,7 +223,7 @@ export function UpdateDialog({ bundled, files }: { bundled: FwFile | null; files
               </Button>
             )}
             <p className="text-muted-foreground text-xs leading-relaxed">{t('firmware.pickHint')}</p>
-            {st.error && <Note tone="error">{t(`firmware.errors.${st.error}`, { who })}</Note>}
+            {errorMessage && <Note tone="error">{errorMessage}</Note>}
             <div className="rounded-xl border p-4">
               <div className="text-sm font-medium">{t('firmware.byHand')}</div>
               <p className="text-muted-foreground mt-1 text-xs leading-relaxed">{t('firmware.byHandHint')}</p>

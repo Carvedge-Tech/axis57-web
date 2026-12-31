@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Info, Plug, RefreshCw, Sparkles, Terminal } from 'lucide-react'
+import { ArrowRight, ChevronDown, CircleHelp, Plug, RefreshCw, Terminal } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KeyboardArt } from '@/components/device/keyboard-art'
@@ -18,7 +18,7 @@ export function ConnectPage() {
   const { t } = useTranslation()
   const store = useDeviceStore()
   const { conn, error } = useDeviceState()
-  const [showRule, setShowRule] = useState(false)
+  const [help, setHelp] = useState<'connection' | 'linux' | null>(null)
   const reason = error?.match(/^([A-Z_]+): ([A-Z_]+)$/)
   const detail = reason
     ? t('errors.' + reason[2], { defaultValue: error ?? '' }) + ' (' + reason[1] + ')'
@@ -27,37 +27,42 @@ export function ConnectPage() {
   const onConnect = () => void store.connect().catch(() => {})
 
   return (
-    <div className="flex min-h-[70svh] items-center justify-center" data-testid="connect-page">
+    <div className="flex min-h-[calc(100svh-132px)] items-center justify-center" data-testid="connect-page">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE }}
-        className="w-full max-w-lg text-center"
+        className="w-full max-w-3xl text-center"
       >
         <KeyboardArt connecting={busy} className="mx-auto w-full max-w-md" />
-        <h1 className="font-heading mt-8 mb-3 text-3xl font-semibold tracking-tight">{t('connect.title')}</h1>
-        <p className="text-muted-foreground mx-auto mb-8 max-w-md leading-relaxed">{t('connect.body')}</p>
-        <div className="flex flex-col items-center gap-3">
+        <h1 className="font-heading mt-6 mb-3 text-[28px] leading-tight font-semibold tracking-[-0.035em] sm:text-[34px]">
+          {t('connect.title')}
+        </h1>
+        <p className="text-muted-foreground mx-auto mb-6 max-w-[490px] text-[15px] leading-relaxed text-balance">
+          {t('connect.body')}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <Button
             size="lg"
             onClick={onConnect}
             disabled={busy}
             data-testid="connect-button"
-            className="h-11 px-6"
+            className="h-10 gap-2 px-5"
           >
             <Plug className="size-4" />
             {busy ? t('connection.connecting') : t('connection.connect')}
           </Button>
           <Button
-            variant="ghost"
-            size="sm"
-            className="text-muted-foreground"
+            variant="outline"
+            size="lg"
+            disabled={busy}
+            className="h-10 gap-2 px-5"
             onClick={() => void store.connectDemo()}
             data-testid="demo-button"
             title={t('connect.demoHint')}
           >
-            <Sparkles className="size-3.5" />
             {t('connect.demo')}
+            <ArrowRight className="size-3.5" />
           </Button>
         </div>
         {conn === 'reconnecting' && (
@@ -81,28 +86,49 @@ export function ConnectPage() {
           )
         )}
 
-        <div className="text-muted-foreground mx-auto mt-10 flex max-w-md flex-col gap-3 text-left text-sm">
-          <p className="flex gap-2.5">
-            <Info className="mt-0.5 size-4 shrink-0" />
-            {t('connect.hintMode')}
-          </p>
+        <div className="text-muted-foreground mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px]">
+          <button
+            type="button"
+            aria-expanded={help === 'connection'}
+            aria-controls="connect-help"
+            className="group hover:text-foreground flex cursor-pointer items-center gap-1.5 py-1.5"
+            onClick={() => setHelp(help === 'connection' ? null : 'connection')}
+          >
+            <CircleHelp className="size-3.5" />
+            {t('connect.help')}
+            <ChevronDown className="size-3 transition-transform group-aria-expanded:rotate-180" />
+          </button>
           {isLinux() && (
-            <div className="flex gap-2.5">
-              <Terminal className="mt-0.5 size-4 shrink-0" />
-              <div className="min-w-0 flex-1">
-                {t('connect.hintLinux')}{' '}
-                <button
-                  className="text-foreground underline underline-offset-4"
-                  onClick={() => setShowRule((v) => !v)}
-                >
-                  {t('connect.linuxRule')}
-                </button>
-                {showRule && (
-                  <pre className="bg-muted mt-2 overflow-x-auto rounded-lg p-3 font-mono text-xs">
-                    {`# /etc/udev/rules.d/70-axis57.rules\n${UDEV_RULE}`}
-                  </pre>
-                )}
-              </div>
+            <button
+              type="button"
+              aria-expanded={help === 'linux'}
+              aria-controls="linux-help"
+              className="group hover:text-foreground flex cursor-pointer items-center gap-1.5 py-1.5"
+              onClick={() => setHelp(help === 'linux' ? null : 'linux')}
+            >
+              <Terminal className="size-3.5" />
+              {t('connect.linuxRule')}
+              <ChevronDown className="size-3 transition-transform group-aria-expanded:rotate-180" />
+            </button>
+          )}
+        </div>
+        <div className="text-muted-foreground mx-auto max-w-lg text-left text-[13px] leading-relaxed">
+          <div
+            id="connect-help"
+            hidden={help !== 'connection'}
+            className="bg-card mt-3 rounded-xl border p-4"
+          >
+            {t('connect.hintMode')}
+          </div>
+          {isLinux() && (
+            <div id="linux-help" hidden={help !== 'linux'} className="bg-card mt-3 rounded-xl border p-4">
+              {t('connect.hintLinux')}
+              <pre
+                tabIndex={0}
+                className="bg-muted text-foreground mt-2 overflow-x-auto rounded-md p-3 font-mono text-xs"
+              >
+                {`# /etc/udev/rules.d/70-axis57.rules\n${UDEV_RULE}`}
+              </pre>
             </div>
           )}
         </div>

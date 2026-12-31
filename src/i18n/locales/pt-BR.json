@@ -1,7 +1,11 @@
 {
   "app": {
     "name": "AXIS-57",
-    "tagline": "Configurador do teclado"
+    "tagline": "Configurador do teclado",
+    "keyboard": "Teclado",
+    "tools": "Ferramentas",
+    "help": "Ajuda",
+    "menu": "Alternar barra lateral"
   },
   "nav": {
     "diagnostics": "Diagnóstico",
@@ -70,14 +74,15 @@
     "switched": "O teclado mudou de canal. Esta página foi desconectada.",
     "retrying": "Conexão de configuração interrompida. Tentando novamente…",
     "title": "Conecte seu AXIS-57",
-    "body": "Conecte uma metade do teclado (cabo USB) ou o dongle 2.4G a este computador, clique no botão e escolha “axis57 Wired” ou “axis57 2.4G”.",
-    "hintMode": "Pelo Bluetooth a página não alcança o teclado: use um cabo USB ou o dongle 2.4G. As configurações chegam às duas metades de qualquer forma.",
-    "hintLinux": "No Linux, adicione primeiro uma regra udev para que o navegador possa abrir o dispositivo.",
-    "linuxRule": "Mostrar regra udev",
+    "body": "Conecte o receptor 2.4G ou uma das metades com um cabo de dados USB.",
+    "hintMode": "Escolha “axis57 Wired” para USB ou “axis57 2.4G” para o receptor. As duas opções configuram ambas as metades. A configuração web não funciona via Bluetooth.",
+    "hintLinux": "Antes da primeira conexão, adicione esta regra udev e reconecte o dispositivo.",
+    "linuxRule": "Permissões do Linux",
     "demo": "Experimentar a demonstração",
     "demoHint": "Sem o teclado por perto? Explore todas as páginas com um teclado simulado.",
     "failed": "Não foi possível abrir o teclado: {{message}}",
-    "reconnecting": "O teclado está reiniciando ou foi desconectado. Ele se reconecta sozinho quando voltar."
+    "reconnecting": "O teclado está reiniciando ou foi desconectado. Ele se reconecta sozinho quando voltar.",
+    "help": "Ajuda de conexão"
   },
   "unsupported": {
     "title": "Este navegador não consegue se comunicar com o teclado",
@@ -110,7 +115,7 @@
   },
   "overview": {
     "title": "Visão geral",
-    "description": "Baterias, conexões e firmware das duas metades e do dongle 2.4G.",
+    "description": "Confira as baterias, as conexões e as versões do firmware.",
     "target": {
       "0": "Dongle 2.4G",
       "1": "Metade esquerda",
@@ -170,11 +175,12 @@
     },
     "dongleSlot": "2.4G · Slot {{n}}",
     "currentChannel": "Canal atual",
-    "macModeShort": "Modo Mac"
+    "macModeShort": "Modo Mac",
+    "standby": "Em espera"
   },
   "settings": {
     "title": "Configurações",
-    "description": "Salvas no teclado. As duas metades recebem automaticamente.",
+    "description": "Os ajustes são salvos no teclado e sincronizados entre as duas metades.",
     "resetAll": "Restaurar padrões",
     "resetOne": "Restaurar padrão",
     "resetTitle": "Restaurar todas as configurações?",
@@ -425,11 +431,11 @@
     "description": "Verifique as versões das suas placas e atualize-as.",
     "history": "Versões anteriores",
     "yours": "Dispositivo conectado",
-    "usbOnly": "Só o dispositivo ligado por USB a este computador pode ser atualizado aqui. Para atualizar outra placa (a outra metade ou o dongle), ligue o cabo USB dela a este computador e conecte-se a ela.",
+    "usbOnly": "Se houver apenas uma metade USB autorizada, ela terá prioridade. Se o dispositivo não aparecer, selecione-o manualmente. Ambas as metades aparecem como “axis57 Wired”.",
     "latest": "Mais recente: {{version}} ({{date}})",
     "noBundle": "Nenhum firmware incluído neste site",
     "noBundleHint": "Esta cópia do configurador foi gerada sem arquivos de firmware. Baixe-os nas versões publicadas do firmware.",
-    "connectFirst": "Conecte o teclado para ver o firmware de cada placa. Você ainda pode instalar firmware abaixo.",
+    "connectFirst": "Conecte o dispositivo por USB. Na primeira vez, clique no botão de conexão e permita o acesso no navegador.",
     "notReported": "não informada",
     "state": {
       "current": "atualizado",
@@ -479,9 +485,9 @@
     "restart": "Reiniciar no bootloader",
     "alreadyInBoot": "Já está no bootloader",
     "manualTitle": "Manualmente",
-    "manualDongle": "Segure #1 + #2 no teclado e segure a tecla 0 por 2 segundos.",
+    "dongleRecovery": "Se a unidade NICENANO não aparecer, conecte-se a “axis57 2.4G” e inicie a atualização pelo receptor no topo da página Firmware.",
     "manualHalf": "Segure #1 + #2 e segure a tecla mais externa da linha 1 (Esc na esquerda, ` na direita) por 2 segundos.",
-    "copyIntro": "Agora há uma unidade chamada NICENANO neste computador. Copie o firmware para ela.",
+    "copyIntro": "Aguarde a unidade NICENANO. Verifique se apenas o dispositivo a atualizar está no bootloader e selecione a unidade para copiar o firmware.",
     "pickDrive": "Escolher a unidade NICENANO",
     "pickHint": "Na janela de pastas, selecione a própria unidade: “NICENANO” em Dispositivos (Windows: Este Computador; macOS: Locais; Linux: geralmente /media/<você>/NICENANO). Só pode haver uma placa no bootloader por vez.",
     "byHand": "Ou copie você mesmo",
@@ -505,8 +511,10 @@
       "notUf2": "Essa pasta não é a unidade do bootloader. Escolha a unidade chamada NICENANO.",
       "pick": "Não foi possível abrir a unidade. Copie o arquivo manualmente.",
       "readOnly": "O navegador não pode gravar nessa unidade. Copie o arquivo manualmente.",
-      "write": "A cópia falhou. Confira se a placa ainda está no bootloader e tente de novo, ou copie o arquivo manualmente."
-    }
+      "write": "A cópia falhou. Confira se a placa ainda está no bootloader e tente de novo, ou copie o arquivo manualmente.",
+      "noAck": "Reinicialização não confirmada. Se a unidade NICENANO aparecer, continue. Caso contrário, tente novamente."
+    },
+    "switchUsb": "Escolher dispositivo USB"
   },
   "about": {
     "title": "Sobre",

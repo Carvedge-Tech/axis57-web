@@ -7,26 +7,17 @@ import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useDeviceState, useDeviceStore } from '@/device/context'
+import { usbTarget } from '@/device/store'
 import { imageFor, loadManifest, type FwFile, type FwManifest } from '@/firmware/manifest'
 import { useFirmwareUpdater } from '@/firmware/updater'
 import { updateState, type UpdateState } from '@/firmware/version'
 import { hardwareName } from '@/lib/format'
-import { Hw, Link, Target, Via } from '@/protocol/constants'
+import { Hw, Link, Target } from '@/protocol/constants'
 import { cn } from '@/lib/utils'
 
 const PUBLIC_RELEASE_URL = 'https://github.com/Carvedge-Tech/axis57-web/releases/tag/firmware-latest'
 
-/** The board on this computer's USB, by the status' via field; null: firmware before it
- * (all boards are listed then). Only that one can be updated here: its bootloader drive
- * appears on this computer.
- */
-function usbTarget(via: number | null | undefined): number | null {
-  if (via === Via.LEFT) return Target.LEFT
-  if (via === Via.RIGHT) return Target.RIGHT
-  if (via === Via.DONGLE) return Target.DONGLE
-  return null
-}
-
+const BOARD_TARGET = { dongle: Target.DONGLE, left: Target.LEFT, right: Target.RIGHT } as const
 /** Hardware of a board when it did not report it (old firmware): the axis57 boards. */
 const DEFAULT_HW = [Hw.DONGLE, Hw.LEFT, Hw.RIGHT]
 
@@ -53,23 +44,26 @@ export function FirmwarePage() {
   const { t, i18n } = useTranslation()
   const lang = i18n.language.startsWith('zh') ? 'zh' : 'en'
   const store = useDeviceStore()
-  const { conn, info, status } = useDeviceState()
+  const device = useDeviceState()
+  const { conn, info, status, local, demo } = device
+  useEffect(() => store.watchFirmwareUsb(), [store])
   const manifest = useManifest()
   const [up, updater] = useFirmwareUpdater()
   const connected = conn === 'connected'
-  const onUsb = connected ? usbTarget(status?.via) : null
+  const onUsb = connected ? usbTarget(device) : null
   const targets = onUsb === null ? [Target.DONGLE, Target.LEFT, Target.RIGHT] : [onUsb]
 
   const row = (target: number) => {
     const i = info[target]
-    const reported = !!i?.present
-    const hw = reported && i.hw ? i.hw : DEFAULT_HW[target]
+    const version = (local?.target === target && local.version) || (i?.present ? i.version : null)
+    const reported = version !== null
+    const hw = i?.present && i.hw ? i.hw : DEFAULT_HW[target]
     const image = imageFor(manifest ?? null, hw)
     const online =
       target === onUsb ||
       (onUsb === null && (target === Target.DONGLE ? connected : status?.half[target - 1].link === Link.UP))
     const state: UpdateState = reported
-      ? updateState(i.version, manifest?.version, image?.recommended)
+      ? updateState(version, manifest?.version, image?.recommended)
       : 'unknown'
     const b = BADGE[state]
     const Icon = b.icon
@@ -91,12 +85,14 @@ export function FirmwarePage() {
               </Badge>
             )}
           </div>
-          <div className="text-muted-foreground mt-0.5 text-xs">{hardwareName(hw) ?? ''}</div>
+          <div className="text-muted-foreground mt-0.5 text-xs">
+            {hw === Hw.DONGLE ? t('app.name') : hardwareName(hw)}
+          </div>
         </div>
         <div className="flex items-center gap-2 text-sm sm:w-56">
           <Icon className={cn('size-4 shrink-0', b.cls)} />
           <span className="tabular-nums" data-testid={`fw-version-${target}`}>
-            {connected ? (reported ? i.version || '–' : t('firmware.notReported')) : '–'}
+            {connected ? (reported ? version || '–' : t('firmware.notReported')) : '–'}
           </span>
           <span className="text-muted-foreground text-xs" data-testid={`fw-state-${target}`}>
             {connected ? t(`firmware.state.${reported ? state : 'old'}`, { version: manifest?.version }) : ''}
@@ -110,9 +106,9 @@ export function FirmwarePage() {
           onClick={() =>
             updater.begin(target, {
               connected: true,
-              fromVersion: reported ? i.version : null,
+              fromVersion: version,
               image: image ?? undefined,
-              hw: reported ? i.hw : undefined,
+              hw,
             })
           }
         >
@@ -177,9 +173,26 @@ export function FirmwarePage() {
                 {targets.map(row)}
               </div>
               {onUsb !== null && (
-                <p className="text-muted-foreground mt-2 text-xs leading-relaxed" data-testid="fw-usb-only">
-                  {t('firmware.usbOnly')}
-                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <p
+                    className="text-muted-foreground flex-1 text-xs leading-relaxed"
+                    data-testid="fw-usb-only"
+                  >
+                    {t('firmware.usbOnly')}
+                  </p>
+                  {!demo && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      data-testid="fw-switch-usb"
+                      disabled={up.open}
+                      onClick={() => void store.connect().catch(() => {})}
+                    >
+                      <Plug />
+                      {t('firmware.switchUsb')}
+                    </Button>
+                  )}
+                </div>
               )}
             </>
           ) : (
@@ -188,8 +201,13 @@ export function FirmwarePage() {
               <p className="text-muted-foreground flex-1 text-sm leading-relaxed">
                 {t('firmware.connectFirst')}
               </p>
-              <Button variant="outline" size="sm" onClick={() => void store.connect().catch(() => {})}>
-                {t('connection.connect')}
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={conn === 'connecting' || up.open}
+                onClick={() => void store.connect().catch(() => {})}
+              >
+                {t(conn === 'connecting' ? 'connection.connecting' : 'connection.connect')}
               </Button>
             </div>
           )}
@@ -228,7 +246,7 @@ export function FirmwarePage() {
                     <div className="min-w-0 flex-[1_1_20rem]">
                       <div className="truncate text-sm font-medium">{f.name}</div>
                       <div className="text-muted-foreground text-xs">
-                        {hardwareName(f.hw)} · {Math.round(f.size / 1024)} KB
+                        {t(`overview.target.${BOARD_TARGET[tg]}`)} · {Math.round(f.size / 1024)} KB
                       </div>
                       <div className="text-muted-foreground mt-1 text-[10px] leading-relaxed">
                         <span>{t('firmware.sha256')}:</span>{' '}
@@ -257,7 +275,7 @@ export function FirmwarePage() {
                       size="sm"
                       disabled={updater.busy}
                       onClick={() =>
-                        updater.begin(['dongle', 'left', 'right'].indexOf(f.target), {
+                        updater.begin(BOARD_TARGET[f.target], {
                           connected: false,
                           fromVersion: null,
                           image: f,

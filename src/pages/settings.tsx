@@ -295,7 +295,7 @@ function LedPreviewScope({ values, children }: { values: SettingValues; children
   )
   return (
     <div
-      className="space-y-10"
+      className="space-y-7"
       style={
         { '--pin-color': color, '--pin-level': pinLevel(values[Setting.LED_MAX_PCT]) } as React.CSSProperties
       }

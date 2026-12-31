@@ -36,3 +36,30 @@ test('navigates between pages', async ({ page }) => {
   // not connected: every device page asks to connect first
   await expect(page.getByTestId('connect-page')).toBeVisible()
 })
+
+test('connection help exposes both device names and can be closed', async ({ page }) => {
+  await page.goto('./')
+  const help = page.getByRole('button', { name: 'Connection help' })
+  await expect(help).toHaveAttribute('aria-expanded', 'false')
+  await help.click()
+  const instructions = page.locator('#connect-help')
+  await expect(instructions).toBeVisible()
+  await expect(instructions).toContainText('axis57 Wired')
+  await expect(instructions).toContainText('axis57 2.4G')
+  await expect(instructions).toContainText('Bluetooth')
+  await help.click()
+  await expect(instructions).toBeHidden()
+})
+
+test('collapsing navigation preserves the demo and current page', async ({ page }) => {
+  await page.goto('./?demo')
+  const menu = page.getByRole('button', { name: 'Toggle sidebar' })
+  await expect(page.getByTestId('overview')).toBeVisible()
+  await menu.click()
+  await expect(page.getByTestId('nav-slots')).toBeHidden()
+  await page.getByTestId('dongles').getByRole('link').click()
+  await expect(page.getByTestId('slot-1')).toBeVisible()
+  await menu.click()
+  await expect(page.getByTestId('nav-slots')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByTestId('connection-pill')).toHaveText(/Demo/)
+})

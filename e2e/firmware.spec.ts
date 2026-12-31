@@ -63,6 +63,7 @@ test('firmware: update the board on USB (the dongle) in the demo', async ({ page
   await page.getByTestId('fw-update-0').click()
   await expect(page.getByTestId('fw-use-bundled')).toContainText('v0.3.0')
   await page.getByTestId('fw-next').click()
+  await expect(page.getByRole('dialog')).not.toContainText('#1 + #2')
   await page.getByTestId('fw-boot').click()
   await page.getByTestId('fw-pick-drive').click()
   await expect(page.getByTestId('fw-done')).toHaveAttribute('data-result', 'ok', { timeout: 8000 })
@@ -83,4 +84,25 @@ test('rejects a right-half file in the left-half installer', async ({ page }) =>
     .setInputFiles({ name: 'axis57-right-v0.3.0.uf2', mimeType: 'application/octet-stream', buffer: uf2(16) })
   await expect(page.getByRole('alert')).toContainText('Left half')
   await expect(next).toBeDisabled()
+})
+
+test('manual installation only shows the boot shortcut for a keyboard half', async ({ page }) => {
+  for (const target of ['dongle', 'left', 'right']) {
+    await page.goto('./?demo#/firmware')
+    await page
+      .getByTestId(`fw-file-axis57-${target}-v0.3.0.uf2`)
+      .getByRole('button', { name: /Install/ })
+      .click()
+    await page.getByTestId('fw-next').click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.getByTestId('fw-skip-boot')).toBeVisible()
+    if (target === 'dongle') {
+      await expect(dialog).toContainText('axis57 2.4G')
+      await expect(dialog).not.toContainText('#1 + #2')
+    } else {
+      await expect(dialog).toContainText('#1 + #2')
+    }
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  }
 })

@@ -21,18 +21,18 @@ export function SettingsSection({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: EASE, delay: index * 0.04 }}
-      className="grid grid-cols-1 gap-4 xl:grid-cols-[220px_minmax(0,1fr)] xl:gap-8"
+      className="grid grid-cols-1 gap-3 xl:grid-cols-[204px_minmax(0,1fr)] xl:gap-7"
     >
       <div className="pt-1">
         <h2 className="font-heading flex items-center gap-2 text-[15px] font-semibold">
           {icon && <span className="text-muted-foreground [&_svg]:size-4">{icon}</span>}
           {title}
         </h2>
-        {description && <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{description}</p>}
+        {description && (
+          <p className="text-muted-foreground mt-1.5 text-[13px] leading-relaxed">{description}</p>
+        )}
       </div>
-      <div className="bg-card ring-foreground/10 divide-border/70 divide-y rounded-2xl ring-1">
-        {children}
-      </div>
+      <div className="bg-card divide-border min-w-0 divide-y rounded-xl border">{children}</div>
     </motion.section>
   )
 }
@@ -53,7 +53,7 @@ export function SettingRow({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8',
+        'flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-5',
         className,
       )}
       data-testid={testId}
@@ -64,7 +64,7 @@ export function SettingRow({
           <div className="text-muted-foreground mt-0.5 text-[13px] leading-relaxed">{description}</div>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-3">{children}</div>
+      <div className="flex max-w-full flex-wrap items-center gap-2 xl:shrink-0">{children}</div>
     </div>
   )
 }

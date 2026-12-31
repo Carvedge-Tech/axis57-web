@@ -1,7 +1,11 @@
 {
   "app": {
     "name": "AXIS-57",
-    "tagline": "Keyboard configurator"
+    "tagline": "Keyboard configurator",
+    "keyboard": "Keyboard",
+    "tools": "Tools",
+    "help": "Help",
+    "menu": "Toggle sidebar"
   },
   "nav": {
     "diagnostics": "Diagnostics",
@@ -70,14 +74,15 @@
     "switched": "Keyboard switched to another channel. This page has disconnected.",
     "retrying": "Configuration link interrupted. Retrying automatically…",
     "title": "Connect your AXIS-57",
-    "body": "Plug a keyboard half (USB cable) or the 2.4G dongle into this computer, then click the button and choose “axis57 Wired” or “axis57 2.4G”.",
-    "hintMode": "Over Bluetooth the page can’t reach the keyboard: use a USB cable or the 2.4G dongle. Settings reach both halves either way.",
-    "hintLinux": "On Linux, add a udev rule first so the browser may open the device.",
-    "linuxRule": "Show udev rule",
+    "body": "Plug in the 2.4G receiver or connect either half with a USB data cable.",
+    "hintMode": "Choose “axis57 Wired” for USB or “axis57 2.4G” for the receiver. Either connection lets you configure both halves. Bluetooth alone does not support web configuration.",
+    "hintLinux": "Before connecting for the first time, add the following udev rule and reconnect the device.",
+    "linuxRule": "Linux permissions",
     "demo": "Try the demo",
     "demoHint": "No keyboard at hand? Explore every page with a simulated one.",
     "failed": "Could not open the keyboard: {{message}}",
-    "reconnecting": "The keyboard is restarting or was unplugged. It reconnects by itself when it is back."
+    "reconnecting": "The keyboard is restarting or was unplugged. It reconnects by itself when it is back.",
+    "help": "Connection help"
   },
   "unsupported": {
     "title": "This browser can’t talk to the keyboard",
@@ -110,7 +115,7 @@
   },
   "overview": {
     "title": "Overview",
-    "description": "Batteries, links and firmware of both halves and the 2.4G dongle.",
+    "description": "Check battery levels, connections and firmware versions.",
     "target": {
       "0": "2.4G dongle",
       "1": "Left half",
@@ -170,11 +175,12 @@
     },
     "dongleSlot": "2.4G · Slot {{n}}",
     "currentChannel": "Current channel",
-    "macModeShort": "Mac mode"
+    "macModeShort": "Mac mode",
+    "standby": "Standby"
   },
   "settings": {
     "title": "Settings",
-    "description": "Saved on the keyboard. Both halves get them automatically.",
+    "description": "Changes are saved on the keyboard and synced between both halves.",
     "resetAll": "Reset to defaults",
     "resetOne": "Reset to default",
     "resetTitle": "Reset all settings?",
@@ -420,11 +426,11 @@
     "description": "Check the versions on your boards and update them.",
     "history": "Previous releases",
     "yours": "Connected device",
-    "usbOnly": "Only the device on this computer’s USB can be updated here. To update another board (the other half or the dongle), plug its USB cable into this computer and connect to it.",
+    "usbOnly": "A single authorized wired half takes priority. If your device is missing, select it manually. Both halves appear as “axis57 Wired”.",
     "latest": "Latest: {{version}} ({{date}})",
     "noBundle": "No firmware attached to this site",
     "noBundleHint": "This copy of the configurator was built without firmware files. Get them from the firmware releases.",
-    "connectFirst": "Connect the keyboard to see which firmware your boards run. You can still install firmware below.",
+    "connectFirst": "Connect the device to update via USB. On first use, click Connect and grant access in the browser.",
     "notReported": "not reported",
     "state": {
       "current": "up to date",
@@ -474,9 +480,9 @@
     "restart": "Restart into bootloader",
     "alreadyInBoot": "It's in the bootloader already",
     "manualTitle": "By hand",
-    "manualDongle": "Hold #1 + #2 on the keyboard and hold the 0 key for 2 seconds.",
+    "dongleRecovery": "If the NICENANO drive is missing, connect to “axis57 2.4G” and start the update from the dongle listed at the top of the Firmware page.",
     "manualHalf": "Hold #1 + #2 and hold the outermost key of row 1 (Esc on the left, ` on the right) for 2 seconds.",
-    "copyIntro": "A drive named NICENANO is now on this computer. Copy the firmware onto it.",
+    "copyIntro": "Wait for the NICENANO drive. Make sure only the device you want to update is in bootloader mode, then select the drive to copy the firmware.",
     "pickDrive": "Choose the NICENANO drive",
     "pickHint": "In the folder dialog, select the drive itself: “NICENANO” under Devices (Windows: This PC; macOS: Locations; Linux: usually /media/<you>/NICENANO). Only one board may be in the bootloader at a time.",
     "byHand": "Or copy it yourself",
@@ -500,8 +506,10 @@
       "notUf2": "That folder is not the bootloader drive. Choose the drive named NICENANO.",
       "pick": "The drive could not be opened. Copy the file by hand instead.",
       "readOnly": "The browser may not write to that drive. Copy the file by hand instead.",
-      "write": "Copying failed. Check that the board is still in the bootloader and try again, or copy the file by hand."
-    }
+      "write": "Copying failed. Check that the board is still in the bootloader and try again, or copy the file by hand.",
+      "noAck": "No restart confirmation received. If you see the NICENANO drive, continue. Otherwise, try again."
+    },
+    "switchUsb": "Choose USB device"
   },
   "about": {
     "title": "About",

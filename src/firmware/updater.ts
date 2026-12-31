@@ -6,8 +6,8 @@
  */
 import { useSyncExternalStore } from 'react'
 import { useDeviceStore } from '@/device/context'
-import { DeviceError } from '@/device/client'
-import type { DeviceStore } from '@/device/store'
+import { DeviceError, type DeviceClient } from '@/device/client'
+import { usbTarget, type DeviceStore } from '@/device/store'
 import { Hw, Link, Target } from '@/protocol/constants'
 import { DriveError, memoryDrive, pickDrive, systemPicker, writeImage, type DirectoryPicker } from './drive'
 import { fetchImage, sha256Hex, TARGET_OF_ID, type FwFile } from './manifest'
@@ -63,9 +63,12 @@ const CLOSED: UpdateState = {
 export const VERIFY_TIMEOUT_MS = 60_000
 /** Waiting for the board to leave (enter its bootloader). */
 const LEAVE_TIMEOUT_MS = 8_000
+const DISCONNECT_GRACE_MS = 1200
 
 export class FirmwareUpdater {
   private revision = 0
+  private session: DeviceClient | null = null
+  private unpin: (() => void) | undefined
   private state: UpdateState = CLOSED
   private listeners = new Set<() => void>()
   private readonly store: DeviceStore
@@ -103,6 +106,9 @@ export class FirmwareUpdater {
   ) {
     this.revision++
     this.unwatch()
+    this.unpin?.()
+    this.session = opts.connected && this.store.getSnapshot().conn === 'connected' ? this.store.device : null
+    this.unpin = this.session ? this.store.pinUsb(target) : undefined
     this.set({
       ...CLOSED,
       open: true,
@@ -117,6 +123,9 @@ export class FirmwareUpdater {
   close() {
     this.revision++
     this.unwatch()
+    this.unpin?.()
+    this.unpin = undefined
+    this.session = null
     if (this.store.mock) this.store.mock.holdBootloader = false
     this.set(CLOSED)
   }
@@ -223,26 +232,55 @@ export class FirmwareUpdater {
 
   // ---- step 2: bootloader ------------------------------------------------------------
 
-  /** Ask the dongle to restart the board into its bootloader, then wait until it is gone. */
+  /** USB reset can win the race with the reply, especially on the right BLE relay. */
   async enterBootloader() {
-    const revision = this.revision
+    if (this.state.step !== 'bootloader' || this.state.loading || !this.state.connected) return
+    const revision = ++this.revision
     const { target } = this.state
-    this.set({ loading: true, error: null })
-    if (this.store.mock) this.store.mock.holdBootloader = target === Target.DONGLE
-    try {
-      await this.store.device.request('BOOTLOADER', { target })
-    } catch (e) {
-      if (revision !== this.revision) return
-      this.set({
-        loading: false,
-        error: e instanceof DeviceError && e.status === 'OFFLINE' ? 'offline' : 'bootloader',
-      })
+    const client = this.session
+    const state = this.store.getSnapshot()
+    const direct = usbTarget(state)
+    if (
+      !client ||
+      state.conn !== 'connected' ||
+      this.store.device !== client ||
+      (!state.demo && direct !== null && direct !== target)
+    ) {
+      this.set({ error: 'offline' })
       return
     }
+    this.set({ loading: true, error: null })
+    if (this.store.mock) this.store.mock.holdBootloader = target === Target.DONGLE
+    const physical = !state.demo && direct === target
+    let confirmed = true
+    try {
+      // Do not send a second reset if the first reply was lost.
+      await client.request('BOOTLOADER', { target }, { retries: 0 })
+    } catch (e) {
+      if (revision !== this.revision) return
+      if (e instanceof DeviceError && e.status !== 'TIMEOUT' && e.status !== 'CLOSED') {
+        this.set({ loading: false, error: e.status === 'OFFLINE' ? 'offline' : 'bootloader' })
+        return
+      }
+      confirmed = false
+    }
     if (revision !== this.revision) return
-    const gone = await this.waitFor(() => !this.boardOnline(), LEAVE_TIMEOUT_MS)
+
+    // A send error may precede the disconnect event. Only removal of the exact
+    // USB session counts here, never a radio dropout, host switch or UI close.
+    const gone = physical ? () => this.store.wasUnplugged(client) : () => !this.boardOnline()
+    let left =
+      (physical || confirmed) &&
+      (await this.waitFor(gone, confirmed ? LEAVE_TIMEOUT_MS : DISCONNECT_GRACE_MS))
     if (revision !== this.revision) return
-    this.set({ loading: false, step: 'copy', error: gone ? null : 'stillThere' })
+    if (physical && !left) left = await this.store.checkUsbRemoval(client)
+    if (revision !== this.revision) return
+    if (!confirmed && !left) {
+      this.set({ loading: false, error: 'noAck' })
+      return
+    }
+    // This only invites the user to pick the UF2 drive. Its ID is checked before writing.
+    this.set({ loading: false, step: 'copy', error: left ? null : 'stillThere' })
   }
 
   /** The user restarted it by hand (ADJ key). */
@@ -305,12 +343,16 @@ export class FirmwareUpdater {
   private boardOnline(): boolean {
     const s = this.store.getSnapshot()
     if (s.conn !== 'connected') return false
+    const direct = usbTarget(s)
+    if (!s.demo && direct !== null) return direct === this.state.target && this.store.device !== this.session
     if (this.state.target === Target.DONGLE) return true
     return s.status?.half[this.state.target - 1].link === Link.UP
   }
 
   private boardVersion(): string | null {
-    const info = this.store.getSnapshot().info[this.state.target]
+    const { local, info: boards } = this.store.getSnapshot()
+    if (local?.target === this.state.target && local.version) return local.version
+    const info = boards[this.state.target]
     return info?.present ? info.version : null
   }
 
