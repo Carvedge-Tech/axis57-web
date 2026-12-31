@@ -47,11 +47,14 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('firmware: update the board on USB (the dongle) in the demo', async ({ page }) => {
-  await page.goto('/?demo#/firmware')
+  await page.goto('./?demo#/firmware')
   await expect(page.getByTestId('fw-row-2')).toHaveCount(0)
   await expect(page.getByTestId('fw-state-0')).toHaveText('v0.3.0 available')
   const download = page.getByTestId('fw-download-axis57-left-v0.3.0.uf2')
-  await expect(download).toHaveAttribute('href', '/firmware/axis57-left-v0.3.0.uf2')
+  await expect(download).toHaveAttribute(
+    'href',
+    (process.env.BASE_URL ?? '/') + 'firmware/axis57-left-v0.3.0.uf2',
+  )
   await expect(page.getByTestId('fw-sha256-axis57-left-v0.3.0.uf2')).toHaveText(imageSha256)
   await expect(page.getByTestId('fw-release-page')).toHaveAttribute(
     'href',
@@ -68,7 +71,7 @@ test('firmware: update the board on USB (the dongle) in the demo', async ({ page
 })
 
 test('rejects a right-half file in the left-half installer', async ({ page }) => {
-  await page.goto('/?demo#/firmware')
+  await page.goto('./?demo#/firmware')
   await page
     .getByTestId('fw-file-axis57-left-v0.3.0.uf2')
     .getByRole('button', { name: /Install/ })

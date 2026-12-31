@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 test.use({ locale: 'zh-CN' })
 test('read, change policy, refresh and export the new snapshot', async ({ page }) => {
-  await page.goto('/?demo#/diagnostics')
+  await page.goto('./?demo#/diagnostics')
   await expect(page.getByText('-48 dBm')).toBeVisible()
   await page.getByTestId('nav-settings').click()
   const policy = page.getByTestId('radio-policy')

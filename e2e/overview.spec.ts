@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.use({ locale: 'en-US' })
 
 test('demo: connect, overview, identify, disconnect', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByTestId('demo-button').click()
   await expect(page.getByTestId('overview')).toBeVisible()
   await expect(page.getByTestId('connection-pill')).toHaveText(/Demo/)
@@ -22,7 +22,7 @@ test('demo: connect, overview, identify, disconnect', async ({ page }) => {
 })
 
 test('overview has no bootloader control', async ({ page }) => {
-  await page.goto('/?demo')
+  await page.goto('./?demo')
   await expect(page.getByTestId('overview')).toBeVisible()
   await expect(page.locator('[data-testid^="bootloader-"],[data-testid^="more-"]')).toHaveCount(0)
 })
@@ -42,7 +42,7 @@ const peakOpacity = (sel: string) =>
   })`
 
 test('identify sends a light across the half', async ({ page }) => {
-  await page.goto('/?demo')
+  await page.goto('./?demo')
   await expect(page.getByTestId('half-0')).toContainText('Connected')
   await page.getByTestId('identify-1').click()
   const peak = (await page.evaluate(
@@ -52,7 +52,7 @@ test('identify sends a light across the half', async ({ page }) => {
 })
 
 test('the connect page art sweeps', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.getByTestId('keyboard-art')).toBeVisible()
   const peak = (await page.evaluate(
     peakOpacity('[data-testid=keyboard-art] [data-testid=mic-slot]'),
@@ -61,7 +61,7 @@ test('the connect page art sweeps', async ({ page }) => {
 })
 
 test('demo: the overview shows the keys held live', async ({ page }) => {
-  await page.goto('/?demo')
+  await page.goto('./?demo')
   await expect(page.getByTestId('half-0')).toContainText('Connected')
   // A sits on the left half, home row
   const a = page.locator('[data-testid=half-art-L] [data-down]')
@@ -75,7 +75,7 @@ test('demo: the overview shows the keys held live', async ({ page }) => {
 test('connecting: the halves fly from the connect page into the cards and greet', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/')
+  await page.goto('./')
   const art = page.getByTestId('keyboard-art').getByTestId('half-art-L')
   await expect(art).toBeVisible()
   const from = (await art.boundingBox())!

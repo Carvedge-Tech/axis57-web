@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.use({ locale: 'en-US' })
 
 test('wireless slots: empty slot 9, put slot 6 on an FN key', async ({ page }) => {
-  await page.goto('/?demo#/slots')
+  await page.goto('./?demo#/slots')
   await expect(page.getByTestId('slot-10')).toBeVisible()
   await expect(page.getByTestId('slot-4-type')).toHaveText(/2\.4G dongle/)
 
@@ -28,7 +28,7 @@ test('wireless slots: empty slot 9, put slot 6 on an FN key', async ({ page }) =
 })
 
 test('wireless slots: pair a new dongle with slot 4', async ({ page }) => {
-  await page.goto('/?demo#/slots')
+  await page.goto('./?demo#/slots')
   await page.getByTestId('slot-4-pair').click()
   await page.getByTestId('pair-start').click()
   await expect(page.getByTestId('pair-result')).toHaveText(/Slot 4 now uses this dongle/, { timeout: 10000 })
@@ -37,7 +37,7 @@ test('wireless slots: pair a new dongle with slot 4', async ({ page }) => {
 })
 
 test('changing the dongle system keeps its row in place', async ({ page }) => {
-  await page.goto('/?demo#/slots')
+  await page.goto('./?demo#/slots')
   const slot = page.getByTestId('slot-4')
   const mac = slot.getByRole('radio', { name: 'Mac' })
   await expect(mac).toBeVisible()

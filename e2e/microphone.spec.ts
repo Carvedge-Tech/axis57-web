@@ -6,7 +6,7 @@ test.use({ locale: 'en-US' })
 const version = assistant['linux-amd64'].version
 
 test('mic test in the demo: level moves, record and play back', async ({ page }) => {
-  await page.goto('/?demo#/microphone')
+  await page.goto('./?demo#/microphone')
   await page.getByTestId('mic-start').click()
   await expect(page.getByTestId('level-view')).toHaveAttribute('data-active', 'true')
   await expect(page.getByTestId('mic-left')).toContainText('s left')
@@ -22,7 +22,7 @@ test('mic test in the demo: level moves, record and play back', async ({ page })
 })
 
 test('microphone software is accessible without HID pairing', async ({ page }) => {
-  await page.goto('/#/microphone')
+  await page.goto('./#/microphone')
   const setup = page.getByTestId('mic-setup')
   for (const [os, input, file] of [
     ['Windows', 'axis57 Bluetooth', 'axis57-mic-Setup.exe'],
@@ -82,7 +82,7 @@ test('a Mac without WebHID still gets the universal PKG by default', async ({ pa
       value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15',
     })
   })
-  await page.goto('/#/microphone')
+  await page.goto('./#/microphone')
   const unsupported = page.getByTestId('unsupported')
   await expect(unsupported).toContainText('download the desktop assistant')
   const setup = unsupported.getByTestId('mic-setup')

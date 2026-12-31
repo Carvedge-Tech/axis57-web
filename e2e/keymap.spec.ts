@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.use({ locale: 'en-US' })
 
 test('keymap: remap by capture, undo with Ctrl+Z, save', async ({ page }) => {
-  await page.goto('/?demo#/keymap')
+  await page.goto('./?demo#/keymap')
   await page.getByTestId('key-12').click()
   await expect(page.getByTestId('picker-current')).toHaveText('Caps Lock')
 
@@ -28,7 +28,7 @@ test('keymap: remap by capture, undo with Ctrl+Z, save', async ({ page }) => {
 })
 
 test('keymap: reset to default after confirmation', async ({ page }) => {
-  await page.goto('/?demo#/keymap')
+  await page.goto('./?demo#/keymap')
   await page.getByTestId('key-12').click()
   await page.getByTestId('tab-modifiers').click()
   await page.getByTestId('opt-k224').click()
@@ -42,7 +42,7 @@ test('keymap: reset to default after confirmation', async ({ page }) => {
 })
 
 test('key tester in the demo: the computer keyboard plays the axis57', async ({ page }) => {
-  await page.goto('/?demo#/keymap')
+  await page.goto('./?demo#/keymap')
   await page.getByTestId('key-tester').click()
   await expect(page.getByTestId('tester-bar')).toBeVisible()
   await page.keyboard.down('KeyQ')
@@ -53,7 +53,7 @@ test('key tester in the demo: the computer keyboard plays the axis57', async ({ 
 })
 
 test('two layouts keep separate changes', async ({ page }) => {
-  await page.goto('/?demo#/keymap')
+  await page.goto('./?demo#/keymap')
   const layouts = page.getByTestId('layout-system')
   const mac = layouts.getByRole('radio', { name: 'Mac' })
   await mac.click()
@@ -77,7 +77,7 @@ test('two layouts keep separate changes', async ({ page }) => {
 })
 
 test('printed shift pairs, plain captions and dedicated symbols match their bindings', async ({ page }) => {
-  await page.goto('/?demo#/keymap')
+  await page.goto('./?demo#/keymap')
   const cap = (pos: number) => page.getByTestId('key-' + pos)
   await expect(cap(1)).toHaveText('!1')
   await expect(cap(35)).toHaveText('^6')
@@ -109,7 +109,7 @@ test('printed shift pairs, plain captions and dedicated symbols match their bind
 })
 
 test('reread keeps edits on cancel, then restores saved keys without writing', async ({ page }) => {
-  await page.goto('/?demo#/keymap')
+  await page.goto('./?demo#/keymap')
   const read = page.getByTestId('read-keymap')
   await page.getByTestId('key-12').click()
   await page.getByTestId('capture').click()
@@ -132,7 +132,7 @@ test('reread keeps edits on cancel, then restores saved keys without writing', a
 test('backup restore confirms the changes, downloads the previous layout and reads back the result', async ({
   page,
 }) => {
-  await page.goto('/?demo#/keymap')
+  await page.goto('./?demo#/keymap')
   await expect(page.getByTestId('layout-system')).toBeVisible()
   await page.getByTestId('keymap-menu').click()
   const downloaded = page.waitForEvent('download')

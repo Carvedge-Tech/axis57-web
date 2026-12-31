@@ -33,13 +33,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
       - run: npm run lint
       - run: npm test
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-        env:
-          CI: '1'
 
       # firmware-latest is a public Release in this repository. The private
       # firmware repository publishes only approved UF2 files, reduced
@@ -84,11 +80,17 @@ jobs:
           node scripts/firmware-manifest.mjs firmware-release \
             --version "$version" --date "$date"
 
-      # Playwright builds with base '/' into dist, so the final Pages build is last.
+      # npm run build includes typechecking. Test the exact directory uploaded to Pages.
       - name: Build
         run: npm run build
         env:
           BASE_URL: /${{ github.event.repository.name }}/
+      - name: Test the production build
+        run: npm run test:e2e
+        env:
+          CI: '1'
+          BASE_URL: /${{ github.event.repository.name }}/
+          AXIS57_USE_DIST: '1'
       - name: Check the asset paths and firmware payload
         run: |
           set -euo pipefail

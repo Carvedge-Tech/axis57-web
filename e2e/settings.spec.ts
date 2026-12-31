@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.use({ locale: 'en-US' })
 
 test('settings: change sleep, record a hotkey', async ({ page }) => {
-  await page.goto('/?demo#/settings')
+  await page.goto('./?demo#/settings')
   await expect(page.getByTestId('hold-short-value')).toHaveText('1.0 s')
 
   await page.getByTestId('sleep').click()
@@ -37,7 +37,7 @@ test('settings: change sleep, record a hotkey', async ({ page }) => {
 })
 
 test('brightness stays green with a glow while microphone effects change', async ({ page }) => {
-  await page.goto('/?demo#/settings')
+  await page.goto('./?demo#/settings')
   const pin = page.getByTestId('brightness-pin')
   await expect(pin).toHaveCSS('width', '8px')
   await expect(pin).toHaveCSS('height', '8px')

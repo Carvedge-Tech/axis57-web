@@ -10,7 +10,7 @@ for (const code of CODES) {
   test(`every page in ${code}`, async ({ page }) => {
     await page.addInitScript((c) => localStorage.setItem('axis57.lang', c), code)
     for (const p of PAGES) {
-      await page.goto(`/?demo#/${p}`)
+      await page.goto(`./?demo#/${p}`)
       await expect(page.locator('main h1')).toBeVisible()
       await expect(page.locator('html')).toHaveAttribute('lang', code)
       const text = await page.locator('body').innerText()
@@ -23,7 +23,7 @@ for (const code of CODES) {
 }
 
 test('language menu lists all ten', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByTestId('language-menu').click()
   for (const c of CODES) await expect(page.getByTestId(`lang-${c}`)).toBeVisible()
   await page.getByTestId('lang-ja').click()
