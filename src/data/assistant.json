@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.3.4",
-    "file": "axis57-mic_0.3.4-1_amd64.deb",
+    "version": "0.3.5",
+    "file": "axis57-mic_0.3.5-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3576080,
-    "sha256": "b4730a22cd244c469cb28f2d619fe82f27ed2127629388d3c7978fd8c32de38d",
+    "size": 3575300,
+    "sha256": "904d13cc1a4d3adcbab9a1a54b26aa3dc7c48eaa8ca76e33aa0e88675b696e7e",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "切到其他电脑或键盘离线后，电池按钮与其他图标保持一致，隐藏旧电量和充电标记。切回后自动恢复显示。"
+    "notes": "三平台安装包构建加入 Rust 依赖缓存，缩短后续构建时间。助手功能不变，可按需更新。"
   },
   "windows-x64": {
-    "version": "0.3.4",
+    "version": "0.3.5",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "切到其他电脑或键盘离线后，电池按钮与其他图标保持一致，隐藏旧电量和充电标记。切回后自动恢复显示。",
-    "sha256": "429dcccd3e2a64e235ab98dcd5269e98b6de711540ff3f4f3d129b7a614b1fcf",
-    "size": 5321695
+    "notes": "三平台安装包构建加入 Rust 依赖缓存，缩短后续构建时间。助手功能不变，可按需更新。",
+    "sha256": "7351f53180ef95323340aa7143ed20f5afd5a467257a87d0e3d8aea210485374",
+    "size": 5322776
   },
   "macos-universal": {
-    "version": "0.3.4",
+    "version": "0.3.5",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "切到其他电脑或键盘离线后，电池按钮与其他图标保持一致，隐藏旧电量和充电标记。切回后自动恢复显示。",
-    "sha256": "d5567469a7d9051daee82eec1ec5ab8ce4f38d214a92049af092ff5336df48b3",
-    "size": 8261806
+    "notes": "三平台安装包构建加入 Rust 依赖缓存，缩短后续构建时间。助手功能不变，可按需更新。",
+    "sha256": "afb6c9bc1b692a1c70800a5231e731f20d307beac5b1002e15b11f9eb13caa1a",
+    "size": 8261650
   }
 }
