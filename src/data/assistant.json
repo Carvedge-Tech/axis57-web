@@ -1,29 +1,29 @@
 {
   "linux-amd64": {
-    "version": "0.3.5",
-    "file": "axis57-mic_0.3.5-1_amd64.deb",
+    "version": "0.3.6",
+    "file": "axis57-mic_0.3.6-1_amd64.deb",
     "minimum": "0.4.0",
-    "size": 3575300,
-    "sha256": "904d13cc1a4d3adcbab9a1a54b26aa3dc7c48eaa8ca76e33aa0e88675b696e7e",
+    "size": 3575864,
+    "sha256": "2453c91ba08f584a6f3cd4f03573ba97d2c7107d4063400c365ba3603dbf19b8",
     "system": "Linux, PipeWire, systemd, WebKitGTK 4.1",
-    "notes": "三平台安装包构建加入 Rust 依赖缓存，缩短后续构建时间。助手功能不变，可按需更新。"
+    "notes": "三平台安装包改为并行收集和校验。助手功能与 v0.3.5 相同，已安装该版本的用户可跳过更新。"
   },
   "windows-x64": {
-    "version": "0.3.5",
+    "version": "0.3.6",
     "file": "axis57-mic-Setup.exe",
     "minimum": "0.4.0",
     "system": "Windows x64 · WebView2 · VB-CABLE",
-    "notes": "三平台安装包构建加入 Rust 依赖缓存，缩短后续构建时间。助手功能不变，可按需更新。",
-    "sha256": "7351f53180ef95323340aa7143ed20f5afd5a467257a87d0e3d8aea210485374",
-    "size": 5322776
+    "notes": "三平台安装包改为并行收集和校验。助手功能与 v0.3.5 相同，已安装该版本的用户可跳过更新。",
+    "sha256": "1cdc8201a65f4994929457e63a57332218e3de31ffc86c25ca33e5d125d87648",
+    "size": 5321932
   },
   "macos-universal": {
-    "version": "0.3.5",
+    "version": "0.3.6",
     "file": "axis57-mic-macos-universal.pkg",
     "minimum": "0.4.0",
     "system": "macOS 13+ · Apple Silicon / Intel · BlackHole 2ch",
-    "notes": "三平台安装包构建加入 Rust 依赖缓存，缩短后续构建时间。助手功能不变，可按需更新。",
-    "sha256": "afb6c9bc1b692a1c70800a5231e731f20d307beac5b1002e15b11f9eb13caa1a",
-    "size": 8261650
+    "notes": "三平台安装包改为并行收集和校验。助手功能与 v0.3.5 相同，已安装该版本的用户可跳过更新。",
+    "sha256": "9370329f522ab3886b9c98d8ab8bcf6181b76cd8b0d5a54d2d062e0f566c269f",
+    "size": 8261080
   }
 }
