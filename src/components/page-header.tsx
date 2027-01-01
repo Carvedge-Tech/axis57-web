@@ -17,7 +17,7 @@ export function PageHeader({
           <p className="text-muted-foreground mt-1 max-w-3xl text-[13px] leading-relaxed">{description}</p>
         )}
       </div>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && <div className="flex max-w-full flex-wrap items-center gap-1 sm:gap-2">{actions}</div>}
     </div>
   )
 }

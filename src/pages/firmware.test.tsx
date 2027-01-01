@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
+import { Via } from '@/protocol/constants'
 import { sha256Hex, type FwManifest } from '@/firmware/manifest'
 import { DONGLE_FAMILY, makeUf2 } from '@/firmware/uf2'
 import { firmwareUpdater } from '@/firmware/updater'
@@ -18,7 +19,7 @@ const env = {
 const HALF_IMG = makeUf2(8)
 const DONGLE_IMG = makeUf2(8, 0x1000, DONGLE_FAMILY)
 
-async function serve(version = 'v0.3.0', changes?: FwManifest['changes']) {
+async function serve(version = 'v0.3.0', changes?: FwManifest['changes'], rightRecommended?: string) {
   const halfSha = await sha256Hex(HALF_IMG)
   const dongleSha = await sha256Hex(DONGLE_IMG)
   const files = [
@@ -39,6 +40,7 @@ async function serve(version = 'v0.3.0', changes?: FwManifest['changes']) {
     {
       target: 'right',
       hw: 17,
+      recommended: rightRecommended,
       name: `axis57-right-${version}.uf2`,
       size: HALF_IMG.length,
       sha256: halfSha,
@@ -56,12 +58,12 @@ async function serve(version = 'v0.3.0', changes?: FwManifest['changes']) {
   return halfSha
 }
 
-async function open(connect = true, via?: number) {
+async function open(connect = true, via?: number, oldHalves = false) {
   await i18n.changeLanguage('en')
   window.location.hash = '#/firmware'
   const store = new DeviceStore(null)
   render(<App env={env} store={store} />)
-  if (connect) await store.connectDemo({ latency: 0, via })
+  if (connect) await store.connectDemo({ latency: 0, via, oldHalves })
   await screen.findByTestId('firmware-page')
   return { store, mock: store.mock }
 }
@@ -89,7 +91,35 @@ describe('Firmware page', () => {
     await open()
     expect(await screen.findByTestId('fw-latest')).toHaveTextContent('Latest: v0.3.0')
     expect(screen.getByTestId('fw-version-0')).toHaveTextContent('v0.2.0')
-    expect(screen.getByTestId('fw-state-0')).toHaveTextContent('v0.3.0 available')
+    expect(screen.getByTestId('fw-state-0')).toHaveTextContent('v0.3.0 recommended')
+  })
+
+  it('offers a newer right-half image without labelling the installed minimum as current', async () => {
+    await serve('v0.5.5', undefined, 'v0.2.0')
+    await open(true, Via.RIGHT)
+    expect(await screen.findByTestId('fw-version-2')).toHaveTextContent('v0.2.0')
+    expect(screen.getByTestId('fw-state-2')).toHaveTextContent('Optional update to v0.5.5')
+    await userEvent.click(screen.getByTestId('fw-update-2'))
+    expect(await screen.findByTestId('fw-use-bundled')).toHaveTextContent('axis57-right-v0.5.5.uf2')
+  })
+
+  it('uses a neutral install action when the USB board has no reported version', async () => {
+    await serve()
+    await open(true, Via.RIGHT, true)
+    expect(await screen.findByTestId('fw-version-2')).toHaveTextContent('not reported')
+    expect(screen.getByTestId('fw-state-2')).toBeEmptyDOMElement()
+    expect(screen.getByTestId('fw-update-2')).toHaveTextContent('Install')
+    expect(screen.getByTestId('fw-row-2')).not.toHaveTextContent(/rev B/i)
+  })
+
+  it('requires explicit selection before installing an older bundle', async () => {
+    await serve('v0.1.0')
+    await open(true, Via.RIGHT)
+    expect(await screen.findByTestId('fw-state-2')).toHaveTextContent('newer than v0.1.0')
+    await userEvent.click(screen.getByTestId('fw-update-2'))
+    expect(await screen.findByTestId('fw-next')).toBeDisabled()
+    await userEvent.click(screen.getByTestId('fw-use-bundled'))
+    await waitFor(() => expect(screen.getByTestId('fw-next')).toBeEnabled())
   })
 
   it('updates the dongle end to end (demo drive)', async () => {

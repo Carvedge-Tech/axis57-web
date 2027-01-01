@@ -136,7 +136,6 @@
     },
     "signal": "Señal",
     "firmware": "Firmware",
-    "updateNeeded": "Requiere actualización",
     "sync": {
       "label": "Ajustes",
       "ok": "Sincronizado",
@@ -439,10 +438,10 @@
     "notReported": "no informada",
     "state": {
       "current": "actualizado",
-      "update": "{{version}} disponible",
+      "update": "Se recomienda {{version}}",
+      "optional": "Actualización opcional a {{version}}",
       "newer": "más reciente que {{version}}",
-      "unknown": "versión desconocida",
-      "old": "requiere actualización"
+      "unknown": "versión desconocida"
     },
     "update": "Actualizar…",
     "install": "Instalar…",
@@ -543,12 +542,12 @@
     "description": "Cómo conectar el teclado, usar el micrófono, entender las luces y resolver problemas comunes.",
     "channels": {
       "title": "Canales",
-      "intro": "La mitad izquierda es el centro del teclado: procesa las teclas y el micrófono, y la mitad derecha le envía sus teclas. La izquierda sigue conectada a todos los ordenadores y al dongle a la vez, así que el cambio es instantáneo.",
+      "intro": "La mitad izquierda gestiona la escritura y el audio. La derecha le envía las pulsaciones. La tabla muestra las ranuras y los atajos predeterminados, que puedes cambiar.",
       "colChannel": "Canal",
       "colHow": "Conexión",
       "colSwitch": "Cambiar",
       "colMic": "Micrófono en el ordenador",
-      "btName": "Bluetooth (ranuras 1–3, 5–10)",
+      "btName": "Bluetooth",
       "btHow": "La mitad izquierda se empareja con hasta 10 ordenadores",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
       "btMic": "«axis57 Bluetooth» (necesita la app AXIS-57 Assistant)",
@@ -667,7 +666,7 @@
   },
   "slots": {
     "title": "Inalámbrico",
-    "description": "Diez ranuras en #2 + 1 2 3 4 6 7 8 9 0 `. Cada una es un ordenador Bluetooth, un dongle 2.4G o queda vacía. Todas siguen conectadas, así que el cambio es inmediato.",
+    "description": "Configura hasta 10 ranuras inalámbricas. Aquí se muestran los atajos predeterminados. Si los cambiaste, usa tus propios atajos.",
     "slot": "Ranura {{n}}",
     "current": "En uso",
     "typeOf": "Tipo de la ranura {{n}}",
@@ -716,8 +715,9 @@
   },
   "setup": {
     "receiver": "Conecta el receptor, cambia a su canal 2.4G y elige axis57 2.4G. No requiere instalar controladores ni aplicaciones.",
+    "wired": "Conecta la mitad izquierda por USB y elige axis57 Wired. No necesitas controladores. El puerto USB derecho solo permite cargar, configurar y actualizar el firmware.",
     "download": "Descargar",
-    "pair": "Elige BT1, BT2 o BT3, vincula axis57 por Bluetooth y prueba a escribir.",
+    "pair": "Elige una ranura Bluetooth, vincula el dispositivo correspondiente (por ejemplo, axis57 BT1) en los ajustes de Bluetooth y prueba a escribir.",
     "linux": "Ambas mitades requieren v0.4.0 o superior. La vista previa requiere v0.4.1 o superior en la izquierda. Actualiza la instalación de usuario desde el asistente. Para DEB, cierra el asistente anterior y ejecuta estos comandos en Descargas.",
     "linuxVoice": "La tecla de voz inteligente requiere v0.4.2 o superior en la izquierda. Pulsa el micrófono de la barra, activa la tecla de voz inteligente y añade la aplicación y su atajo. Si la regla coincide, se muestra el icono disponible. En GNOME 46 el asistente instala, actualiza y activa Carvedge Voice Key automáticamente. Si no se conecta, cierra la sesión y vuelve a entrar.",
     "test": "Elige esta entrada y permite el micrófono. Mantén la tecla de voz pulsada, habla, suelta y escucha.",

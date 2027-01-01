@@ -136,7 +136,6 @@
     },
     "signal": "Signal",
     "firmware": "Firmware",
-    "updateNeeded": "Mise à jour nécessaire",
     "sync": {
       "label": "Réglages",
       "ok": "Synchronisé",
@@ -439,10 +438,10 @@
     "notReported": "non communiquée",
     "state": {
       "current": "à jour",
-      "update": "{{version}} disponible",
+      "update": "{{version}} recommandée",
+      "optional": "Mise à jour facultative vers {{version}}",
       "newer": "plus récent que {{version}}",
-      "unknown": "version inconnue",
-      "old": "mise à jour nécessaire"
+      "unknown": "version inconnue"
     },
     "update": "Mettre à jour…",
     "install": "Installer…",
@@ -543,12 +542,12 @@
     "description": "Connecter le clavier, utiliser le micro, comprendre les voyants et résoudre les problèmes courants.",
     "channels": {
       "title": "Canaux",
-      "intro": "La moitié gauche est le centre du clavier : elle gère les touches et le micro, et la moitié droite lui envoie ses touches. La gauche reste connectée à tous les ordinateurs et au dongle en même temps, le changement est donc instantané.",
+      "intro": "La moitié gauche gère la saisie et le son. La moitié droite lui transmet les frappes. Le tableau présente les emplacements et raccourcis par défaut, que vous pouvez modifier.",
       "colChannel": "Canal",
       "colHow": "Connexion",
       "colSwitch": "Changer",
       "colMic": "Micro sur l’ordinateur",
-      "btName": "Bluetooth (emplacements 1–3, 5–10)",
+      "btName": "Bluetooth",
       "btHow": "La moitié gauche s’appaire avec jusqu’à 10 ordinateurs",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
       "btMic": "« axis57 Bluetooth » (nécessite l’app AXIS-57 Assistant)",
@@ -667,7 +666,7 @@
   },
   "slots": {
     "title": "Sans fil",
-    "description": "Dix emplacements sur #2 + 1 2 3 4 6 7 8 9 0 `. Chacun est un ordinateur Bluetooth, un dongle 2.4G ou vide. Tous restent connectés : le changement est immédiat.",
+    "description": "Configurez jusqu’à 10 emplacements sans fil. Les raccourcis indiqués sont ceux par défaut. Si vous les avez modifiés, utilisez les vôtres.",
     "slot": "Emplacement {{n}}",
     "current": "Actif",
     "typeOf": "Type de l'emplacement {{n}}",
@@ -716,8 +715,9 @@
   },
   "setup": {
     "receiver": "Branchez le récepteur, passez sur son canal 2.4G et choisissez axis57 2.4G. Aucun pilote ni logiciel à installer.",
+    "wired": "Branchez la moitié gauche en USB et sélectionnez axis57 Wired. Aucun pilote requis. Le port USB droit sert uniquement à la charge, à la configuration et aux mises à jour du firmware.",
     "download": "Télécharger",
-    "pair": "Passez sur BT1, BT2 ou BT3, associez axis57 en Bluetooth et testez la frappe.",
+    "pair": "Choisissez un emplacement Bluetooth, associez l’appareil correspondant (par exemple axis57 BT1) dans les réglages Bluetooth et testez la frappe.",
     "linux": "Les deux moitiés nécessitent au moins la v0.4.0 et l’aperçu des touches la v0.4.1 à gauche. Mettez à jour la version utilisateur depuis l’assistant. Pour le DEB, quittez l’ancien assistant et exécutez ces commandes dans Téléchargements.",
     "linuxVoice": "La touche vocale intelligente nécessite au moins la v0.4.2 à gauche. Cliquez sur le micro de la barre, activez la touche vocale et ajoutez l’application et son raccourci. Si la règle correspond, l’icône de l’application apparaît si disponible. Sous GNOME 46, l’assistant installe, met à jour et active automatiquement Carvedge Voice Key. Si l’extension reste déconnectée, fermez puis rouvrez la session.",
     "test": "Choisissez cette entrée et autorisez le micro. Maintenez la touche vocale, parlez, relâchez et écoutez.",

@@ -40,6 +40,13 @@ export function usbTarget(s: DeviceState) {
   return s.local?.target ?? roleTarget(s.status?.via)
 }
 
+/** Prefer the board's direct USB reply over the relayed, possibly cached GET_INFO. */
+export function reportedVersion(s: DeviceState, target: number): string | null {
+  if (s.local?.target === target && s.local.version) return s.local.version
+  const info = s.info[target]
+  return info?.present && info.version ? info.version : null
+}
+
 export interface DeviceState {
   local: UsbIdentity | null
   conn: ConnState

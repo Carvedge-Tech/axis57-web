@@ -29,6 +29,16 @@ test('switches theme', async ({ page }) => {
   await expect(page.locator('html')).not.toHaveClass(/dark/)
 })
 
+test('opens the incoming page at the top after scrolling another page', async ({ page }) => {
+  await page.goto('./?demo#/settings')
+  await expect(page.getByTestId('hold-short')).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  await page.getByTestId('nav-microphone').click()
+  await expect(page.getByTestId('mic-setup')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+})
+
 test('navigates between pages', async ({ page }) => {
   await page.goto('./')
   await page.getByTestId('nav-settings').click()

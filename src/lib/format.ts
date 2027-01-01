@@ -1,4 +1,17 @@
-import { Hw } from '@/protocol/constants'
+import type { TFunction } from 'i18next'
+import { Channel, Hw, SLOTS_MAX } from '@/protocol/constants'
+
+/** Slots beyond BT3 use the slot number with an unknown legacy channel. */
+export function channelLabel(t: TFunction, channel: number | null, slot: number | null) {
+  if (channel === null) return null
+  if (channel === Channel.WIRED) return t('overview.channelName.wired')
+  const numbered = slot !== null && slot >= 0 && slot < SLOTS_MAX
+  if (channel === Channel.DONGLE)
+    return numbered ? t('overview.channelName.dongleSlot', { n: slot + 1 }) : t('overview.channelName.dongle')
+  if (numbered && (channel === Channel.UNKNOWN || channel <= Channel.BT3))
+    return t('overview.channelName.bt', { n: slot + 1 })
+  return channel <= Channel.BT3 ? t('overview.channelName.bt', { n: channel + 1 }) : null
+}
 
 export function hardwareName(hw: number): string | null {
   switch (hw) {
@@ -6,7 +19,7 @@ export function hardwareName(hw: number): string | null {
       return 'AXIS-57 dongle'
     case Hw.LEFT:
     case Hw.RIGHT:
-      return 'AXIS-57 rev B'
+      return 'AXIS-57'
     default:
       return null
   }

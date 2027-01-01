@@ -107,7 +107,11 @@ export function GuidePage() {
             onClick={(e) => {
               // hash routing: scroll instead of changing the route
               e.preventDefault()
-              document.getElementById(`guide-${id}`)?.scrollIntoView({ behavior: 'smooth' })
+              document.getElementById(`guide-${id}`)?.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'instant'
+                  : 'smooth',
+              })
             }}
             className="hover:bg-muted text-muted-foreground hover:text-foreground flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors"
           >

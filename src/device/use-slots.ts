@@ -32,7 +32,9 @@ export function useSlots() {
   }, [store])
 
   // what the status shows of the slots: reload when it changes
-  const key = status ? `${status.slot}/${status.dongle}/${status.half[0].link}/${status.flags & 1}` : ''
+  const key = status
+    ? `${status.slot}/${status.channel}/${status.mac}/${status.dongle}/${status.half[0].link}/${status.flags & 1}`
+    : ''
   useEffect(() => {
     if (!noCap) void Promise.resolve().then(load)
   }, [load, key, noCap])

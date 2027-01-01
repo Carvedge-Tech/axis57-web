@@ -49,7 +49,7 @@ test.beforeEach(async ({ page }) => {
 test('firmware: update the board on USB (the dongle) in the demo', async ({ page }) => {
   await page.goto('./?demo#/firmware')
   await expect(page.getByTestId('fw-row-2')).toHaveCount(0)
-  await expect(page.getByTestId('fw-state-0')).toHaveText('v0.3.0 available')
+  await expect(page.getByTestId('fw-state-0')).toHaveText('v0.3.0 recommended')
   const download = page.getByTestId('fw-download-axis57-left-v0.3.0.uf2')
   await expect(download).toHaveAttribute(
     'href',

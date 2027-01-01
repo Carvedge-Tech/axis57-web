@@ -15,6 +15,11 @@ import { SlotsPage } from '@/pages/slots'
 
 const device = (page: ReactNode) => <RequireDevice>{page}</RequireDevice>
 
+// Attach only when the incoming route mounts, after the outgoing page fades.
+function startPage(node: HTMLDivElement | null) {
+  if (node && window.scrollY) window.scrollTo(0, 0)
+}
+
 /**
  * The pages with a short cross-fade: the old page fades out (0.1 s), the new
  * one fades in and rises slightly (0.15 s). Keyed by path, so the connect page
@@ -28,6 +33,7 @@ export function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
+        ref={startPage}
         data-testid="page"
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0, transition: { duration: 0.15, ease: EASE } }}

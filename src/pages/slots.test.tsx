@@ -5,7 +5,7 @@ import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
 import type { MockOptions } from '@/device/mock'
-import { Link, MacState, SlotFlag, SlotType } from '@/protocol/constants'
+import { Channel, Link, MacState, SlotFlag, SlotType, Via } from '@/protocol/constants'
 
 const env = {
   hasHid: true,
@@ -41,6 +41,18 @@ describe('Wireless slots', () => {
     expect(screen.getByTestId('slot-4')).toHaveAttribute('data-active')
     expect(screen.getByTestId('slot-4')).toHaveTextContent('Dongle of this set')
     expect(screen.getByTestId('slot-7')).toHaveTextContent('#2 + 8')
+  })
+
+  it('distinguishes the selected wireless slot from wired input', async () => {
+    const { store, mock } = await open({ via: Via.LEFT })
+    const slot = await screen.findByTestId('slot-4')
+    mock.channel = Channel.WIRED
+    await store.refreshStatus()
+    await screen.findByTestId('slots-wired')
+    expect(slot).not.toHaveAttribute('data-active')
+    expect(slot).toHaveTextContent('Standby')
+    mock.selectSlot(3)
+    await waitFor(() => expect(slot).toHaveAttribute('data-active'))
   })
 
   it('empties a slot after asking (its bond goes)', async () => {

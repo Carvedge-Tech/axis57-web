@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button'
 import { DeviceError } from '@/device/client'
 import { useDeviceStore, useDeviceState } from '@/device/context'
 import { snapshot, type Snapshot } from '@/device/diagnostics'
-import { Link, Channel, Target } from '@/protocol/constants'
+import { channelLabel } from '@/lib/format'
+import { Link, Target } from '@/protocol/constants'
 
 function exportReport(data: Snapshot) {
   const a = document.createElement('a')
@@ -49,6 +50,7 @@ export function DiagnosticsPage() {
   const state = useDeviceState()
   const owner = state.info[Target.LEFT]?.device_id
   const online = state.status?.half[0].link === Link.UP
+  const rightLink = state.status?.half[1].link
   const [report, setReport] = useState<Snapshot | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -65,7 +67,10 @@ export function DiagnosticsPage() {
       const next = await snapshot(store)
       if (id === seq.current) setReport(next)
     } catch (e) {
-      if (id === seq.current) setError(e instanceof DeviceError ? e.status : 'generic')
+      if (id === seq.current) {
+        setReport(null)
+        setError(e instanceof DeviceError ? e.status : 'generic')
+      }
     } finally {
       if (id === seq.current) setBusy(false)
     }
@@ -79,23 +84,14 @@ export function DiagnosticsPage() {
       }
     })
     return invalidate
-  }, [refresh, owner, invalidate])
+  }, [refresh, owner, invalidate, state.status?.via, state.status?.channel, state.status?.slot, rightLink])
   const r = report
   const causes = ['pin', 'software', 'brownout', 'power', 'watchdog', null, null, 'wake', 'lockup']
   const reset = r
     ? causes.flatMap((key, i) => (key && r.resetCause & (1 << i) ? [t('diag.' + key)] : [])).join(' / ')
     : ''
   const db = (v: number | null) => (v === null ? '—' : v + ' dBm')
-  const channel =
-    !r || r.channel === null
-      ? '—'
-      : r.channel === Channel.WIRED
-        ? t('overview.channelName.wired')
-        : r.channel === Channel.DONGLE
-          ? t('overview.channelName.dongle')
-          : r.slot !== null && r.slot < 10
-            ? t('overview.channelName.bt', { n: r.slot + 1 })
-            : '—'
+  const channel = r && (channelLabel(t, r.channel, r.slot) ?? '—')
   return (
     <div data-testid="diagnostics-page">
       <PageHeader

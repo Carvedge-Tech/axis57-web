@@ -17,6 +17,8 @@ describe('format', () => {
   })
   it('names hardware without exposing component models', () => {
     expect(hardwareName(4)).toBe('AXIS-57 dongle')
+    expect(hardwareName(16)).toBe('AXIS-57')
+    expect(hardwareName(17)).toBe('AXIS-57')
     for (const hw of [1, 2, 3, 4, 16, 17, 18, 19]) {
       expect(hardwareName(hw) ?? '').not.toMatch(/nrf|52833|52840|pro micro/i)
     }

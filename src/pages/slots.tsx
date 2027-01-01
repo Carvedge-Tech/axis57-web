@@ -101,7 +101,8 @@ export function SlotsPage() {
             { value: SlotType.DONGLE, label: t('slots.type.dongle'), disabled: !canDongle },
             { value: SlotType.EMPTY, label: t('slots.type.empty'), disabled: false },
           ]
-          const active = i === m.cur
+          const selected = i === (status?.slot ?? m.cur) && s.type !== SlotType.EMPTY
+          const active = selected && !wired
           return (
             <div
               key={i}
@@ -121,9 +122,14 @@ export function SlotsPage() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-sm font-medium">
                     {t('slots.slot', { n: i + 1 })}
-                    {active && (
-                      <span className="bg-ok/15 text-ok rounded px-1.5 py-0.5 text-[11px] font-medium">
-                        {t('slots.current')}
+                    {selected && (
+                      <span
+                        className={cn(
+                          'rounded px-1.5 py-0.5 text-[11px] font-medium',
+                          active ? 'bg-ok/15 text-ok' : 'bg-muted text-muted-foreground',
+                        )}
+                      >
+                        {t(active ? 'slots.current' : 'overview.standby')}
                       </span>
                     )}
                   </div>

@@ -175,6 +175,25 @@ describe('Keymap editor', () => {
     expect(within(screen.getByTestId('key-12')).getByText('Ctrl')).toBeInTheDocument()
   })
 
+  it('tracks the real layer in the tester without editing or saving the draft', async () => {
+    const { mock } = await open()
+    await userEvent.click(screen.getByTestId('key-12'))
+    await userEvent.click(screen.getByTestId('tab-modifiers'))
+    await userEvent.click(screen.getByTestId('opt-k224'))
+    await userEvent.click(screen.getByTestId('layer-sys'))
+    await userEvent.click(screen.getByTestId('key-tester'))
+    await screen.findByTestId('tester-bar')
+    expect(screen.getByTestId('layer-base')).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByTestId('key-12')).toBeDisabled()
+    expect(screen.queryByTestId('picker-current')).toBeNull()
+    fireEvent.keyDown(window, { key: 's', ctrlKey: true })
+    fireEvent.keyDown(window, { key: 'z', ctrlKey: true })
+    await userEvent.click(screen.getByTestId('key-tester'))
+    expect(screen.getByTestId('layer-sys')).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByTestId('unsaved-bar')).toHaveTextContent('1 unsaved change')
+    expect(mock.log.some((r) => r.cmd === 'KEYMAP_WRITE')).toBe(false)
+  })
+
   it('key tester: lights pressed keys, follows the layer, counts tested keys, stops on the dongle', async () => {
     const { mock } = await open()
     await userEvent.click(screen.getByTestId('key-tester'))

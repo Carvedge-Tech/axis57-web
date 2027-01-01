@@ -52,6 +52,28 @@ test('key tester in the demo: the computer keyboard plays the axis57', async ({ 
   await expect(page.getByTestId('tester-count')).toHaveText('1 of 57 keys tested')
 })
 
+test('both halves fit narrow windows and stay side by side on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('./?demo#/keymap')
+  const keyboard = page.getByTestId('keyboard')
+  const left = page.getByTestId('key-0')
+  const right = page.getByTestId('key-30') // outer top corner, opposite Esc
+  await expect(right).toBeVisible()
+  await expect(keyboard.locator('button')).toHaveCount(57)
+  for (const width of [390, 768, 1360]) {
+    await page.setViewportSize({ width, height: 800 })
+    await expect
+      .poll(async () => {
+        const a = await left.boundingBox()
+        const b = await right.boundingBox()
+        if (!a || !b || b.x + b.width > width || a.x < 0) return false
+        return width === 1360 ? b.x > a.x + a.width && Math.abs(a.y - b.y) < 2 : b.y > a.y + a.height
+      })
+      .toBe(true)
+    expect(await keyboard.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  }
+})
+
 test('two layouts keep separate changes', async ({ page }) => {
   await page.goto('./?demo#/keymap')
   const layouts = page.getByTestId('layout-system')

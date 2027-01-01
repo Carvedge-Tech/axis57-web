@@ -93,11 +93,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   const active = NAV.find(({ path }) => path === pathname)
 
   return (
-    <div className="bg-sidebar flex min-h-svh">
+    <div
+      className={cn(
+        'bg-sidebar flex min-h-svh [--sidebar-width:0px]',
+        !collapsed && 'md:[--sidebar-width:214px] lg:[--sidebar-width:224px]',
+      )}
+    >
       <aside
         id="sidebar"
         className={cn(
-          'sticky top-0 hidden h-svh w-[214px] shrink-0 flex-col px-3 lg:w-[224px]',
+          'sticky top-0 hidden h-svh w-[var(--sidebar-width)] shrink-0 flex-col px-3',
           !collapsed && 'md:flex',
         )}
       >

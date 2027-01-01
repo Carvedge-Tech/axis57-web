@@ -46,7 +46,8 @@ export function MicSetup() {
         <Usb className="mt-1 size-4 shrink-0" />
         <div>
           <h2 className="font-semibold">USB · 2.4G</h2>
-          <p className="text-muted-foreground">{t('setup.receiver')}</p>
+          <p className="text-muted-foreground">{t('setup.wired')}</p>
+          <p className="text-muted-foreground mt-1">{t('setup.receiver')}</p>
         </div>
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">

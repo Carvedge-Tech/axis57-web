@@ -24,6 +24,9 @@ test('mic test in the demo: level moves, record and play back', async ({ page })
 test('microphone software is accessible without HID pairing', async ({ page }) => {
   await page.goto('./#/microphone')
   const setup = page.getByTestId('mic-setup')
+  await expect(setup).toContainText('axis57 Wired')
+  await expect(setup).toContainText('axis57 2.4G')
+  await expect(setup).toContainText('axis57 BT1')
   for (const [os, input, file] of [
     ['Windows', 'axis57 Bluetooth', 'axis57-mic-Setup.exe'],
     ['macOS', 'axis57 Bluetooth', 'axis57-mic-macos-universal.pkg'],

@@ -136,7 +136,6 @@
     },
     "signal": "Sinal",
     "firmware": "Firmware",
-    "updateNeeded": "Precisa atualizar",
     "sync": {
       "label": "Configurações",
       "ok": "Sincronizado",
@@ -439,10 +438,10 @@
     "notReported": "não informada",
     "state": {
       "current": "atualizado",
-      "update": "{{version}} disponível",
+      "update": "{{version}} recomendada",
+      "optional": "Atualização opcional para {{version}}",
       "newer": "mais novo que {{version}}",
-      "unknown": "versão desconhecida",
-      "old": "precisa atualizar"
+      "unknown": "versão desconhecida"
     },
     "update": "Atualizar…",
     "install": "Instalar…",
@@ -543,12 +542,12 @@
     "description": "Como conectar o teclado, usar o microfone, entender as luzes e resolver problemas comuns.",
     "channels": {
       "title": "Canais",
-      "intro": "A metade esquerda é o centro do teclado: ela processa as teclas e o microfone, e a metade direita envia suas teclas para ela. A esquerda fica conectada a todos os computadores e ao dongle ao mesmo tempo, então a troca é instantânea.",
+      "intro": "A metade esquerda processa a digitação e o áudio. A direita envia as teclas pressionadas para a esquerda. A tabela mostra os slots e atalhos de fábrica, que você pode alterar.",
       "colChannel": "Canal",
       "colHow": "Conexão",
       "colSwitch": "Trocar",
       "colMic": "Microfone no computador",
-      "btName": "Bluetooth (slots 1–3, 5–10)",
+      "btName": "Bluetooth",
       "btHow": "A metade esquerda pareia com até 10 computadores",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
       "btMic": "“axis57 Bluetooth” (precisa do app AXIS-57 Assistant)",
@@ -667,7 +666,7 @@
   },
   "slots": {
     "title": "Sem fio",
-    "description": "Dez slots em #2 + 1 2 3 4 6 7 8 9 0 `. Cada um é um computador Bluetooth, um dongle 2.4G ou fica vazio. Todos continuam conectados, então a troca é imediata.",
+    "description": "Configure até 10 slots sem fio. Os atalhos abaixo são os de fábrica. Se você os alterou, use os seus atalhos.",
     "slot": "Slot {{n}}",
     "current": "Em uso",
     "typeOf": "Tipo do slot {{n}}",
@@ -716,8 +715,9 @@
   },
   "setup": {
     "receiver": "Conecte o receptor, selecione o canal 2.4G correspondente e escolha axis57 2.4G. Não precisa instalar drivers ou aplicativos.",
+    "wired": "Conecte a metade esquerda por USB e selecione axis57 Wired. Não é preciso instalar drivers. A porta USB direita serve apenas para carregar, configurar e atualizar o firmware.",
     "download": "Baixar",
-    "pair": "Escolha BT1, BT2 ou BT3, emparelhe axis57 por Bluetooth e teste a digitação.",
+    "pair": "Escolha um slot Bluetooth, emparelhe o dispositivo correspondente (por exemplo, axis57 BT1) nas configurações de Bluetooth e teste a digitação.",
     "linux": "Ambos os lados exigem v0.4.0 ou superior. A prévia das teclas exige v0.4.1 ou superior no lado esquerdo. Atualize a instalação por usuário no assistente. Para DEB, feche o assistente anterior e execute estes comandos em Downloads.",
     "linuxVoice": "A tecla de voz inteligente exige v0.4.2 ou superior no lado esquerdo. Clique no microfone da barra, ative a tecla de voz inteligente e adicione o aplicativo e seu atalho. Quando a regra corresponde, o ícone do aplicativo aparece se disponível. No GNOME 46 o assistente instala, atualiza e ativa Carvedge Voice Key automaticamente. Se a extensão não conectar, saia da sessão e entre novamente.",
     "test": "Selecione esta entrada e permita o microfone. Segure a tecla de voz, fale, solte e ouça a gravação.",

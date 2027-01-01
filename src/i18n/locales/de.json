@@ -136,7 +136,6 @@
     },
     "signal": "Signal",
     "firmware": "Firmware",
-    "updateNeeded": "Update nötig",
     "sync": {
       "label": "Einstellungen",
       "ok": "Synchron",
@@ -434,10 +433,10 @@
     "notReported": "nicht gemeldet",
     "state": {
       "current": "aktuell",
-      "update": "{{version}} verfügbar",
+      "update": "{{version}} empfohlen",
+      "optional": "Optionales Update auf {{version}}",
       "newer": "neuer als {{version}}",
-      "unknown": "Version unbekannt",
-      "old": "Update nötig"
+      "unknown": "Version unbekannt"
     },
     "update": "Aktualisieren…",
     "install": "Installieren…",
@@ -538,12 +537,12 @@
     "description": "Tastatur verbinden, Mikrofon nutzen, Leuchten verstehen und häufige Probleme lösen.",
     "channels": {
       "title": "Kanäle",
-      "intro": "Die linke Hälfte ist die Zentrale der Tastatur: Sie verarbeitet die Tasten und das Mikrofon, die rechte Hälfte schickt ihr ihre Tasten. Die linke Hälfte bleibt mit allen Computern und dem Dongle gleichzeitig verbunden, daher wechselt sie sofort.",
+      "intro": "Die linke Hälfte verarbeitet Eingaben und Audio. Die rechte sendet ihre Tastendrücke an die linke. Die Tabelle zeigt die Standardplätze und Tastenkürzel. Beide lassen sich anpassen.",
       "colChannel": "Kanal",
       "colHow": "Verbindung",
       "colSwitch": "Wechseln",
       "colMic": "Mikrofon am Computer",
-      "btName": "Bluetooth (Plätze 1–3, 5–10)",
+      "btName": "Bluetooth",
       "btHow": "Die linke Hälfte koppelt sich mit bis zu 10 Computern",
       "btSwitch": "#2 + 1 2 3, #2 + 6 7 8 9 0 `",
       "btMic": "„axis57 Bluetooth“ (braucht die App AXIS-57 Assistant)",
@@ -662,7 +661,7 @@
   },
   "slots": {
     "title": "Drahtlos",
-    "description": "Zehn Plätze auf #2 + 1 2 3 4 6 7 8 9 0 `. Jeder ist ein Bluetooth-Computer, ein 2.4G-Dongle oder leer. Alle bleiben verbunden, der Wechsel geht sofort.",
+    "description": "Bis zu 10 Funkplätze. Unten stehen die Standardkürzel. Bei geänderter Belegung gelten die eigenen Kürzel.",
     "slot": "Platz {{n}}",
     "current": "Aktiv",
     "typeOf": "Art von Platz {{n}}",
@@ -711,8 +710,9 @@
   },
   "setup": {
     "receiver": "Empfänger einstecken, passenden 2.4G-Kanal und axis57 2.4G auswählen. Keine Treiberinstallation oder App nötig.",
+    "wired": "Verbinde die linke Hälfte per USB und wähle axis57 Wired. Ein Treiber ist nicht nötig. Der rechte USB-Anschluss dient nur zum Laden, Konfigurieren und Aktualisieren der Firmware.",
     "download": "Download",
-    "pair": "BT1, BT2 oder BT3 wählen, axis57 über Bluetooth koppeln und tippen.",
+    "pair": "Wähle einen Bluetooth-Platz und kopple das passende Gerät (z. B. axis57 BT1) in den Bluetooth-Einstellungen. Prüfe die Eingabe.",
     "linux": "Beide Hälften benötigen v0.4.0 oder neuer, die Tastenvorschau links v0.4.1 oder neuer. Benutzerinstallation in der App aktualisieren. Für DEB den alten Assistenten beenden und diese Befehle in Downloads ausführen.",
     "linuxVoice": "Die intelligente Sprachtaste benötigt links v0.4.2 oder neuer. Auf das Mikrofon in der Statusleiste klicken, die Sprachtaste aktivieren und App und Tastenkürzel hinzufügen. Bei einer Übereinstimmung erscheint das App-Symbol, falls vorhanden. Unter GNOME 46 installiert, aktualisiert und aktiviert der Assistent Carvedge Voice Key automatisch. Bei fehlender Verbindung abmelden und erneut anmelden.",
     "test": "Diesen Eingang wählen und Mikrofonzugriff erlauben. Sprechtaste halten, sprechen, loslassen und Aufnahme abspielen.",

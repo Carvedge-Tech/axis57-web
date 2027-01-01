@@ -1,3 +1,5 @@
+import { Hw } from '@/protocol/constants'
+
 /** Firmware bundled with the site (public/firmware/manifest.json, scripts/firmware-manifest.mjs). */
 export type FwTarget = 'dongle' | 'left' | 'right'
 
@@ -22,7 +24,7 @@ export const TARGET_OF_ID: FwTarget[] = ['dongle', 'left', 'right']
 const BASE = `${import.meta.env.BASE_URL}firmware/`
 const FORMAL_VERSION = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const RELEASE_DATE = /^\d{4}-\d{2}-\d{2}$/
-const SAFE_UF2_NAME = /^[A-Za-z0-9._-]+\.uf2$/
+const BOARD_HW: Record<FwTarget, number> = { dongle: Hw.DONGLE, left: Hw.LEFT, right: Hw.RIGHT }
 
 function validDate(value: string) {
   if (!RELEASE_DATE.test(value)) return false
@@ -49,11 +51,8 @@ function valid(m: unknown): m is FwManifest {
     if (
       !f ||
       !['dongle', 'left', 'right'].includes(f.target) ||
-      !Number.isSafeInteger(f.hw) ||
-      f.hw < 0 ||
-      typeof f.name !== 'string' ||
-      !SAFE_UF2_NAME.test(f.name) ||
-      !f.name.endsWith(`-${o.version}.uf2`) ||
+      f.hw !== BOARD_HW[f.target] ||
+      f.name !== `axis57-${f.target}-${o.version}.uf2` ||
       !Number.isSafeInteger(f.size) ||
       f.size <= 0 ||
       (f.recommended !== undefined &&

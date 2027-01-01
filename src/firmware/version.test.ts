@@ -26,12 +26,23 @@ describe('firmware versions', () => {
   it('treats the per-board recommendation as a minimum and preserves newer firmware', () => {
     const state = (v: string) => updateState(v, 'v0.4.6', 'v0.4.0')
     expect(state('v0.3.9')).toBe('update')
-    expect(state('v0.4.0')).toBe('current')
-    expect(state('v0.4.5')).toBe('current')
+    expect(state('v0.4.0')).toBe('optional')
+    expect(state('v0.4.5')).toBe('optional')
     expect(state('v0.4.6')).toBe('current')
     expect(state('v0.4.7')).toBe('newer')
     expect(state('dev')).toBe('unknown')
     expect(updateState('v0.4.5', 'v0.4.6')).toBe('update')
+  })
+  it('only calls the latest release current, even when the board recommendation did not change', () => {
+    for (const minimum of ['v0.5.2', 'v0.4.6']) {
+      expect(updateState(minimum, 'v0.5.5', minimum)).toBe('optional')
+      expect(updateState('v0.5.4', 'v0.5.5', minimum)).toBe('optional')
+      expect(updateState('v0.5.5', 'v0.5.5', minimum)).toBe('current')
+    }
+    expect(updateState('v0.5.1', 'v0.5.5', 'v0.5.2')).toBe('update')
+    expect(updateState('v0.5.5-rc1', 'v0.5.5', 'v0.5.2')).toBe('optional')
+    expect(updateState('v0.5.4', 'v0.5.5', 'v0.5.5')).toBe('update')
+    expect(updateState('v0.5.4', null, 'v0.5.2')).toBe('unknown')
   })
   it('says whether to update', () => {
     expect(updateState('v0.1.0', 'v0.2.0')).toBe('update')

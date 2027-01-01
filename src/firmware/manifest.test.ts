@@ -207,6 +207,10 @@ describe('firmware manifest client', () => {
     expect(await loadManifest(async () => resp({ version: 1 }))).toBeNull()
     expect(imageFor(manifest, 4)?.name).toBe('axis57-dongle-v0.2.0.uf2')
     expect(imageFor(manifest, 16)).toBeNull()
+    for (const mismatch of [{ hw: 17 }, { name: 'axis57-right-v0.2.0.uf2' }, { target: 'left' }]) {
+      const mixed = { ...manifest, files: [{ ...manifest.files[0], ...mismatch }] }
+      expect(await loadManifest(async () => resp(mixed))).toBeNull()
+    }
     await expect(
       loadManifest(async () =>
         resp({

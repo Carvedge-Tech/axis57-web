@@ -7,7 +7,7 @@ import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useDeviceState, useDeviceStore } from '@/device/context'
-import { usbTarget } from '@/device/store'
+import { reportedVersion, usbTarget } from '@/device/store'
 import { imageFor, loadManifest, type FwFile, type FwManifest } from '@/firmware/manifest'
 import { useFirmwareUpdater } from '@/firmware/updater'
 import { updateState, type UpdateState } from '@/firmware/version'
@@ -35,7 +35,8 @@ function useManifest() {
 
 const BADGE: Record<UpdateState, { icon: typeof CheckCircle2; cls: string }> = {
   current: { icon: CheckCircle2, cls: 'text-ok' },
-  update: { icon: ArrowUpCircle, cls: 'text-ok' },
+  update: { icon: ArrowUpCircle, cls: 'text-sys' },
+  optional: { icon: ArrowUpCircle, cls: 'text-muted-foreground' },
   newer: { icon: CheckCircle2, cls: 'text-muted-foreground' },
   unknown: { icon: HelpCircle, cls: 'text-muted-foreground' },
 }
@@ -45,7 +46,7 @@ export function FirmwarePage() {
   const lang = i18n.language.startsWith('zh') ? 'zh' : 'en'
   const store = useDeviceStore()
   const device = useDeviceState()
-  const { conn, info, status, local, demo } = device
+  const { conn, info, status, demo } = device
   useEffect(() => store.watchFirmwareUsb(), [store])
   const manifest = useManifest()
   const [up, updater] = useFirmwareUpdater()
@@ -55,16 +56,14 @@ export function FirmwarePage() {
 
   const row = (target: number) => {
     const i = info[target]
-    const version = (local?.target === target && local.version) || (i?.present ? i.version : null)
-    const reported = version !== null
+    const version = reportedVersion(device, target)
     const hw = i?.present && i.hw ? i.hw : DEFAULT_HW[target]
     const image = imageFor(manifest ?? null, hw)
     const online =
       target === onUsb ||
       (onUsb === null && (target === Target.DONGLE ? connected : status?.half[target - 1].link === Link.UP))
-    const state: UpdateState = reported
-      ? updateState(version, manifest?.version, image?.recommended)
-      : 'unknown'
+    const state = updateState(version, image ? manifest?.version : null, image?.recommended)
+    const upgrade = state === 'update' || state === 'optional'
     const b = BADGE[state]
     const Icon = b.icon
     return (
@@ -89,17 +88,19 @@ export function FirmwarePage() {
             {hw === Hw.DONGLE ? t('app.name') : hardwareName(hw)}
           </div>
         </div>
-        <div className="flex items-center gap-2 text-sm sm:w-56">
+        <div className="flex items-center gap-2 text-sm sm:w-64">
           <Icon className={cn('size-4 shrink-0', b.cls)} />
           <span className="tabular-nums" data-testid={`fw-version-${target}`}>
-            {connected ? (reported ? version || '–' : t('firmware.notReported')) : '–'}
+            {connected ? (version ?? t('firmware.notReported')) : '–'}
           </span>
           <span className="text-muted-foreground text-xs" data-testid={`fw-state-${target}`}>
-            {connected ? t(`firmware.state.${reported ? state : 'old'}`, { version: manifest?.version }) : ''}
+            {connected && version && image
+              ? t(`firmware.state.${state}`, { version: manifest?.version })
+              : ''}
           </span>
         </div>
         <Button
-          variant={state === 'update' || (!reported && connected) ? 'default' : 'outline'}
+          variant={state === 'update' ? 'default' : 'outline'}
           size="sm"
           disabled={!online || updater.busy}
           data-testid={`fw-update-${target}`}
@@ -107,12 +108,13 @@ export function FirmwarePage() {
             updater.begin(target, {
               connected: true,
               fromVersion: version,
-              image: image ?? undefined,
+              // An older bundle requires an explicit choice in the dialog.
+              image: state === 'newer' ? undefined : (image ?? undefined),
               hw,
             })
           }
         >
-          {t('firmware.update')}
+          {t(upgrade ? 'firmware.update' : 'firmware.install')}
         </Button>
       </motion.div>
     )

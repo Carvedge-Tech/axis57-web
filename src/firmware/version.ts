@@ -41,7 +41,7 @@ export function compareVersions(a: string, b: string): number | null {
   return x.commits - y.commits
 }
 
-export type UpdateState = 'current' | 'newer' | 'update' | 'unknown'
+export type UpdateState = 'current' | 'newer' | 'update' | 'optional' | 'unknown'
 
 /** How @p installed relates to the bundled @p latest. */
 export function updateState(
@@ -52,7 +52,8 @@ export function updateState(
   if (!installed || !latest) return 'unknown'
   const c = compareVersions(installed, latest)
   if (c === null) return 'unknown'
-  // A board may already meet its recommended version while the other boards advance.
-  if (c < 0 && recommended && (compareVersions(installed, recommended) ?? -1) >= 0) return 'current'
-  return c < 0 ? 'update' : c > 0 ? 'newer' : 'current'
+  if (c === 0) return 'current'
+  if (c > 0) return 'newer'
+  // The board-specific minimum determines urgency, never whether a newer release exists.
+  return recommended && (compareVersions(installed, recommended) ?? -1) >= 0 ? 'optional' : 'update'
 }

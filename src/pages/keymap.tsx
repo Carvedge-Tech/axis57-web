@@ -79,7 +79,19 @@ export function KeymapPage() {
       live = false
     }
   }, [store, owner, online])
-  const editingMac = supported && mac
+  const fail = useCallback(
+    (e: unknown) => {
+      if (e instanceof StagedKeymap) {
+        toast.error(t('keymap.staged'), { duration: 10000 })
+        return
+      }
+      const status = e instanceof DeviceError ? e.status : 'UNKNOWN'
+      toast.error(t(`errors.${status}`, { defaultValue: t('errors.generic') }))
+    },
+    [t],
+  )
+  const tester = useKeyTester(fail)
+  const editingMac = supported && (tester.on ? status?.mac === MacState.MAC : mac)
   const [st, editor] = useKeymapEditor(editingMac)
   const [layer, setLayer] = useState<number>(LAYER.BASE)
   const [selected, setSelected] = useState<number | null>(null)
@@ -122,19 +134,6 @@ export function KeymapPage() {
     return s
   }, [st.device, st.draft])
 
-  const fail = useCallback(
-    (e: unknown) => {
-      if (e instanceof StagedKeymap) {
-        toast.error(t('keymap.staged'), { duration: 10000 })
-        return
-      }
-      const status = e instanceof DeviceError ? e.status : 'UNKNOWN'
-      toast.error(t(`errors.${status}`, { defaultValue: t('errors.generic') }))
-    },
-    [t],
-  )
-
-  const tester = useKeyTester(fail)
   const readDevice = async () => {
     if (tester.on) return
     try {
@@ -147,7 +146,7 @@ export function KeymapPage() {
     }
   }
   // while testing, show the layer the keyboard is on
-  const shownLayer = tester.on && tester.layers > 1 ? 31 - Math.clz32(tester.layers) : layer
+  const shownLayer = tester.on ? 31 - Math.clz32(tester.layers & 0xf || 1) : layer
 
   // demo: the computer's keyboard plays the AXIS-57
   useDemoKeys(tester.on)
@@ -168,6 +167,10 @@ export function KeymapPage() {
   // Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, Ctrl/Cmd+S
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (tester.on) {
+        if ((e.ctrlKey || e.metaKey) && ['s', 'z'].includes(e.key.toLowerCase())) e.preventDefault()
+        return
+      }
       if (busy || restore) return
       if (editor.getSnapshot().status !== 'ready' || editor.getSnapshot().saving) return
       if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement)?.tagName === 'INPUT') return
@@ -183,7 +186,7 @@ export function KeymapPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [editor, dirty, save, busy, restore])
+  }, [editor, dirty, save, busy, restore, tester.on])
 
   // leaving the page keeps the draft; closing the tab asks
   useEffect(() => {
@@ -269,6 +272,11 @@ export function KeymapPage() {
           <p className="text-muted-foreground mb-4 text-sm">
             {t(`errors.${st.loadError?.status}`, { defaultValue: t('errors.generic') })}
           </p>
+          {tester.on && (
+            <Button variant="ghost" onClick={() => void tester.setOn(false)}>
+              {t('common.cancel')}
+            </Button>
+          )}
           <Button variant="outline" onClick={() => void editor.load()}>
             {t('common.retry')}
           </Button>
@@ -277,7 +285,7 @@ export function KeymapPage() {
     )
   }
 
-  if (st.conflict && !busy) {
+  if (st.conflict && !busy && !tester.on) {
     return (
       <div data-testid="keymap-page">
         <PageHeader title={t('keymap.title')} />
@@ -323,90 +331,93 @@ export function KeymapPage() {
                   ]}
                 />
               )}
-              <label className="mr-2 flex cursor-pointer items-center gap-2 text-sm font-medium">
+              <label className="flex cursor-pointer items-center gap-1 text-sm font-medium whitespace-nowrap sm:mr-2 sm:gap-2">
                 <Switch
                   checked={tester.on}
                   onCheckedChange={(on) => void tester.setOn(on)}
-                  disabled={!ready}
+                  disabled={!tester.on && (!ready || st.saving || busy)}
                   data-testid="key-tester"
                 />
                 {t('keymap.tester.toggle')}
               </label>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => editor.undoEdit()}
-                disabled={!ready || !st.undo.length}
-                aria-label={t('keymap.undo')}
-                title={t('keymap.undo')}
-                data-testid="undo"
-              >
-                <Undo2 />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => editor.redoEdit()}
-                disabled={!ready || !st.redo.length}
-                aria-label={t('keymap.redo')}
-                title={t('keymap.redo')}
-              >
-                <Redo2 />
-              </Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={
-                    <Button
-                      variant="outline"
-                      size="icon-sm"
-                      aria-label={t('overview.more')}
-                      data-testid="keymap-menu"
-                    />
-                  }
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => editor.undoEdit()}
+                  disabled={!ready || tester.on || !st.undo.length}
+                  aria-label={t('keymap.undo')}
+                  title={t('keymap.undo')}
+                  data-testid="undo"
                 >
-                  <EllipsisVertical />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-52">
-                  <DropdownMenuItem onClick={() => fileRef.current?.click()} disabled={!ready}>
-                    <Upload />
-                    {t('keymap.importAction')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={onExport} disabled={!ready} data-testid="export">
-                    <Download />
-                    {t('keymap.exportAction')}
-                  </DropdownMenuItem>
-                  {supported && (
-                    <>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        data-testid="backup"
-                        disabled={!ready || st.saving || tester.on || busy}
-                        onClick={() => void backup()}
-                      >
-                        <Download />
-                        {t('keymap.backup')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        data-testid="restore"
-                        disabled={!ready || st.saving || tester.on || busy || !!recovery?.pending}
-                        onClick={() => backupFile.current?.click()}
-                      >
-                        <Upload />
-                        {t('keymap.restore')}
-                      </DropdownMenuItem>
-                    </>
-                  )}
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={() => setConfirmReset(true)}
-                    disabled={!ready || st.saving}
-                    data-testid="reset-keymap"
+                  <Undo2 />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => editor.redoEdit()}
+                  disabled={!ready || tester.on || !st.redo.length}
+                  aria-label={t('keymap.redo')}
+                  title={t('keymap.redo')}
+                >
+                  <Redo2 />
+                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={
+                      <Button
+                        variant="outline"
+                        size="icon-sm"
+                        aria-label={t('overview.more')}
+                        disabled={tester.on || busy || st.saving}
+                        data-testid="keymap-menu"
+                      />
+                    }
                   >
-                    <RotateCcw />
-                    {t('keymap.resetAction')}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    <EllipsisVertical />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="min-w-52">
+                    <DropdownMenuItem onClick={() => fileRef.current?.click()} disabled={!ready}>
+                      <Upload />
+                      {t('keymap.importAction')}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={onExport} disabled={!ready} data-testid="export">
+                      <Download />
+                      {t('keymap.exportAction')}
+                    </DropdownMenuItem>
+                    {supported && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          data-testid="backup"
+                          disabled={!ready || st.saving || tester.on || busy}
+                          onClick={() => void backup()}
+                        >
+                          <Download />
+                          {t('keymap.backup')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          data-testid="restore"
+                          disabled={!ready || st.saving || tester.on || busy || !!recovery?.pending}
+                          onClick={() => backupFile.current?.click()}
+                        >
+                          <Upload />
+                          {t('keymap.restore')}
+                        </DropdownMenuItem>
+                      </>
+                    )}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={() => setConfirmReset(true)}
+                      disabled={!ready || st.saving}
+                      data-testid="reset-keymap"
+                    >
+                      <RotateCcw />
+                      {t('keymap.resetAction')}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
               <input
                 ref={backupFile}
                 type="file"
@@ -475,16 +486,21 @@ export function KeymapPage() {
           </section>
         )}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t('keymap.layers')}>
+          <div
+            className="flex flex-wrap items-center gap-1 sm:gap-2"
+            role="tablist"
+            aria-label={t('keymap.layers')}
+          >
             {LAYERS.map((l) => (
               <button
                 key={l.id}
                 role="tab"
                 aria-selected={shownLayer === l.id}
                 data-testid={`layer-${l.key}`}
+                disabled={tester.on}
                 onClick={() => setLayer(l.id)}
                 className={cn(
-                  'relative flex items-center gap-2 rounded-md border px-3 py-1.5 text-[13px] font-medium transition-colors',
+                  'relative flex items-center gap-1.5 rounded-md border px-2 py-1.5 sm:gap-2 sm:px-3 text-[13px] font-medium transition-colors',
                   shownLayer === l.id
                     ? 'border-sys/30 bg-sys/10 text-sys'
                     : 'hover:bg-muted text-muted-foreground',
@@ -497,7 +513,7 @@ export function KeymapPage() {
                 <span className={cn('size-2 rounded-full', l.dot)} />
                 {t(`keymap.layer.${l.key}`)}
                 {l.id === LAYER.ADJ && <Lock className="size-3 opacity-70" />}
-                {layerDirty.has(l.id) && (
+                {!tester.on && layerDirty.has(l.id) && (
                   <span className="bg-warn absolute -top-0.5 -right-0.5 size-2 rounded-full" />
                 )}
               </button>
@@ -537,21 +553,21 @@ export function KeymapPage() {
           {ready ? (
             <KeyboardView
               slotTypes={slotTypes}
-              map={st.draft!}
+              map={tester.on ? st.device! : st.draft!}
               layer={shownLayer}
-              selected={selected}
+              selected={tester.on ? null : selected}
               pressed={tester.on ? tester.down : undefined}
               tested={tester.on ? tester.seen : undefined}
-              onSelect={(p) => setSelected((s) => (s === p ? null : p))}
-              changed={changed}
-              rejected={st.rejected?.layer === shownLayer ? st.rejected.pos : null}
+              onSelect={tester.on ? undefined : (p) => setSelected((s) => (s === p ? null : p))}
+              changed={tester.on ? undefined : changed}
+              rejected={!tester.on && st.rejected?.layer === shownLayer ? st.rejected.pos : null}
             />
           ) : (
             <Skeleton className="aspect-[2.6/1] w-full rounded-xl" />
           )}
         </div>
 
-        {ready && geom ? (
+        {tester.on ? null : ready && geom ? (
           <KeyPicker
             slotTypes={slotTypes}
             geom={geom}
@@ -568,13 +584,13 @@ export function KeymapPage() {
         )}
 
         <AnimatePresence>
-          {ready && dirty > 0 && (
+          {ready && !tester.on && dirty > 0 && (
             <motion.div
               initial={{ y: 80, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 80, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-              className="fixed inset-x-0 bottom-5 z-30 flex justify-center px-4 md:pl-60"
+              className="fixed left-[var(--sidebar-width)] right-0 bottom-5 z-30 flex justify-center px-4"
               data-testid="unsaved-bar"
             >
               <div className="bg-foreground text-background flex items-center gap-3 rounded-full py-2 pr-2 pl-5 shadow-xl">

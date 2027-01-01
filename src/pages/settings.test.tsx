@@ -1,10 +1,12 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
-import { Setting } from '@/protocol/constants'
+import { Link, Setting, Via } from '@/protocol/constants'
+import { DeviceStoreContext } from '@/device/context'
+import { useSettings } from '@/device/use-settings'
 
 const env = {
   hasHid: true,
@@ -63,6 +65,41 @@ describe('Settings', () => {
     expect((await screen.findAllByText("Saving to the keyboard's flash failed.")).length).toBeGreaterThan(0)
     await waitFor(() => expect(screen.getByTestId('mic-tail-value')).toHaveTextContent('150 ms'))
     expect(mock.settings[Setting.MIC_TAIL_MS]).toBe(150)
+  })
+
+  it('rolls consecutive failed edits back to the last acknowledged value', async () => {
+    const store = new DeviceStore(null)
+    await store.connectDemo({ latency: 0 })
+    const onError = vi.fn()
+    const { result, unmount } = renderHook(() => useSettings(onError), {
+      wrapper: ({ children }) => (
+        <DeviceStoreContext.Provider value={store}>{children}</DeviceStoreContext.Provider>
+      ),
+    })
+    const id = Setting.MIC_TAIL_MS
+    await waitFor(() => expect(result.current.values?.[id]).toBe(150))
+    await act(async () => {
+      await Promise.all([
+        result.current.set(id, 200),
+        result.current.set(id, 3000),
+        result.current.set(id, 4000),
+      ])
+    })
+    expect(onError).toHaveBeenCalledTimes(2)
+    expect(result.current.values?.[id]).toBe(200)
+    expect(store.mock!.settings[id]).toBe(200)
+    unmount()
+    await store.disconnect()
+  })
+
+  it('reloads settings when the left controller comes back through USB', async () => {
+    const { mock } = await open({ via: Via.RIGHT })
+    mock.setHalf(0, { link: Link.OFFLINE })
+    await screen.findByRole('alert')
+    expect(screen.queryByTestId('hold-short')).toBeNull()
+    mock.settings[Setting.HOLD_SHORT_MS] = 1400
+    mock.setHalf(0, { link: Link.UP })
+    expect(await screen.findByTestId('hold-short-value')).toHaveTextContent('1.4 s')
   })
 
   it('has no dongle Mac switch with the BLE topology (2.4G follows the profile)', async () => {

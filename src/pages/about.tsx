@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { Logo } from '@/components/layout/logo'
 import { PageHeader } from '@/components/page-header'
 import { useDeviceState } from '@/device/context'
+import { reportedVersion } from '@/device/store'
 import { LANGUAGES } from '@/i18n/languages'
-import { PROTOCOL_VERSION } from '@/protocol/constants'
+import { PROTOCOL_VERSION, Target } from '@/protocol/constants'
 
 function Item({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
@@ -21,7 +22,7 @@ function Item({ icon, title, children }: { icon: ReactNode; title: string; child
 
 export function AboutPage() {
   const { t } = useTranslation()
-  const { info } = useDeviceState()
+  const dongleVersion = reportedVersion(useDeviceState(), Target.DONGLE)
   return (
     <div data-testid="about-page">
       <PageHeader title={t('about.title')} />
@@ -34,7 +35,7 @@ export function AboutPage() {
           </div>
           <div className="text-muted-foreground text-sm" data-testid="about-version">
             {t('about.version', { version: __APP_VERSION__, protocol: PROTOCOL_VERSION })}
-            {info[0]?.version ? ` · ${t('about.dongle', { version: info[0].version })}` : ''}
+            {dongleVersion ? ` · ${t('about.dongle', { version: dongleVersion })}` : ''}
           </div>
         </div>
       </div>

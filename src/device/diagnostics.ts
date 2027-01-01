@@ -1,6 +1,6 @@
 import { DeviceError } from './client'
-import type { DeviceStore } from './store'
-import { Link } from '@/protocol/constants'
+import { reportedVersion, type DeviceStore } from './store'
+import { Link, Target } from '@/protocol/constants'
 
 /** v1, little endian. The counters reset on every left-controller boot. */
 export function parseDiagnostics(bytes: Uint8Array) {
@@ -41,16 +41,20 @@ export async function snapshot(store: DeviceStore) {
   const status = await client.request('GET_STATUS', {})
   if (store.device !== client || status.half[0].link !== Link.UP)
     throw new DeviceError('GET_STATUS', 'OFFLINE')
-  const { info, demo } = store.getSnapshot()
+  const device = store.getSnapshot()
   // Whitelist export fields. No hardware IDs, slot names, key events or user bindings.
   return {
     capturedAt: new Date().toISOString(),
-    demo,
-    firmware: { left: info[1]?.version, right: info[2]?.version, dongle: info[0]?.version },
+    demo: device.demo,
+    firmware: {
+      left: reportedVersion(device, Target.LEFT),
+      right: reportedVersion(device, Target.RIGHT),
+      dongle: reportedVersion(device, Target.DONGLE),
+    },
     channel: status.channel,
     slot: status.slot,
     via: status.via,
-    batteryPct: status.half.map((h) => (h.battery > 100 ? null : h.battery)),
+    batteryPct: status.half.map((h) => (h.link === Link.UP && h.battery <= 100 ? h.battery : null)),
     rightSync: status.half[1].sync,
     ...stats,
   }

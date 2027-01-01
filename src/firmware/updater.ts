@@ -7,7 +7,7 @@
 import { useSyncExternalStore } from 'react'
 import { useDeviceStore } from '@/device/context'
 import { DeviceError, type DeviceClient } from '@/device/client'
-import { usbTarget, type DeviceStore } from '@/device/store'
+import { reportedVersion, usbTarget, type DeviceStore } from '@/device/store'
 import { Hw, Link, Target } from '@/protocol/constants'
 import { DriveError, memoryDrive, pickDrive, systemPicker, writeImage, type DirectoryPicker } from './drive'
 import { fetchImage, sha256Hex, TARGET_OF_ID, type FwFile } from './manifest'
@@ -350,10 +350,7 @@ export class FirmwareUpdater {
   }
 
   private boardVersion(): string | null {
-    const { local, info: boards } = this.store.getSnapshot()
-    if (local?.target === this.state.target && local.version) return local.version
-    const info = boards[this.state.target]
-    return info?.present ? info.version : null
+    return reportedVersion(this.store.getSnapshot(), this.state.target)
   }
 
   private async verify(written: 'ok' | 'unconfirmed') {

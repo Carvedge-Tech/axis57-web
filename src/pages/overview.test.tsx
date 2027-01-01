@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { App } from '@/App'
 import i18n from '@/i18n'
 import { DeviceStore } from '@/device/store'
-import { Link, SlotType, Target, Via } from '@/protocol/constants'
+import { BATTERY_UNKNOWN, Channel, Link, MAC_UNKNOWN, SlotType, Target, Via } from '@/protocol/constants'
 
 const CHROME =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36'
@@ -37,9 +37,40 @@ describe('Overview', () => {
     expect(within(right).getByTestId('identify-2')).toBeDisabled()
   })
 
-  it('flags halves without info support as needing an update', async () => {
+  it('does not infer an upgrade from missing version information', async () => {
     await connected({ oldHalves: true })
-    expect(within(screen.getByTestId('half-0')).getByText('Update needed')).toBeInTheDocument()
+    expect(within(screen.getByTestId('half-0')).getByText('not reported')).toBeInTheDocument()
+  })
+
+  it('does not mistake a right USB configuration link for an active typing host', async () => {
+    const store = await connected({ via: Via.RIGHT, noSlots: true })
+    const mock = store.mock!
+    mock.mac = MAC_UNKNOWN
+    mock.channel = Channel.UNKNOWN
+    mock.setHalf(0, { link: Link.OFFLINE })
+    mock.setHalf(1, { battery: BATTERY_UNKNOWN })
+    await store.refreshStatus()
+    await waitFor(() => expect(screen.getByTestId('mac-mode')).toHaveTextContent('Mac mode–'))
+    expect(screen.getByTestId('channel-bar')).not.toHaveTextContent('Connected')
+    expect(screen.getByTestId('power-1')).toHaveTextContent('Charging')
+    expect(within(screen.getByTestId('half-1')).queryByText('255')).toBeNull()
+  })
+
+  it('keeps a USB receiver visible when the keyboard goes to sleep', async () => {
+    const store = await connected()
+    store.mock!.setHalf(0, { link: Link.OFFLINE })
+    const card = await screen.findByTestId('dongle-card')
+    expect(within(card).getByTestId('dongle-version')).toHaveTextContent('v0.2.0')
+    expect(card).toHaveTextContent('Standby')
+  })
+
+  it('does not mark a dongle as active while typing over USB', async () => {
+    const store = await connected({ via: Via.LEFT })
+    await screen.findByTestId('dongle-current-3')
+    store.mock!.channel = Channel.WIRED
+    await store.refreshStatus()
+    await waitFor(() => expect(screen.getByTestId('dongle-card-3')).toHaveTextContent('Standby'))
+    expect(screen.queryByTestId('dongle-current-3')).toBeNull()
   })
 
   it('identify asks the dongle to flash that board', async () => {

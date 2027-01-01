@@ -10,10 +10,11 @@ import { PageHeader } from '@/components/page-header'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { DeviceError } from '@/device/client'
 import { useDeviceState, useDeviceStore } from '@/device/context'
+import { reportedVersion } from '@/device/store'
 import { useSlots } from '@/device/use-slots'
 import type { HalfStatus, Info } from '@/protocol/codec'
 import {
-  BATTERY_UNKNOWN,
+  MAC_UNKNOWN,
   Channel,
   Link,
   MacState,
@@ -24,6 +25,7 @@ import {
   Target,
   Via,
 } from '@/protocol/constants'
+import { channelLabel } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useLiveKeys } from '@/keys/use-live-keys'
 import { EASE, FLY_S, justConnected } from '@/lib/motion'
@@ -68,11 +70,11 @@ function LinkBadge({ link }: { link: number }) {
 }
 
 function powerKey(h: HalfStatus): string {
-  if (h.link !== Link.UP || h.battery === BATTERY_UNKNOWN) return 'unknown'
+  if (h.link !== Link.UP) return 'unknown'
   if (h.power & PowerFlag.CHARGING) return 'charging'
   if (h.power & PowerFlag.CHARGED) return 'charged'
   if (h.power & PowerFlag.USB) return 'usb'
-  return 'battery'
+  return h.battery <= 100 ? 'battery' : 'unknown'
 }
 
 function syncKey(h: HalfStatus, info: Info | null): string {
@@ -105,7 +107,8 @@ function HalfCard({
   const [flash, setFlash] = useState(0)
   const still = useReducedMotion()
   const hand = index === 0 ? 'L' : 'R'
-  const { connectedAt } = useDeviceState()
+  const device = useDeviceState()
+  const { connectedAt } = device
   // greet only right after connecting, not when coming back from another page
   const [greet] = useState(() => justConnected(connectedAt))
   const [spot] = useState(() => (greet && !still ? peekHalf(hand, connectedAt) : null))
@@ -127,7 +130,8 @@ function HalfCard({
   }, [spot])
   const target = index + 1
   const up = h.link === Link.UP
-  const pct = up && h.battery !== BATTERY_UNKNOWN ? h.battery : null
+  const pct = up && h.battery <= 100 ? h.battery : null
+  const version = reportedVersion(device, target)
   const pk = powerKey(h)
   const sk = syncKey(h, info)
 
@@ -149,7 +153,12 @@ function HalfCard({
           <HalfArt hand={hand} active={up} flash={flash} down={down} greet={greet} />
         </div>
         <div className="flex max-w-[45%] flex-col items-center gap-2">
-          <BatteryRing pct={pct} charging={pk === 'charging'} size={80} label={t('overview.battery')} />
+          <BatteryRing
+            pct={pct}
+            charging={pk === 'charging'}
+            size={80}
+            label={pct === null ? t('overview.power.unknown') : t('overview.battery') + ' ' + pct + '%'}
+          />
           <p className="text-muted-foreground text-center text-xs" data-testid={`power-${index}`}>
             {t(`overview.power.${pk}`)}
           </p>
@@ -158,11 +167,9 @@ function HalfCard({
 
       <div className="divide-border/70 divide-y border-t">
         <Row label={t('overview.firmware')}>
-          {info?.present ? (
-            <span className="tabular-nums">{info.version || '–'}</span>
-          ) : (
-            <span className="text-warn">{t('overview.updateNeeded')}</span>
-          )}
+          <span className={cn('tabular-nums', !version && 'text-muted-foreground')}>
+            {version ?? t('firmware.notReported')}
+          </span>
         </Row>
         <Row label={t('overview.sync.label')}>
           <span className={cn(sk === 'ok' ? '' : 'text-muted-foreground')}>{t(`overview.sync.${sk}`)}</span>
@@ -198,18 +205,17 @@ function DongleCard({
   link,
   current,
   here,
-  info,
   index,
 }: {
   slot: number | null
   link: number | null
   current: boolean
   here: boolean
-  info: Info | null
   index: number
 }) {
   const { t } = useTranslation()
-  const { status, connectedAt } = useDeviceState()
+  const device = useDeviceState()
+  const { status, connectedAt } = device
   // greet only right after connecting through this dongle
   const [greet] = useState(() => here && justConnected(connectedAt))
   const flags = status?.flags ?? 0
@@ -239,7 +245,7 @@ function DongleCard({
         {here && (
           <Row label={t('overview.firmware')}>
             <span className="tabular-nums" data-testid="dongle-version">
-              {(info?.present && info.version) || '–'}
+              {reportedVersion(device, Target.DONGLE) ?? t('firmware.notReported')}
             </span>
           </Row>
         )}
@@ -256,7 +262,11 @@ function DongleCard({
               {flags & StatusFlag.HOST_UP ? t('overview.hostUp') : t('overview.hostDown')}
             </Row>
             <Row label={t('overview.macMode')}>
-              {status?.mac === MacState.MAC ? t('common.on') : t('common.off')}
+              {status?.mac === MAC_UNKNOWN
+                ? '–'
+                : status?.mac === MacState.MAC
+                  ? t('common.on')
+                  : t('common.off')}
             </Row>
           </>
         )}
@@ -292,15 +302,25 @@ function useDongles(): DongleView[] {
   if (!status) return []
   const viaDongle = status.via === Via.DONGLE
   if (status.via === null) return [{ slot: null, link: null, current: true, here: true }] // ESB dongle
+  // The USB device can answer locally while the keyboard is asleep.
+  if (viaDongle && status.half[0].link !== Link.UP)
+    return [{ slot: null, link: null, current: false, here: true }]
   if (state.kind === 'ok') {
     const cur = status.slot ?? state.slots.cur
     return state.slots.slots.flatMap((s, i) =>
       s.type === SlotType.DONGLE && s.link === Link.UP
-        ? [{ slot: i, link: s.link, current: i === cur, here: viaDongle && i === cur }]
+        ? [
+            {
+              slot: i,
+              link: s.link,
+              current: status.channel === Channel.DONGLE && i === cur,
+              here: viaDongle && i === cur,
+            },
+          ]
         : [],
     )
   }
-  if (state.kind === 'unsupported' && (status.dongle === Link.UP || viaDongle))
+  if ((state.kind === 'unsupported' || state.kind === 'error') && (status.dongle === Link.UP || viaDongle))
     return [{ slot: null, link: status.dongle, current: status.channel === Channel.DONGLE, here: viaDongle }]
   return [] // loading / error
 }
@@ -310,21 +330,8 @@ function ChannelBar() {
   const { t } = useTranslation()
   const { status } = useDeviceState()
   if (!status || status.via === null) return null
-  const ch = status.channel
-  // firmware with wireless slots: the slot number (slots 5-10 have no channel value)
   const slot = status.nslots && status.slot !== null && status.slot < status.nslots ? status.slot : null
-  const chName =
-    ch === Channel.WIRED
-      ? t('overview.channelName.wired')
-      : slot !== null
-        ? ch === Channel.DONGLE
-          ? t('overview.channelName.dongleSlot', { n: slot + 1 })
-          : t('overview.channelName.bt', { n: slot + 1 })
-        : ch === Channel.DONGLE
-          ? t('overview.channelName.dongle')
-          : ch !== null && ch <= Channel.BT3
-            ? t('overview.channelName.bt', { n: ch + 1 })
-            : '–'
+  const chName = channelLabel(t, status.channel, slot)
   const up = (status.flags & StatusFlag.HOST_UP) !== 0
   return (
     <div
@@ -335,17 +342,23 @@ function ChannelBar() {
         <Radio className="text-muted-foreground size-4" />
         <span className="text-muted-foreground">{t('overview.channel')}</span>
         <span className="font-medium" data-testid="channel">
-          {chName}
+          {chName ?? '–'}
         </span>
-        <span className={cn('size-1.5 rounded-full', up ? 'bg-ok' : 'bg-warn')} />
-        <span className="text-muted-foreground text-xs">
-          {up ? t('overview.hostUp') : t('overview.hostDown')}
-        </span>
+        {chName && (
+          <>
+            <span className={cn('size-1.5 rounded-full', up ? 'bg-ok' : 'bg-warn')} />
+            <span className="text-muted-foreground text-xs">
+              {up ? t('overview.hostUp') : t('overview.hostDown')}
+            </span>
+          </>
+        )}
       </span>
       <span className="flex flex-wrap items-center gap-2 lg:px-5" data-testid="mac-mode">
         <Monitor className="text-muted-foreground size-4" />
         <span className="text-muted-foreground">{t('overview.macModeShort')}</span>
-        <span className="font-medium">{status.mac === MacState.MAC ? t('common.on') : t('common.off')}</span>
+        <span className="font-medium">
+          {status.mac === MAC_UNKNOWN ? '–' : status.mac === MacState.MAC ? t('common.on') : t('common.off')}
+        </span>
       </span>
       <span className="flex flex-wrap items-center gap-2 lg:pl-5">
         <Cable className="text-muted-foreground size-4" />
@@ -413,7 +426,7 @@ export function OverviewPage() {
             data-testid="dongles"
           >
             {dongles.map((d, i) => (
-              <DongleCard key={d.slot ?? 'one'} {...d} index={i} info={info[Target.DONGLE]} />
+              <DongleCard key={d.slot ?? 'one'} {...d} index={i} />
             ))}
           </div>
         )}
